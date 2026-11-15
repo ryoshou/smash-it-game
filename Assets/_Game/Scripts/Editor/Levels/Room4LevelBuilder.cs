@@ -37,17 +37,17 @@ namespace Game.Editor
                 Write("R4_L87", room, 6, N, Room4Layouts.HourglassBridges()),
                 Write("R4_L88", room, 5, N, Room4Layouts.LampShield()),
                 Write("R4_L89", room, 8, N, Room4Layouts.BackHourglasses(), backDesk: true),
-                Write("R4_L90", room, 5, H, Room4Layouts.HourglassTower()),
+                Write("R4_L90", room, 6, H, Room4Layouts.HourglassTower()),
                 Write("R4_L91", room, 7, N, Room4Layouts.StudyDesk()),
                 Write("R4_L92", room, 6, N, Room4Layouts.HourglassCandleRow()),
                 Write("R4_L93", room, 8, N, Room4Layouts.LampsAndHourglasses(), backDesk: true),
                 Write("R4_L94", room, 6, N, Room4Layouts.LibraryWidth()),
-                Write("R4_L95", room, 6, H, Room4Layouts.BookFortress(), backDesk: true),
+                Write("R4_L95", room, 5, H, Room4Layouts.BookFortress(), backDesk: true),
                 Write("R4_L96", room, 5, N, Room4Layouts.PencilCupRow()),
                 Write("R4_L97", room, 5, N, Room4Layouts.PencilCupsOnBooks()),
                 Write("R4_L98", room, 5, N, Room4Layouts.CupsAndCandles()),
                 Write("R4_L99", room, 8, N, Room4Layouts.BackCupsFrontWall(), backDesk: true),
-                Write("R4_L100", room, 9, H, Room4Layouts.LibraryFinale(), backDesk: true),
+                Write("R4_L100", room, 8, H, Room4Layouts.LibraryFinale(), backDesk: true),
             };
             EditorUtility.SetDirty(list);
             AssetDatabase.SaveAssets();

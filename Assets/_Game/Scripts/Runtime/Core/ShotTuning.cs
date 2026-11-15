@@ -10,8 +10,8 @@ namespace Game.Core
         public float maxPull = 0.25f;
         public float minPull = 0.03f;
         public float grabRadius = 0.08f;
-        public float minSpeed = 4f;
-        public float maxSpeed = 9f;
+        public float minSpeed = 3f;
+        public float maxSpeed = 11f;
         public float minElevationDeg = 8f;
         public float maxElevationDeg = 22f;
         public float maxYawDeg = 25f;

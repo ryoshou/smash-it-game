@@ -4,8 +4,8 @@
             "id": "R4_L76",
             "fingerprint": "d0f50e355afb762e",
             "attempts": 30,
-            "wins": 22,
-            "clearRate": 0.7333333492279053,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
             "medianShotsOnWin": 5.0,
             "band": "normal"
         },
@@ -15,15 +15,15 @@
             "attempts": 30,
             "wins": 24,
             "clearRate": 0.800000011920929,
-            "medianShotsOnWin": 6.0,
+            "medianShotsOnWin": 5.0,
             "band": "normal"
         },
         {
             "id": "R4_L78",
             "fingerprint": "1392d7d6beffd617",
             "attempts": 30,
-            "wins": 23,
-            "clearRate": 0.7666666507720947,
+            "wins": 25,
+            "clearRate": 0.8333333134651184,
             "medianShotsOnWin": 5.0,
             "band": "normal"
         },
@@ -31,17 +31,17 @@
             "id": "R4_L79",
             "fingerprint": "084df23cf427c131",
             "attempts": 30,
-            "wins": 26,
-            "clearRate": 0.8666666746139526,
-            "medianShotsOnWin": 5.5,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
+            "medianShotsOnWin": 5.0,
             "band": "normal"
         },
         {
             "id": "R4_L80",
             "fingerprint": "73c1c0189464b231",
             "attempts": 30,
-            "wins": 11,
-            "clearRate": 0.36666667461395264,
+            "wins": 16,
+            "clearRate": 0.5333333611488342,
             "medianShotsOnWin": 5.0,
             "band": "hard"
         },
@@ -49,9 +49,9 @@
             "id": "R4_L81",
             "fingerprint": "bae58fa68fa1148b",
             "attempts": 30,
-            "wins": 22,
-            "clearRate": 0.7333333492279053,
-            "medianShotsOnWin": 5.0,
+            "wins": 25,
+            "clearRate": 0.8333333134651184,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {
@@ -67,8 +67,8 @@
             "id": "R4_L83",
             "fingerprint": "d92c556fd3a27b83",
             "attempts": 30,
-            "wins": 20,
-            "clearRate": 0.6666666865348816,
+            "wins": 15,
+            "clearRate": 0.5,
             "medianShotsOnWin": 7.0,
             "band": "normal"
         },
@@ -76,17 +76,17 @@
             "id": "R4_L84",
             "fingerprint": "6a295ac0e2ed1feb",
             "attempts": 30,
-            "wins": 25,
-            "clearRate": 0.8333333134651184,
-            "medianShotsOnWin": 5.0,
+            "wins": 24,
+            "clearRate": 0.800000011920929,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {
             "id": "R4_L85",
             "fingerprint": "0038731927820de5",
             "attempts": 30,
-            "wins": 16,
-            "clearRate": 0.5333333611488342,
+            "wins": 17,
+            "clearRate": 0.5666666626930237,
             "medianShotsOnWin": 6.0,
             "band": "hard"
         },
@@ -94,17 +94,17 @@
             "id": "R4_L86",
             "fingerprint": "672eb22fdeb11040",
             "attempts": 30,
-            "wins": 20,
-            "clearRate": 0.6666666865348816,
-            "medianShotsOnWin": 4.5,
+            "wins": 24,
+            "clearRate": 0.800000011920929,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {
             "id": "R4_L87",
             "fingerprint": "76a045596e5423e0",
             "attempts": 30,
-            "wins": 27,
-            "clearRate": 0.8999999761581421,
+            "wins": 22,
+            "clearRate": 0.7333333492279053,
             "medianShotsOnWin": 5.0,
             "band": "normal"
         },
@@ -112,27 +112,27 @@
             "id": "R4_L88",
             "fingerprint": "f305ad4f2eb567e1",
             "attempts": 30,
-            "wins": 12,
-            "clearRate": 0.4000000059604645,
-            "medianShotsOnWin": 4.5,
+            "wins": 15,
+            "clearRate": 0.5,
+            "medianShotsOnWin": 5.0,
             "band": "normal"
         },
         {
             "id": "R4_L89",
             "fingerprint": "2390b9e81fa22f39",
             "attempts": 30,
-            "wins": 16,
-            "clearRate": 0.5333333611488342,
+            "wins": 15,
+            "clearRate": 0.5,
             "medianShotsOnWin": 7.0,
             "band": "normal"
         },
         {
             "id": "R4_L90",
-            "fingerprint": "f8d50f9204ec4a7a",
+            "fingerprint": "088cc555c527eaff",
             "attempts": 30,
-            "wins": 5,
-            "clearRate": 0.1666666716337204,
-            "medianShotsOnWin": 5.0,
+            "wins": 14,
+            "clearRate": 0.46666666865348816,
+            "medianShotsOnWin": 6.0,
             "band": "hard"
         },
         {
@@ -141,16 +141,16 @@
             "attempts": 30,
             "wins": 25,
             "clearRate": 0.8333333134651184,
-            "medianShotsOnWin": 6.0,
+            "medianShotsOnWin": 5.0,
             "band": "normal"
         },
         {
             "id": "R4_L92",
             "fingerprint": "04b50f9fdd9765e0",
             "attempts": 30,
-            "wins": 18,
-            "clearRate": 0.6000000238418579,
-            "medianShotsOnWin": 6.0,
+            "wins": 17,
+            "clearRate": 0.5666666626930237,
+            "medianShotsOnWin": 5.0,
             "band": "normal"
         },
         {
@@ -159,24 +159,24 @@
             "attempts": 30,
             "wins": 22,
             "clearRate": 0.7333333492279053,
-            "medianShotsOnWin": 6.5,
+            "medianShotsOnWin": 6.0,
             "band": "normal"
         },
         {
             "id": "R4_L94",
             "fingerprint": "94fba33893a93ce5",
             "attempts": 30,
-            "wins": 18,
-            "clearRate": 0.6000000238418579,
-            "medianShotsOnWin": 5.0,
+            "wins": 19,
+            "clearRate": 0.6333333253860474,
+            "medianShotsOnWin": 6.0,
             "band": "normal"
         },
         {
             "id": "R4_L95",
-            "fingerprint": "2a9d6b331fd0f228",
+            "fingerprint": "a3f3dcf663c1b941",
             "attempts": 30,
-            "wins": 14,
-            "clearRate": 0.46666666865348816,
+            "wins": 11,
+            "clearRate": 0.36666667461395264,
             "medianShotsOnWin": 5.0,
             "band": "hard"
         },
@@ -184,9 +184,9 @@
             "id": "R4_L96",
             "fingerprint": "d02e0a5c7c6bd10b",
             "attempts": 30,
-            "wins": 23,
-            "clearRate": 0.7666666507720947,
-            "medianShotsOnWin": 5.0,
+            "wins": 22,
+            "clearRate": 0.7333333492279053,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {
@@ -202,8 +202,8 @@
             "id": "R4_L98",
             "fingerprint": "dfc2ec07101d6e48",
             "attempts": 30,
-            "wins": 23,
-            "clearRate": 0.7666666507720947,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
             "medianShotsOnWin": 4.0,
             "band": "normal"
         },
@@ -211,18 +211,18 @@
             "id": "R4_L99",
             "fingerprint": "bda8732ad047dbc2",
             "attempts": 30,
-            "wins": 23,
-            "clearRate": 0.7666666507720947,
+            "wins": 18,
+            "clearRate": 0.6000000238418579,
             "medianShotsOnWin": 7.0,
             "band": "normal"
         },
         {
             "id": "R4_L100",
-            "fingerprint": "8bf2b193bcde4711",
+            "fingerprint": "414d8bb15732161c",
             "attempts": 30,
-            "wins": 18,
-            "clearRate": 0.6000000238418579,
-            "medianShotsOnWin": 8.0,
+            "wins": 12,
+            "clearRate": 0.4000000059604645,
+            "medianShotsOnWin": 7.0,
             "band": "hard"
         }
     ]

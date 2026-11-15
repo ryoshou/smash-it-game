@@ -23,7 +23,7 @@ namespace Game.Tests
 
             Assert.IsTrue(result.Fired);
             Assert.AreEqual(1f, result.Power01, Tolerance);
-            AssertVector(new Vector3(0f, 3.371f, 8.345f), result.Velocity);
+            AssertVector(new Vector3(0f, 4.121f, 10.199f), result.Velocity);
         }
 
         [Test]
@@ -42,7 +42,7 @@ namespace Game.Tests
             var result = SlingshotMath.Compute(new Vector2(0f, -0.14f), tuning);
 
             Assert.AreEqual(0.5f, result.Power01, Tolerance);
-            Assert.AreEqual(6.5f, result.Velocity.magnitude, Tolerance);
+            Assert.AreEqual(7f, result.Velocity.magnitude, Tolerance);
             Assert.AreEqual(15f, ElevationDeg(result.Velocity), Tolerance);
         }
 

@@ -26,7 +26,7 @@ namespace Game.Editor
                 Write("R3_L51", room, 5, N, Room3Layouts.PlatePlinths()),
                 Write("R3_L52", room, 5, N, Room3Layouts.PlateStacks()),
                 Write("R3_L53", room, 5, N, Room3Layouts.MugsOnPlates()),
-                Write("R3_L54", room, 7, N, Room3Layouts.BackPlatesFrontCups(), backDesk: true),
+                Write("R3_L54", room, 8, N, Room3Layouts.BackPlatesFrontCups(), backDesk: true),
                 Write("R3_L55", room, 8, H, Room3Layouts.CappedTowers()),
                 Write("R3_L56", room, 5, N, Room3Layouts.CupPyramid()),
                 Write("R3_L57", room, 6, N, Room3Layouts.BookWallLob()),

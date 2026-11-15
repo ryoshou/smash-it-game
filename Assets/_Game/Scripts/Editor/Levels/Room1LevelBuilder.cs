@@ -40,7 +40,7 @@ namespace Game.Editor
                 Write("R1_L14", room, 5, N, Room1Layouts.BackDeskBooks(), backDesk: true),
                 Write("R1_L15", room, 5, H, Room1Layouts.TowerBehindCactus()),
                 Write("R1_L16", room, 5, N, Room1Layouts.Cafe()),
-                Write("R1_L17", room, 7, N, Room1Layouts.BookBridge()),
+                Write("R1_L17", room, 6, N, Room1Layouts.BookBridge()),
                 Write("R1_L18", room, 8, N, Room1Layouts.BackWallFrontCups(), backDesk: true),
                 Write("R1_L19", room, 6, N, Room1Layouts.Fortress()),
                 Write("R1_L20", room, 10, H, Room1Layouts.EverythingTwoDesks(), backDesk: true),
