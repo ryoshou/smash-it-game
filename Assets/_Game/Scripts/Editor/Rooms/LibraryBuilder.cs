@@ -18,6 +18,7 @@ namespace Game.Editor
         private const string Halloween = "KayKitHalloween";
         private const string Music = "Assets/_Game/Audio/Music/cozy_puzzle_stage_select_bpm100.ogg";
         private static readonly Color Background = new Color(0.86f, 0.9f, 0.8f);
+        private static readonly Color Accent = CandyLook.Hex(0x8BB03A);
         private static readonly Vector3 PendantBulb = new Vector3(0f, 2.4f, 1.2f);
         private static readonly Color LampColor = new Color(1f, 0.74f, 0.45f);
         private const float LampIntensity = 1.9f; // dimmer than the other rooms: a reading room
@@ -64,7 +65,7 @@ namespace Game.Editor
 
             RoomKit.AddLight(root, "Pendant Light", PendantBulb, LampColor, LampIntensity, LampRange);
             var prefab = RoomKit.SaveBackdrop(root, BackdropPath);
-            return RoomKit.WriteTheme(ThemePath, prefab, Music, Background);
+            return RoomKit.WriteTheme(ThemePath, prefab, Music, Background, Accent);
         }
     }
 }

@@ -15,3 +15,4 @@ MonoBehaviour:
   backdropPrefab: {fileID: 4799793194518518131, guid: 5a2142022dcb14d26b7d1ac488ee8ca7, type: 3}
   music: {fileID: 8300000, guid: 133098d2b5ae8444e9a6201d63b03d4d, type: 3}
   background: {r: 0.78, g: 0.8, b: 0.95, a: 1}
+  accent: {r: 0.5411765, g: 0.38431373, b: 0.9019608, a: 1}

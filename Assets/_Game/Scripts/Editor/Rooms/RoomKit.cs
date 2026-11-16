@@ -160,7 +160,7 @@ namespace Game.Editor
             return prefab;
         }
 
-        public static RoomTheme WriteTheme(string path, GameObject backdrop, string musicPath, Color background)
+        public static RoomTheme WriteTheme(string path, GameObject backdrop, string musicPath, Color background, Color accent)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var theme = AssetDatabase.LoadAssetAtPath<RoomTheme>(path);
@@ -173,6 +173,7 @@ namespace Game.Editor
             theme.music = AssetDatabase.LoadAssetAtPath<AudioClip>(musicPath)
                           ?? throw new FileNotFoundException($"Room music missing: {musicPath}");
             theme.background = background;
+            theme.accent = accent;
             EditorUtility.SetDirty(theme);
             AssetDatabase.SaveAssets();
             return theme;

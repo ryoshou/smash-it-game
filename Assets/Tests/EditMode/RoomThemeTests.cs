@@ -48,6 +48,27 @@ namespace Game.Tests
             }
         }
 
+        /// <summary>Room identity (spec 2026-11-16 §1): a saturated accent per room, each its own, that the UI badges take.</summary>
+        [Test]
+        public void EveryRoom_HasItsOwnSaturatedAccent()
+        {
+            var accents = new HashSet<Color>();
+            for (int room = 1; room <= GameLevelListBuilder.RoomCount; room++)
+            {
+                if (!GameLevelListBuilder.HasRoom(room)) continue;
+                var theme = Theme(room);
+                Color.RGBToHSV(theme.accent, out _, out float s, out float v);
+                Assert.GreaterOrEqual(s, 0.5f, $"room {room} accent is washed out");
+                Assert.GreaterOrEqual(v, 0.6f, $"room {room} accent is dark");
+                Assert.AreEqual(1f, theme.accent.a, 0.001f);
+                Assert.IsTrue(accents.Add(theme.accent), $"room {room} reuses another room's accent");
+            }
+        }
+
+        [Test]
+        public void AccentOf_NullTheme_IsTheDefaultPurple() =>
+            Assert.AreEqual((Color)new Color32(0x5B, 0x4B, 0xD6, 255), RoomTheme.AccentOf(null));
+
         [Test]
         public void EveryRoom_HasItsOwnMusicAndBackground()
         {

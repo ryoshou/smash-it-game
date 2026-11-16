@@ -17,6 +17,7 @@ namespace Game.Editor
         private const string Kitchen = "Packs/TinyTreats/";
         private const string Music = "Assets/_Game/Audio/Music/good_morning_cakeflaps.ogg";
         private static readonly Color Background = new Color(0.82f, 0.95f, 0.9f);
+        private static readonly Color Accent = CandyLook.Hex(0x2FB8A6);
         private static readonly Vector3 PendantBulb = new Vector3(0f, 2.4f, 1.2f);
         private static readonly Color LampColor = new Color(1f, 0.8f, 0.55f);
         private const float LampIntensity = 2.6f;
@@ -58,7 +59,7 @@ namespace Game.Editor
 
             RoomKit.AddLight(root, "Pendant Light", PendantBulb, LampColor, LampIntensity, LampRange);
             var prefab = RoomKit.SaveBackdrop(root, BackdropPath);
-            return RoomKit.WriteTheme(ThemePath, prefab, Music, Background);
+            return RoomKit.WriteTheme(ThemePath, prefab, Music, Background, Accent);
         }
     }
 }

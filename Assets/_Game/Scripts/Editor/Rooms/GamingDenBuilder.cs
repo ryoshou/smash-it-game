@@ -17,6 +17,7 @@ namespace Game.Editor
         private const string Furniture = "Packs/KayKitFurniture/";
         private const string Music = "Assets/_Game/Audio/Music/cozy_puzzle_in-game_3_bpm108.ogg";
         private static readonly Color Background = new Color(0.78f, 0.8f, 0.95f);
+        private static readonly Color Accent = CandyLook.Hex(0x8A62E6);
         private static readonly Color Violet = new Color(0.7f, 0.45f, 1f);
         private static readonly Color Cyan = new Color(0.35f, 0.9f, 1f);
         private static readonly Color Warm = new Color(1f, 0.82f, 0.62f);
@@ -57,7 +58,7 @@ namespace Game.Editor
             RoomKit.AddLight(root, "Cyan Glow", new Vector3(1.3f, 1.8f, 2.4f), Cyan, GlowIntensity, GlowRange);
             RoomKit.AddLight(root, "Pendant Light", new Vector3(0f, 2.4f, 1.2f), Warm, 1.6f, 6f);
             var prefab = RoomKit.SaveBackdrop(root, BackdropPath);
-            return RoomKit.WriteTheme(ThemePath, prefab, Music, Background);
+            return RoomKit.WriteTheme(ThemePath, prefab, Music, Background, Accent);
         }
     }
 }
