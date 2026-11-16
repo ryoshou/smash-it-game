@@ -91,6 +91,36 @@ namespace Game.Tests
             Assert.GreaterOrEqual(icon.localPosition.x + icon.rect.xMin, face.rect.xMin + UiSprites.CornerRadius / 2f);
         }
 
+        /// <summary>Room identity: one accent retints a badge's face, rim, lip and text stroke at runtime.</summary>
+        [Test]
+        public void Badge_SetAccent_TintsFaceRimLipAndStroke()
+        {
+            var label = UiStyle.Badge(root, CandyLook.Purple, 54);
+            var accent = new Color(0.2f, 0.7f, 0.65f);
+
+            UiStyle.ColorsOf(label).SetAccent(accent);
+
+            var face = (RectTransform)label.transform.parent;
+            Assert.AreEqual(accent, face.GetComponent<Image>().color);
+            Assert.AreEqual(CandyShade.Rim(accent), face.Find("Rim").GetComponent<Image>().color);
+            Assert.AreEqual(CandyShade.Rim(accent), face.GetComponent<Shadow>().effectColor);
+            Assert.AreEqual(CandyShade.Rim(accent), label.GetComponent<Outline>().effectColor);
+        }
+
+        [Test]
+        public void Badge_SetInk_ColoursTheTextNotTheFace()
+        {
+            var label = UiStyle.Badge(root, CandyLook.Cream, 40);
+            var ink = new Color(0.9f, 0.4f, 0.5f);
+
+            UiStyle.ColorsOf(label).SetInk(ink);
+
+            var face = (RectTransform)label.transform.parent;
+            Assert.AreEqual(CandyLook.Cream.Top, face.GetComponent<Image>().color);
+            Assert.AreEqual(ink, label.color);
+            Assert.AreEqual(CandyShade.Rim(ink), label.GetComponent<Outline>().effectColor);
+        }
+
         [Test]
         public void Badge_HasWhiteBestFitLabel()
         {

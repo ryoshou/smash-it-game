@@ -12,6 +12,7 @@ namespace Game.UI
         [SerializeField] private Text shotsText;
         [SerializeField] private Text levelText;
         [SerializeField] private Button pauseButton;
+        [SerializeField] private CandyColors levelColors;
 
         private UiStrings strings;
 
@@ -29,6 +30,12 @@ namespace Game.UI
 
         public void SetLevel(int levelNumber, Difficulty difficulty) =>
             levelText.text = string.Format(LevelFormat(difficulty), levelNumber);
+
+        /// <summary>The level badge in the room's colour (RoomTheme.accent).</summary>
+        public void SetAccent(Color accent)
+        {
+            if (levelColors != null) levelColors.SetAccent(accent);
+        }
 
         private string LevelFormat(Difficulty difficulty)
         {

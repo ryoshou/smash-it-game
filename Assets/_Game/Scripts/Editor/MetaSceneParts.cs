@@ -18,6 +18,9 @@ namespace Game.Editor
         private const float HomeBadgeWidth = 440f;
         private const float HomeBadgeHeight = 110f;
         private const float HomeGap = 24f;
+        private const float RoomTagWidth = 300f;
+        private const float RoomTagHeight = 80f;
+        private const float RoomTagGap = 16f;
         private const float NoAdsWidth = 300f;
         private const float NoAdsHeight = 96f;
         private const float TitleTilt = 4f;
@@ -88,6 +91,10 @@ namespace Game.Editor
             var topRight = Vector2.one;
             var level = UiStyle.Badge(UiSceneParts.Rect("Level", root, topLeft, topLeft, new Vector2(0f, -HomeBadgeHeight),
                 new Vector2(HomeBadgeWidth, 0f)), CandyLook.Purple, 54);
+            // The room's name under the level, in the room's colour (HomeScreen.Show inks it).
+            float roomTop = -HomeBadgeHeight - RoomTagGap;
+            var room = UiStyle.Badge(UiSceneParts.Rect("Room", root, topLeft, topLeft, new Vector2(0f, roomTop - RoomTagHeight),
+                new Vector2(RoomTagWidth, roomTop)), CandyLook.Cream, 40);
             var settings = UiStyle.IconButton(UiSceneParts.Rect("Settings", root, topRight, topRight,
                 -UiStyle.IconButtonSize, Vector2.zero), CandyLook.Yellow, UiSprites.IconGear);
             float noAdsTop = -UiStyle.IconButtonSize.y - HomeGap;
@@ -113,6 +120,9 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             PrototypeSceneBuilder.SetReference(component, "subtitleText", subtitle);
             PrototypeSceneBuilder.SetReference(component, "levelText", level);
+            PrototypeSceneBuilder.SetReference(component, "roomText", room);
+            PrototypeSceneBuilder.SetReference(component, "levelColors", UiStyle.ColorsOf(level));
+            PrototypeSceneBuilder.SetReference(component, "roomColors", UiStyle.ColorsOf(room));
             PrototypeSceneBuilder.SetReference(component, "playButton", play);
             PrototypeSceneBuilder.SetReference(component, "playLabel", playLabel);
             PrototypeSceneBuilder.SetReference(component, "removeAdsButton", removeAds);

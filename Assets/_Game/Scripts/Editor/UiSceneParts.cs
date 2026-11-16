@@ -82,6 +82,7 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "shotsText", shots);
             PrototypeSceneBuilder.SetReference(component, "levelText", level);
             PrototypeSceneBuilder.SetReference(component, "pauseButton", pause);
+            PrototypeSceneBuilder.SetReference(component, "levelColors", UiStyle.ColorsOf(level));
             levelLabel = level;
             return component;
         }

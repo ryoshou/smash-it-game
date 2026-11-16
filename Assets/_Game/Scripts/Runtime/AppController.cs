@@ -166,9 +166,13 @@ namespace Game
             bootstrap.InputEnabled = playing;
         }
 
-        private void ShowHome() =>
-            home.Show(profile.Data.levelIndex + 1, !profile.Data.removeAds,
-                () => PlayLevel(profile.Data.levelIndex), BuyRemoveAds, () => pause.Show(false, profile.Data), ShowRoomMap);
+        private void ShowHome()
+        {
+            int saved = profile.Data.levelIndex;
+            home.Show(saved + 1, strings.RoomName(RoomProgress.RoomNumberOf(bootstrap.Levels, saved)),
+                RoomTheme.AccentOf(bootstrap.Levels.At(saved).room), !profile.Data.removeAds,
+                () => PlayLevel(saved), BuyRemoveAds, () => pause.Show(false, profile.Data), ShowRoomMap);
+        }
 
         private void ShowRoomMap() =>
             roomMap.Show(RoomProgress.Rooms(bootstrap.Levels, profile.Data.levelIndex), strings,

@@ -61,7 +61,7 @@ namespace Game.Editor
         /// </summary>
         public static (Button, Text) Candy(RectTransform root, CandyLook look, int fontSize)
         {
-            var (face, faceImage, lip) = CandyFace(root, look, CandyLip, 1f);
+            var (face, faceImage, _, lip) = CandyFace(root, look, CandyLip, 1f);
             var label = CandyLabel(face, root.name, look, fontSize, Mathf.Min(24, fontSize));
             return (Pressable(root, face, faceImage, lip), label);
         }
@@ -70,7 +70,7 @@ namespace Game.Editor
         public static Button IconButton(RectTransform root, CandyLook look, Sprite icon)
         {
             // Shrink the sprite's units so its corners round the whole square into a circle.
-            var (face, faceImage, lip) = CandyFace(root, look, CandyLip, UiSprites.CornerRadius / (IconSize / 2f));
+            var (face, faceImage, _, lip) = CandyFace(root, look, CandyLip, UiSprites.CornerRadius / (IconSize / 2f));
             var glyph = UiSceneParts.Rect("Icon", face, new Vector2(0.22f, 0.22f), new Vector2(0.78f, 0.78f), Vector2.zero, Vector2.zero);
             var image = glyph.gameObject.AddComponent<Image>();
             image.sprite = icon;
@@ -81,12 +81,23 @@ namespace Game.Editor
         }
 
         /// <summary>A candy pill that shows a value (level, shots left); not a button.</summary>
+        /// <summary>A candy badge (no button) whose colours a CandyColors on the root can change at runtime.</summary>
         public static Text Badge(RectTransform root, CandyLook look, int fontSize)
         {
-            var (face, faceImage, _) = CandyFace(root, look, BadgeLip, 1f);
+            var (face, faceImage, rim, lip) = CandyFace(root, look, BadgeLip, 1f);
             faceImage.raycastTarget = false;
-            return CandyLabel(face, root.name, look, fontSize, 28);
+            var label = CandyLabel(face, root.name, look, fontSize, 28);
+            var colors = root.gameObject.AddComponent<CandyColors>();
+            PrototypeSceneBuilder.SetReference(colors, "face", faceImage);
+            PrototypeSceneBuilder.SetReference(colors, "rim", rim);
+            PrototypeSceneBuilder.SetReference(colors, "lip", lip);
+            PrototypeSceneBuilder.SetReference(colors, "stroke", label.GetComponent<Outline>());
+            PrototypeSceneBuilder.SetReference(colors, "label", label);
+            return label;
         }
+
+        /// <summary>The CandyColors of the badge a label belongs to.</summary>
+        public static CandyColors ColorsOf(Text label) => label.GetComponentInParent<CandyColors>(true);
 
         /// <summary>A cream candy panel with a yellow ribbon across its top edge holding the title; returns the title.</summary>
         public static Text RibbonPanel(RectTransform panel, string ribbon)
@@ -130,13 +141,13 @@ namespace Game.Editor
             label.rectTransform.offsetMin += new Vector2(LeadingIconInset + LeadingIconWidth, 0f);
         }
 
-        private static (RectTransform face, Image image, Shadow lip) CandyFace(RectTransform root, CandyLook look, float lipHeight,
-            float unitsScale)
+        private static (RectTransform face, Image image, Image rim, Shadow lip) CandyFace(RectTransform root, CandyLook look,
+            float lipHeight, float unitsScale)
         {
             var face = UiSceneParts.Rect("Face", root, Vector2.zero, Vector2.one, new Vector2(0f, lipHeight), Vector2.zero);
             var image = SlicedImage(face.gameObject, UiSprites.CandyFace, look.Top, unitsScale);
-            Rim(face, look, unitsScale);
-            return (face, image, Lip(face.gameObject, look, lipHeight));
+            var rim = Rim(face, look, unitsScale);
+            return (face, image, rim, Lip(face.gameObject, look, lipHeight));
         }
 
         private static Image SlicedImage(GameObject target, Sprite sprite, Color color, float unitsScale)
@@ -149,10 +160,12 @@ namespace Game.Editor
             return image;
         }
 
-        private static void Rim(RectTransform face, CandyLook look, float unitsScale)
+        private static Image Rim(RectTransform face, CandyLook look, float unitsScale)
         {
             var rim = UiSceneParts.Rect("Rim", face, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            SlicedImage(rim.gameObject, UiSprites.CandyRim, look.Rim, unitsScale).raycastTarget = false;
+            var image = SlicedImage(rim.gameObject, UiSprites.CandyRim, look.Rim, unitsScale);
+            image.raycastTarget = false;
+            return image;
         }
 
         private static Shadow Lip(GameObject face, CandyLook look, float height)

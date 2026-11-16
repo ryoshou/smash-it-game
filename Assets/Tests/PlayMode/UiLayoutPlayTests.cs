@@ -46,6 +46,16 @@ namespace Game.Tests
             Assert.AreEqual(label.text.Length, label.cachedTextGenerator.characterCountVisible, label.text);
         }
 
+        /// <summary>Room identity: the HUD's level badge takes the room's accent when a level loads.</summary>
+        [UnityTest]
+        public IEnumerator Hud_LevelBadgeTakesTheRoomAccent()
+        {
+            yield return AppTestKit.LaunchAndPlay(30); // Kitchen
+
+            var hud = Object.FindAnyObjectByType<Hud>();
+            Assert.AreEqual(AppTestKit.Bootstrap.Level.room.accent, hud.transform.Find("Level/Face").GetComponent<Image>().color);
+        }
+
         /// <summary>On the lose screen the HUD's Pause stays tappable, so a player with no ad to watch can still go Home.</summary>
         [UnityTest]
         public IEnumerator LoseScreen_PauseStillTappable()
