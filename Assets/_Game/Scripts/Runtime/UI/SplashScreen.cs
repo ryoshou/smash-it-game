@@ -14,6 +14,8 @@ namespace Game.UI
             gameObject.SetActive(true);
         }
 
+        public bool IsShown => gameObject.activeSelf;
+
         public void Hide() => gameObject.SetActive(false);
     }
 }

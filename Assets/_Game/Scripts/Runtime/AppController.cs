@@ -24,6 +24,7 @@ namespace Game
         [SerializeField] private HomeScreen home;
         [SerializeField] private PausePanel pause;
         [SerializeField] private RoomMapPanel roomMap;
+        [SerializeField] private ScreenFade fade;
         [SerializeField] private SfxPlayer sfx;
         [SerializeField] private MusicPlayer music;
         [Tooltip("An IAdService.")]
@@ -88,6 +89,7 @@ namespace Game
             pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped, Restore,
                 string.IsNullOrEmpty(config.privacyPolicyUrl) ? null : OpenPrivacyPolicy);
             bootstrap.RoundFinished += OnRoundFinished;
+            bootstrap.LevelLoaded += OnLevelLoaded;
             ApplySettings();
         }
 
@@ -107,8 +109,18 @@ namespace Game
 
         private void OnDestroy()
         {
-            if (bootstrap != null) bootstrap.RoundFinished -= OnRoundFinished;
+            if (bootstrap != null)
+            {
+                bootstrap.RoundFinished -= OnRoundFinished;
+                bootstrap.LevelLoaded -= OnLevelLoaded;
+            }
             Time.timeScale = 1f;
+        }
+
+        /// <summary>A level that appears from a screen flashes in; the first load happens under the splash, so it doesn't.</summary>
+        private void OnLevelLoaded()
+        {
+            if (flow.Screen != AppScreen.Splash) fade.FlashIn(config.screenFadeSeconds);
         }
 
         private void Update()
@@ -133,6 +145,7 @@ namespace Game
                     flow.ConsentDone();
                     break;
                 case AppScreen.Home:
+                    bool fromSplash = splash.IsShown;
                     splash.Hide();
                     pause.Hide();
                     resultPanel.Hide();
@@ -140,6 +153,7 @@ namespace Game
                     hud.gameObject.SetActive(false);
                     SetPlaying(false);
                     ShowHome(); // the level was loaded at Start (or by ResetSave)
+                    if (fromSplash) fade.FlashIn(config.screenFadeSeconds); // cream over cream: the splash melts into home
                     break;
                 case AppScreen.Playing:
                     splash.Hide();

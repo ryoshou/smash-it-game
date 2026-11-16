@@ -12,7 +12,6 @@ namespace Game.Editor
     /// </summary>
     internal static class MetaSceneParts
     {
-        private static readonly Color SplashColor = new Color(0.98f, 0.89f, 0.84f, 1f);
         private static readonly Color BarBack = new Color(0.3f, 0.22f, 0.3f, 0.18f);
         private static readonly Color LockedGrey = new Color(0.72f, 0.69f, 0.72f);
         // The room map, in reference px: cards right under the ribbon, Back under them, the panel sized to fit.
@@ -57,6 +56,7 @@ namespace Game.Editor
             var roomMap = BuildRoomMap(ui.Canvas);
             var pause = BuildPause(ui.Canvas);
             var splash = BuildSplash(ui.Canvas);
+            var fade = BuildFade(ui.Canvas); // last, so it covers every screen
 
             var app = bootstrap.gameObject.AddComponent<AppController>();
             PrototypeSceneBuilder.SetReference(app, "bootstrap", bootstrap);
@@ -68,6 +68,7 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(app, "home", home);
             PrototypeSceneBuilder.SetReference(app, "pause", pause);
             PrototypeSceneBuilder.SetReference(app, "roomMap", roomMap);
+            PrototypeSceneBuilder.SetReference(app, "fade", fade);
             PrototypeSceneBuilder.SetReference(app, "sfx", sfx);
             PrototypeSceneBuilder.SetReference(app, "music", music);
             PrototypeSceneBuilder.SetReference(app, "adService", money.Ads);
@@ -90,10 +91,23 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "nextRoomButton", nextRoom);
         }
 
+        /// <summary>The flash-in cover: full screen, the splash's cream, no raycast, off until AppController flashes it.</summary>
+        private static ScreenFade BuildFade(Transform canvas)
+        {
+            var root = UiSceneParts.Rect("Fade", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            var cover = root.gameObject.AddComponent<Image>();
+            cover.color = UiStyle.Splash;
+            cover.raycastTarget = false;
+            var fade = root.gameObject.AddComponent<ScreenFade>();
+            PrototypeSceneBuilder.SetReference(fade, "cover", cover);
+            root.gameObject.SetActive(false);
+            return fade;
+        }
+
         private static SplashScreen BuildSplash(Transform canvas)
         {
             var root = UiSceneParts.Rect("Splash", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            root.gameObject.AddComponent<Image>().color = SplashColor;
+            root.gameObject.AddComponent<Image>().color = UiStyle.Splash;
             var title = UiSceneParts.Label("Title", root, "Smash It", 170, TextAnchor.MiddleCenter);
             UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.45f), new Vector2(1f, 0.6f), Vector2.zero, Vector2.zero);
             UiStyle.Title(title);

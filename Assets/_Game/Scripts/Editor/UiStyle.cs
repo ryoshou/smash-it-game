@@ -29,6 +29,8 @@ namespace Game.Editor
         public static readonly Color Paper = new Color(1f, 0.97f, 0.94f);
         public static readonly Color Coral = new Color(0.97f, 0.5f, 0.37f);
         public static readonly Color Cream = new Color(1f, 0.92f, 0.85f);
+        /// <summary>The splash's cream, and the flash-in's.</summary>
+        public static readonly Color Splash = new Color(0.98f, 0.89f, 0.84f);
         public static readonly Color SwitchOn = new Color(0.45f, 0.77f, 0.5f);
         /// <summary>The one warm dim behind every modal panel; lighter under the result card so the confetti shows.</summary>
         public static readonly Color Dim = new Color(0.2f, 0.08f, 0.2f, 0.45f);

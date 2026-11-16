@@ -76,6 +76,8 @@ namespace Game
 
         /// <summary>Won or Lost, once per round end; the app shows the result panel.</summary>
         public event Action<RoundState> RoundFinished;
+        /// <summary>A level's props and room are in place (every LoadLevel, including Next and Retry).</summary>
+        public event Action LevelLoaded;
 
         public void LoadLevel(int index)
         {
@@ -96,6 +98,7 @@ namespace Game
             lastFireTime = float.NegativeInfinity;
             hud.SetLevel(index + 1, level.difficulty);
             hud.SetShots(Budget.Remaining);
+            LevelLoaded?.Invoke();
         }
 
         /// <summary>Same path as a real release.</summary>
