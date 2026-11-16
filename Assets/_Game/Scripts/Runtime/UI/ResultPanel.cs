@@ -7,30 +7,44 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// The win and lose screens: a title, up to two buttons and, on a win, the "new thing to knock over" bar (spec §4.5).
-    /// The first tap on either button locks both until the panel is shown again, so a double tap acts once.
+    /// The win and lose screens: a title, a main button, a second row (the "new thing to knock over" bar on a win,
+    /// spec §4.5; Retry on a loss) and round Home and Replay buttons under them, so neither screen is a dead end.
+    /// The first tap on any button locks them all until the panel is shown again, so a double tap acts once.
     /// </summary>
     public sealed class ResultPanel : MonoBehaviour
     {
         [SerializeField] private Text title;
         [SerializeField] private Button primary;
         [SerializeField] private Text primaryLabel;
+        [SerializeField] private GameObject nextIcon;
         [SerializeField] private Button secondary;
         [SerializeField] private Text secondaryLabel;
+        [SerializeField] private Button homeButton;
+        [SerializeField] private Button replayButton;
         [SerializeField] private GameObject revealRoot;
         [SerializeField] private Text revealText;
         [SerializeField] private RectTransform revealFill;
 
         private UiStrings strings;
         private bool isLocked;
+        private bool hasLayout;
+        private float labelRightWithIcon;
+        private float homeXBesideReplay;
 
         public void Bind(UiStrings uiStrings) => strings = uiStrings;
 
-        public void ShowWin(Reveal reveal, string nextName, Action onNext)
+        /// <summary>A win: the title and the main button's label come from the app (a plain win or a room cleared).</summary>
+        public void ShowWin(string winTitle, string nextLabel, Reveal reveal, string nextName, Action onNext, Action onReplay,
+            Action onHome)
         {
-            title.text = strings.winTitle;
-            SetButton(primary, primaryLabel, strings.next, onNext);
+            CacheLayout();
+            title.text = winTitle;
+            SetButton(primary, primaryLabel, nextLabel, onNext);
+            ShowNextIcon(true);
             SetButton(secondary, secondaryLabel, null, null);
+            SetButton(replayButton, onReplay);
+            SetButton(homeButton, onHome);
+            HomeRect.anchoredPosition = new Vector2(homeXBesideReplay, HomeRect.anchoredPosition.y);
             revealRoot.SetActive(reveal.HasNext);
             if (reveal.HasNext)
             {
@@ -40,16 +54,41 @@ namespace Game.UI
             Open();
         }
 
-        public void ShowLose(bool offerContinue, Action onContinue, Action onRetry)
+        /// <summary>A loss: +3 shots (when an ad is ready), Retry, and Home; Replay is hidden since Retry replays.</summary>
+        public void ShowLose(bool offerContinue, Action onContinue, Action onRetry, Action onHome)
         {
+            CacheLayout();
             title.text = strings.loseTitle;
             SetButton(primary, primaryLabel, offerContinue ? strings.continueAd : null, offerContinue ? onContinue : null);
+            ShowNextIcon(false);
             SetButton(secondary, secondaryLabel, strings.retry, onRetry);
+            SetButton(replayButton, null);
+            SetButton(homeButton, onHome);
+            HomeRect.anchoredPosition = new Vector2(0f, HomeRect.anchoredPosition.y);
             revealRoot.SetActive(false);
             Open();
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        private RectTransform HomeRect => (RectTransform)homeButton.transform;
+
+        /// <summary>As built: the label's right inset with the arrow showing, and Home's spot beside Replay.</summary>
+        private void CacheLayout()
+        {
+            if (hasLayout) return;
+            hasLayout = true;
+            labelRightWithIcon = primaryLabel.rectTransform.offsetMax.x;
+            homeXBesideReplay = HomeRect.anchoredPosition.x;
+        }
+
+        /// <summary>The arrow after the main label, with the label narrowed to leave it room; hidden, the label is centred.</summary>
+        private void ShowNextIcon(bool on)
+        {
+            nextIcon.SetActive(on);
+            var rect = primaryLabel.rectTransform;
+            rect.offsetMax = new Vector2(on ? labelRightWithIcon : -rect.offsetMin.x, rect.offsetMax.y);
+        }
 
         private void Open()
         {
@@ -60,10 +99,16 @@ namespace Game.UI
         /// <summary>A null label hides the button.</summary>
         private void SetButton(Button button, Text label, string text, Action onClick)
         {
+            SetButton(button, text != null ? onClick : null);
+            if (text != null) label.text = text;
+        }
+
+        /// <summary>A null action hides the button.</summary>
+        private void SetButton(Button button, Action onClick)
+        {
             button.onClick.RemoveAllListeners();
-            button.gameObject.SetActive(text != null);
-            if (text == null) return;
-            label.text = text;
+            button.gameObject.SetActive(onClick != null);
+            if (onClick == null) return;
             button.onClick.AddListener(() =>
             {
                 if (isLocked) return;

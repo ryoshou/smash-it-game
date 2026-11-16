@@ -30,8 +30,9 @@ namespace Game.Editor
         public static readonly Color Coral = new Color(0.97f, 0.5f, 0.37f);
         public static readonly Color Cream = new Color(1f, 0.92f, 0.85f);
         public static readonly Color SwitchOn = new Color(0.45f, 0.77f, 0.5f);
-        /// <summary>The one warm dim behind every modal panel.</summary>
+        /// <summary>The one warm dim behind every modal panel; lighter under the result card so the confetti shows.</summary>
         public static readonly Color Dim = new Color(0.2f, 0.08f, 0.2f, 0.45f);
+        public static readonly Color LightDim = new Color(0.2f, 0.08f, 0.2f, 0.3f);
         private static readonly Color DropShadow = new Color(0.2f, 0.12f, 0.15f, 0.3f);
 
         public static Font Font => AssetDatabase.LoadAssetAtPath<Font>(FontPath) ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -133,7 +134,7 @@ namespace Game.Editor
         public static Image BadgeIcon(Text label, Sprite icon)
         {
             var face = (RectTransform)label.transform.parent;
-            var glyph = UiSceneParts.Rect("Icon", face, new Vector2(0.25f, 0.25f), new Vector2(0.75f, 0.75f), Vector2.zero, Vector2.zero);
+            var glyph = UiSceneParts.Rect("Icon", face, new Vector2(0.15f, 0.15f), new Vector2(0.85f, 0.85f), Vector2.zero, Vector2.zero);
             var image = glyph.gameObject.AddComponent<Image>();
             image.sprite = icon;
             image.color = Color.white;
@@ -154,6 +155,21 @@ namespace Game.Editor
             image.preserveAspect = true;
             image.raycastTarget = false;
             label.rectTransform.offsetMin += new Vector2(LeadingIconInset + LeadingIconWidth, 0f);
+        }
+
+        /// <summary>A white icon at the right of a candy button's label; the label moves left to make room.</summary>
+        public static Image TrailingIcon(Text label, Sprite icon)
+        {
+            var face = (RectTransform)label.transform.parent;
+            var glyph = UiSceneParts.Rect("Icon", face, new Vector2(1f, 0.2f), new Vector2(1f, 0.8f), Vector2.zero, Vector2.zero);
+            glyph.sizeDelta = new Vector2(LeadingIconWidth, glyph.sizeDelta.y);
+            glyph.anchoredPosition = new Vector2(-(LeadingIconInset + LeadingIconWidth / 2f), 0f);
+            var image = glyph.gameObject.AddComponent<Image>();
+            image.sprite = icon;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            label.rectTransform.offsetMax -= new Vector2(LeadingIconInset + LeadingIconWidth, 0f);
+            return image;
         }
 
         private static (RectTransform face, Image image, Image rim, Shadow lip) CandyFace(RectTransform root, CandyLook look,

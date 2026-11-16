@@ -225,11 +225,22 @@ namespace Game
             ShowLose();
         }
 
+        /// <summary>
+        /// A room's last level is a room-cleared moment: the ribbon names the room and Next invites the player into the
+        /// next one. After the last room there is none, so Next stays Next (and wraps to level 1, as before).
+        /// </summary>
         private void ShowWin()
         {
             isWinPanelDue = false;
-            var reveal = UnlockReveal.After(bootstrap.Levels, bootstrap.LevelIndex);
-            resultPanel.ShowWin(reveal, strings.PropName(reveal.Next), OnNextTapped);
+            int index = bootstrap.LevelIndex;
+            var levels = bootstrap.Levels;
+            var reveal = UnlockReveal.After(levels, index);
+            bool lastInRoom = RoomProgress.IsLastInRoom(levels, index);
+            int room = RoomProgress.RoomNumberOf(levels, index);
+            bool hasNextRoom = levels.NextRoomStart(index) != 0;
+            string title = lastInRoom ? string.Format(strings.roomClearedFormat, strings.RoomName(room)) : strings.winTitle;
+            string next = lastInRoom && hasNextRoom ? string.Format(strings.enterRoomFormat, strings.RoomName(room + 1)) : strings.next;
+            resultPanel.ShowWin(title, next, reveal, strings.PropName(reveal.Next), OnNextTapped, Restart, GoHomeTapped);
         }
 
         private void ShowLose() =>
@@ -237,7 +248,7 @@ namespace Game
             {
                 resultPanel.Hide();
                 bootstrap.Retry();
-            });
+            }, GoHomeTapped);
 
         /// <summary>Spec §8: an interstitial only here, after a win, when paced and loaded; otherwise straight on.</summary>
         private void OnNextTapped()

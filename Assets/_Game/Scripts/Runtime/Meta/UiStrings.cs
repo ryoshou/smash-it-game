@@ -16,6 +16,8 @@ namespace Game.Meta
         public string testPurchaseFormat = "Test purchase: Remove Ads for {0}";
         public string roomLevelsFormat = "Levels {0}–{1}";
         public string roomProgressFormat = "{0} / {1}";
+        public string roomClearedFormat = "{0} cleared!";
+        public string enterRoomFormat = "Enter the {0}";
 
         [Header("Labels")]
         public string winTitle = "Desk cleared!";

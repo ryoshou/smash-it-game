@@ -18,8 +18,16 @@ namespace Game.Editor
         private const float HudSide = 36f;
         private const float HudHeight = 100f;
         private static readonly Color BarBackColor = new Color(0.3f, 0.22f, 0.3f, 0.18f);
-        private static readonly Color ResultDim = new Color(0.12f, 0.04f, 0.16f, 0.3f);
         private const int DebugSliderCount = 7;
+        // The result card, in reference px: ribbon, the main button, the reveal bar or Retry, then Home and Replay.
+        private const float ResultWidth = 864f;
+        private const float ResultHeight = 544f;
+        private const float ResultTop = 70f;
+        private const float ResultInset = 60f;
+        private const float ResultPrimaryHeight = 140f;
+        private const float ResultGap = 24f;
+        private const float ResultSecondaryHeight = 110f;
+        private const float ResultIconGap = 40f;
 
         public readonly struct Parts
         {
@@ -93,18 +101,30 @@ namespace Game.Editor
             // through, so the HUD's Pause (and Home) still work when the lose screen offers only Retry.
             var root = Rect("Result Panel", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             var dim = root.gameObject.AddComponent<Image>();
-            dim.color = ResultDim;
+            dim.color = UiStyle.LightDim;
             dim.raycastTarget = false;
-            var panel = Rect("Card", root, new Vector2(0.1f, 0.35f), new Vector2(0.9f, 0.62f), Vector2.zero, Vector2.zero);
+            var panel = Centred("Card", root, ResultWidth, ResultHeight);
             var title = UiStyle.RibbonPanel(panel, "Desk cleared!");
             var pop = root.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
-            var (primary, primaryLabel) = Button("Primary", panel, new Vector2(0.1f, 0.4f), new Vector2(0.9f, 0.68f));
-            var (secondary, secondaryLabel) = Button("Secondary", panel, new Vector2(0.1f, 0.08f), new Vector2(0.9f, 0.32f), 64,
-                CandyLook.Blue);
+            var (primary, primaryLabel) = UiStyle.Candy(Row("Primary", panel, ResultTop, ResultPrimaryHeight, ResultInset), CandyLook.Green, 64);
+            var nextIcon = UiStyle.TrailingIcon(primaryLabel, UiSprites.IconNext);
+            float secondTop = ResultTop + ResultPrimaryHeight + ResultGap;
+            var (secondary, secondaryLabel) = UiStyle.Candy(Row("Secondary", panel, secondTop, ResultSecondaryHeight, ResultInset),
+                CandyLook.Blue, 64);
 
-            // The reveal bar sits where the second button would be; a win shows only Next.
-            var reveal = Rect("Reveal", panel, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.3f), Vector2.zero, Vector2.zero);
+            // Home and Replay, round and blue, under the second row (ResultPanel centres Home when Replay is hidden).
+            float iconTop = secondTop + ResultSecondaryHeight + ResultGap;
+            var topCentre = new Vector2(0.5f, 1f);
+            var home = UiStyle.IconButton(Rect("Home", panel, topCentre, topCentre,
+                new Vector2(-ResultIconGap / 2f - UiStyle.IconButtonSize.x, -(iconTop + UiStyle.IconButtonSize.y)),
+                new Vector2(-ResultIconGap / 2f, -iconTop)), CandyLook.Blue, UiSprites.IconHome);
+            var replay = UiStyle.IconButton(Rect("Replay", panel, topCentre, topCentre,
+                new Vector2(ResultIconGap / 2f, -(iconTop + UiStyle.IconButtonSize.y)),
+                new Vector2(ResultIconGap / 2f + UiStyle.IconButtonSize.x, -iconTop)), CandyLook.Blue, UiSprites.IconReplay);
+
+            // The reveal bar sits where the second button would be; a win shows Next over it.
+            var reveal = Row("Reveal", panel, secondTop, ResultSecondaryHeight, ResultInset - 20f);
             var revealText = Label("Text", reveal, "", 44, TextAnchor.MiddleCenter);
             Place(revealText.rectTransform, new Vector2(0f, 0.45f), Vector2.one, Vector2.zero, Vector2.zero);
             var bar = Rect("Bar", reveal, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.38f), Vector2.zero, Vector2.zero);
@@ -119,8 +139,11 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "title", title);
             PrototypeSceneBuilder.SetReference(component, "primary", primary);
             PrototypeSceneBuilder.SetReference(component, "primaryLabel", primaryLabel);
+            PrototypeSceneBuilder.SetReference(component, "nextIcon", nextIcon.gameObject);
             PrototypeSceneBuilder.SetReference(component, "secondary", secondary);
             PrototypeSceneBuilder.SetReference(component, "secondaryLabel", secondaryLabel);
+            PrototypeSceneBuilder.SetReference(component, "homeButton", home);
+            PrototypeSceneBuilder.SetReference(component, "replayButton", replay);
             root.gameObject.SetActive(false);
             return component;
         }

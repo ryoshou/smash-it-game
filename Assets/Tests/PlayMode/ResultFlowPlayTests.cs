@@ -184,6 +184,94 @@ namespace Game.Tests
             Assert.AreEqual(RoundState.Playing, Bootstrap.State);
         }
 
+        /// <summary>Room identity: a room's last level is a room-cleared moment that names the next room.</summary>
+        [UnityTest]
+        public IEnumerator Win_OnARoomsLastLevel_SaysClearedAndEnterTheNext()
+        {
+            yield return LaunchAndPlay(24);
+            yield return Win();
+
+            Assert.IsTrue(ShowsText<ResultPanel>("Home Office cleared!"));
+            Assert.IsTrue(ShowsText<ResultPanel>("Enter the Kitchen"));
+        }
+
+        [UnityTest]
+        public IEnumerator Win_MidRoom_SaysDeskCleared()
+        {
+            yield return LaunchAndPlay(10);
+            yield return Win();
+
+            Assert.IsTrue(ShowsText<ResultPanel>("Desk cleared!"));
+            Assert.IsTrue(ShowsText<ResultPanel>("Next"));
+        }
+
+        /// <summary>Review focus 2: after the last room there is no next room; Next wraps to level 1 as before.</summary>
+        [UnityTest]
+        public IEnumerator Win_OnTheLastLevel_SaysClearedAndPlainNext()
+        {
+            yield return LaunchAndPlay(124);
+            yield return Win();
+
+            Assert.IsTrue(ShowsText<ResultPanel>("Gaming Den cleared!"));
+            Assert.IsTrue(ShowsText<ResultPanel>("Next"));
+            Tap("Primary");
+            Assert.AreSame(Bootstrap.Levels.At(0), Bootstrap.Level, "Next after the last level wraps to level 1");
+        }
+
+        [UnityTest]
+        public IEnumerator Win_Home_GoesHomeAtTheSavedLevel()
+        {
+            yield return LaunchAndPlay(10);
+            yield return Win();
+
+            Tap("Home");
+            yield return null;
+
+            Assert.AreEqual(Game.Meta.AppScreen.Home, App.Screen);
+            Assert.IsTrue(ShowsText<Game.UI.HomeScreen>("Level 12"));
+        }
+
+        [UnityTest]
+        public IEnumerator Win_Replay_ReplaysTheLevel()
+        {
+            yield return LaunchAndPlay(10);
+            yield return Win();
+
+            Tap("Replay");
+
+            Assert.AreEqual(10, Bootstrap.LevelIndex);
+            Assert.AreEqual(RoundState.Playing, Bootstrap.State);
+            Assert.IsFalse(IsShown<ResultPanel>());
+        }
+
+        [UnityTest]
+        public IEnumerator Lose_Home_GoesHome_ReplayHidden()
+        {
+            yield return LaunchAndPlay();
+            yield return Lose();
+
+            Assert.IsFalse(ButtonNamed<ResultPanel>("Replay").gameObject.activeSelf, "Retry already replays");
+            Tap("Home");
+            yield return null;
+
+            Assert.AreEqual(Game.Meta.AppScreen.Home, App.Screen);
+        }
+
+        /// <summary>Review focus 3: the first tap on any result button locks the others.</summary>
+        [UnityTest]
+        public IEnumerator ResultButtons_LockAfterTheFirstTap()
+        {
+            yield return LaunchAndPlay(10);
+            yield return Win();
+
+            Tap("Replay");
+            Tap("Home");
+            yield return null;
+
+            Assert.AreEqual(Game.Meta.AppScreen.Playing, App.Screen);
+            Assert.AreEqual(10, Bootstrap.LevelIndex);
+        }
+
         [UnityTest]
         public IEnumerator Win_ShowsRevealOfNextNewThing()
         {

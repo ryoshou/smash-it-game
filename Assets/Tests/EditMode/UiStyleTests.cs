@@ -121,6 +121,21 @@ namespace Game.Tests
             Assert.AreEqual(CandyShade.Rim(ink), label.GetComponent<Outline>().effectColor);
         }
 
+        /// <summary>The arrow after "Next" clears the button's rounded corner on the right.</summary>
+        [Test]
+        public void TrailingIcon_SitsInsideTheButton()
+        {
+            root.sizeDelta = new Vector2(432f, 112f);
+            var (_, label) = UiStyle.Candy(root, CandyLook.Green, 56);
+
+            UiStyle.TrailingIcon(label, UiSprites.IconNext);
+
+            var face = (RectTransform)root.Find("Face");
+            var icon = (RectTransform)face.Find("Icon");
+            Assert.LessOrEqual(icon.localPosition.x + icon.rect.xMax, face.rect.xMax - UiSprites.CornerRadius / 2f);
+            Assert.Less(label.rectTransform.offsetMax.x, -24f, "the label makes room on the right");
+        }
+
         /// <summary>A white icon inside a badge's face (the lock on a locked room's status badge).</summary>
         [Test]
         public void BadgeIcon_SitsInsideTheFace()

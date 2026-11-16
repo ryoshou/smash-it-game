@@ -20,6 +20,8 @@ MonoBehaviour:
   testPurchaseFormat: 'Test purchase: Remove Ads for {0}'
   roomLevelsFormat: "Levels {0}\u2013{1}"
   roomProgressFormat: '{0} / {1}'
+  roomClearedFormat: '{0} cleared!'
+  enterRoomFormat: Enter the {0}
   winTitle: Desk cleared!
   next: Next
   loseTitle: Out of shots

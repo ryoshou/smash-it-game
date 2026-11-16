@@ -12,7 +12,7 @@ namespace Game.Editor
         private static readonly Vector2 ReferenceResolution = new Vector2(1080f, 1920f);
         private static readonly Color AdBackdrop = new Color(0.12f, 0.1f, 0.14f, 1f);
         private static readonly Color AdInk = new Color(1f, 0.97f, 0.95f);
-        private static readonly Color DimColor = new Color(0f, 0f, 0f, 0.6f);
+        private static readonly Color DimColor = new Color(UiStyle.Dim.r, UiStyle.Dim.g, UiStyle.Dim.b, 0.6f);
 
         public readonly struct Parts
         {

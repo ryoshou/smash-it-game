@@ -70,7 +70,7 @@ namespace Game.Tests
                 StringAssert.Contains("{1}", format, field.Name);
                 Assert.DoesNotThrow(() => string.Format(format, "x", "y"), field.Name);
             }
-            Assert.AreEqual(8, formats);
+            Assert.AreEqual(10, formats, "shots, level ×3, reveal, test purchase, room levels/progress, room cleared, enter room");
         }
 
         [Test]

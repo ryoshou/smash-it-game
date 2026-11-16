@@ -176,9 +176,16 @@ namespace Game.Editor
                 case "lose":
                     var result = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
                     result.Bind(strings);
-                    result.ShowLose(true, () => { }, () => { });
+                    result.ShowLose(true, () => { }, () => { }, () => { });
                     break;
-                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose)");
+                case "win":
+                    // The room-cleared variant, with the reveal bar part way.
+                    var win = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
+                    win.Bind(strings);
+                    win.ShowWin("Home Office cleared!", "Enter the Kitchen", new Reveal(true, PropKind.Mug, 0.6f),
+                        strings.PropName(PropKind.Mug), () => { }, () => { }, () => { });
+                    break;
+                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win)");
             }
             foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>())
             {
