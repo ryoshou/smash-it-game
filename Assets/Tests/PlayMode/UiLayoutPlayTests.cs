@@ -56,6 +56,44 @@ namespace Game.Tests
             Assert.AreEqual(AppTestKit.Bootstrap.Level.room.accent, hud.transform.Find("Level/Face").GetComponent<Image>().color);
         }
 
+        /// <summary>Review focus 5: the pause panel is sized to its content — short as Settings from home, tall in game.</summary>
+        [UnityTest]
+        public IEnumerator Pause_IsShortAsSettings_TallInGame()
+        {
+            yield return AppTestKit.Launch(30);
+            AppTestKit.ButtonNamed<HomeScreen>("Settings").onClick.Invoke();
+            yield return null;
+            var panel = (RectTransform)Object.FindAnyObjectByType<PausePanel>(FindObjectsInactive.Include).transform.Find("Panel");
+
+            Assert.AreEqual(PausePanel.SettingsHeight, panel.rect.height, 0.5f, "as settings");
+
+            AppTestKit.ButtonNamed<PausePanel>("Resume").onClick.Invoke();
+            yield return null;
+            AppTestKit.ButtonNamed<HomeScreen>("Play").onClick.Invoke();
+            yield return null;
+            AppTestKit.ButtonNamed<Hud>("Pause").onClick.Invoke();
+            yield return null;
+
+            Assert.AreEqual(PausePanel.InGameHeight, panel.rect.height, 0.5f, "in game");
+        }
+
+        [UnityTest]
+        public IEnumerator Pause_RestoreIsATextLink()
+        {
+            yield return AppTestKit.LaunchAndPlay();
+            AppTestKit.ButtonNamed<Hud>("Pause").onClick.Invoke();
+            yield return null;
+
+            var restore = AppTestKit.ButtonNamed<PausePanel>("Restore");
+            Assert.IsNull(restore.transform.Find("Face"), "no candy face");
+            Assert.IsTrue(restore.gameObject.activeInHierarchy);
+            // No privacy URL yet, so Privacy is hidden and Restore takes the whole row.
+            Assert.IsFalse(AppTestKit.ButtonNamed<PausePanel>("Privacy").gameObject.activeSelf);
+            var row = (RectTransform)restore.transform;
+            Assert.AreEqual(0f, row.anchorMin.x, 0.001f);
+            Assert.AreEqual(1f, row.anchorMax.x, 0.001f, "Restore is centred when it is alone");
+        }
+
         /// <summary>On the lose screen the HUD's Pause stays tappable, so a player with no ad to watch can still go Home.</summary>
         [UnityTest]
         public IEnumerator LoseScreen_PauseStillTappable()

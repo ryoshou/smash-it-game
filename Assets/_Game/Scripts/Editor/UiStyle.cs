@@ -69,6 +69,19 @@ namespace Game.Editor
             return (Pressable(root, face, faceImage, lip), label);
         }
 
+        /// <summary>A plain text link in the secondary blue's ink: the text itself is the tap target, no face or lip.</summary>
+        public static (Button, Text) TextLink(RectTransform root, string text, int fontSize)
+        {
+            var label = UiSceneParts.Label("Label", root, text, fontSize, TextAnchor.MiddleCenter);
+            UiSceneParts.Place(label.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            label.color = CandyLook.Blue.Rim;
+            label.raycastTarget = true;
+            var button = root.gameObject.AddComponent<Button>();
+            button.targetGraphic = label;
+            button.transition = Selectable.Transition.None;
+            return (button, label);
+        }
+
         /// <summary>A round candy button showing a drawn icon in the rim's colour. Size the root IconButtonSize.</summary>
         public static Button IconButton(RectTransform root, CandyLook look, Sprite icon)
         {

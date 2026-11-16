@@ -136,6 +136,19 @@ namespace Game.Tests
             Assert.Less(label.rectTransform.offsetMax.x, -24f, "the label makes room on the right");
         }
 
+        /// <summary>Restore purchases and Privacy policy are plain text links at the pause panel's foot, not candy.</summary>
+        [Test]
+        public void TextLink_HasNoFace()
+        {
+            var (button, label) = UiStyle.TextLink(root, "Restore purchases", 34);
+
+            Assert.IsNull(root.Find("Face"));
+            Assert.AreEqual("Restore purchases", label.text);
+            Assert.AreEqual(CandyLook.Blue.Rim, label.color);
+            Assert.IsNotNull(button);
+            Assert.IsTrue(label.raycastTarget, "the text is the tap target");
+        }
+
         /// <summary>A white icon inside a badge's face (the lock on a locked room's status badge).</summary>
         [Test]
         public void BadgeIcon_SitsInsideTheFace()

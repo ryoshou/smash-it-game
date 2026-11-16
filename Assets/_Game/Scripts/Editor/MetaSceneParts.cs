@@ -25,6 +25,20 @@ namespace Game.Editor
         private const float RoomBackGap = 30f;
         private const float RoomBackHeight = 120f;
         private const float RoomBackWidth = 480f;
+        // Pause / settings, in reference px from the panel's top (links and message from its bottom); PausePanel sets the height.
+        private const float PauseWidth = 907f;
+        private const float PauseInset = 80f;
+        private const float PauseToggleTop = 90f;
+        private const float PauseToggleHeight = 100f;
+        private const float PauseResumeTop = 420f;
+        private const float PauseResumeHeight = 130f;
+        private const float PauseRestartTop = 574f;
+        private const float PauseHomeTop = 704f;
+        private const float PauseButtonHeight = 110f;
+        private const float PauseLinksBottom = 90f;
+        private const float PauseLinksHeight = 60f;
+        private const float PauseMessageBottom = 20f;
+        private const float PauseMessageHeight = 50f;
         private const float HomeBadgeWidth = 440f;
         private const float HomeBadgeHeight = 110f;
         private const float HomeGap = 24f;
@@ -148,27 +162,32 @@ namespace Game.Editor
         {
             var dim = UiSceneParts.Rect("Pause", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
-            var panel = UiSceneParts.Rect("Panel", dim, new Vector2(0.08f, 0.17f), new Vector2(0.92f, 0.83f), Vector2.zero, Vector2.zero);
+            var panel = UiSceneParts.Centred("Panel", dim, PauseWidth, PausePanel.InGameHeight);
             var title = UiStyle.RibbonPanel(panel, "Paused");
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
 
-            var (sound, soundLabel) = Toggle("Sound", panel, 0.86f);
-            var (music, musicLabel) = Toggle("Music", panel, 0.77f);
-            var (haptics, hapticsLabel) = Toggle("Vibration", panel, 0.68f);
-            var (resume, resumeLabel) = UiSceneParts.Button("Resume", panel, new Vector2(0.1f, 0.5f), new Vector2(0.9f, 0.59f));
-            var (restart, restartLabel) = UiSceneParts.Button("Restart", panel, new Vector2(0.1f, 0.39f), new Vector2(0.9f, 0.47f), 56,
-                CandyLook.Blue);
-            var (home, homeLabel) = UiSceneParts.Button("Home", panel, new Vector2(0.1f, 0.28f), new Vector2(0.9f, 0.36f), 56,
-                CandyLook.Blue);
-            var (restore, restoreLabel) = UiSceneParts.Button("Restore", panel, new Vector2(0.1f, 0.18f), new Vector2(0.9f, 0.25f), 44,
-                CandyLook.Blue);
-            var (privacy, privacyLabel) = UiSceneParts.Button("Privacy", panel, new Vector2(0.1f, 0.09f), new Vector2(0.9f, 0.16f), 40,
-                CandyLook.Blue);
-            var message = UiSceneParts.Label("Message", panel, "", 40, TextAnchor.MiddleCenter);
-            UiSceneParts.Place(message.rectTransform, new Vector2(0f, 0.01f), new Vector2(1f, 0.08f), Vector2.zero, Vector2.zero);
+            var (sound, soundLabel) = Toggle("Sound", panel, PauseToggleTop);
+            var (music, musicLabel) = Toggle("Music", panel, PauseToggleTop + PauseToggleHeight);
+            var (haptics, hapticsLabel) = Toggle("Vibration", panel, PauseToggleTop + 2f * PauseToggleHeight);
+            var (resume, resumeLabel) = UiStyle.Candy(UiSceneParts.Row("Resume", panel, PauseResumeTop, PauseResumeHeight, PauseInset),
+                CandyLook.Green, 64);
+            var (restart, restartLabel) = UiStyle.Candy(UiSceneParts.Row("Restart", panel, PauseRestartTop, PauseButtonHeight, PauseInset),
+                CandyLook.Blue, 56);
+            var (home, homeLabel) = UiStyle.Candy(UiSceneParts.Row("Home", panel, PauseHomeTop, PauseButtonHeight, PauseInset),
+                CandyLook.Blue, 56);
+            // Rarely used, so text links side by side at the foot; the panel's height follows the rows above.
+            var links = UiSceneParts.BottomRow("Links", panel, PauseLinksBottom, PauseLinksHeight, PauseInset);
+            var (restore, restoreLabel) = UiStyle.TextLink(UiSceneParts.Rect("Restore", links, Vector2.zero, new Vector2(0.5f, 1f),
+                Vector2.zero, Vector2.zero), "Restore purchases", 34);
+            var (privacy, privacyLabel) = UiStyle.TextLink(UiSceneParts.Rect("Privacy", links, new Vector2(0.5f, 0f), Vector2.one,
+                Vector2.zero, Vector2.zero), "Privacy policy", 34);
+            var message = UiSceneParts.Label("Message", panel, "", 36, TextAnchor.MiddleCenter);
+            UiSceneParts.Place(message.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(0f, PauseMessageBottom),
+                new Vector2(0f, PauseMessageBottom + PauseMessageHeight));
 
             var component = dim.gameObject.AddComponent<PausePanel>();
+            PrototypeSceneBuilder.SetReference(component, "panel", panel);
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             PrototypeSceneBuilder.SetReference(component, "soundToggle", sound);
             PrototypeSceneBuilder.SetReference(component, "soundLabel", soundLabel);
@@ -273,10 +292,10 @@ namespace Game.Editor
             return component;
         }
 
-        /// <summary>A label on the left and an on/off switch on the right; the whole row is the tap target.</summary>
+        /// <summary>A label on the left and an on/off switch on the right, `top` px down the panel; the whole row is the tap target.</summary>
         private static (Toggle, Text) Toggle(string name, Transform panel, float top)
         {
-            var row = UiSceneParts.Rect(name, panel, new Vector2(0.1f, top - 0.08f), new Vector2(0.9f, top), Vector2.zero, Vector2.zero);
+            var row = UiSceneParts.Row(name, panel, top, PauseToggleHeight, PauseInset);
             row.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0f); // invisible hit area
             var label = UiSceneParts.Label("Label", row, name, 60, TextAnchor.MiddleLeft);
             UiSceneParts.Place(label.rectTransform, Vector2.zero, new Vector2(0.7f, 1f), Vector2.zero, Vector2.zero);

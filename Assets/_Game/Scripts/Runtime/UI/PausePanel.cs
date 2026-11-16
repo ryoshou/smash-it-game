@@ -6,11 +6,17 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Pause and settings (spec §7): sound, music and vibration toggles, resume, restart, home, restore purchases and
-    /// the privacy policy. Opened from home it is plain settings: no restart or home, and Resume reads Close.
+    /// Pause and settings (spec §7): sound, music and vibration toggles, resume, restart, home, and restore purchases and
+    /// the privacy policy as text links at the foot. Opened from home it is plain settings: no restart or home, Resume
+    /// reads Close, and the panel is shorter.
     /// </summary>
     public sealed class PausePanel : MonoBehaviour
     {
+        /// <summary>Panel heights in reference px, sized to the rows each mode shows.</summary>
+        public const float InGameHeight = 1000f;
+        public const float SettingsHeight = 730f;
+
+        [SerializeField] private RectTransform panel;
         [SerializeField] private Text titleText;
         [SerializeField] private Toggle soundToggle;
         [SerializeField] private Text soundLabel;
@@ -53,6 +59,9 @@ namespace Game.UI
             Listen(restoreButton, onRestore);
             privacyButton.gameObject.SetActive(onPrivacy != null);
             if (onPrivacy != null) Listen(privacyButton, onPrivacy);
+            // Built as the left half of the links row; alone, Restore takes the whole row so it sits centred.
+            var restoreRow = (RectTransform)restoreButton.transform;
+            restoreRow.anchorMax = new Vector2(onPrivacy != null ? 0.5f : 1f, restoreRow.anchorMax.y);
         }
 
         public void Show(bool inGame, SaveData settings)
@@ -61,6 +70,7 @@ namespace Game.UI
             resumeLabel.text = inGame ? strings.resume : strings.close;
             restartButton.gameObject.SetActive(inGame);
             homeButton.gameObject.SetActive(inGame);
+            panel.sizeDelta = new Vector2(panel.sizeDelta.x, inGame ? InGameHeight : SettingsHeight);
             soundToggle.SetIsOnWithoutNotify(settings.sound);
             musicToggle.SetIsOnWithoutNotify(settings.music);
             hapticsToggle.SetIsOnWithoutNotify(settings.haptics);
