@@ -15,8 +15,8 @@ A prop resting over the gap between the desks for `wedgeStuckSeconds` is let thr
     ClearRule, BallLife, ShotBudget, RoundJudge, GameEvents, FizzRule
   - `Meta/` pure app rules: SaveData/SaveCodec/Profile (save), AppFlow (screens), AdPacing, AppConfig, UiStrings (all
     player-visible text) · `Monetization/` IAdService/IPurchaseService + simulated implementations (M4: MAX, IAP)
-  - `Levels/` LevelDef, LevelList, PropCatalog, PrototypeLevels, RoomTheme, RoomProgress (room map) · `World/` DeskObject, FizzFuse, YarnBall, BallPool, LevelSpawner
-  - `Controls/` SlingshotInput · `View/` SlingshotView · `UI/` Hud, ResultPanel, DebugTuningPanel
+  - `Levels/` LevelDef, LevelList, PropCatalog, PrototypeLevels, RoomTheme (backdrop, music, `accent` colour the UI takes), RoomProgress (room map, which room a level is in) · `World/` DeskObject, FizzFuse, YarnBall, BallPool, LevelSpawner
+  - `Controls/` SlingshotInput · `View/` SlingshotView · `UI/` Hud, ResultPanel, HomeScreen, RoomMapPanel, PausePanel, CandyColors (retints a badge from a room accent; CandyShade derives the dark rim), ScreenFade (cream flash-in on level loads), DebugTuningPanel
   - `Juice/` feedback (listens to GameEvents, never referenced by gameplay) · `Audio/` sfxr synth (ported from ant-game)
   - `GameBootstrap.cs` owns and ticks the round · `AppController.cs` owns the app around it (flow, save, panels, ads)
 - `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts; UI look in UiStyle (candy
