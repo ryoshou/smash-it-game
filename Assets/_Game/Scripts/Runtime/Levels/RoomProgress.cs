@@ -55,5 +55,30 @@ namespace Game.Levels
         /// <summary>The level a tap on the room plays: the saved level in the current room, else the room's first.</summary>
         public static int PlayIndex(RoomEntry room, int savedIndex) =>
             room.State == RoomState.Current ? savedIndex : room.FirstIndex;
+
+        /// <summary>The 1-based room holding the level (index wrapped like LevelList.NextRoomStart).</summary>
+        public static int RoomNumberOf(LevelList list, int index)
+        {
+            int target = Wrap(list, index);
+            int number = 1;
+            int first = 0;
+            while (true)
+            {
+                int next = list.NextRoomStart(first);
+                if (next <= first || target < next) return number;
+                first = next;
+                number++;
+            }
+        }
+
+        /// <summary>True on a room's last level: the next level starts another room, or there is none.</summary>
+        public static bool IsLastInRoom(LevelList list, int index)
+        {
+            int i = Wrap(list, index);
+            int next = list.NextRoomStart(i);
+            return next == i + 1 || (next == 0 && i == list.Count - 1);
+        }
+
+        private static int Wrap(LevelList list, int index) => ((index % list.Count) + list.Count) % list.Count;
     }
 }

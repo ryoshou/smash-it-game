@@ -68,6 +68,35 @@ namespace Game.Tests
             Assert.AreEqual(new[] { 3, 1, 0 }, rooms.Select(r => r.Cleared).ToArray());
         }
 
+        [TestCase(0, 1)]
+        [TestCase(2, 1)]
+        [TestCase(3, 2)]
+        [TestCase(5, 3)]
+        [TestCase(8, 3)]
+        public void RoomNumberOf_CountsRoomsUpToTheLevel(int index, int room) =>
+            Assert.AreEqual(room, RoomProgress.RoomNumberOf(list, index));
+
+        [TestCase(2, true)]
+        [TestCase(3, false)]
+        [TestCase(4, true)]
+        [TestCase(8, true)]
+        [TestCase(0, false)]
+        public void IsLastInRoom_TrueOnARoomsLastLevel(int index, bool last) =>
+            Assert.AreEqual(last, RoomProgress.IsLastInRoom(list, index));
+
+        /// <summary>Review focus 1: a list with one room (prototype levels) is room 1, last on its last level.</summary>
+        [Test]
+        public void SingleRoomList_IsRoomOne_LastOnItsLastLevel()
+        {
+            var single = ScriptableObject.CreateInstance<LevelList>();
+            single.levels = new[] { list.levels[0], list.levels[1] };
+
+            Assert.AreEqual(1, RoomProgress.RoomNumberOf(single, 1));
+            Assert.IsTrue(RoomProgress.IsLastInRoom(single, 1));
+            Assert.IsFalse(RoomProgress.IsLastInRoom(single, 0));
+            Object.DestroyImmediate(single);
+        }
+
         [Test]
         public void Rooms_SavedAtARoomStart_PreviousDone()
         {
