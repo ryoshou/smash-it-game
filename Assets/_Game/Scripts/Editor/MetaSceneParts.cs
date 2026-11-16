@@ -13,8 +13,18 @@ namespace Game.Editor
     internal static class MetaSceneParts
     {
         private static readonly Color SplashColor = new Color(0.98f, 0.89f, 0.84f, 1f);
-        private static readonly Color DimColor = new Color(0f, 0f, 0f, 0.55f);
         private static readonly Color BarBack = new Color(0.3f, 0.22f, 0.3f, 0.18f);
+        private static readonly Color LockedGrey = new Color(0.72f, 0.69f, 0.72f);
+        // The room map, in reference px: cards right under the ribbon, Back under them, the panel sized to fit.
+        private const float RoomPanelWidth = 972f;
+        private const float RoomPanelHeight = 1256f;
+        private const float RoomPanelTop = 90f;
+        private const float RoomCardHeight = 180f;
+        private const float RoomCardGap = 20f;
+        private const float RoomCardInset = 48f;
+        private const float RoomBackGap = 30f;
+        private const float RoomBackHeight = 120f;
+        private const float RoomBackWidth = 480f;
         private const float HomeBadgeWidth = 440f;
         private const float HomeBadgeHeight = 110f;
         private const float HomeGap = 24f;
@@ -137,7 +147,7 @@ namespace Game.Editor
         private static PausePanel BuildPause(Transform canvas)
         {
             var dim = UiSceneParts.Rect("Pause", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            dim.gameObject.AddComponent<Image>().color = DimColor; // blocks taps on the game below
+            dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
             var panel = UiSceneParts.Rect("Panel", dim, new Vector2(0.08f, 0.17f), new Vector2(0.92f, 0.83f), Vector2.zero, Vector2.zero);
             var title = UiStyle.RibbonPanel(panel, "Paused");
             var pop = dim.gameObject.AddComponent<PopIn>();
@@ -181,35 +191,40 @@ namespace Game.Editor
             return component;
         }
 
-        /// <summary>A dimmed full-screen card list: one card per room (name, levels, progress bar, status) and Back.</summary>
+        /// <summary>
+        /// A dimmed card list: one card per room (name, levels, progress bar, a Play/Replay badge or a lock) and Back. The
+        /// stripe, the current room's rim and the badge take the room's colours at runtime (RoomMapPanel).
+        /// </summary>
         private static RoomMapPanel BuildRoomMap(Transform canvas)
         {
             var dim = UiSceneParts.Rect("Room Map", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            dim.gameObject.AddComponent<Image>().color = DimColor; // blocks taps on the game below
-            var panel = UiSceneParts.Rect("Panel", dim, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.9f), Vector2.zero, Vector2.zero);
+            dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
+            var panel = UiSceneParts.Centred("Panel", dim, RoomPanelWidth, RoomPanelHeight);
             var title = UiStyle.RibbonPanel(panel, "Rooms");
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
 
             var cards = new Button[RoomCards];
-            var images = new Image[RoomCards];
+            var stripes = new Image[RoomCards];
+            var rims = new Image[RoomCards];
             var names = new Text[RoomCards];
             var details = new Text[RoomCards];
             var statuses = new Text[RoomCards];
+            var statusColors = new CandyColors[RoomCards];
+            var locks = new GameObject[RoomCards];
             var fills = new RectTransform[RoomCards];
             var groups = new CanvasGroup[RoomCards];
-            const float top = 0.87f, height = 0.135f, gap = 0.012f;
             for (int i = 0; i < RoomCards; i++)
             {
-                float cardTop = top - i * (height + gap);
-                var card = UiSceneParts.Rect($"Room {i + 1}", panel, new Vector2(0.05f, cardTop - height), new Vector2(0.95f, cardTop),
-                    Vector2.zero, Vector2.zero);
-                var face = UiStyle.Card(card);
-                // A stripe down the card's left edge in the room's own colour (RoomMapPanel tints it).
+                float cardTop = RoomPanelTop + i * (RoomCardHeight + RoomCardGap);
+                var card = UiSceneParts.Row($"Room {i + 1}", panel, cardTop, RoomCardHeight, RoomCardInset);
+                var (face, rim) = UiStyle.Card(card);
+                rims[i] = rim;
+                // A stripe down the card's left edge in the room's own colour.
                 var stripe = UiSceneParts.Rect("Stripe", card, Vector2.zero, new Vector2(0f, 1f), new Vector2(14f, 18f), new Vector2(34f, -14f));
-                images[i] = UiStyle.Fill(stripe, Color.white);
-                images[i].pixelsPerUnitMultiplier = 4f;
-                images[i].raycastTarget = false;
+                stripes[i] = UiStyle.Fill(stripe, Color.white);
+                stripes[i].pixelsPerUnitMultiplier = 4f;
+                stripes[i].raycastTarget = false;
                 groups[i] = card.gameObject.AddComponent<CanvasGroup>();
                 cards[i] = card.gameObject.AddComponent<Button>();
                 cards[i].targetGraphic = face;
@@ -228,21 +243,32 @@ namespace Game.Editor
 
                 var status = UiSceneParts.Rect("Status", card, new Vector2(0.71f, 0.24f), new Vector2(0.95f, 0.76f), Vector2.zero, Vector2.zero);
                 statuses[i] = UiStyle.Badge(status, CandyLook.Green, 44);
+                statusColors[i] = UiStyle.ColorsOf(statuses[i]);
+                locks[i] = UiStyle.BadgeIcon(statuses[i], UiSprites.IconLock).gameObject;
             }
-            var (back, backLabel) = UiSceneParts.Button("Back", panel, new Vector2(0.25f, 0.03f), new Vector2(0.75f, 0.11f), 56,
-                CandyLook.Blue);
+            float backTop = RoomPanelTop + RoomCards * RoomCardHeight + (RoomCards - 1) * RoomCardGap + RoomBackGap;
+            var backRect = UiSceneParts.Rect("Back", panel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(-RoomBackWidth / 2f, -(backTop + RoomBackHeight)), new Vector2(RoomBackWidth / 2f, -backTop));
+            var (back, backLabel) = UiStyle.Candy(backRect, CandyLook.Blue, 56);
 
             var component = dim.gameObject.AddComponent<RoomMapPanel>();
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             PrototypeSceneBuilder.SetReference(component, "backButton", back);
             PrototypeSceneBuilder.SetReference(component, "backLabel", backLabel);
             UiSceneParts.SetArray(component, "cards", cards);
-            UiSceneParts.SetArray(component, "cardImages", images);
+            UiSceneParts.SetArray(component, "stripes", stripes);
+            UiSceneParts.SetArray(component, "rims", rims);
             UiSceneParts.SetArray(component, "nameTexts", names);
             UiSceneParts.SetArray(component, "detailTexts", details);
             UiSceneParts.SetArray(component, "statusTexts", statuses);
+            UiSceneParts.SetArray(component, "statusColors", statusColors);
+            UiSceneParts.SetArray(component, "locks", locks);
             UiSceneParts.SetArray(component, "fills", fills);
             UiSceneParts.SetArray(component, "cardGroups", groups);
+            UiSceneParts.SetColor(component, "playColor", CandyLook.Green.Top);
+            UiSceneParts.SetColor(component, "replayColor", CandyLook.Blue.Top);
+            UiSceneParts.SetColor(component, "lockedColor", LockedGrey);
+            UiSceneParts.SetColor(component, "cardRim", CandyLook.Cream.Rim);
             dim.gameObject.SetActive(false);
             return component;
         }

@@ -28,7 +28,8 @@ namespace Game.Editor
         public static Sprite RibbonFace => Ensure("RibbonFace", () => Face(RibbonRadius), RibbonRadius);
         public static Sprite IconGear => Pack("gear");
         public static Sprite IconPause => Pack("pause");
-        public static Sprite IconMap => Pack("structure_house");  // the Rooms button; no CC0 pack has a map
+        public static Sprite IconMap => Pack("exit");  // the Rooms button: Kenney's "exit" glyph is an open door
+        public static Sprite IconLock => Pack("locked");
         public static Sprite IconHome => Pack("home");
         public static Sprite IconReplay => Pack("return");
         public static Sprite IconNext => Pack("arrowRight");

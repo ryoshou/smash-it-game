@@ -88,4 +88,5 @@ kenney_game_icons/pack/PNG/White/2x/pause.png	KenneyIcons/pause.png
 kenney_game_icons/pack/PNG/White/2x/home.png	KenneyIcons/home.png
 kenney_game_icons/pack/PNG/White/2x/return.png	KenneyIcons/return.png
 kenney_game_icons/pack/PNG/White/2x/arrowRight.png	KenneyIcons/arrowRight.png
-kenney_board_game_icons/pack/PNG/Double (128px)/structure_house.png	KenneyIcons/structure_house.png
+kenney_game_icons/pack/PNG/White/2x/exit.png	KenneyIcons/exit.png
+kenney_game_icons/pack/PNG/White/2x/locked.png	KenneyIcons/locked.png

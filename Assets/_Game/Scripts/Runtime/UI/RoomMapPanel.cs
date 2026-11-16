@@ -8,7 +8,8 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// The room map, opened from home: one card per room with its levels, a progress bar and Play, Replay or Locked.
+    /// The room map, opened from home: one card per room with its levels, a progress bar and a Play (green) or Replay
+    /// (blue) badge, or a grey lock. Each card's stripe takes its room's accent; the current room's rim does too.
     /// Tapping a room that isn't locked plays it (RoomProgress.PlayIndex).
     /// </summary>
     public sealed class RoomMapPanel : MonoBehaviour
@@ -19,12 +20,19 @@ namespace Game.UI
         [SerializeField] private Button backButton;
         [SerializeField] private Text backLabel;
         [SerializeField] private Button[] cards;
-        [SerializeField] private Image[] cardImages;
+        [SerializeField] private Image[] stripes;
+        [SerializeField] private Image[] rims;
         [SerializeField] private Text[] nameTexts;
         [SerializeField] private Text[] detailTexts;
         [SerializeField] private Text[] statusTexts;
+        [SerializeField] private CandyColors[] statusColors;
+        [SerializeField] private GameObject[] locks;
         [SerializeField] private RectTransform[] fills;
         [SerializeField] private CanvasGroup[] cardGroups;
+        [SerializeField] private Color playColor;
+        [SerializeField] private Color replayColor;
+        [SerializeField] private Color lockedColor;
+        [SerializeField] private Color cardRim;
 
         public void Show(IReadOnlyList<RoomEntry> rooms, UiStrings strings, Action<RoomEntry> onPick, Action onBack)
         {
@@ -45,14 +53,18 @@ namespace Game.UI
 
         private void ShowCard(int i, RoomEntry room, UiStrings strings, Action<RoomEntry> onPick)
         {
+            var accent = RoomTheme.AccentOf(room.Theme);
+            bool locked = room.State == RoomState.Locked;
+            bool done = room.State == RoomState.Done;
             nameTexts[i].text = strings.RoomName(room.Number);
             detailTexts[i].text = string.Format(strings.roomLevelsFormat, room.FirstIndex + 1, room.LastIndex + 1) + "  ·  " +
                                   string.Format(strings.roomProgressFormat, room.Cleared, room.Count);
-            statusTexts[i].text = room.State == RoomState.Locked ? strings.roomLocked
-                : room.State == RoomState.Done ? strings.roomReplay
-                : strings.roomPlay;
             fills[i].anchorMax = new Vector2(room.Count > 0 ? (float)room.Cleared / room.Count : 0f, 1f);
-            if (room.Theme != null) cardImages[i].color = room.Theme.background;
+            stripes[i].color = accent;
+            rims[i].color = room.State == RoomState.Current ? accent : cardRim;
+            statusTexts[i].text = locked ? "" : done ? strings.roomReplay : strings.roomPlay;
+            statusColors[i].SetAccent(locked ? lockedColor : done ? replayColor : playColor);
+            locks[i].SetActive(locked);
             cardGroups[i].alpha = room.CanPlay ? 1f : LockedAlpha;
             cards[i].interactable = room.CanPlay;
             cards[i].onClick.RemoveAllListeners();

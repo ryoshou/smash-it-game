@@ -49,7 +49,6 @@ MonoBehaviour:
   back: Back
   roomPlay: Play
   roomReplay: Replay
-  roomLocked: Locked
   roomNames:
   - Home Office
   - Kitchen

@@ -121,6 +121,20 @@ namespace Game.Tests
             Assert.AreEqual(CandyShade.Rim(ink), label.GetComponent<Outline>().effectColor);
         }
 
+        /// <summary>A white icon inside a badge's face (the lock on a locked room's status badge).</summary>
+        [Test]
+        public void BadgeIcon_SitsInsideTheFace()
+        {
+            var label = UiStyle.Badge(root, CandyLook.Green, 44);
+
+            var icon = UiStyle.BadgeIcon(label, UiSprites.IconLock);
+
+            Assert.AreSame(label.transform.parent, icon.transform.parent);
+            Assert.AreEqual("Icon", icon.name);
+            Assert.AreEqual(Color.white, icon.color);
+            Assert.IsFalse(icon.raycastTarget);
+        }
+
         [Test]
         public void Badge_HasWhiteBestFitLabel()
         {

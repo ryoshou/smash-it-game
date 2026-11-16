@@ -178,6 +178,28 @@ namespace Game.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        internal static void SetColor(Object target, string field, Color value)
+        {
+            var so = new UnityEditor.SerializedObject(target);
+            so.FindProperty(field).colorValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>A rect hung from its parent's top edge: `top` px down, `height` tall, `inset` in from both sides.</summary>
+        internal static RectTransform Row(string name, Transform parent, float top, float height, float inset) =>
+            Rect(name, parent, new Vector2(0f, 1f), Vector2.one, new Vector2(inset, -(top + height)), new Vector2(-inset, -top));
+
+        /// <summary>A rect sat on its parent's bottom edge: `bottom` px up, `height` tall, `inset` in from both sides.</summary>
+        internal static RectTransform BottomRow(string name, Transform parent, float bottom, float height, float inset) =>
+            Rect(name, parent, Vector2.zero, new Vector2(1f, 0f), new Vector2(inset, bottom), new Vector2(-inset, bottom + height));
+
+        /// <summary>A fixed-size rect centred on its parent.</summary>
+        internal static RectTransform Centred(string name, Transform parent, float width, float height)
+        {
+            var half = new Vector2(0.5f, 0.5f);
+            return Rect(name, parent, half, half, new Vector2(-width / 2f, -height / 2f), new Vector2(width / 2f, height / 2f));
+        }
+
         internal static (Button, Text) Button(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax, int fontSize = 64,
             CandyLook? look = null) =>
             UiStyle.Candy(Rect(name, parent, anchorMin, anchorMax, Vector2.zero, Vector2.zero), look ?? CandyLook.Green, fontSize);

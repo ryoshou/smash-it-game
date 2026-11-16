@@ -47,7 +47,6 @@ namespace Game.Meta
         public string back = "Back";
         public string roomPlay = "Play";
         public string roomReplay = "Replay";
-        public string roomLocked = "Locked";
 
         [Tooltip("Room map names, in play order.")]
         public string[] roomNames = { "Home Office", "Kitchen", "Café", "Library", "Gaming Den" };

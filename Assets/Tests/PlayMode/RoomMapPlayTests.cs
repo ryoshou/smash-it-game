@@ -64,6 +64,41 @@ namespace Game.Tests
             Assert.AreEqual(SavedInKitchen, Bootstrap.LevelIndex);
         }
 
+        /// <summary>Room identity: a locked room shows a lock, not a button label that looks tappable.</summary>
+        [UnityTest]
+        public IEnumerator LockedRoom_ShowsALock_NotAButtonLabel()
+        {
+            yield return Launch(SavedInKitchen);
+            Tap<HomeScreen>("Rooms");
+            yield return null;
+
+            Assert.IsFalse(ShowsText<RoomMapPanel>("Locked"));
+            Assert.IsTrue(ButtonNamed<RoomMapPanel>("Room 3").transform.Find("Status/Face/Icon").gameObject.activeInHierarchy, "the Café's lock");
+            Assert.IsFalse(ButtonNamed<RoomMapPanel>("Room 2").transform.Find("Status/Face/Icon").gameObject.activeInHierarchy, "the Kitchen has no lock");
+        }
+
+        /// <summary>Room identity: the current room's card is rimmed in its accent; every stripe takes its room's accent.</summary>
+        [UnityTest]
+        public IEnumerator CurrentRoom_RimAndStripeTakeTheAccent()
+        {
+            yield return Launch(SavedInKitchen);
+            Tap<HomeScreen>("Rooms");
+            yield return null;
+
+            var kitchen = Bootstrap.Levels.At(SavedInKitchen).room.accent;
+            var office = Bootstrap.Levels.At(0).room.accent;
+            Assert.AreEqual(kitchen, Rim("Room 2"), "the current room's rim");
+            Assert.AreEqual(kitchen, Stripe("Room 2"));
+            Assert.AreEqual(office, Stripe("Room 1"));
+            Assert.AreNotEqual(office, Rim("Room 1"), "a done room keeps the cream rim");
+        }
+
+        private static UnityEngine.Color Rim(string card) =>
+            ButtonNamed<RoomMapPanel>(card).transform.Find("Rim").GetComponent<UnityEngine.UI.Image>().color;
+
+        private static UnityEngine.Color Stripe(string card) =>
+            ButtonNamed<RoomMapPanel>(card).transform.Find("Stripe").GetComponent<UnityEngine.UI.Image>().color;
+
         [UnityTest]
         public IEnumerator Back_ClosesTheMap_StaysHome()
         {

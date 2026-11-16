@@ -12,13 +12,13 @@ namespace Game.Tests
         {
             UiSprites.Rounded, UiSprites.Circle, UiSprites.CandyFace, UiSprites.CandyRim, UiSprites.RibbonFace,
             UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay,
-            UiSprites.IconNext, UiSprites.IconNoAds,
+            UiSprites.IconNext, UiSprites.IconLock, UiSprites.IconNoAds,
         };
 
         private static Sprite[] Icons => new[]
         {
             UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay,
-            UiSprites.IconNext, UiSprites.IconNoAds,
+            UiSprites.IconNext, UiSprites.IconLock, UiSprites.IconNoAds,
         };
 
         [Test]
@@ -69,8 +69,16 @@ namespace Game.Tests
         [Test]
         public void PackIcons_ComeFromKenney()
         {
-            foreach (var icon in new[] { UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay, UiSprites.IconNext })
+            foreach (var icon in new[] { UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay, UiSprites.IconNext, UiSprites.IconLock })
                 StringAssert.StartsWith("Assets/_Game/Art/Packs/KenneyIcons/", AssetDatabase.GetAssetPath(icon), icon.name);
+        }
+
+        /// <summary>Rooms is an open door (the house reads as Home); locked rooms show the pack's lock.</summary>
+        [Test]
+        public void RoomsIcon_IsADoor_LockIsALock()
+        {
+            StringAssert.EndsWith("/exit.png", AssetDatabase.GetAssetPath(UiSprites.IconMap));
+            StringAssert.EndsWith("/locked.png", AssetDatabase.GetAssetPath(UiSprites.IconLock));
         }
 
         /// <summary>The icon folder sits under Packs/ but holds UI sprites, not a model atlas.</summary>

@@ -30,6 +30,8 @@ namespace Game.Editor
         public static readonly Color Coral = new Color(0.97f, 0.5f, 0.37f);
         public static readonly Color Cream = new Color(1f, 0.92f, 0.85f);
         public static readonly Color SwitchOn = new Color(0.45f, 0.77f, 0.5f);
+        /// <summary>The one warm dim behind every modal panel.</summary>
+        public static readonly Color Dim = new Color(0.2f, 0.08f, 0.2f, 0.45f);
         private static readonly Color DropShadow = new Color(0.2f, 0.12f, 0.15f, 0.3f);
 
         public static Font Font => AssetDatabase.LoadAssetAtPath<Font>(FontPath) ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -118,12 +120,25 @@ namespace Game.Editor
             return title;
         }
 
-        /// <summary>A cream candy card (face, rim, lip) that a list row is built on; returns the face for the button.</summary>
-        public static Image Card(RectTransform card)
+        /// <summary>A cream candy card (face, rim, lip) that a list row is built on; the face is the button's graphic.</summary>
+        public static (Image face, Image rim) Card(RectTransform card)
         {
             var image = SlicedImage(card.gameObject, UiSprites.CandyFace, CandyLook.Cream.Top, 1f);
-            Rim(card, CandyLook.Cream, 1f);
+            var rim = Rim(card, CandyLook.Cream, 1f);
             Lip(card.gameObject, CandyLook.Cream, BadgeLip);
+            return (image, rim);
+        }
+
+        /// <summary>A white icon centred in a badge's face, for a badge that shows a glyph instead of its label.</summary>
+        public static Image BadgeIcon(Text label, Sprite icon)
+        {
+            var face = (RectTransform)label.transform.parent;
+            var glyph = UiSceneParts.Rect("Icon", face, new Vector2(0.25f, 0.25f), new Vector2(0.75f, 0.75f), Vector2.zero, Vector2.zero);
+            var image = glyph.gameObject.AddComponent<Image>();
+            image.sprite = icon;
+            image.color = Color.white;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
             return image;
         }
 
