@@ -9,7 +9,7 @@ namespace Game.UI
 {
     /// <summary>
     /// The room map, opened from home: one card per room with its levels, a progress bar and a Play (green) or Replay
-    /// (blue) badge, or a grey lock. Each card's stripe takes its room's accent; the current room's rim does too.
+    /// (blue) badge, or a grey lock. Each card's stripe and progress bar take its room's accent; the current room's rim does too.
     /// Tapping a room that isn't locked plays it (RoomProgress.PlayIndex).
     /// </summary>
     public sealed class RoomMapPanel : MonoBehaviour
@@ -60,6 +60,7 @@ namespace Game.UI
             detailTexts[i].text = string.Format(strings.roomLevelsFormat, room.FirstIndex + 1, room.LastIndex + 1) + "  ·  " +
                                   string.Format(strings.roomProgressFormat, room.Cleared, room.Count);
             fills[i].anchorMax = new Vector2(room.Count > 0 ? (float)room.Cleared / room.Count : 0f, 1f);
+            fills[i].GetComponent<Image>().color = accent;
             stripes[i].color = accent;
             rims[i].color = room.State == RoomState.Current ? accent : cardRim;
             statusTexts[i].text = locked ? "" : done ? strings.roomReplay : strings.roomPlay;

@@ -17,12 +17,15 @@ namespace Game.Editor
     /// </summary>
     public static class Snapshot
     {
-        private const int Width = 1170;
-        private const int Height = 2532;
+        private const int DefaultWidth = 1170;
+        private const int DefaultHeight = 2532;
+        private static int Width = DefaultWidth;
+        private static int Height = DefaultHeight;
         private const float ShardSpread = 0.18f;
 
         /// <summary>Command line: -snapshotOut path.png [-snapshotLevel n] [-snapshotBreak] [-snapshotCatPose Take:seconds]
-        /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own).</summary>
+        /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own)
+        /// [-snapshotSize WxH] (another device's pixels, e.g. 1536x2048 for an iPad).</summary>
         public static void FromCommandLine()
         {
             string[] args = Environment.GetCommandLineArgs();
@@ -32,6 +35,7 @@ namespace Game.Editor
             bool stageWin = Array.IndexOf(args, "-snapshotWin") >= 0;
             int room = int.TryParse(Arg(args, "-snapshotRoom"), out int r) ? r : 0;
             string theme = Arg(args, "-snapshotTheme") ?? (room > 0 ? GameLevelListBuilder.ThemePath(room) : null);
+            (Width, Height) = ParseSize(Arg(args, "-snapshotSize"));
             Capture(output, level, null, stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"), theme, stageWin);
         }
 
@@ -226,6 +230,15 @@ namespace Game.Editor
             RenderTexture.active = null;
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             File.WriteAllBytes(output, image.EncodeToPNG());
+        }
+
+        private static (int, int) ParseSize(string size)
+        {
+            if (size == null) return (DefaultWidth, DefaultHeight);
+            string[] parts = size.Split('x');
+            if (parts.Length == 2 && int.TryParse(parts[0], out int w) && int.TryParse(parts[1], out int h) && w > 0 && h > 0)
+                return (w, h);
+            throw new ArgumentException($"-snapshotSize must be WxH, got '{size}'");
         }
 
         private static string Arg(string[] args, string name)

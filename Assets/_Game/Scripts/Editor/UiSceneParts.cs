@@ -139,7 +139,9 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "title", title);
             PrototypeSceneBuilder.SetReference(component, "primary", primary);
             PrototypeSceneBuilder.SetReference(component, "primaryLabel", primaryLabel);
-            PrototypeSceneBuilder.SetReference(component, "nextIcon", nextIcon.gameObject);
+            PrototypeSceneBuilder.SetReference(component, "trailingIcon", nextIcon);
+            PrototypeSceneBuilder.SetReference(component, "nextSprite", UiSprites.IconNext);
+            PrototypeSceneBuilder.SetReference(component, "adSprite", UiSprites.IconAd);
             PrototypeSceneBuilder.SetReference(component, "secondary", secondary);
             PrototypeSceneBuilder.SetReference(component, "secondaryLabel", secondaryLabel);
             PrototypeSceneBuilder.SetReference(component, "homeButton", home);

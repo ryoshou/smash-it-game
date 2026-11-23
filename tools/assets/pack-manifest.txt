@@ -90,3 +90,4 @@ kenney_game_icons/pack/PNG/White/2x/return.png	KenneyIcons/return.png
 kenney_game_icons/pack/PNG/White/2x/arrowRight.png	KenneyIcons/arrowRight.png
 kenney_game_icons/pack/PNG/White/2x/exit.png	KenneyIcons/exit.png
 kenney_game_icons/pack/PNG/White/2x/locked.png	KenneyIcons/locked.png
+kenney_game_icons/pack/PNG/White/2x/video.png	KenneyIcons/video.png

@@ -16,7 +16,9 @@ namespace Game.UI
         [SerializeField] private Text title;
         [SerializeField] private Button primary;
         [SerializeField] private Text primaryLabel;
-        [SerializeField] private GameObject nextIcon;
+        [SerializeField] private Image trailingIcon;
+        [SerializeField] private Sprite nextSprite;
+        [SerializeField] private Sprite adSprite;
         [SerializeField] private Button secondary;
         [SerializeField] private Text secondaryLabel;
         [SerializeField] private Button homeButton;
@@ -40,7 +42,7 @@ namespace Game.UI
             CacheLayout();
             title.text = winTitle;
             SetButton(primary, primaryLabel, nextLabel, onNext);
-            ShowNextIcon(true);
+            ShowTrailingIcon(nextSprite);
             SetButton(secondary, secondaryLabel, null, null);
             SetButton(replayButton, onReplay);
             SetButton(homeButton, onHome);
@@ -54,13 +56,14 @@ namespace Game.UI
             Open();
         }
 
-        /// <summary>A loss: +3 shots (when an ad is ready), Retry, and Home; Replay is hidden since Retry replays.</summary>
+        /// <summary>A loss: +3 shots (when an ad is ready; the video icon says it plays one), Retry, and Home; Replay is
+        /// hidden since Retry replays.</summary>
         public void ShowLose(bool offerContinue, Action onContinue, Action onRetry, Action onHome)
         {
             CacheLayout();
             title.text = strings.loseTitle;
             SetButton(primary, primaryLabel, offerContinue ? strings.continueAd : null, offerContinue ? onContinue : null);
-            ShowNextIcon(false);
+            ShowTrailingIcon(offerContinue ? adSprite : null);
             SetButton(secondary, secondaryLabel, strings.retry, onRetry);
             SetButton(replayButton, null);
             SetButton(homeButton, onHome);
@@ -82,10 +85,13 @@ namespace Game.UI
             homeXBesideReplay = HomeRect.anchoredPosition.x;
         }
 
-        /// <summary>The arrow after the main label, with the label narrowed to leave it room; hidden, the label is centred.</summary>
-        private void ShowNextIcon(bool on)
+        /// <summary>An icon after the main label (Next's arrow, the ad's video), with the label narrowed to leave it room;
+        /// null hides it and centres the label.</summary>
+        private void ShowTrailingIcon(Sprite icon)
         {
-            nextIcon.SetActive(on);
+            bool on = icon != null;
+            trailingIcon.gameObject.SetActive(on);
+            if (on) trailingIcon.sprite = icon;
             var rect = primaryLabel.rectTransform;
             rect.offsetMax = new Vector2(on ? labelRightWithIcon : -rect.offsetMin.x, rect.offsetMax.y);
         }

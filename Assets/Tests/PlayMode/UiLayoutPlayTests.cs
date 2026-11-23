@@ -94,6 +94,46 @@ namespace Game.Tests
             Assert.AreEqual(1f, row.anchorMax.x, 0.001f, "Restore is centred when it is alone");
         }
 
+        /// <summary>UI/UX polish: the text links keep Apple's 44 pt minimum tap height (110 reference px on a
+        /// 390 pt-wide iPhone, whose canvas is about 979 reference px wide).</summary>
+        [UnityTest]
+        public IEnumerator Pause_LinksAreTallEnoughToTap()
+        {
+            yield return AppTestKit.LaunchAndPlay();
+            AppTestKit.ButtonNamed<Hud>("Pause").onClick.Invoke();
+            yield return null;
+
+            var restore = (RectTransform)AppTestKit.ButtonNamed<PausePanel>("Restore").transform;
+            Assert.GreaterOrEqual(restore.rect.height, MinTapHeight);
+        }
+
+        /// <summary>UI/UX polish: every panel's ribbon (it overhangs the card) fits a tall iPhone's canvas with a gutter,
+        /// so nothing runs off the screen's sides.</summary>
+        [UnityTest]
+        public IEnumerator Panels_RibbonsFitATallIPhone()
+        {
+            yield return SceneManager.LoadSceneAsync("Game");
+
+            int ribbons = 0;
+            foreach (var ribbon in Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include))
+            {
+                if (ribbon.name != "Ribbon") continue;
+                ribbons++;
+                // Widths at the iPhone's canvas, not this run's window: panels sit in full-screen dims.
+                float panel = WidthIn((RectTransform)ribbon.parent, TallIPhoneCanvasWidth);
+                Assert.LessOrEqual(WidthIn(ribbon, panel), TallIPhoneCanvasWidth - 2f * Gutter, ribbon.parent.parent.name);
+            }
+            Assert.Greater(ribbons, 0);
+        }
+
+        private static float WidthIn(RectTransform rect, float parentWidth) =>
+            (rect.anchorMax.x - rect.anchorMin.x) * parentWidth + rect.sizeDelta.x;
+
+        // 1170x2532 under the 1080x1920 scaler matching 0.5: sqrt(1080 * 1920 * 1170 / 2532) ≈ 979.
+        private const float TallIPhoneCanvasWidth = 979f;
+        private const float Gutter = 16f;
+        private const float MinTapHeight = 110f;
+
         /// <summary>On the lose screen the HUD's Pause stays tappable, so a player with no ad to watch can still go Home.</summary>
         [UnityTest]
         public IEnumerator LoseScreen_PauseStillTappable()

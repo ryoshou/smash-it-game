@@ -15,7 +15,7 @@ namespace Game.Editor
         private static readonly Color BarBack = new Color(0.3f, 0.22f, 0.3f, 0.18f);
         private static readonly Color LockedGrey = new Color(0.72f, 0.69f, 0.72f);
         // The room map, in reference px: cards right under the ribbon, Back under them, the panel sized to fit.
-        private const float RoomPanelWidth = 972f;
+        private const float RoomPanelWidth = 870f;  // its ribbon overhangs; both fit a tall iPhone's ~979-wide canvas
         private const float RoomPanelHeight = 1256f;
         private const float RoomPanelTop = 90f;
         private const float RoomCardHeight = 180f;
@@ -25,7 +25,7 @@ namespace Game.Editor
         private const float RoomBackHeight = 120f;
         private const float RoomBackWidth = 480f;
         // Pause / settings, in reference px from the panel's top (links and message from its bottom); PausePanel sets the height.
-        private const float PauseWidth = 907f;
+        private const float PauseWidth = 860f;
         private const float PauseInset = 80f;
         private const float PauseToggleTop = 90f;
         private const float PauseToggleHeight = 100f;
@@ -34,8 +34,8 @@ namespace Game.Editor
         private const float PauseRestartTop = 574f;
         private const float PauseHomeTop = 704f;
         private const float PauseButtonHeight = 110f;
-        private const float PauseLinksBottom = 90f;
-        private const float PauseLinksHeight = 60f;
+        private const float PauseLinksBottom = 65f;
+        private const float PauseLinksHeight = 110f;  // Apple's 44 pt minimum tap height
         private const float PauseMessageBottom = 20f;
         private const float PauseMessageHeight = 50f;
         private const float HomeBadgeWidth = 440f;

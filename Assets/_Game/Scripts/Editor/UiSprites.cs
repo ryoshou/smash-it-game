@@ -33,6 +33,7 @@ namespace Game.Editor
         public static Sprite IconHome => Pack("home");
         public static Sprite IconReplay => Pack("return");
         public static Sprite IconNext => Pack("arrowRight");
+        public static Sprite IconAd => Pack("video");  // on +3 shots: the tap plays a rewarded video
         /// <summary>Still drawn: no Kenney pack has a no-ads sign.</summary>
         public static Sprite IconNoAds => Ensure("IconNoAds", () => Shape(NoAds), 0);
 

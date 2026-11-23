@@ -52,7 +52,7 @@ A prop resting over the gap between the desks for `wedgeStuckSeconds` is let thr
 | Pack models | add a line to `tools/assets/pack-manifest.txt`, run `tools/assets/import-packs.sh`, add the license row |
 | Generated models | edit `tools/blender/…` scripts, run `tools/blender/build.sh [name]` (never hand-edit fbx) |
 | Build | `tools/unity/build.sh ios` (Android deferred until release) |
-| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s]` (editor closed) or `unity command capture_game_view` |
+| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s] [--screen home\|pause\|rooms\|lose\|win] [--size WxH]` (editor closed; `--size 1536x2048` iPad, `750x1334` iPhone SE) or `unity command capture_game_view` |
 | Level balance | `tools/unity/playtest-bot.sh` (editor closed; `SMASH_BOT_ROOMS="2 3"` picks rooms, `SMASH_BOT_LEVELS="26,27"` re-plays global level numbers) rewrites `docs/playtest/room<N>-report.*`; re-run after any layout change or `PlaytestReportTests` fails |
 | Editor builders | `tools/unity/run-method.sh Game.Editor.PrototypeSceneBuilder.Rebuild` rebuilds props, vfx, sounds, rooms (`Editor/Rooms/`), cat, levels (`Editor/Levels/`, joined by `GameLevelListBuilder`) and the scene |
 | Blender tests | `tools/blender/build.sh --tests`; authored models: Blender +Y = Unity +Z (export bakes the turn) |

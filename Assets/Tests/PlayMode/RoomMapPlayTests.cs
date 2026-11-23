@@ -93,6 +93,21 @@ namespace Game.Tests
             Assert.AreNotEqual(office, Rim("Room 1"), "a done room keeps the cream rim");
         }
 
+        /// <summary>UI/UX polish: each room's progress bar fills in that room's accent.</summary>
+        [UnityTest]
+        public IEnumerator ProgressBars_FillInTheRoomAccent()
+        {
+            yield return Launch(SavedInKitchen);
+            Tap<HomeScreen>("Rooms");
+            yield return null;
+
+            Assert.AreEqual(Bootstrap.Levels.At(0).room.accent, Fill("Room 1"));
+            Assert.AreEqual(Bootstrap.Levels.At(SavedInKitchen).room.accent, Fill("Room 2"));
+        }
+
+        private static UnityEngine.Color Fill(string card) =>
+            ButtonNamed<RoomMapPanel>(card).transform.Find("Bar/Fill").GetComponent<UnityEngine.UI.Image>().color;
+
         private static UnityEngine.Color Rim(string card) =>
             ButtonNamed<RoomMapPanel>(card).transform.Find("Rim").GetComponent<UnityEngine.UI.Image>().color;
 
