@@ -66,6 +66,7 @@ namespace Game.Editor
                 [PropKind.PencilCup] = Save(Burst("WoodChips", material, 16, 0.45f, new Vector2(0.025f, 0.05f), new Vector2(1f, 2f), 0.9f, Wood, Butter)),
             };
             AddKitchen(kindBursts, material);
+            AddRooms(kindBursts, material);
             FillLibrary(puff, sparkle, paperPuff, sparks, kindBursts);
             AssetDatabase.SaveAssets();
         }
@@ -88,6 +89,34 @@ namespace Game.Editor
             bursts[PropKind.Croissant] = Save(Crumbs("CroissantCrumbs", material, new Color(0.92f, 0.7f, 0.35f)));
             bursts[PropKind.Sandwich] = Save(Crumbs("SandwichCrumbs", material, new Color(0.55f, 0.8f, 0.35f)));
         }
+
+        /// <summary>Rooms 6–8 kinds (rooms 6–8 spec §4): glass throws sparkles; everything else puffs in its own colour.</summary>
+        private static void AddRooms(Dictionary<PropKind, ParticleSystem> bursts, Material material)
+        {
+            bursts[PropKind.Pie] = Save(Crumbs("PieCrumbs", material, new Color(0.88f, 0.62f, 0.32f)));
+            bursts[PropKind.Baguette] = Save(Crumbs("BaguetteCrumbs", material, new Color(0.85f, 0.6f, 0.3f)));
+            bursts[PropKind.WaffleStack] = Save(Crumbs("WaffleCrumbs", material, new Color(0.95f, 0.76f, 0.4f)));
+            bursts[PropKind.WineBottle] = Save(Burst("BottleSparkle", material, 22, 0.45f, new Vector2(0.02f, 0.05f), new Vector2(1.3f, 2.7f), 0.7f, new Color(0.45f, 0.75f, 0.45f), Color.white));
+            bursts[PropKind.Thermos] = Save(Burst("ThermosFlecks", material, 18, 0.4f, new Vector2(0.02f, 0.045f), new Vector2(1.1f, 2.4f), 0.8f, new Color(0.4f, 0.65f, 0.9f), Silver));
+            bursts[PropKind.PicnicBasket] = Save(Burst("WickerChips", material, 18, 0.45f, new Vector2(0.025f, 0.055f), new Vector2(1f, 2.1f), 0.9f, new Color(0.75f, 0.55f, 0.32f), Butter));
+            bursts[PropKind.Bread] = Save(Crumbs("BreadCrumbs", material, new Color(0.78f, 0.55f, 0.3f)));
+            bursts[PropKind.Muffin] = Save(Crumbs("MuffinCrumbs", material, new Color(0.62f, 0.4f, 0.25f)));
+            bursts[PropKind.Die] = Save(Confetti("DieConfetti", material, new Color(0.95f, 0.35f, 0.35f), Sky));
+            bursts[PropKind.Meeple] = Save(Confetti("MeepleConfetti", material, new Color(0.45f, 0.8f, 0.4f), Butter));
+            bursts[PropKind.Pawn] = Save(Confetti("PawnConfetti", material, new Color(0.35f, 0.6f, 0.95f), Color.white));
+            bursts[PropKind.Domino] = Save(Confetti("DominoConfetti", material, Color.white, new Color(0.2f, 0.2f, 0.25f)));
+            bursts[PropKind.BoardHouse] = Save(Confetti("HouseConfetti", material, new Color(0.95f, 0.8f, 0.3f), new Color(0.95f, 0.35f, 0.35f)));
+            bursts[PropKind.Pumpkin] = Save(Crumbs("PumpkinCrumbs", material, new Color(1f, 0.55f, 0.12f)));
+            bursts[PropKind.JackOLantern] = Save(Burst("JackSparks", material, 24, 0.55f, new Vector2(0.03f, 0.07f), new Vector2(1.1f, 2.4f), 0.8f, new Color(1f, 0.5f, 0.1f), Butter));
+            bursts[PropKind.Skull] = Save(Burst("BoneDust", material, 20, 0.5f, new Vector2(0.025f, 0.06f), new Vector2(0.9f, 2f), 0.9f, Cream, Color.white));
+            bursts[PropKind.SkullCandle] = Save(Crumbs("WaxCrumbs", material, new Color(0.95f, 0.9f, 0.75f)));
+            bursts[PropKind.CandleTrio] = Save(Burst("CandleEmbers", material, 18, 0.45f, new Vector2(0.015f, 0.04f), new Vector2(1f, 2.2f), 0.5f, new Color(1f, 0.75f, 0.3f), Butter));
+            bursts[PropKind.Lantern] = Save(Burst("LanternSparkle", material, 22, 0.45f, new Vector2(0.02f, 0.05f), new Vector2(1.3f, 2.7f), 0.7f, new Color(1f, 0.85f, 0.5f), Color.white));
+        }
+
+        /// <summary>Game pieces: a quick pop of square-ish bits in two colours.</summary>
+        private static ParticleSystem Confetti(string name, Material material, Color a, Color b) =>
+            Burst(name, material, 14, 0.35f, new Vector2(0.03f, 0.06f), new Vector2(0.8f, 1.8f), 0.6f, a, b);
 
         /// <summary>Food that keeps its shape: a small puff of crumbs in its colour, no splat.</summary>
         private static ParticleSystem Crumbs(string name, Material material, Color colour) =>

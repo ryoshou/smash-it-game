@@ -16,10 +16,10 @@ namespace Game.Editor
         private static readonly Color LockedGrey = new Color(0.72f, 0.69f, 0.72f);
         // The room map, in reference px: cards right under the ribbon, Back under them, the panel sized to fit.
         private const float RoomPanelWidth = 870f;  // its ribbon overhangs; both fit a tall iPhone's ~979-wide canvas
-        private const float RoomPanelHeight = 1256f;
         private const float RoomPanelTop = 90f;
-        private const float RoomCardHeight = 180f;
-        private const float RoomCardGap = 20f;
+        private const float RoomCardHeight = 132f;  // eight cards fit an iPad's ~1662-tall canvas (rooms 6–8 spec §7)
+        private const float RoomCardGap = 12f;
+        private const float RoomPanelFoot = 36f;
         private const float RoomCardInset = 48f;
         private const float RoomBackGap = 30f;
         private const float RoomBackHeight = 120f;
@@ -47,7 +47,7 @@ namespace Game.Editor
         private const float NoAdsWidth = 300f;
         private const float NoAdsHeight = 96f;
         private const float TitleTilt = 4f;
-        private const int RoomCards = 5;
+        private const int RoomCards = 8;
 
         public static AppController Build(UiSceneParts.Parts ui, MonetizationSceneParts.Parts money, GameBootstrap bootstrap,
             SfxPlayer sfx, MusicPlayer music, AppConfig config, UiStrings strings)
@@ -232,7 +232,8 @@ namespace Game.Editor
         {
             var dim = UiSceneParts.Rect("Room Map", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
-            var panel = UiSceneParts.Centred("Panel", dim, RoomPanelWidth, RoomPanelHeight);
+            float backTop = RoomPanelTop + RoomCards * RoomCardHeight + (RoomCards - 1) * RoomCardGap + RoomBackGap;
+            var panel = UiSceneParts.Centred("Panel", dim, RoomPanelWidth, backTop + RoomBackHeight + RoomPanelFoot);
             var title = UiStyle.RibbonPanel(panel, "Rooms");
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
@@ -262,24 +263,23 @@ namespace Game.Editor
                 cards[i] = card.gameObject.AddComponent<Button>();
                 cards[i].targetGraphic = face;
 
-                names[i] = UiSceneParts.Label("Name", card, "Room", 58, TextAnchor.MiddleLeft);
+                names[i] = UiSceneParts.Label("Name", card, "Room", 46, TextAnchor.MiddleLeft);
                 UiSceneParts.Place(names[i].rectTransform, new Vector2(0.05f, 0.52f), new Vector2(0.68f, 0.95f), Vector2.zero, Vector2.zero);
-                details[i] = UiSceneParts.Label("Detail", card, "", 34, TextAnchor.MiddleLeft);
+                details[i] = UiSceneParts.Label("Detail", card, "", 28, TextAnchor.MiddleLeft);
                 UiSceneParts.Place(details[i].rectTransform, new Vector2(0.05f, 0.3f), new Vector2(0.68f, 0.54f), Vector2.zero, Vector2.zero);
                 details[i].resizeTextForBestFit = true;
-                details[i].resizeTextMinSize = 22;
-                details[i].resizeTextMaxSize = 34;
+                details[i].resizeTextMinSize = 20;
+                details[i].resizeTextMaxSize = 28;
                 var bar = UiSceneParts.Rect("Bar", card, new Vector2(0.05f, 0.1f), new Vector2(0.66f, 0.24f), Vector2.zero, Vector2.zero);
                 UiStyle.Fill(bar, BarBack).pixelsPerUnitMultiplier = 3f;
                 fills[i] = UiSceneParts.Rect("Fill", bar, Vector2.zero, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
                 UiStyle.Fill(fills[i], CandyLook.Orange.Top).pixelsPerUnitMultiplier = 3f;
 
                 var status = UiSceneParts.Rect("Status", card, new Vector2(0.71f, 0.24f), new Vector2(0.95f, 0.76f), Vector2.zero, Vector2.zero);
-                statuses[i] = UiStyle.Badge(status, CandyLook.Green, 44);
+                statuses[i] = UiStyle.Badge(status, CandyLook.Green, 38);
                 statusColors[i] = UiStyle.ColorsOf(statuses[i]);
                 locks[i] = UiStyle.BadgeIcon(statuses[i], UiSprites.IconLock).gameObject;
             }
-            float backTop = RoomPanelTop + RoomCards * RoomCardHeight + (RoomCards - 1) * RoomCardGap + RoomBackGap;
             var backRect = UiSceneParts.Rect("Back", panel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(-RoomBackWidth / 2f, -(backTop + RoomBackHeight)), new Vector2(RoomBackWidth / 2f, -backTop));
             var (back, backLabel) = UiStyle.Candy(backRect, CandyLook.Blue, 56);

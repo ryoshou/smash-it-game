@@ -39,5 +39,27 @@ namespace Game.Levels
         Cupcake,
         Croissant,
         Sandwich,
+        // Garden (levels 126–150; rooms 6–8 spec §4): treats and picnic things, true to size
+        Pie,
+        Baguette,
+        WaffleStack,
+        WineBottle,
+        Thermos,
+        PicnicBasket,
+        Bread,
+        Muffin,
+        // Game Night (levels 151–175): party-size game pieces, all at one scale
+        Die,
+        Meeple,
+        Pawn,
+        Domino,
+        BoardHouse,
+        // Haunted Hall (levels 176–200)
+        Pumpkin,
+        JackOLantern,
+        Skull,
+        SkullCandle,
+        CandleTrio,
+        Lantern,
     }
 }

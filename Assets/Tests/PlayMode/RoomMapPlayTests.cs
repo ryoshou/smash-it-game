@@ -108,6 +108,24 @@ namespace Game.Tests
         private static UnityEngine.Color Fill(string card) =>
             ButtonNamed<RoomMapPanel>(card).transform.Find("Bar/Fill").GetComponent<UnityEngine.UI.Image>().color;
 
+        /// <summary>Rooms 6–8 spec §7: eight room cards, in a panel that fits an iPad's ~1662-tall canvas with room
+        /// for its status bar.</summary>
+        [UnityTest]
+        public IEnumerator Map_HasEightCards_AndFitsAnIPad()
+        {
+            yield return Launch(SavedInKitchen);
+            var map = UnityEngine.Object.FindAnyObjectByType<RoomMapPanel>(UnityEngine.FindObjectsInactive.Include);
+
+            for (int room = 1; room <= 8; room++)
+                Assert.IsNotNull(map.transform.Find($"Panel/Room {room}"), $"Room {room}");
+            var panel = (UnityEngine.RectTransform)map.transform.Find("Panel");
+            Assert.LessOrEqual(panel.sizeDelta.y, IPadCanvasHeight - IPadStatusBar);
+        }
+
+        // 1536x2048 under the 1080x1920 scaler matching 0.5: 2048 / sqrt(1536 / 1080 * 2048 / 1920) ≈ 1662.
+        private const float IPadCanvasHeight = 1662f;
+        private const float IPadStatusBar = 60f;
+
         private static UnityEngine.Color Rim(string card) =>
             ButtonNamed<RoomMapPanel>(card).transform.Find("Rim").GetComponent<UnityEngine.UI.Image>().color;
 

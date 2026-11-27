@@ -34,6 +34,27 @@ namespace Game.Editor
         public const float Cupcake = 0.25f;
         public const float Croissant = 0.175f;
         public const float Sandwich = 0.244f;
+        // Rooms 6–8 kinds (rooms 6–8 spec §4); the baguette and bread lie lengthwise along z
+        public const float Pie = 0.19f;
+        public const float Baguette = 0.198f;
+        public const float WaffleStack = 0.258f;
+        public const float WineBottle = 1.0f;
+        public const float Thermos = 0.849f;
+        public const float PicnicBasket = 0.768f;
+        public const float Bread = 0.429f;
+        public const float Muffin = 0.25f;
+        public const float Die = 0.18f;
+        public const float Meeple = 0.298f;
+        public const float Pawn = 0.292f;
+        public const float Domino = 0.48f;      // standing on end
+        public const float DominoThick = 0.066f;
+        public const float BoardHouse = 0.24f;
+        public const float Pumpkin = 0.367f;
+        public const float JackOLantern = 0.607f;
+        public const float Skull = 0.44f;
+        public const float SkullCandle = 0.55f;
+        public const float CandleTrio = 0.7f;
+        public const float Lantern = 0.7f;
         public const float Pitch = 0.16f;    // 1u keycap spacing (0.15 + a gap)
         public const float WidePitch = 0.32f; // 2u keycap spacing (0.31 + a gap)
         public const float DeckDepth = 0.065f; // half the spacing of a two-spacebar deck

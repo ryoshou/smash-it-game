@@ -6,6 +6,7 @@ Plate_broken / MilkBottle_broken / Hourglass_broken: the plate / bottle / glass 
 whole (8 pieces).
 Kitchen kinds (Kitchen spec §5-6): dishes and glass cut into 8 shards (the teapot 7 plus its lid, handle and spout joined whole:
 8), jars and bottles into 6 chunks. Food has no pieces: it squashes whole.
+Rooms 6-8: the wine bottle and the Haunted Hall lantern into 6 chunks.
 Pieces keep the intact model's coordinates, so a set spawned at the prop's pose lines up with it.
 """
 import os
@@ -69,6 +70,15 @@ def build(out):
     build_set("MilkBottle_broken", os.path.join("TinyTreats", "milk.fbx"), "Atlas_TinyTreats", out)
     build_set("Hourglass_broken", os.path.join("KayKitBoardGame", "hourglass.fbx"), "Atlas_KayKitBoardGame", out)
     build_kitchen(out)
+    for name, (pack_file, material, pieces) in ROOMS_6_8_CHUNKS.items():
+        build_chunks(name, pack_file, material, out, pieces=pieces)
+
+
+# Rooms 6-8 (rooms 6-8 spec §4): only the glass shatters; everything else pops whole.
+ROOMS_6_8_CHUNKS = {
+    "WineBottle_broken": ("TinyTreats/wine_bottle.fbx", "Atlas_TinyTreats", 6),
+    "Lantern_broken": ("KayKitHalloween/lantern_standing.fbx", "Atlas_KayKitHalloween", 6),
+}
 
 
 # name: (pack file, atlas, pieces); every part of the model is cut together.

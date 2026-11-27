@@ -222,6 +222,42 @@ Paths are relative to the project root.
 | `Assets/_Game/Art/Packs/KayKitRestaurant/food_ingredient_tomato_slice.fbx` | KayKit Restaurant Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | burger part (tools/blender/props/burger.py) |
 | `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/cupcake.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Kitchen prop |
 | `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/croissant.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Kitchen prop |
+| `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/pie_apple.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/pie_cherry.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/baguette.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/waffle_stacked.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/bread.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreatsBakedGoods/muffin.fbx` | Tiny Treats: Baked Goods 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreats/wine_bottle.fbx` | Tiny Treats: Pleasant Picnic 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreats/thermos.fbx` | Tiny Treats: Pleasant Picnic 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/TinyTreats/picnic_basket_round.fbx` | Tiny Treats: Pleasant Picnic 1.0 (https://isalousberg.itch.io/) | Isa Lousberg | CC0 1.0 | Garden prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/D6_A_red.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/meeple_red.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/pawn_B_red.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/building_red.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/D6_A_blue.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/meeple_blue.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/pawn_B_blue.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/building_blue.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/D6_A_green.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/meeple_green.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/pawn_B_green.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/building_green.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/D6_A_yellow.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/meeple_yellow.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/pawn_B_yellow.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/building_yellow.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/domino_tile_6-6.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/domino_tile_3-5.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/domino_tile_1-2.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitBoardGame/domino_tile_0-4.fbx` | KayKit Board Game Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Game Night prop |
+| `Assets/_Game/Art/Packs/KayKitHalloween/pumpkin_orange_small.fbx` | KayKit Halloween Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Haunted Hall prop |
+| `Assets/_Game/Art/Packs/KayKitHalloween/pumpkin_yellow_small.fbx` | KayKit Halloween Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Haunted Hall prop |
+| `Assets/_Game/Art/Packs/KayKitHalloween/pumpkin_orange_jackolantern.fbx` | KayKit Halloween Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Haunted Hall prop |
+| `Assets/_Game/Art/Packs/KayKitHalloween/pumpkin_yellow_jackolantern.fbx` | KayKit Halloween Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Haunted Hall prop |
+| `Assets/_Game/Art/Packs/KayKitHalloween/skull.fbx` | KayKit Halloween Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Haunted Hall prop |
+| `Assets/_Game/Art/Packs/KayKitHalloween/skull_candle.fbx` | KayKit Halloween Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Haunted Hall prop |
+| `Assets/_Game/Art/Packs/KayKitHalloween/lantern_standing.fbx` | KayKit Halloween Bits 1.0 (https://kaylousberg.itch.io/) | Kay Lousberg | CC0 1.0 | Haunted Hall prop |
 | `Assets/_Game/Art/Generated/Burger.fbx` | generated by `tools/blender/props/burger.py` | project (from Isa and Kay Lousberg's CC0 models) | CC0 1.0 derivative | Kitchen prop |
 | `Assets/_Game/Art/Generated/DinnerPlate_broken.fbx` | generated by `tools/blender/fracture_sets.py` | project (from Isa and Kay Lousberg's CC0 models) | CC0 1.0 derivative | Kitchen prop pieces |
 | `Assets/_Game/Art/Generated/Bowl_broken.fbx` | generated by `tools/blender/fracture_sets.py` | project (from Isa and Kay Lousberg's CC0 models) | CC0 1.0 derivative | Kitchen prop pieces |
@@ -229,6 +265,8 @@ Paths are relative to the project root.
 | `Assets/_Game/Art/Generated/WineGlass_broken.fbx` | generated by `tools/blender/fracture_sets.py` | project (from Isa and Kay Lousberg's CC0 models) | CC0 1.0 derivative | Kitchen prop pieces |
 | `Assets/_Game/Art/Generated/JamJar_broken.fbx` | generated by `tools/blender/fracture_sets.py` | project (from Isa and Kay Lousberg's CC0 models) | CC0 1.0 derivative | Kitchen prop pieces |
 | `Assets/_Game/Art/Generated/KetchupBottle_broken.fbx` | generated by `tools/blender/fracture_sets.py` | project (from Isa and Kay Lousberg's CC0 models) | CC0 1.0 derivative | Kitchen prop pieces |
+| `Assets/_Game/Art/Generated/WineBottle_broken.fbx` | generated by `tools/blender/fracture_sets.py` from wine_bottle | project (from Isa Lousberg's CC0 model) | CC0 1.0 derivative | 6 pieces |
+| `Assets/_Game/Art/Generated/Lantern_broken.fbx` | generated by `tools/blender/fracture_sets.py` from lantern_standing | project (from Kay Lousberg's CC0 model) | CC0 1.0 derivative | 6 pieces |
 | `Assets/_Game/Audio/Sfx/KenneyInterface/toggle_001.ogg` | Kenney Interface Sounds (https://opengameart.org/content/interface-sounds) | Kenney | CC0 1.0 |  |
 | `Assets/_Game/Audio/Sfx/KenneyInterface/toggle_002.ogg` | Kenney Interface Sounds (https://opengameart.org/content/interface-sounds) | Kenney | CC0 1.0 |  |
 | `Assets/_Game/Audio/Sfx/KenneyInterface/toggle_003.ogg` | Kenney Interface Sounds (https://opengameart.org/content/interface-sounds) | Kenney | CC0 1.0 |  |
