@@ -39,6 +39,16 @@ namespace Game.Tests
                 Assert.IsFalse(string.IsNullOrWhiteSpace(strings.propNames[(int)kind]), kind.ToString());
         }
 
+        /// <summary>Rooms 6–8 spec §7: the shipped strings name all eight rooms.</summary>
+        [Test]
+        public void UiStrings_NamesAllEightRooms()
+        {
+            var strings = Strings();
+
+            CollectionAssert.AreEqual(new[] { "Home Office", "Kitchen", "Café", "Library", "Gaming Den", "Garden", "Game Night", "Haunted Hall" },
+                strings.roomNames);
+        }
+
         [Test]
         public void UiStrings_PropName_MissingEntry_FallsBackToKindName()
         {

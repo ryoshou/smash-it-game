@@ -378,7 +378,7 @@ MonoBehaviour:
     - prefab: {fileID: 3571585095989407523, guid: 4b29ccca3fbd3437ea1a9eb0cf3d1a72, type: 3}
       brokenPrefab: {fileID: 0}
     size: {x: 0.700259, y: 0.1901151, z: 0.6882943}
-    mass: 0.35
+    mass: 0.15
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
     breakMode: 1
@@ -408,7 +408,7 @@ MonoBehaviour:
     - prefab: {fileID: 9157183725647296648, guid: 4b80488e425354e8ca3c70d4f98a1300, type: 3}
       brokenPrefab: {fileID: 1498482004567546099, guid: 188aab5e859db45cdb0b065c54ca14a3, type: 3}
     size: {x: 0.40949997, y: 0.9998617, z: 0.4095001}
-    mass: 0.45
+    mass: 0.2
     material: {fileID: 13400000, guid: 9a4081d8b13464f468760070a053ebf1, type: 2}
     collider: 1
     breakMode: 2
@@ -418,7 +418,7 @@ MonoBehaviour:
     - prefab: {fileID: 46678437528012611, guid: d120d9263c4824ae0b94760ac5ab60b5, type: 3}
       brokenPrefab: {fileID: 0}
     size: {x: 0.66075915, y: 0.849277, z: 0.50209904}
-    mass: 0.35
+    mass: 0.15
     material: {fileID: 13400000, guid: 6e12d066638584e45ad6c32baf594bc0, type: 2}
     collider: 1
     breakMode: 1
@@ -428,7 +428,7 @@ MonoBehaviour:
     - prefab: {fileID: 4910060935388824655, guid: d7f93ea2e73754eac94d5171d4ec4d85, type: 3}
       brokenPrefab: {fileID: 0}
     size: {x: 0.90056115, y: 0.767951, z: 0.69849944}
-    mass: 0.5
+    mass: 0.25
     material: {fileID: 13400000, guid: 4e2283fac5a104c06af60d502e02c0d9, type: 2}
     collider: 0
     breakMode: 1
@@ -438,7 +438,7 @@ MonoBehaviour:
     - prefab: {fileID: 4889694354532439118, guid: 77783964786f346debe71beb6085d3ec, type: 3}
       brokenPrefab: {fileID: 0}
     size: {x: 0.38418368, y: 0.4294269, z: 0.70001507}
-    mass: 0.2
+    mass: 0.08
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
     breakMode: 1
@@ -511,7 +511,7 @@ MonoBehaviour:
       brokenPrefab: {fileID: 0}
     - prefab: {fileID: 5571313100133651081, guid: ecb43a4067a50414e9240c56c5cfe62e, type: 3}
       brokenPrefab: {fileID: 0}
-    size: {x: 0.24, y: 0.48000002, z: 0.06641881}
+    size: {x: 0.24, y: 0.48000008, z: 0.06641881}
     mass: 0.05
     material: {fileID: 13400000, guid: 8c834f8d3076e42a288ed5698a33c7a5, type: 2}
     collider: 0
@@ -540,7 +540,7 @@ MonoBehaviour:
     - prefab: {fileID: 4166012444514568024, guid: b5cb00a77fe1f4855a9f3ebfe36df04f, type: 3}
       brokenPrefab: {fileID: 0}
     size: {x: 0.4002001, y: 0.36685002, z: 0.40019998}
-    mass: 0.3
+    mass: 0.12
     material: {fileID: 13400000, guid: 54b3e7c53f82240ef97272b21b432eb1, type: 2}
     collider: 0
     breakMode: 1
@@ -551,8 +551,8 @@ MonoBehaviour:
       brokenPrefab: {fileID: 0}
     - prefab: {fileID: 5151457719345726277, guid: b7647138f9eed4823a64027b6405255c, type: 3}
       brokenPrefab: {fileID: 0}
-    size: {x: 0.7005, y: 0.60709995, z: 0.6537999}
-    mass: 0.7
+    size: {x: 0.7005001, y: 0.60709995, z: 0.6538}
+    mass: 0.3
     material: {fileID: 13400000, guid: 54b3e7c53f82240ef97272b21b432eb1, type: 2}
     collider: 0
     breakMode: 1
@@ -561,8 +561,8 @@ MonoBehaviour:
     variants:
     - prefab: {fileID: 7382073598131888989, guid: 497791ce24c364c8bba87bf5f04a8df1, type: 3}
       brokenPrefab: {fileID: 0}
-    size: {x: 0.44960877, y: 0.4401397, z: 0.4445119}
-    mass: 0.25
+    size: {x: 0.44960883, y: 0.4401397, z: 0.44451192}
+    mass: 0.12
     material: {fileID: 13400000, guid: 54b3e7c53f82240ef97272b21b432eb1, type: 2}
     collider: 0
     breakMode: 1
@@ -571,8 +571,8 @@ MonoBehaviour:
     variants:
     - prefab: {fileID: 5642804168870332285, guid: a59321173b502469086e63946da4a8ab, type: 3}
       brokenPrefab: {fileID: 0}
-    size: {x: 0.4248344, y: 0.54972994, z: 0.43343136}
-    mass: 0.25
+    size: {x: 0.4248345, y: 0.54972994, z: 0.43343142}
+    mass: 0.12
     material: {fileID: 13400000, guid: ddf822c948d2a49f9ab84a643f78a27a, type: 2}
     collider: 1
     breakMode: 1
@@ -582,7 +582,7 @@ MonoBehaviour:
     - prefab: {fileID: 5829007237984525072, guid: cdef492048a024c41910d43349525d68, type: 3}
       brokenPrefab: {fileID: 0}
     size: {x: 0.40144408, y: 0.69925857, z: 0.3123293}
-    mass: 0.25
+    mass: 0.12
     material: {fileID: 13400000, guid: ddf822c948d2a49f9ab84a643f78a27a, type: 2}
     collider: 1
     breakMode: 1
@@ -592,7 +592,7 @@ MonoBehaviour:
     - prefab: {fileID: 663799693167541628, guid: ce65109153b6646cca886120d2c92d9a, type: 3}
       brokenPrefab: {fileID: 4568420800488700181, guid: 8916815a67f4640c88075270780b73d9, type: 3}
     size: {x: 0.48449525, y: 0.7003702, z: 0.48449528}
-    mass: 0.3
+    mass: 0.15
     material: {fileID: 13400000, guid: 9a4081d8b13464f468760070a053ebf1, type: 2}
     collider: 1
     breakMode: 2

@@ -27,6 +27,9 @@ STYLES = {
     "LibraryDesk": ("brown", "brown", "pine", None),
     "DenDesk": ("charcoal", "gray_dark", None, "periwinkle"),
     "KitchenDesk": ("tan", "white", None, None),  # farmhouse table: oak top, painted legs
+    "GardenDesk": ("white", "sage", None, None),  # a garden table: white top, green legs
+    "GameNightDesk": ("tan", "charcoal", "grass", None),  # a game table: green felt inlay
+    "HauntedDesk": ("charcoal", "charcoal", None, "orange"),  # dark wood, an orange band
 }
 
 

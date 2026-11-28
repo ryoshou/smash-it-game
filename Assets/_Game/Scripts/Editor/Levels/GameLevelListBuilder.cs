@@ -6,14 +6,14 @@ using UnityEditor;
 namespace Game.Editor
 {
     /// <summary>
-    /// The list the game plays: every room's 25 levels in room order (Kitchen spec §3: 5 rooms, 125 levels — Home
-    /// Office, Kitchen, Café, Library, Gaming Den). Save indices 0–24 stay Room 1, so saves from before the later rooms
+    /// The list the game plays: every room's 25 levels in room order (rooms 6–8 spec §3: 8 rooms, 200 levels — Home
+    /// Office, Kitchen, Café, Library, Gaming Den, Garden, Game Night, Haunted Hall). Save indices 0–24 stay Room 1, so saves from before the later rooms
     /// carry over. A room joins once its levels builder exists.
     /// </summary>
     public static class GameLevelListBuilder
     {
         public const string ListPath = "Assets/_Game/Levels/GameLevelList.asset";
-        public const int RoomCount = 5;
+        public const int RoomCount = 8;
 
         /// <summary>Each room's theme and backdrop builder, in room order (room N at index N-1).</summary>
         private static readonly (string ThemePath, Func<RoomTheme> Build)[] Rooms =
@@ -23,6 +23,9 @@ namespace Game.Editor
             (CafeBuilder.ThemePath, CafeBuilder.Build),
             (LibraryBuilder.ThemePath, LibraryBuilder.Build),
             (GamingDenBuilder.ThemePath, GamingDenBuilder.Build),
+            (GardenBuilder.ThemePath, GardenBuilder.Build),
+            (GameNightBuilder.ThemePath, GameNightBuilder.Build),
+            (HauntedHallBuilder.ThemePath, HauntedHallBuilder.Build),
         };
 
         /// <summary>Each room's levels builder; a room joins the game list once its levels exist.</summary>
@@ -33,6 +36,9 @@ namespace Game.Editor
             Room3LevelBuilder.BuildAll,
             Room4LevelBuilder.BuildAll,
             Room5LevelBuilder.BuildAll,
+            Room6LevelBuilder.BuildAll,
+            Room7LevelBuilder.BuildAll,
+            Room8LevelBuilder.BuildAll,
         };
 
         public static string RoomFolder(int room) => $"Assets/_Game/Levels/Room{room}";

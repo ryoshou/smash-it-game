@@ -1,9 +1,9 @@
 # smash-it-game — portrait mobile physics game (cat + slingshot knocks things off a desk), Unity 6000.6 (3D URP)
 
 ## Goal right now
-Kitchen room per `docs/superpowers/plans/2026-11-06-kitchen-room.md` → owner content check (125 levels in 5 rooms:
-Home Office 1–25, Kitchen 26–50, Café 51–75, Library 76–100, Gaming Den 101–125; the Kitchen's 14 true-to-size kinds,
-8 Feast levels, food that splashes). Next is M4b (MAX, IAP, consent/ATT, Firebase, release build) and the final cat
+Rooms 6–8 per `docs/superpowers/specs/2026-11-27-rooms-6-8-design.md` → owner content check (200 levels in 8 rooms:
+Home Office 1–25, Kitchen 26–50, Café 51–75, Library 76–100, Gaming Den 101–125, Garden 126–150, Game Night 151–175,
+Haunted Hall 176–200; after 200 play wraps to 1). Next is M4b (MAX, IAP, consent/ATT, Firebase, release build) and the final cat
 (checkpoint 4). Approved feel is frozen: don't change existing
 ShotTuning defaults, keycap colliders/masses, camera, pouch, ball physics, Room 1 layouts or the back desk's position.
 A prop resting over the gap between the desks for `wedgeStuckSeconds` is let through the back desk's top to fall
@@ -19,7 +19,7 @@ A prop resting over the gap between the desks for `wedgeStuckSeconds` is let thr
   - `Controls/` SlingshotInput · `View/` SlingshotView · `UI/` Hud, ResultPanel, HomeScreen, RoomMapPanel, PausePanel, CandyColors (retints a badge from a room accent; CandyShade derives the dark rim), ScreenFade (cream flash-in on level loads), DebugTuningPanel
   - `Juice/` feedback (listens to GameEvents, never referenced by gameplay) · `Audio/` sfxr synth (ported from ant-game)
   - `GameBootstrap.cs` owns and ticks the round · `AppController.cs` owns the app around it (flow, save, panels, ads)
-- `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts; UI look in UiStyle (candy
+- `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts, prop sources (PropPrefabBuilder, KitchenPropSources, RoomPropSources for rooms 6–8); UI look in UiStyle (candy
   buttons, badges, ribbon panels; CandyLook colours) over UiSprites (generated shapes; icons from Kenney CC0 packs in `Art/Packs/KenneyIcons/`); `Rooms/` (RoomKit + one
   builder per room); `Levels/` (LayoutKit, Room<N>Layouts, Room<N>LevelBuilder, GameLevelListBuilder)
 - `Assets/_Game/Config/` ScriptableObject assets · `Assets/_Game/Levels/` level data · `Assets/_Game/Scenes/Game.unity`
@@ -52,7 +52,7 @@ A prop resting over the gap between the desks for `wedgeStuckSeconds` is let thr
 | Pack models | add a line to `tools/assets/pack-manifest.txt`, run `tools/assets/import-packs.sh`, add the license row |
 | Generated models | edit `tools/blender/…` scripts, run `tools/blender/build.sh [name]` (never hand-edit fbx) |
 | Build | `tools/unity/build.sh ios` (Android deferred until release) |
-| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s] [--screen home\|pause\|rooms\|lose\|win] [--size WxH]` (editor closed; `--size 1536x2048` iPad, `750x1334` iPhone SE) or `unity command capture_game_view` |
+| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s] [--screen home\|pause\|rooms\|lose\|win] [--size WxH] [--sheet i,j,k]` (editor closed; `--size 1536x2048` iPad, `750x1334` iPhone SE; `--sheet` puts several levels in one image) or `unity command capture_game_view` |
 | Level balance | `tools/unity/playtest-bot.sh` (editor closed; `SMASH_BOT_ROOMS="2 3"` picks rooms, `SMASH_BOT_LEVELS="26,27"` re-plays global level numbers) rewrites `docs/playtest/room<N>-report.*`; re-run after any layout change or `PlaytestReportTests` fails |
 | Editor builders | `tools/unity/run-method.sh Game.Editor.PrototypeSceneBuilder.Rebuild` rebuilds props, vfx, sounds, rooms (`Editor/Rooms/`), cat, levels (`Editor/Levels/`, joined by `GameLevelListBuilder`) and the scene |
 | Blender tests | `tools/blender/build.sh --tests`; authored models: Blender +Y = Unity +Z (export bakes the turn) |

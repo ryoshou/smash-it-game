@@ -10,7 +10,7 @@ namespace Game.Editor
     /// Rooms 6–8's kinds (rooms 6–8 spec §4). Garden treats and Haunted Hall things are true to size against the mug
     /// (0.35 tall, a real 10 cm mug, so 1 real cm is 0.035); Game Night's pieces are party-size, all at one scale. Only
     /// the glass (wine bottle, lantern) shatters; the rest pops whole. Round things that must stack get boxes, as the
-    /// tomato did. Masses follow the material; tune on device.
+    /// tomato did. Masses follow the material, kept light (bot-tuned) so a hit sends them off the desk rather than tipping them over on it; tune on device.
     /// </summary>
     internal static class RoomPropSources
     {
@@ -39,8 +39,10 @@ namespace Game.Editor
         private const float SkullCandleScale = 0.463f;  // 1.19 tall → 0.55
         private const float CandleTrioScale = 0.89f;    // 0.79 tall → 0.70
         private const float LanternScale = 0.757f;     // 0.93 tall → 0.70 (20 cm)
-        // A domino lies flat in the pack; stood on end, its face to the player.
-        private static readonly Vector3 OnEnd = new Vector3(90f, 0f, 0f);
+        // A domino lies flat in the pack; stood on end, its pips to the player.
+        private static readonly Vector3 OnEnd = new Vector3(-90f, 0f, 0f);
+        // The Halloween faces look away from the camera in the pack; turned round to face the player.
+        private static readonly Vector3 FacingPlayer = new Vector3(0f, 180f, 0f);
 
         internal static IEnumerable<PropPrefabBuilder.Source> All()
         {
@@ -52,13 +54,13 @@ namespace Game.Editor
             var gourd = PropPrefabBuilder.WritePhysicsMaterial("Gourd", 0.5f, 0.6f, 0.05f);
             var wax = PropPrefabBuilder.WritePhysicsMaterial("Wax", 0.5f, 0.6f, 0.05f);
 
-            yield return Pops(PropKind.Pie, BakedGoods, Models(BakedGoods, "pie_apple", "pie_cherry"), 0.35f, food, PieScale, PropColliderShape.Box);
+            yield return Pops(PropKind.Pie, BakedGoods, Models(BakedGoods, "pie_apple", "pie_cherry"), 0.15f, food, PieScale, PropColliderShape.Box);
             yield return Pops(PropKind.Baguette, BakedGoods, Models(BakedGoods, "baguette"), 0.12f, food, BaguetteScale, PropColliderShape.Box);
             yield return Pops(PropKind.WaffleStack, BakedGoods, Models(BakedGoods, "waffle_stacked"), 0.12f, food, WaffleScale, PropColliderShape.Box);
-            yield return Glass(PropKind.WineBottle, TinyTreats, "wine_bottle", 0.45f, glass, WineBottleScale);
-            yield return Pops(PropKind.Thermos, TinyTreats, Models(TinyTreats, "thermos"), 0.35f, tin, ThermosScale);
-            yield return Pops(PropKind.PicnicBasket, TinyTreats, Models(TinyTreats, "picnic_basket_round"), 0.5f, wicker, BasketScale, PropColliderShape.Box);
-            yield return Pops(PropKind.Bread, BakedGoods, Models(BakedGoods, "bread"), 0.2f, food, BreadScale, PropColliderShape.Box);
+            yield return Glass(PropKind.WineBottle, TinyTreats, "wine_bottle", 0.2f, glass, WineBottleScale);
+            yield return Pops(PropKind.Thermos, TinyTreats, Models(TinyTreats, "thermos"), 0.15f, tin, ThermosScale);
+            yield return Pops(PropKind.PicnicBasket, TinyTreats, Models(TinyTreats, "picnic_basket_round"), 0.25f, wicker, BasketScale, PropColliderShape.Box);
+            yield return Pops(PropKind.Bread, BakedGoods, Models(BakedGoods, "bread"), 0.08f, food, BreadScale, PropColliderShape.Box);
             yield return Pops(PropKind.Muffin, BakedGoods, Models(BakedGoods, "muffin"), 0.06f, food, MuffinScale);
 
             yield return Pops(PropKind.Die, BoardGame, Coloured("D6_A_{0}"), 0.06f, wood, PieceScale, PropColliderShape.Box);
@@ -71,14 +73,20 @@ namespace Game.Editor
             yield return domino;
             yield return Pops(PropKind.BoardHouse, BoardGame, Coloured("building_{0}"), 0.05f, wood, PieceScale, PropColliderShape.Box);
 
-            yield return Pops(PropKind.Pumpkin, Halloween, Models(Halloween, "pumpkin_orange_small", "pumpkin_yellow_small"), 0.3f, gourd,
+            yield return Pops(PropKind.Pumpkin, Halloween, Models(Halloween, "pumpkin_orange_small", "pumpkin_yellow_small"), 0.12f, gourd,
                 PumpkinScale, PropColliderShape.Box);
-            yield return Pops(PropKind.JackOLantern, Halloween,
-                Models(Halloween, "pumpkin_orange_jackolantern", "pumpkin_yellow_jackolantern"), 0.7f, gourd, JackScale, PropColliderShape.Box);
-            yield return Pops(PropKind.Skull, Halloween, Models(Halloween, "skull"), 0.25f, gourd, SkullScale, PropColliderShape.Box);
-            yield return Pops(PropKind.SkullCandle, Halloween, Models(Halloween, "skull_candle"), 0.25f, wax, SkullCandleScale);
-            yield return Pops(PropKind.CandleTrio, Halloween, Models(Halloween, "candle_triple"), 0.25f, wax, CandleTrioScale);
-            yield return Glass(PropKind.Lantern, Halloween, "lantern_standing", 0.3f, glass, LanternScale);
+            yield return Facing(Pops(PropKind.JackOLantern, Halloween,
+                Models(Halloween, "pumpkin_orange_jackolantern", "pumpkin_yellow_jackolantern"), 0.3f, gourd, JackScale, PropColliderShape.Box));
+            yield return Facing(Pops(PropKind.Skull, Halloween, Models(Halloween, "skull"), 0.12f, gourd, SkullScale, PropColliderShape.Box));
+            yield return Facing(Pops(PropKind.SkullCandle, Halloween, Models(Halloween, "skull_candle"), 0.12f, wax, SkullCandleScale));
+            yield return Pops(PropKind.CandleTrio, Halloween, Models(Halloween, "candle_triple"), 0.12f, wax, CandleTrioScale);
+            yield return Glass(PropKind.Lantern, Halloween, "lantern_standing", 0.15f, glass, LanternScale);
+        }
+
+        private static PropPrefabBuilder.Source Facing(PropPrefabBuilder.Source source)
+        {
+            source.visualEuler = FacingPlayer;
+            return source;
         }
 
         private static string[] Models(string pack, params string[] names) => names.Select(n => Art + $"Packs/{pack}/{n}.fbx").ToArray();

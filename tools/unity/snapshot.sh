@@ -3,7 +3,8 @@
 # 1170x2532) with that level's props placed; --break stages a mug mid-shatter with effects; --win freezes the win confetti mid-air; --cat poses the cat from
 # one of its takes (Idle, Aim, Release, Celebrate, Annoyed); --screen home|pause|rooms|lose|win shows that UI screen; --room N shows the
 # level inside room N's backdrop (a room with no levels yet); --theme Assets/…/X.asset shows it in that RoomTheme; --size WxH renders
-# at another device's pixels (iPad 1536x2048, iPhone SE 750x1334). Editor CLOSED (headless).
+# at another device's pixels (iPad 1536x2048, iPhone SE 750x1334); --sheet 125,126,127 puts those levels (indices)
+# side by side in one image, four across. Editor CLOSED (headless).
 cd "$(dirname "$0")/../.."
 [ -n "$1" ] || { echo "usage: $0 out.png [level] [--break] [--cat Take:seconds] [--screen home|pause]" >&2; exit 2; }
 out=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
@@ -18,6 +19,7 @@ while [ $# -gt 0 ]; do
     --room) args+=(-snapshotRoom "$2"); shift ;;
     --theme) args+=(-snapshotTheme "$2"); shift ;;
     --size) args+=(-snapshotSize "$2"); shift ;;
+    --sheet) args+=(-snapshotSheet "$2"); shift ;;
   esac
   shift
 done

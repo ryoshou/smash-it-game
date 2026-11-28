@@ -1,0 +1,31 @@
+# Room 8 playtest bot report
+
+30 attempts per level; seeded policy: random remaining target, aim and preview-arc power with noise (σ 3° aim, σ 0.06 power), no continues. Bands: teaching 0.60–1.00, normal 0.35–0.95, hard 0.15–0.65 (spec §6.3), feast 0.60–1.00 (Kitchen spec §4).
+
+| Level | Band | Shots | Clear rate | Median shots on win | In band |
+|---|---|---|---|---|---|
+| R8_L176 | normal | 6 | 0.63 | 5 | yes |
+| R8_L177 | normal | 7 | 0.67 | 6 | yes |
+| R8_L178 | normal | 8 | 0.63 | 7 | yes |
+| R8_L179 | normal | 8 | 0.37 | 6 | yes |
+| R8_L180 | hard | 6 | 0.40 | 6 | yes |
+| R8_L181 | normal | 5 | 0.63 | 5 | yes |
+| R8_L182 | normal | 6 | 0.53 | 6 | yes |
+| R8_L183 | normal | 8 | 0.87 | 7 | yes |
+| R8_L184 | normal | 10 | 0.53 | 8 | yes |
+| R8_L185 | hard | 5 | 0.57 | 5 | yes |
+| R8_L186 | normal | 7 | 0.43 | 6 | yes |
+| R8_L187 | normal | 5 | 0.47 | 5 | yes |
+| R8_L188 | normal | 10 | 0.50 | 8 | yes |
+| R8_L189 | normal | 10 | 0.77 | 10 | yes |
+| R8_L190 | hard | 5 | 0.17 | 4 | yes |
+| R8_L191 | normal | 7 | 0.70 | 6 | yes |
+| R8_L192 | normal | 8 | 0.90 | 5 | yes |
+| R8_L193 | normal | 10 | 0.47 | 7.5 | yes |
+| R8_L194 | normal | 7 | 0.57 | 5 | yes |
+| R8_L195 | hard | 7 | 0.37 | 6 | yes |
+| R8_L196 | normal | 5 | 0.50 | 5 | yes |
+| R8_L197 | normal | 10 | 0.77 | 7 | yes |
+| R8_L198 | normal | 5 | 0.63 | 5 | yes |
+| R8_L199 | normal | 6 | 0.57 | 6 | yes |
+| R8_L200 | hard | 10 | 0.33 | 9 | yes |

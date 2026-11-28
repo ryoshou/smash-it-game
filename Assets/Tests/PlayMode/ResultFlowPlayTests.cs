@@ -228,10 +228,10 @@ namespace Game.Tests
         [UnityTest]
         public IEnumerator Win_OnTheLastLevel_SaysClearedAndPlainNext()
         {
-            yield return LaunchAndPlay(124);
+            yield return LaunchAndPlay(199); // level 200, the Haunted Hall's last (rooms 6–8 spec §3)
             yield return Win();
 
-            Assert.IsTrue(ShowsText<ResultPanel>("Gaming Den cleared!"));
+            Assert.IsTrue(ShowsText<ResultPanel>("Haunted Hall cleared!"));
             Assert.IsTrue(ShowsText<ResultPanel>("Next"));
             Tap("Primary");
             Assert.AreSame(Bootstrap.Levels.At(0), Bootstrap.Level, "Next after the last level wraps to level 1");

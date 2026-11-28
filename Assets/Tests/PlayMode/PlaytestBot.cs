@@ -58,7 +58,7 @@ namespace Game.Tests
         }
 
         [UnityTest, Timeout(3600000)]
-        public IEnumerator PlayRoom([Values(1, 2, 3, 4, 5)] int room)
+        public IEnumerator PlayRoom([Values(1, 2, 3, 4, 5, 6, 7, 8)] int room)
         {
             // GameLevelListBuilder.RoomListPath (editor-only assembly).
             var list = UnityEditor.AssetDatabase.LoadAssetAtPath<LevelList>($"Assets/_Game/Levels/Room{room}/Room{room}LevelList.asset");

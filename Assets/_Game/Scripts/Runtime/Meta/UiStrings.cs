@@ -51,7 +51,10 @@ namespace Game.Meta
         public string roomReplay = "Replay";
 
         [Tooltip("Room map names, in play order.")]
-        public string[] roomNames = { "Home Office", "Kitchen", "Café", "Library", "Gaming Den" };
+        public string[] roomNames = (string[])DefaultRoomNames.Clone();
+
+        public static readonly string[] DefaultRoomNames =
+            { "Home Office", "Kitchen", "Café", "Library", "Gaming Den", "Garden", "Game Night", "Haunted Hall" };
 
         [Tooltip("Indexed by (int)PropKind.")]
         public string[] propNames = new string[0];

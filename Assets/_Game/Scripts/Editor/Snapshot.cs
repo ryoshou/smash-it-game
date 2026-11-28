@@ -25,7 +25,8 @@ namespace Game.Editor
 
         /// <summary>Command line: -snapshotOut path.png [-snapshotLevel n] [-snapshotBreak] [-snapshotCatPose Take:seconds]
         /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own)
-        /// [-snapshotSize WxH] (another device's pixels, e.g. 1536x2048 for an iPad).</summary>
+        /// [-snapshotSize WxH] (another device's pixels, e.g. 1536x2048 for an iPad)
+        /// [-snapshotSheet a,b,c] (those levels side by side in one image, SheetColumns wide, each SheetCell pixels).</summary>
         public static void FromCommandLine()
         {
             string[] args = Environment.GetCommandLineArgs();
@@ -36,6 +37,12 @@ namespace Game.Editor
             int room = int.TryParse(Arg(args, "-snapshotRoom"), out int r) ? r : 0;
             string theme = Arg(args, "-snapshotTheme") ?? (room > 0 ? GameLevelListBuilder.ThemePath(room) : null);
             (Width, Height) = ParseSize(Arg(args, "-snapshotSize"));
+            string sheet = Arg(args, "-snapshotSheet");
+            if (sheet != null)
+            {
+                CaptureSheet(output, Array.ConvertAll(sheet.Split(','), int.Parse));
+                return;
+            }
             Capture(output, level, null, stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"), theme, stageWin);
         }
 
@@ -239,6 +246,36 @@ namespace Game.Editor
             if (parts.Length == 2 && int.TryParse(parts[0], out int w) && int.TryParse(parts[1], out int h) && w > 0 && h > 0)
                 return (w, h);
             throw new ArgumentException($"-snapshotSize must be WxH, got '{size}'");
+        }
+
+        private const int SheetColumns = 4;
+        private const int SheetCellWidth = 390;
+        private const int SheetCellHeight = 844;
+
+        /// <summary>Several levels in one image, left to right then down, to check a room's layouts at a glance.</summary>
+        private static void CaptureSheet(string output, int[] levels)
+        {
+            (Width, Height) = (SheetCellWidth, SheetCellHeight);
+            int rows = (levels.Length + SheetColumns - 1) / SheetColumns;
+            int sheetWidth = SheetColumns * Width;
+            // Plain pixels, not a texture: opening each level's scene unloads textures made in memory.
+            var pixels = new Color32[sheetWidth * rows * Height];
+            string cell = Path.Combine(Path.GetDirectoryName(output), "sheet_cell.png");
+            for (int i = 0; i < levels.Length; i++)
+            {
+                Capture(cell, levels[i], false);
+                var image = new Texture2D(2, 2);
+                image.LoadImage(File.ReadAllBytes(cell));
+                var cellPixels = image.GetPixels32();
+                int left = i % SheetColumns * Width, bottom = (rows - 1 - i / SheetColumns) * Height;
+                for (int y = 0; y < Height; y++)
+                    Array.Copy(cellPixels, y * Width, pixels, (bottom + y) * sheetWidth + left, Width);
+            }
+            File.Delete(cell);
+            var sheet = new Texture2D(sheetWidth, rows * Height, TextureFormat.RGB24, false);
+            sheet.SetPixels32(pixels);
+            File.WriteAllBytes(output, sheet.EncodeToPNG());
+            Debug.Log($"[Snapshot] wrote sheet {output}");
         }
 
         private static string Arg(string[] args, string name)

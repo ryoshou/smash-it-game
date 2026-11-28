@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections;
 using Game.Core;
 using Game.Levels;
@@ -62,9 +63,11 @@ namespace Game.Tests
             yield return AssertStable(levels);
         }
 
+        /// <summary>Spawns every level in turn; collects every unstable one so a single run names them all.</summary>
         private IEnumerator AssertStable(LevelList levels)
         {
             var catalog = AssetDatabase.LoadAssetAtPath<PropCatalog>(CatalogPath);
+            var failures = new System.Collections.Generic.List<string>();
 
             for (int i = 0; i < levels.Count; i++)
             {
@@ -73,17 +76,27 @@ namespace Game.Tests
                 spawner.Load(level, catalog, tuning, null, null);
 
                 yield return FixedSteps(Seconds(2f));
-                Assert.IsFalse(spawner.AnyMoving(), $"{level.id} still moving after 2 s");
+                if (spawner.AnyMoving()) failures.Add($"{level.id} still moving after 2 s: {Moving()}");
                 yield return FixedSteps(Seconds(1f));
 
-                Assert.AreEqual(targets, spawner.TargetsRemaining, $"{level.id} lost targets at spawn");
+                if (targets != spawner.TargetsRemaining)
+                    failures.Add($"{level.id} lost {targets - spawner.TargetsRemaining} targets at spawn: {Fallen()}");
                 Assert.AreEqual(level.props.Length, spawner.Spawned.Count);
                 int awake = 0;
                 foreach (var prop in spawner.Spawned)
                     if (!prop.Body.IsSleeping()) awake++;
-                Assert.AreEqual(0, awake, $"{level.id}: settled props should be asleep after 3 s");
+                if (awake > 0) failures.Add($"{level.id}: {awake} props still awake after 3 s: {Moving()}");
             }
+            Assert.IsEmpty(failures, string.Join("\n", failures));
         }
+
+        private string Moving() => string.Join(", ", spawner.Spawned.Where(p => !p.Body.IsSleeping())
+            .Select(p => $"{p.name}@{p.transform.position.x:0.00},{p.transform.position.z:0.00}"));
+
+        private string Fallen() => string.Join(", ", spawner.Spawned.Where(p => p.transform.position.y < DeskTopY)
+            .Select(p => $"{p.name}@{p.transform.position.x:0.00},{p.transform.position.z:0.00}"));
+
+        private const float DeskTopY = 0.95f;
 
         [UnityTest]
         public IEnumerator AllPropKinds_AreStableAtSpawn()

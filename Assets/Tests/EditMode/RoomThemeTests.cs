@@ -19,6 +19,9 @@ namespace Game.Tests
         [TestCase(3, "CafeBackdrop")]
         [TestCase(4, "LibraryBackdrop")]
         [TestCase(5, "GamingDenBackdrop")]
+        [TestCase(6, "GardenBackdrop")]
+        [TestCase(7, "GameNightBackdrop")]
+        [TestCase(8, "HauntedHallBackdrop")]
         public void RoomTheme_HasBackdropMusicAndColour(int room, string backdrop)
         {
             var theme = Theme(room);
@@ -69,6 +72,10 @@ namespace Game.Tests
         public void AccentOf_NullTheme_IsTheDefaultPurple() =>
             Assert.AreEqual((Color)new Color32(0x5B, 0x4B, 0xD6, 255), RoomTheme.AccentOf(null));
 
+        /// <summary>Rooms 1–5 each play their own track. Rooms 6–8 reuse those (rooms 6–8 spec §6: no sixth track is
+        /// downloaded yet), but never the Kitchen's (checked above). Every room keeps its own background.</summary>
+        private const int RoomsWithOwnMusic = 5;
+
         [Test]
         public void EveryRoom_HasItsOwnMusicAndBackground()
         {
@@ -78,7 +85,8 @@ namespace Game.Tests
             {
                 if (!GameLevelListBuilder.HasRoom(room)) continue;
                 var theme = Theme(room);
-                Assert.IsTrue(music.Add(theme.music), $"room {room} reuses another room's music");
+                if (room <= RoomsWithOwnMusic) Assert.IsTrue(music.Add(theme.music), $"room {room} reuses another room's music");
+                else Assert.IsNotNull(theme.music, $"room {room} has no music");
                 Assert.IsTrue(backgrounds.Add(theme.background), $"room {room} reuses another room's background");
             }
         }

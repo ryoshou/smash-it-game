@@ -31,6 +31,9 @@ STYLES = {
     "RoomShell_Library": ("brown", "sage", "sage", "cream", "pine"),
     "RoomShell_Den": ("slate", "ocean", "blue", "gray_dark", "periwinkle"),
     "RoomShell_Kitchen": ("cream", "aqua", "aqua", "white", "red"),
+    "RoomShell_Garden": ("grass", "sky", "sky", "white", "butter"),  # a sunlit garden room
+    "RoomShell_GameNight": ("brown", "terracotta", "terracotta", "cream", "butter"),  # a warm living room at night
+    "RoomShell_Haunted": ("gray_dark", "slate", "slate", "charcoal", "orange"),  # a dusky stone hall
 }
 
 

@@ -83,6 +83,13 @@ namespace Game.Editor
                     : throw new InvalidOperationException($"No display name for {kind}; add one to MetaAssetBuilder.");
             }
             strings.propNames = names;
+            // Rooms added later (rooms 6–8) join the shipped names; names already there are kept.
+            if (strings.roomNames == null || strings.roomNames.Length < UiStrings.DefaultRoomNames.Length)
+            {
+                var rooms = (string[])UiStrings.DefaultRoomNames.Clone();
+                for (int i = 0; strings.roomNames != null && i < strings.roomNames.Length; i++) rooms[i] = strings.roomNames[i];
+                strings.roomNames = rooms;
+            }
             EditorUtility.SetDirty(strings);
             AssetDatabase.SaveAssets();
         }

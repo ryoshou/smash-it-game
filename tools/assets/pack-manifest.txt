@@ -128,3 +128,25 @@ KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/pumpkin_yellow_jackolantern.fbx	
 KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/skull.fbx	KayKitHalloween/skull.fbx
 KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/skull_candle.fbx	KayKitHalloween/skull_candle.fbx
 KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/lantern_standing.fbx	KayKitHalloween/lantern_standing.fbx
+# Rooms 6–8 backdrops (rooms 6–8 spec §6)
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/bush.fbx	TinyTreats/bush.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/bush_large.fbx	TinyTreats/bush_large.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/flower_A.fbx	TinyTreats/flower_A.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/flower_B.fbx	TinyTreats/flower_B.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/tree.fbx	TinyTreats/tree.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/street_lantern.fbx	TinyTreats/street_lantern.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/hedge_straight.fbx	TinyTreats/hedge_straight.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/bench.fbx	TinyTreats/bench.fbx
+Tiny_Treats_Homely_House_1.0_FREE/Assets/fbx(unity)/mailbox.fbx	TinyTreats/mailbox.fbx
+Tiny_Treats_Homely_House_1.0_FREE/Assets/fbx(unity)/fence_straight.fbx	TinyTreats/fence_straight.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/couch_pillows.fbx	KayKitFurniture/couch_pillows.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/cabinet_medium_decorated.fbx	KayKitFurniture/cabinet_medium_decorated.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/chair_A_wood.fbx	KayKitFurniture/chair_A_wood.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/flag_A_red.fbx	KayKitBoardGame/flag_A_red.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/flag_A_blue.fbx	KayKitBoardGame/flag_A_blue.fbx
+KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/pillar.fbx	KayKitHalloween/pillar.fbx
+KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/tree_dead_medium.fbx	KayKitHalloween/tree_dead_medium.fbx
+KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/gravestone.fbx	KayKitHalloween/gravestone.fbx
+KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/candle_melted.fbx	KayKitHalloween/candle_melted.fbx
+KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/lantern_hanging.fbx	KayKitHalloween/lantern_hanging.fbx
+KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/plaque_candles.fbx	KayKitHalloween/plaque_candles.fbx

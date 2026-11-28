@@ -109,12 +109,13 @@ Each room uses the same room shell geometry (`tools/blender/props/room_shell.py`
 
 | Room | Look | Pack furniture | Accent | Music (reused) |
 |---|---|---|---|---|
-| Garden | A sunlit garden room (conservatory): grass-green floor, sky walls, white trim; a light oak table. | Pretty Park bushes, flowers, a tree, bench, fountain and street lantern; Homely House fence and mailbox | sky `3FA2E0` | `good_morning_cakeflaps` |
-| Game Night | A warm living room at night: tan floor, deep red walls; a green-felt game table. | KayKit Furniture couch, bookcase, lamp, rug; Board Game flags and buildings on shelves | cherry `D93F4B` | `cozy_puzzle_in-game_1_bpm118` |
-| Haunted Hall | A dusky stone hall: slate floor, plum walls, a dark wood table; orange and violet candle glow. | Halloween pillars, arch, coffin, standing lanterns, a dead tree, gravestones and candles | plum `C2459E` | `cozy_puzzle_in-game_2_bpm90` |
+| Garden | A sunlit garden room (conservatory): grass-green floor, sky walls, white trim; a white garden table. | Pretty Park hedges, bushes, flowers, a tree, bench and street lantern (the fountain is over the triangle budget) | sky `3FA2E0` | `cozy_puzzle_stage_select_bpm100` (the Library's) |
+| Game Night | A warm living room at night: tan floor, deep red walls; a green-felt game table. | KayKit Furniture couch, bookcase, lamp, rug; Board Game flags and buildings on shelves | cherry `D93F4B` | `cozy_puzzle_in-game_1_bpm118` (the Café's) |
+| Haunted Hall | A dusky stone hall: slate floor, plum walls, a dark wood table; orange and violet candle glow. | Halloween pillars, arch, coffin, standing lanterns, a dead tree, gravestones and candles | plum `C2459E` | `cozy_puzzle_in-game_2_bpm90` (the Home Office's) |
 
 - Music: the five tracks in the game are all in use and there is no sixth downloaded. Rather than download, the new
-  rooms reuse tracks (each from a room far away in the order). A new track per room is a later swap if the owner wants.
+  rooms reuse tracks (each from a room far away in the order, never the Kitchen's). This breaks the Kitchen spec's
+  "no room reuses another's track" for rooms 6–8 only; a new track per room is a later swap once the owner OKs a download.
 - Nothing in a backdrop may block the shot or the view of the table (RoomKit's wall-flush helpers, as in the others).
 
 ## 7. Rooms map with eight rooms

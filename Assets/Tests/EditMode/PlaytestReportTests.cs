@@ -20,6 +20,9 @@ namespace Game.Tests
         [TestCase(3)]
         [TestCase(4)]
         [TestCase(5)]
+        [TestCase(6)]
+        [TestCase(7)]
+        [TestCase(8)]
         public void PlaytestReport_CoversEveryLevelWithCurrentLayout(int room)
         {
             string path = Path.Combine(Application.dataPath, "..", PlaytestReport.PathFor(room));
