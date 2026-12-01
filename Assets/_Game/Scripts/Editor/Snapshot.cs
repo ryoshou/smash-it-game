@@ -196,7 +196,13 @@ namespace Game.Editor
                     win.ShowWin("Home Office cleared!", "Enter the Kitchen", new Reveal(true, PropKind.Mug, 0.6f),
                         strings.PropName(PropKind.Mug), () => { }, () => { }, () => { });
                     break;
-                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win)");
+                case "coach":
+                case "coach-flight":
+                    // The first-play guide, frozen at full pull or with the ghost ball mid-flight.
+                    var coach = UnityEngine.Object.FindAnyObjectByType<CoachOverlay>(FindObjectsInactive.Include);
+                    coach.Show(strings.coachTitle, strings.coachHint);
+                    break;
+                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win|coach|coach-flight)");
             }
             foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>())
             {
@@ -206,6 +212,14 @@ namespace Game.Editor
                 canvas.planeDistance = 0.5f;
             }
             Canvas.ForceUpdateCanvases();
+            if (screen.StartsWith("coach"))
+            {
+                Camera.main.aspect = (float)Width / Height;
+                float t = screen == "coach" ? (CoachTimeline.DragEnd + CoachTimeline.Release) / 2f
+                    : CoachTimeline.Release + CoachTimeline.FlightSeconds * 0.7f;
+                UnityEngine.Object.FindAnyObjectByType<CoachOverlay>().Pose(t);
+                UnityEngine.Object.FindAnyObjectByType<CoachOverlay>().GetComponent<CanvasGroup>().alpha = 1f;
+            }
         }
 
         private static void Burst(GameObject prefab, Vector3 at, float seconds)

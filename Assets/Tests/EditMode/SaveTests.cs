@@ -79,6 +79,7 @@ namespace Game.Tests
             profile.SetHaptics(false);
             profile.SetRemoveAds(true);
             profile.MarkFirstRunDone();
+            profile.MarkCoachDone();
             var reloaded = new Profile(store).Data;
 
             Assert.IsFalse(reloaded.music);
@@ -86,7 +87,12 @@ namespace Game.Tests
             Assert.IsFalse(reloaded.haptics);
             Assert.IsTrue(reloaded.removeAds);
             Assert.IsTrue(reloaded.firstRunDone);
+            Assert.IsTrue(reloaded.coachDone);
         }
+
+        [Test]
+        public void Read_SaveFromBeforeTheGuide_IsNotCoached() =>
+            Assert.IsFalse(SaveCodec.Read("{\"version\":1,\"levelIndex\":0,\"firstRunDone\":true}").coachDone);
 
         [Test]
         public void ResetAll_RestoresDefaults()
@@ -130,6 +136,7 @@ namespace Game.Tests
             Assert.IsTrue(data.haptics);
             Assert.IsFalse(data.removeAds);
             Assert.IsFalse(data.firstRunDone);
+            Assert.IsFalse(data.coachDone);
         }
     }
 }

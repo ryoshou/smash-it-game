@@ -20,6 +20,9 @@ namespace Game.Editor
         private const int RibbonRadius = 24;
         private const float FaceBottom = 0.8f;  // the face's brightness at its bottom edge (top is 1)
         private const float Highlight = 0.08f;  // extra brightness in the top third
+        private const float RingRadius = 58f;
+        private const float RingHalfWidth = 4f;
+        private const float SpotlightSoftness = 24f;  // px over which the hole's edge fades into the dim
 
         public static Sprite Rounded => Ensure("Rounded", () => Shape(RoundedBox(Radius)), Radius);
         public static Sprite Circle => Ensure("Circle", () => Shape(p => Disc(p, Centre, Size / 2f)), 0);
@@ -34,6 +37,12 @@ namespace Game.Editor
         public static Sprite IconReplay => Pack("return");
         public static Sprite IconNext => Pack("arrowRight");
         public static Sprite IconAd => Pack("video");  // on +3 shots: the tap plays a rewarded video
+        public static Sprite IconPointer => Pack("pointer");  // the first-play guide's finger
+        /// <summary>A thin ring: the guide's pulse around the pouch.</summary>
+        public static Sprite Ring => Ensure("Ring", () => Shape(p => Mathf.Abs(Disc(p, Centre, RingRadius)) - RingHalfWidth), 0);
+        /// <summary>Solid but for a soft-edged round hole: the guide's dim, with the slingshot showing through.</summary>
+        public static Sprite Spotlight => Ensure("Spotlight", () => Paint((p, _) =>
+            (1f, Mathf.Clamp01((Vector2.Distance(p, Centre) - (Size / 2f - SpotlightSoftness)) / SpotlightSoftness))), 0);
         /// <summary>Still drawn: no Kenney pack has a no-ads sign.</summary>
         public static Sprite IconNoAds => Ensure("IconNoAds", () => Shape(NoAds), 0);
 

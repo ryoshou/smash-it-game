@@ -34,6 +34,7 @@ namespace Game.Meta
         public void SetHaptics(bool on) { Data.haptics = on; Flush(); }
         public void SetRemoveAds(bool owned) { Data.removeAds = owned; Flush(); }
         public void MarkFirstRunDone() { Data.firstRunDone = true; Flush(); }
+        public void MarkCoachDone() { Data.coachDone = true; Flush(); }
 
         public void ResetAll()
         {

@@ -25,6 +25,7 @@ namespace Game
         [SerializeField] private PausePanel pause;
         [SerializeField] private RoomMapPanel roomMap;
         [SerializeField] private ScreenFade fade;
+        [SerializeField] private CoachOverlay coach;
         [SerializeField] private SfxPlayer sfx;
         [SerializeField] private MusicPlayer music;
         [Tooltip("An IAdService.")]
@@ -98,6 +99,7 @@ namespace Game
             int editorLevel = EditorStartLevel.Consume(-1);
             bootstrap.InputEnabled = false;
             hud.gameObject.SetActive(false);
+            bootstrap.Events.Fired += OnFired; // Events exists once the bootstrap's Awake has run
             bootstrap.LoadLevel(editorLevel >= 0 ? editorLevel : profile.Data.levelIndex);
             splash.Show(strings.title);
             splashEndsAt = Time.unscaledTime + config.splashSeconds;
@@ -113,6 +115,7 @@ namespace Game
             {
                 bootstrap.RoundFinished -= OnRoundFinished;
                 bootstrap.LevelLoaded -= OnLevelLoaded;
+                if (bootstrap.Events != null) bootstrap.Events.Fired -= OnFired;
             }
             Time.timeScale = 1f;
         }
@@ -121,6 +124,23 @@ namespace Game
         private void OnLevelLoaded()
         {
             if (flow.Screen != AppScreen.Splash) fade.FlashIn(config.screenFadeSeconds);
+            UpdateCoach();
+        }
+
+        /// <summary>The first-play guide shows while a brand-new player is on level 1 and hasn't fired yet (FirstPlayCoach).</summary>
+        private void UpdateCoach()
+        {
+            if (flow.Screen == AppScreen.Playing && FirstPlayCoach.IsDue(profile.Data, bootstrap.LevelIndex))
+                coach.Show(strings.coachTitle, strings.coachHint);
+            else
+                coach.Hide();
+        }
+
+        /// <summary>The first shot is the guide's lesson learned: it goes, and never comes back.</summary>
+        private void OnFired(Vector3 velocity)
+        {
+            if (!profile.Data.coachDone) profile.MarkCoachDone();
+            coach.Hide();
         }
 
         private void Update()
@@ -128,6 +148,7 @@ namespace Game
             if (flow.Screen == AppScreen.Splash && Time.unscaledTime >= splashEndsAt) flow.SplashDone();
             // Held while paused; real time, so a test clock can't stall it.
             if (isWinPanelDue && flow.Screen == AppScreen.Playing && Time.unscaledTime >= winPanelAt) ShowWin();
+            if (coach.IsShown) coach.SetHeld(bootstrap.IsHoldingPull);
         }
 
         private void OnApplicationPause(bool paused)
@@ -152,6 +173,7 @@ namespace Game
                     roomMap.Hide();
                     hud.gameObject.SetActive(false);
                     SetPlaying(false);
+                    UpdateCoach();
                     ShowHome(); // the level was loaded at Start (or by ResetSave)
                     if (fromSplash) fade.FlashIn(config.screenFadeSeconds); // cream over cream: the splash melts into home
                     break;
@@ -162,12 +184,14 @@ namespace Game
                     pause.Hide();
                     hud.gameObject.SetActive(true);
                     SetPlaying(true);
+                    UpdateCoach();
                     break;
                 case AppScreen.Paused:
                     hasStoppedTime = true;
                     Time.timeScale = 0f;
                     bootstrap.InputEnabled = false;
                     pause.Show(true, profile.Data);
+                    UpdateCoach();
                     break;
             }
         }

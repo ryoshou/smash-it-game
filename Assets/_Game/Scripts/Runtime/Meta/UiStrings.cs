@@ -50,6 +50,10 @@ namespace Game.Meta
         public string roomPlay = "Play";
         public string roomReplay = "Replay";
 
+        [Header("First-play guide")]
+        public string coachTitle = "Pull back, let go!";
+        public string coachHint = "The ball flies the other way.\nPull further for a stronger, higher shot.";
+
         [Tooltip("Room map names, in play order.")]
         public string[] roomNames = (string[])DefaultRoomNames.Clone();
 

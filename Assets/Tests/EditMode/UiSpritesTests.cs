@@ -12,7 +12,8 @@ namespace Game.Tests
         {
             UiSprites.Rounded, UiSprites.Circle, UiSprites.CandyFace, UiSprites.CandyRim, UiSprites.RibbonFace,
             UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay,
-            UiSprites.IconNext, UiSprites.IconLock, UiSprites.IconNoAds,
+            UiSprites.IconNext, UiSprites.IconLock, UiSprites.IconNoAds, UiSprites.IconPointer, UiSprites.Ring,
+            UiSprites.Spotlight,
         };
 
         private static Sprite[] Icons => new[]
@@ -31,6 +32,15 @@ namespace Game.Tests
                 Assert.LessOrEqual(sprite.texture.height, 128, sprite.name);
                 Assert.AreEqual(1, sprite.texture.mipmapCount, $"{sprite.name} has mipmaps");
             }
+        }
+
+        [Test]
+        public void Spotlight_ClearInTheMiddle_SolidInTheCorners()
+        {
+            var spot = Readable(UiSprites.Spotlight);
+
+            Assert.AreEqual(0f, spot.GetPixel(spot.width / 2, spot.height / 2).a, 0.01f, "the slingshot shows through");
+            Assert.AreEqual(1f, spot.GetPixel(0, 0).a, 0.01f, "the dim reaches the corners, where its side panels join");
         }
 
         [Test]

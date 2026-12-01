@@ -219,7 +219,9 @@ namespace Game.Editor
                 VfxBuilder.LoadConfetti(), ConfettiAnchor(), Room(camera, juice, juiceObject, out var music),
                 juiceObject.AddComponent<CatReactions>(), PlaceCat(),
             });
+            var coach = CoachSceneParts.Build(ui.Canvas, pouch, camera); // under the meta screens, over the HUD
             var app = MetaSceneParts.Build(ui, money, game, sfx, music, appConfig, strings);
+            SetReference(app, "coach", coach);
             MetaSceneParts.BuildDebugButtons(debugPanel, app, money.Ads);
 
             EditorSceneManager.SaveScene(scene, ScenePath);

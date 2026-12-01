@@ -14,5 +14,7 @@ namespace Game.Meta
         public bool haptics = true;
         public bool removeAds;
         public bool firstRunDone;
+        /// <summary>The first-play guide has been seen through to a first shot (FirstPlayCoach).</summary>
+        public bool coachDone;
     }
 }

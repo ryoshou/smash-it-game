@@ -91,6 +91,8 @@ kenney_game_icons/pack/PNG/White/2x/arrowRight.png	KenneyIcons/arrowRight.png
 kenney_game_icons/pack/PNG/White/2x/exit.png	KenneyIcons/exit.png
 kenney_game_icons/pack/PNG/White/2x/locked.png	KenneyIcons/locked.png
 kenney_game_icons/pack/PNG/White/2x/video.png	KenneyIcons/video.png
+# The first-play guide's finger (Kenney Game Icons Expansion, CC0)
+kenney_game_icons_expansion/pack/PNG/White/2x/pointer.png	KenneyIcons/pointer.png
 # Rooms 6–8 kinds (rooms 6–8 spec §4): Garden treats and picnic, Game Night pieces, Haunted Hall
 Tiny_Treats_Baked_Goods_1.0_FREE/Assets/fbx(unity)/pie_apple.fbx	TinyTreatsBakedGoods/pie_apple.fbx
 Tiny_Treats_Baked_Goods_1.0_FREE/Assets/fbx(unity)/pie_cherry.fbx	TinyTreatsBakedGoods/pie_cherry.fbx

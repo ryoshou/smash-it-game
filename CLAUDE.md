@@ -16,7 +16,7 @@ A prop resting over the gap between the desks for `wedgeStuckSeconds` is let thr
   - `Meta/` pure app rules: SaveData/SaveCodec/Profile (save), AppFlow (screens), AdPacing, AppConfig, UiStrings (all
     player-visible text) · `Monetization/` IAdService/IPurchaseService + simulated implementations (M4: MAX, IAP)
   - `Levels/` LevelDef, LevelList, PropCatalog, PrototypeLevels, RoomTheme (backdrop, music, `accent` colour the UI takes), RoomProgress (room map, which room a level is in) · `World/` DeskObject, FizzFuse, YarnBall, BallPool, LevelSpawner
-  - `Controls/` SlingshotInput · `View/` SlingshotView · `UI/` Hud, ResultPanel, HomeScreen, RoomMapPanel, PausePanel, CandyColors (retints a badge from a room accent; CandyShade derives the dark rim), ScreenFade (cream flash-in on level loads), DebugTuningPanel
+  - `Controls/` SlingshotInput · `View/` SlingshotView · `UI/` Hud, ResultPanel, HomeScreen, RoomMapPanel, PausePanel, CandyColors (retints a badge from a room accent; CandyShade derives the dark rim), ScreenFade (cream flash-in on level loads), CoachOverlay (first-play guide: finger + ghost ball over the slingshot, shown while `FirstPlayCoach.IsDue`, posed by CoachTimeline), DebugTuningPanel
   - `Juice/` feedback (listens to GameEvents, never referenced by gameplay) · `Audio/` sfxr synth (ported from ant-game)
   - `GameBootstrap.cs` owns and ticks the round · `AppController.cs` owns the app around it (flow, save, panels, ads)
 - `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts, prop sources (PropPrefabBuilder, KitchenPropSources, RoomPropSources for rooms 6–8); UI look in UiStyle (candy
@@ -52,7 +52,7 @@ A prop resting over the gap between the desks for `wedgeStuckSeconds` is let thr
 | Pack models | add a line to `tools/assets/pack-manifest.txt`, run `tools/assets/import-packs.sh`, add the license row |
 | Generated models | edit `tools/blender/…` scripts, run `tools/blender/build.sh [name]` (never hand-edit fbx) |
 | Build | `tools/unity/build.sh ios` (Android deferred until release) |
-| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s] [--screen home\|pause\|rooms\|lose\|win] [--size WxH] [--sheet i,j,k]` (editor closed; `--size 1536x2048` iPad, `750x1334` iPhone SE; `--sheet` puts several levels in one image) or `unity command capture_game_view` |
+| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s] [--screen home\|pause\|rooms\|lose\|win\|coach\|coach-flight] [--size WxH] [--sheet i,j,k]` (editor closed; `--size 1536x2048` iPad, `750x1334` iPhone SE; `--sheet` puts several levels in one image) or `unity command capture_game_view` |
 | Level balance | `tools/unity/playtest-bot.sh` (editor closed; `SMASH_BOT_ROOMS="2 3"` picks rooms, `SMASH_BOT_LEVELS="26,27"` re-plays global level numbers) rewrites `docs/playtest/room<N>-report.*`; re-run after any layout change or `PlaytestReportTests` fails |
 | Editor builders | `tools/unity/run-method.sh Game.Editor.PrototypeSceneBuilder.Rebuild` rebuilds props, vfx, sounds, rooms (`Editor/Rooms/`), cat, levels (`Editor/Levels/`, joined by `GameLevelListBuilder`) and the scene |
 | Blender tests | `tools/blender/build.sh --tests`; authored models: Blender +Y = Unity +Z (export bakes the turn) |

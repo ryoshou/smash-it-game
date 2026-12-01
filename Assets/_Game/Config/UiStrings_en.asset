@@ -51,6 +51,10 @@ MonoBehaviour:
   back: Back
   roomPlay: Play
   roomReplay: Replay
+  coachTitle: Pull back, let go!
+  coachHint: 'The ball flies the other way.
+
+    Pull further for a stronger, higher shot.'
   roomNames:
   - Home Office
   - Kitchen
