@@ -89,6 +89,16 @@ namespace Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator Guide_DrawsUnderTheDebugPanel()
+        {
+            yield return LaunchAndPlay();
+            var debug = Object.FindAnyObjectByType<DebugTuningPanel>(FindObjectsInactive.Include).transform;
+
+            Assert.AreEqual(debug.parent, Coach.transform.parent);
+            Assert.Less(Coach.transform.GetSiblingIndex(), debug.GetSiblingIndex(), "its dim and card would cover the sliders");
+        }
+
+        [UnityTest]
         public IEnumerator Guide_TakesNoTaps()
         {
             yield return LaunchAndPlay();

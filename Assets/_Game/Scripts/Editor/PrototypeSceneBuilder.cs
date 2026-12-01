@@ -206,6 +206,8 @@ namespace Game.Editor
             var input = bootstrap.AddComponent<SlingshotInput>();
             var game = bootstrap.AddComponent<GameBootstrap>();
             var tuning = AssetDatabase.LoadAssetAtPath<ShotTuning>(ConfigFolder + "/ShotTuning.asset");
+            // Over the HUD; under the tuning panel (so its sliders stay clear) and the meta screens.
+            var coach = CoachSceneParts.Build(ui.Canvas, pouch, camera);
             var debugPanel = UiSceneParts.BuildDebugPanel(ui, game, tuning);
             WireBootstrap(game, new Object[]
             {
@@ -219,7 +221,6 @@ namespace Game.Editor
                 VfxBuilder.LoadConfetti(), ConfettiAnchor(), Room(camera, juice, juiceObject, out var music),
                 juiceObject.AddComponent<CatReactions>(), PlaceCat(),
             });
-            var coach = CoachSceneParts.Build(ui.Canvas, pouch, camera); // under the meta screens, over the HUD
             var app = MetaSceneParts.Build(ui, money, game, sfx, music, appConfig, strings);
             SetReference(app, "coach", coach);
             MetaSceneParts.BuildDebugButtons(debugPanel, app, money.Ads);
