@@ -41,7 +41,7 @@ MonoBehaviour:
     swiftPackageManagerEnabled:
       value: 1
     allowEmptyPodfileGeneration:
-      value: 1
+      value: 0
     podfileGenerationEnabled:
       value: 1
     cocoapodsIntegrationMethod:
