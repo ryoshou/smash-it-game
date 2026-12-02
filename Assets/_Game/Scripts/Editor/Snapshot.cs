@@ -175,9 +175,11 @@ namespace Game.Editor
                         () => { }, () => { }, () => { }, () => { });
                     break;
                 case "pause":
+                case "pause-gdpr": // as a player in the EEA/UK sees it: with the Privacy choices link
                     var pause = UnityEngine.Object.FindAnyObjectByType<PausePanel>(FindObjectsInactive.Include);
-                    pause.Bind(strings, _ => { }, _ => { }, _ => { }, () => { }, () => { }, () => { }, () => { }, () => { });
-                    pause.Show(true, new SaveData { music = false });
+                    pause.Bind(strings, _ => { }, _ => { }, _ => { }, () => { }, () => { }, () => { }, () => { }, () => { },
+                        () => { });
+                    pause.Show(true, new SaveData { music = false }, screen == "pause-gdpr");
                     break;
                 case "rooms":
                     hud.gameObject.SetActive(false);

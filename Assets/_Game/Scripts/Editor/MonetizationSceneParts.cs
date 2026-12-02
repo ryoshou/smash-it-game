@@ -5,7 +5,10 @@ using UnityEngine.UI;
 
 namespace Game.Editor
 {
-    /// <summary>The simulated ad overlay and purchase dialog, on their own canvas above every other UI.</summary>
+    /// <summary>
+    /// The simulated ad overlay and purchase dialog, on their own canvas above every other UI, and the AdMob service that
+    /// replaces the simulated ads on device.
+    /// </summary>
     internal static class MonetizationSceneParts
     {
         private const int OverlaySortingOrder = 100;
@@ -18,11 +21,13 @@ namespace Game.Editor
         {
             public readonly SimulatedAdService Ads;
             public readonly SimulatedPurchaseService Store;
+            public readonly AdMobAdService DeviceAds;
 
-            public Parts(SimulatedAdService ads, SimulatedPurchaseService store)
+            public Parts(SimulatedAdService ads, SimulatedPurchaseService store, AdMobAdService deviceAds)
             {
                 Ads = ads;
                 Store = store;
+                DeviceAds = deviceAds;
             }
         }
 
@@ -37,7 +42,9 @@ namespace Game.Editor
             scaler.referenceResolution = ReferenceResolution;
             scaler.matchWidthOrHeight = 0.5f;
             root.AddComponent<GraphicRaycaster>();
-            return new Parts(BuildAds(root.transform, config, strings), BuildStore(root.transform, config, strings));
+            var deviceAds = new GameObject("AdMob").AddComponent<AdMobAdService>();
+            PrototypeSceneBuilder.SetReference(deviceAds, "config", config);
+            return new Parts(BuildAds(root.transform, config, strings), BuildStore(root.transform, config, strings), deviceAds);
         }
 
         private static SimulatedAdService BuildAds(Transform canvas, AppConfig config, UiStrings strings)

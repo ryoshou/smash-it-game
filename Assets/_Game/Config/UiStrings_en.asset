@@ -38,6 +38,8 @@ MonoBehaviour:
   restored: Purchases restored
   nothingToRestore: Nothing to restore
   privacy: Privacy policy
+  privacyChoices: Privacy choices
+  trackingUsageDescription: Your data will be used to show you more relevant ads and keep Smash It free.
   testAd: Test ad
   close: Close
   buy: Buy

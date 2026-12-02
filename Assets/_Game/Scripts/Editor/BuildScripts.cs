@@ -10,17 +10,24 @@ namespace Game.Editor
     {
         public const string IosOutput = "Builds/iOS";
 
-        /// <summary>Development Xcode project for the Game scene. Signing happens in Xcode with the owner's Apple ID.</summary>
+        /// <summary>Development Xcode project for the Game scene, with Google's test ads. Signing happens in Xcode.</summary>
         [MenuItem("Smash/Build iOS (development)")]
-        public static void BuildIos()
+        public static void BuildIos() => Build(BuildOptions.Development);
+
+        /// <summary>Release Xcode project: live AdMob ads, so it refuses to build without the live ids in AppConfig.</summary>
+        [MenuItem("Smash/Build iOS (release)")]
+        public static void BuildIosRelease() => Build(BuildOptions.None);
+
+        private static void Build(BuildOptions buildOptions)
         {
+            AdMobSetup.Apply(isRelease: (buildOptions & BuildOptions.Development) == 0);
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { PrototypeSceneBuilder.ScenePath },
                 locationPathName = IosOutput,
                 target = BuildTarget.iOS,
                 targetGroup = BuildTargetGroup.iOS,
-                options = BuildOptions.Development,
+                options = buildOptions,
             };
             Report(BuildPipeline.BuildPlayer(options));
         }

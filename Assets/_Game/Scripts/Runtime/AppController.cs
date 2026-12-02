@@ -28,8 +28,10 @@ namespace Game
         [SerializeField] private CoachOverlay coach;
         [SerializeField] private SfxPlayer sfx;
         [SerializeField] private MusicPlayer music;
-        [Tooltip("An IAdService.")]
-        [SerializeField] private MonoBehaviour adService;
+        [Tooltip("An IAdService, used in the editor (snapshots, tests, the bot).")]
+        [SerializeField] private MonoBehaviour editorAdService;
+        [Tooltip("The real ads, on device; disabled in the editor so it never asks for consent or loads.")]
+        [SerializeField] private AdMobAdService deviceAdService;
         [Tooltip("An IPurchaseService.")]
         [SerializeField] private MonoBehaviour purchaseService;
 
@@ -74,9 +76,9 @@ namespace Game
 
         private void Awake()
         {
-            ads = adService as IAdService;
+            ads = PickAdService();
             store = purchaseService as IPurchaseService;
-            if (ads == null) Debug.LogError($"{nameof(AppController)}.{nameof(adService)} is not an {nameof(IAdService)}.", this);
+            if (ads == null) Debug.LogError($"{nameof(AppController)} has no {nameof(IAdService)} for this platform.", this);
             if (store == null) Debug.LogError($"{nameof(AppController)}.{nameof(purchaseService)} is not an {nameof(IPurchaseService)}.", this);
 
             profile = new Profile(new PlayerPrefsSaveStore());
@@ -88,10 +90,22 @@ namespace Game
             resultPanel.Bind(strings);
             home.Bind(strings);
             pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped, Restore,
-                string.IsNullOrEmpty(config.privacyPolicyUrl) ? null : OpenPrivacyPolicy);
+                string.IsNullOrEmpty(config.privacyPolicyUrl) ? null : OpenPrivacyPolicy, OpenPrivacyChoices);
             bootstrap.RoundFinished += OnRoundFinished;
             bootstrap.LevelLoaded += OnLevelLoaded;
             ApplySettings();
+        }
+
+        /// <summary>Start runs only on enabled components, so the disabled device service never starts in the editor.</summary>
+        private IAdService PickAdService()
+        {
+            if (Application.isEditor || deviceAdService == null)
+            {
+                if (deviceAdService != null) deviceAdService.enabled = false;
+                return editorAdService as IAdService;
+            }
+            if (editorAdService != null) editorAdService.enabled = false;
+            return deviceAdService;
         }
 
         private void Start()
@@ -153,7 +167,8 @@ namespace Game
 
         private void OnApplicationPause(bool paused)
         {
-            if (paused) flow.Pause();
+            // A full-screen ad pauses the app too (iOS); that is not the player leaving, so no pause panel after it.
+            if (paused && (ads == null || !ads.IsShowing)) flow.Pause();
         }
 
         private void OnScreenChanged(AppScreen screen)
@@ -190,7 +205,7 @@ namespace Game
                     hasStoppedTime = true;
                     Time.timeScale = 0f;
                     bootstrap.InputEnabled = false;
-                    pause.Show(true, profile.Data);
+                    ShowPause(true);
                     UpdateCoach();
                     break;
             }
@@ -209,7 +224,7 @@ namespace Game
             int saved = profile.Data.levelIndex;
             home.Show(saved + 1, strings.RoomName(RoomProgress.RoomNumberOf(bootstrap.Levels, saved)),
                 RoomTheme.AccentOf(bootstrap.Levels.At(saved).room), !profile.Data.removeAds,
-                () => PlayLevel(saved), BuyRemoveAds, () => pause.Show(false, profile.Data), ShowRoomMap);
+                () => PlayLevel(saved), BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
         }
 
         private void ShowRoomMap() =>
@@ -334,6 +349,11 @@ namespace Game
             }
             pause.ShowMessage(owned ? strings.restored : strings.nothingToRestore);
         });
+
+        private void ShowPause(bool inGame) => pause.Show(inGame, profile.Data, ads != null && ads.PrivacyOptionsRequired);
+
+        /// <summary>GDPR: the consent form again, from settings, whenever AdMob says the player may change it.</summary>
+        private void OpenPrivacyChoices() => ads?.ShowPrivacyOptions(null);
 
         private void OpenPrivacyPolicy() => Application.OpenURL(config.privacyPolicyUrl);
 

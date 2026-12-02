@@ -71,7 +71,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(app, "fade", fade);
             PrototypeSceneBuilder.SetReference(app, "sfx", sfx);
             PrototypeSceneBuilder.SetReference(app, "music", music);
-            PrototypeSceneBuilder.SetReference(app, "adService", money.Ads);
+            PrototypeSceneBuilder.SetReference(app, "editorAdService", money.Ads);
+            PrototypeSceneBuilder.SetReference(app, "deviceAdService", money.DeviceAds);
             PrototypeSceneBuilder.SetReference(app, "purchaseService", money.Store);
             return app;
         }
@@ -196,6 +197,11 @@ namespace Game.Editor
                 Vector2.zero, Vector2.zero), "Restore purchases", 34);
             var (privacy, privacyLabel) = UiStyle.TextLink(UiSceneParts.Rect("Privacy", links, new Vector2(0.5f, 0f), Vector2.one,
                 Vector2.zero, Vector2.zero), "Privacy policy", 34);
+            // Shown only where AdMob asks for it (GDPR), as a second links row above the first; PausePanel adds its height.
+            var choicesRow = UiSceneParts.BottomRow("Privacy Choices", panel, PauseLinksBottom + PauseLinksHeight,
+                PauseLinksHeight, PauseInset);
+            var (choices, choicesLabel) = UiStyle.TextLink(UiSceneParts.Rect("Link", choicesRow, Vector2.zero, Vector2.one,
+                Vector2.zero, Vector2.zero), "Privacy choices", 34);
             var message = UiSceneParts.Label("Message", panel, "", 36, TextAnchor.MiddleCenter);
             UiSceneParts.Place(message.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(0f, PauseMessageBottom),
                 new Vector2(0f, PauseMessageBottom + PauseMessageHeight));
@@ -219,6 +225,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "restoreLabel", restoreLabel);
             PrototypeSceneBuilder.SetReference(component, "privacyButton", privacy);
             PrototypeSceneBuilder.SetReference(component, "privacyLabel", privacyLabel);
+            PrototypeSceneBuilder.SetReference(component, "privacyChoicesButton", choices);
+            PrototypeSceneBuilder.SetReference(component, "privacyChoicesLabel", choicesLabel);
             PrototypeSceneBuilder.SetReference(component, "messageText", message);
             dim.gameObject.SetActive(false);
             return component;

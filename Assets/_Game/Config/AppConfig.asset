@@ -13,10 +13,17 @@ MonoBehaviour:
   m_Name: AppConfig
   m_EditorClassIdentifier: Game.Runtime::Game.Meta.AppConfig
   splashSeconds: 1.2
+  winPanelDelaySeconds: 1.3
+  screenFadeSeconds: 0.3
   privacyPolicyUrl: 
   firstInterstitialLevel: 6
   minLevelsBetweenInterstitials: 2
   minSecondsBetweenInterstitials: 90
+  iosAdMobAppId: ca-app-pub-2966863592908236~9306996332
+  iosInterstitialAdUnit: ca-app-pub-2966863592908236/2605856618
+  iosRewardedAdUnit: ca-app-pub-2966863592908236/9087504487
+  adRetryBaseSeconds: 2
+  adRetryMaxSeconds: 60
   simulatedAdSeconds: 3
   removeAdsProductId: remove_ads
   simulatedPrice: $3.99

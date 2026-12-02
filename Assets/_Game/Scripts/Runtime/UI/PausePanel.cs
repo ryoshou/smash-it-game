@@ -15,6 +15,8 @@ namespace Game.UI
         /// <summary>Panel heights in reference px, sized to the rows each mode shows.</summary>
         public const float InGameHeight = 1000f;
         public const float SettingsHeight = 730f;
+        /// <summary>Added when the Privacy choices link shows (a second links row): Apple's 44 pt tap height.</summary>
+        public const float PrivacyChoicesHeight = 110f;
 
         [SerializeField] private RectTransform panel;
         [SerializeField] private Text titleText;
@@ -34,13 +36,15 @@ namespace Game.UI
         [SerializeField] private Text restoreLabel;
         [SerializeField] private Button privacyButton;
         [SerializeField] private Text privacyLabel;
+        [SerializeField] private Button privacyChoicesButton;
+        [SerializeField] private Text privacyChoicesLabel;
         [SerializeField] private Text messageText;
 
         private UiStrings strings;
 
         /// <summary>A null onPrivacy hides the privacy button (no policy URL yet).</summary>
         public void Bind(UiStrings uiStrings, Action<bool> onSound, Action<bool> onMusic, Action<bool> onHaptics,
-            Action onResume, Action onRestart, Action onHome, Action onRestore, Action onPrivacy)
+            Action onResume, Action onRestart, Action onHome, Action onRestore, Action onPrivacy, Action onPrivacyChoices)
         {
             strings = uiStrings;
             soundLabel.text = strings.sound;
@@ -50,6 +54,8 @@ namespace Game.UI
             homeLabel.text = strings.home;
             restoreLabel.text = strings.restore;
             privacyLabel.text = strings.privacy;
+            privacyChoicesLabel.text = strings.privacyChoices;
+            Listen(privacyChoicesButton, onPrivacyChoices);
             Listen(soundToggle, onSound);
             Listen(musicToggle, onMusic);
             Listen(hapticsToggle, onHaptics);
@@ -64,13 +70,16 @@ namespace Game.UI
             restoreRow.anchorMax = new Vector2(onPrivacy != null ? 0.5f : 1f, restoreRow.anchorMax.y);
         }
 
-        public void Show(bool inGame, SaveData settings)
+        /// <summary>showPrivacyChoices: the ad SDK says this player may change their consent (GDPR regions).</summary>
+        public void Show(bool inGame, SaveData settings, bool showPrivacyChoices)
         {
             titleText.text = inGame ? strings.paused : strings.settings;
             resumeLabel.text = inGame ? strings.resume : strings.close;
             restartButton.gameObject.SetActive(inGame);
             homeButton.gameObject.SetActive(inGame);
-            panel.sizeDelta = new Vector2(panel.sizeDelta.x, inGame ? InGameHeight : SettingsHeight);
+            privacyChoicesButton.gameObject.SetActive(showPrivacyChoices);
+            float height = (inGame ? InGameHeight : SettingsHeight) + (showPrivacyChoices ? PrivacyChoicesHeight : 0f);
+            panel.sizeDelta = new Vector2(panel.sizeDelta.x, height);
             soundToggle.SetIsOnWithoutNotify(settings.sound);
             musicToggle.SetIsOnWithoutNotify(settings.music);
             hapticsToggle.SetIsOnWithoutNotify(settings.haptics);

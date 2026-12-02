@@ -30,6 +30,8 @@ namespace Game.Monetization
         public float AdSeconds => config.simulatedAdSeconds;
         public bool InterstitialReady => !Offline && !IsShowing;
         public bool RewardedReady => !Offline && !IsShowing;
+        /// <summary>The editor asks no consent, so there is nothing to change.</summary>
+        public bool PrivacyOptionsRequired => false;
         private bool CountdownDone => Time.unscaledTime >= endsAt;
 
         public void ShowInterstitial(Action closed)
@@ -55,6 +57,8 @@ namespace Game.Monetization
             onRewardedFinished = finished;
             Open();
         }
+
+        public void ShowPrivacyOptions(Action closed) => closed?.Invoke();
 
         /// <summary>The close button. Ignored for an interstitial still counting down.</summary>
         public void Close()
