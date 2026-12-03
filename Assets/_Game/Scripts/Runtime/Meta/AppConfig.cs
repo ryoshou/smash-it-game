@@ -27,9 +27,6 @@ namespace Game.Meta
         public string iosInterstitialAdUnit = "";
         [Tooltip("Live rewarded unit (ca-app-pub-…/…). Release builds only; development builds use Google's test units.")]
         public string iosRewardedAdUnit = "";
-        [Tooltip("First retry after a failed ad load; each further failure doubles it, up to the max.")]
-        public float adRetryBaseSeconds = 2f;
-        public float adRetryMaxSeconds = 60f;
 
         [Header("Simulated services (M3)")]
         public float simulatedAdSeconds = 3f;

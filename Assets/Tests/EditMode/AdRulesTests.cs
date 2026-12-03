@@ -3,7 +3,7 @@ using NUnit.Framework;
 
 namespace Game.Tests
 {
-    /// <summary>The device ad service's plain rules: which unit ids to use, load retry backoff, and one callback per Show.</summary>
+    /// <summary>The device ad service's plain rules: which unit ids to use and one callback per Show.</summary>
     public sealed class AdRulesTests
     {
         private const string Live = "ca-app-pub-1111111111111111/2222222222";
@@ -37,23 +37,6 @@ namespace Game.Tests
         [TestCase("", false)]
         [TestCase(null, false)]
         public void AppId_Format(string id, bool valid) => Assert.AreEqual(valid, AdUnitIds.IsAppId(id));
-
-        [TestCase(1, 2f)]
-        [TestCase(2, 4f)]
-        [TestCase(3, 8f)]
-        [TestCase(6, 60f)]
-        [TestCase(40, 60f)]
-        public void Retry_DoublesUpToTheCap(int failures, float expected) =>
-            Assert.AreEqual(expected, AdRetry.DelaySeconds(failures, 2f, 60f), 1e-4f);
-
-        [TestCase(0f, 60f)]
-        [TestCase(-5f, 60f)]
-        [TestCase(2f, 0f)]
-        public void Retry_NeverUnderASecond(float baseSeconds, float maxSeconds) =>
-            Assert.AreEqual(AdRetry.MinSeconds, AdRetry.DelaySeconds(1, baseSeconds, maxSeconds), 1e-4f);
-
-        [Test]
-        public void Retry_BeforeAnyFailure_IsTheBase() => Assert.AreEqual(2f, AdRetry.DelaySeconds(0, 2f, 60f), 1e-4f);
 
         [Test]
         public void Completion_FinishCallsBackOnce()

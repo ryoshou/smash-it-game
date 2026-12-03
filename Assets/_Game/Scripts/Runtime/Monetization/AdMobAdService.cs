@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using Game.Meta;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
@@ -10,41 +9,47 @@ namespace Game.Monetization
 {
     /// <summary>
     /// AdMob on device. At Start: ask for consent (UMP: the GDPR form and Apple's tracking prompt, as set up in AdMob's
-    /// Privacy &amp; messaging), then initialize the SDK and keep one interstitial and one rewarded ad loaded. Every SDK
-    /// callback is moved onto the main thread before it touches Unity. AppController disables this in the editor.
+    /// Privacy &amp; messaging), then initialize the SDK and start AdMob's preloaders for one interstitial and one
+    /// rewarded unit. The SDK keeps their buffers full: it refills after each show, retries failed loads and replaces
+    /// expired ads. Every SDK callback is moved onto the main thread before it touches Unity. AppController disables
+    /// this in the editor.
     /// </summary>
     public sealed class AdMobAdService : MonoBehaviour, IAdService
     {
+        // One fixed preload id per format: never empty, never started twice (see isPreloading).
+        private const string InterstitialPreloadId = "smash-interstitial";
+        private const string RewardedPreloadId = "smash-rewarded";
+
         [SerializeField] private AppConfig config;
 
         private readonly AdCompletion completion = new AdCompletion();
-        private InterstitialAd interstitial;
-        private RewardedAd rewarded;
         private string interstitialUnit;
         private string rewardedUnit;
-        private int interstitialFailures;
-        private int rewardedFailures;
         private bool isInitialized;
+        private bool isPreloading;
         private bool isConsentInFlight;
         private bool isPrivacyFormOpen;
         private bool isRewardEarned;
 
         public bool IsShowing => completion.IsPending;
-        public bool InterstitialReady => !IsShowing && interstitial != null && interstitial.CanShowAd();
-        public bool RewardedReady => !IsShowing && rewarded != null && rewarded.CanShowAd();
+        // Asked only when a level ends or the lose screen opens, never per frame.
+        public bool InterstitialReady => !IsShowing && IsAvailable(interstitialUnit, InterstitialAdPreloader.IsAdAvailable,
+            InterstitialPreloadId);
+        public bool RewardedReady => !IsShowing && IsAvailable(rewardedUnit, RewardedAdPreloader.IsAdAvailable,
+            RewardedPreloadId);
         public bool PrivacyOptionsRequired =>
             ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
 
         public void ShowInterstitial(Action closed)
         {
             if (IsShowing) return;
-            if (!InterstitialReady)
+            // Dequeue and show in one go: a dequeued ad is never held, and dequeuing starts the next load.
+            var ad = InterstitialReady ? InterstitialAdPreloader.DequeueAd(InterstitialPreloadId) : null;
+            if (ad == null)
             {
                 closed?.Invoke();
                 return;
             }
-            var ad = interstitial;
-            interstitial = null;
             completion.Begin(_ => closed?.Invoke());
             bool isDone = false;
             void Finish()
@@ -52,7 +57,6 @@ namespace Game.Monetization
                 if (isDone) return; // the SDK may raise Failed then Closed, or Closed twice
                 isDone = true;
                 ad.Destroy();
-                LoadInterstitial();
                 completion.Finish(true);
             }
             ad.OnAdFullScreenContentClosed += () => OnMainThread(Finish);
@@ -71,13 +75,12 @@ namespace Game.Monetization
         public void ShowRewarded(Action<bool> finished)
         {
             if (IsShowing) return;
-            if (!RewardedReady)
+            var ad = RewardedReady ? RewardedAdPreloader.DequeueAd(RewardedPreloadId) : null;
+            if (ad == null)
             {
                 finished?.Invoke(false);
                 return;
             }
-            var ad = rewarded;
-            rewarded = null;
             isRewardEarned = false;
             completion.Begin(finished);
             bool isDone = false;
@@ -86,7 +89,6 @@ namespace Game.Monetization
                 if (isDone) return;
                 isDone = true;
                 ad.Destroy();
-                LoadRewarded();
                 completion.Finish(isRewardEarned); // the reward event is queued ahead of the close on the same queue
             }
             ad.OnAdFullScreenContentClosed += () => OnMainThread(Finish);
@@ -131,32 +133,18 @@ namespace Game.Monetization
             GatherConsent();
         }
 
-        /// <summary>
-        /// Back in the app: retry a consent check that failed (offline first launch), and replace ads that went stale
-        /// (AdMob ads expire after about an hour, and CanShowAd turns false).
-        /// </summary>
+        /// <summary>Back in the app: retry a consent check that failed (offline first launch).</summary>
         private void OnApplicationPause(bool paused)
         {
             if (paused || IsShowing) return;
             if (!isInitialized && !isConsentInFlight) GatherConsent();
-            if (interstitial != null && !interstitial.CanShowAd())
-            {
-                interstitial.Destroy();
-                interstitial = null;
-                LoadInterstitial();
-            }
-            if (rewarded != null && !rewarded.CanShowAd())
-            {
-                rewarded.Destroy();
-                rewarded = null;
-                LoadRewarded();
-            }
         }
 
         private void OnDestroy()
         {
-            interstitial?.Destroy();
-            rewarded?.Destroy();
+            if (!isPreloading) return;
+            InterstitialAdPreloader.Destroy(InterstitialPreloadId);
+            RewardedAdPreloader.Destroy(RewardedPreloadId);
         }
 
         /// <summary>UMP on every launch: it decides whether a form is due (new player, expired or changed consent).</summary>
@@ -194,56 +182,39 @@ namespace Game.Monetization
         {
             if (isInitialized) return;
             isInitialized = true;
-            MobileAds.Initialize(_ => OnMainThread(() =>
-            {
-                LoadInterstitial();
-                LoadRewarded();
-            }));
+            MobileAds.Initialize(_ => OnMainThread(StartPreloading));
         }
 
-        private void LoadInterstitial()
+        /// <summary>Once per app run, after Initialize; never from a preload callback.</summary>
+        private void StartPreloading()
         {
-            if (interstitialUnit == null) return;
-            InterstitialAd.Load(interstitialUnit, new AdRequest(), (ad, error) =>
-            {
-                string message = error?.GetMessage();
-                OnMainThread(() =>
-                {
-                    if (error != null || ad == null)
-                    {
-                        interstitialFailures++;
-                        Debug.LogWarning($"[Ads] Interstitial load failed ({interstitialFailures}): {message}");
-                        StartCoroutine(RetryAfter(interstitialFailures, LoadInterstitial));
-                        return;
-                    }
-                    interstitialFailures = 0;
-                    interstitial?.Destroy(); // never two loaded at once
-                    interstitial = ad;
-                });
-            });
+            if (isPreloading) return;
+            isPreloading = true;
+            if (interstitialUnit != null)
+                Check(InterstitialAdPreloader.Preload(InterstitialPreloadId, Configuration(interstitialUnit),
+                    onAdFailedToPreload: LogPreloadFailure), InterstitialPreloadId);
+            if (rewardedUnit != null)
+                Check(RewardedAdPreloader.Preload(RewardedPreloadId, Configuration(rewardedUnit),
+                    onAdFailedToPreload: LogPreloadFailure), RewardedPreloadId);
         }
 
-        private void LoadRewarded()
+        private static PreloadConfiguration Configuration(string unitId) =>
+            new PreloadConfiguration { AdUnitId = unitId, Request = new AdRequest() };
+
+        private static void Check(bool isStarted, string preloadId)
         {
-            if (rewardedUnit == null) return;
-            RewardedAd.Load(rewardedUnit, new AdRequest(), (ad, error) =>
-            {
-                string message = error?.GetMessage();
-                OnMainThread(() =>
-                {
-                    if (error != null || ad == null)
-                    {
-                        rewardedFailures++;
-                        Debug.LogWarning($"[Ads] Rewarded load failed ({rewardedFailures}): {message}");
-                        StartCoroutine(RetryAfter(rewardedFailures, LoadRewarded));
-                        return;
-                    }
-                    rewardedFailures = 0;
-                    rewarded?.Destroy(); // never two loaded at once
-                    rewarded = ad;
-                });
-            });
+            if (!isStarted) Debug.LogError($"[Ads] AdMob refused to start preloading {preloadId}.");
         }
+
+        /// <summary>Only logs: the SDK retries on its own, and starting or stopping a preloader here is not allowed.</summary>
+        private static void LogPreloadFailure(string preloadId, AdError error)
+        {
+            string message = error?.GetMessage();
+            OnMainThread(() => Debug.LogWarning($"[Ads] {preloadId} failed to preload: {message}"));
+        }
+
+        private bool IsAvailable(string unit, Func<string, bool> isAdAvailable, string preloadId) =>
+            isPreloading && unit != null && isAdAvailable(preloadId);
 
         /// <summary>If Show throws, the caller still hears back once and later ads aren't refused forever.</summary>
         private static void ShowGuarded(Action show, Action finish)
@@ -257,14 +228,6 @@ namespace Game.Monetization
                 Debug.LogException(exception);
                 finish();
             }
-        }
-
-        /// <summary>Real time: the game may be paused (timeScale 0) while an ad is missing.</summary>
-        private IEnumerator RetryAfter(int failures, Action load)
-        {
-            yield return new WaitForSecondsRealtime(
-                AdRetry.DelaySeconds(failures, config.adRetryBaseSeconds, config.adRetryMaxSeconds));
-            load();
         }
 
         private static void OnMainThread(Action action) => MobileAdsEventExecutor.ExecuteInUpdate(action);
