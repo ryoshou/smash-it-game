@@ -16,6 +16,8 @@ namespace Game.Editor
         private const string Folder = "Assets/_Game/Art/Generated/Ui";
         public const string PackFolder = "Assets/_Game/Art/Packs/KenneyIcons";
         public const string DoboFolder = "Assets/_Game/Art/Packs/DoboVectorUi";
+        /// <summary>The pack files' tracked .meta files (GUIDs and borders, no pixels); import-packs.sh copies them in.</summary>
+        public const string DoboMetaSource = "tools/assets/dobo-meta";
         private const int DoboMaxSize = 1024;
         private const int Size = 128;
         private const int Radius = 40;
@@ -90,6 +92,9 @@ namespace Game.Editor
             }
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
+
+        /// <summary>Throws, naming import-packs.sh, when the pack has not been copied in (a build would ship white boxes).</summary>
+        public static void RequirePack() => Dobo("button_green.png");
 
         private static Vector4 BorderOf(string fileName)
         {

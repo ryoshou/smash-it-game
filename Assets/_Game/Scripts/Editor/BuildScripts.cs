@@ -20,6 +20,7 @@ namespace Game.Editor
 
         private static void Build(BuildOptions buildOptions)
         {
+            UiSprites.RequirePack();  // the UI pack is not in git: without it the build would ship white boxes
             AdMobSetup.Apply(isRelease: (buildOptions & BuildOptions.Development) == 0);
             var options = new BuildPlayerOptions
             {

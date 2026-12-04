@@ -22,4 +22,9 @@ import_manifest() {
 }
 import_manifest tools/assets/pack-manifest.txt "Assets/_Game/Art/Packs"
 import_manifest tools/assets/audio-manifest.txt "Assets/_Game/Audio"
+# The Vector UI Pack's PNGs are git-ignored (licence), but their .meta files are tracked here: copying them in keeps
+# the GUIDs the generated scene points at, and the 9-slice borders, the same in every checkout.
+if [[ -d Assets/_Game/Art/Packs/DoboVectorUi ]]; then
+  cp tools/assets/dobo-meta/*.meta Assets/_Game/Art/Packs/DoboVectorUi/
+fi
 echo "copied $copied files"

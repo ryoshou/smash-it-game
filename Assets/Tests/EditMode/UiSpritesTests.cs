@@ -80,6 +80,33 @@ namespace Game.Tests
             StringAssert.Contains("tools/assets/import-packs.sh", error.Message);
         }
 
+        /// <summary>
+        /// The pack's PNGs are not in git, but their .meta files (GUIDs + 9-slice borders, no pixels) are, under
+        /// tools/assets/dobo-meta/, and import-packs.sh copies them in: every checkout gets the GUIDs the scene uses.
+        /// </summary>
+        [Test]
+        public void DoboMetas_AreTrackedWithTheSameGuids()
+        {
+            var pngs = System.IO.Directory.GetFiles(UiSprites.DoboFolder, "*.png");
+            Assert.IsNotEmpty(pngs);
+            foreach (string png in pngs)
+            {
+                string tracked = $"{UiSprites.DoboMetaSource}/{System.IO.Path.GetFileName(png)}.meta";
+                Assert.IsTrue(System.IO.File.Exists(tracked), $"{tracked} is missing");
+                Assert.AreEqual(AssetDatabase.AssetPathToGUID(png.Replace('\\', '/')), GuidIn(tracked), png);
+            }
+        }
+
+        [Test]
+        public void RequirePack_PassesWhenImported() => Assert.DoesNotThrow(UiSprites.RequirePack);
+
+        private static string GuidIn(string metaPath)
+        {
+            foreach (string line in System.IO.File.ReadAllLines(metaPath))
+                if (line.StartsWith("guid: ")) return line.Substring("guid: ".Length).Trim();
+            return null;
+        }
+
         [Test]
         public void Spotlight_ClearInTheMiddle_SolidInTheCorners()
         {

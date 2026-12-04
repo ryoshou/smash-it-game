@@ -22,7 +22,8 @@ A prop resting over the gap between the desks for `wedgeStuckSeconds` is let thr
 - `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts, prop sources (PropPrefabBuilder, KitchenPropSources, RoomPropSources for rooms 6–8); UI look in UiStyle (buttons,
   badges, the cream panel under a bow, row cards, bars; fixed CandyLook colours, no per-room tint) over UiSprites (dobo_ui Vector UI
   Pack in `Art/Packs/DoboVectorUi/` — git-ignored, its licence forbids redistribution and the repo is public, so run
-  `tools/assets/import-packs.sh` after cloning; replay + guide finger still Kenney, no-ads still drawn: flagged stand-ins); `Rooms/` (RoomKit + one
+  `tools/assets/import-packs.sh` after cloning (it also copies the pack's tracked `.meta` files from `tools/assets/dobo-meta/`,
+  keeping the scene's sprite GUIDs; builds refuse to run without the pack); replay + guide finger still Kenney, no-ads still drawn: flagged stand-ins); `Rooms/` (RoomKit + one
   builder per room); `Levels/` (LayoutKit, Room<N>Layouts, Room<N>LevelBuilder, GameLevelListBuilder)
 - `Assets/_Game/Config/` ScriptableObject assets · `Assets/_Game/Levels/` level data · `Assets/_Game/Scenes/Game.unity`
 - `Assets/_Game/Art/` Packs/ (copied by `tools/assets/import-packs.sh` from `pack-manifest.txt`), Generated/ (Blender output), Materials/

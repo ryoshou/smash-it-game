@@ -27,11 +27,15 @@ namespace Game.Tests
         /// <summary>Writes the save, loads the scene and waits for the home screen.</summary>
         public static IEnumerator Launch(int savedLevel = 0, bool removeAds = false)
         {
+            Assert.IsTrue(UnityEditor.AssetDatabase.IsValidFolder("Assets/_Game/Art/Packs/DoboVectorUi"),
+                "the Vector UI Pack is not in git: run tools/assets/import-packs.sh");
             var profile = new Profile(new PlayerPrefsSaveStore());
             profile.RecordWin(savedLevel - 1);
             profile.SetRemoveAds(removeAds);
             yield return SceneManager.LoadSceneAsync("Game");
             yield return WaitFor(() => App.Screen == AppScreen.Home);
+            Assert.IsNotNull(ButtonNamed<Game.UI.HomeScreen>("Play").GetComponentInChildren<UnityEngine.UI.Image>().sprite,
+                "the scene's UI sprites are missing: run tools/assets/import-packs.sh, then PrototypeSceneBuilder.Rebuild");
         }
 
         public static IEnumerator LaunchAndPlay(int savedLevel = 0, bool removeAds = false)
