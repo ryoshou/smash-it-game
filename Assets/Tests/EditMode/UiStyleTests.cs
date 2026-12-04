@@ -148,6 +148,25 @@ namespace Game.Tests
             Assert.IsNull(root.GetComponent<Button>(), "a badge is not a button");
         }
 
+        /// <summary>White text vanishes on the cream pack button (the room tag on home): cream pieces take dark ink.</summary>
+        [Test]
+        public void Badge_Cream_UsesDarkInk()
+        {
+            var label = UiStyle.Badge(root, CandyLook.Cream, 40);
+
+            Assert.AreEqual(UiStyle.Ink, label.color);
+        }
+
+        /// <summary>The room name sits inside the row card's top band, not across the line under it.</summary>
+        [Test]
+        public void Card_BandHoldsTheTopHalf()
+        {
+            var face = UiStyle.Card(root);
+
+            float band = face.sprite.border.w / face.pixelsPerUnitMultiplier;
+            Assert.GreaterOrEqual(band / 132f, 0.47f, "a 132 px room card's band reaches below its name (top 48%)");
+        }
+
         [Test]
         public void RibbonPanel_IsTheCreamPanelUnderTheBow()
         {

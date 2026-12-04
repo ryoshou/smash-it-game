@@ -150,3 +150,21 @@ the switch's construction, the label stroke colour — decided by snapshot, with
 progress-bar slicing at low fill, the flat room-map stripe and the debug panel's `UiStyle.Panel`, which
 `settings_icon` variant, and making UI tests fail/skip with a clear "run import-packs.sh" message when the pack is
 missing. (There is no CI; `ArtCheck` budgets cover models only.)
+
+## Flagged for owner review (after step A)
+
+Snapshots: `/private/tmp/claude-501/s/167875295008/scratchpad/ui/` (home-2, pause, rooms-2, win, lose, coach).
+
+| Spot | What it uses now | Why flagged |
+|---|---|---|
+| Result Home button | pack `shop_icon` (a little shop) | stand-in, no home icon in the pack |
+| Room map lock | pack `key_icon` | stand-in, no lock in the pack |
+| +3 shots (watch an ad) | pack `energy_icon` (bolt) | stand-in, no video icon in the pack |
+| Result Replay button | Kenney `return` | no replay icon in the pack (other style) |
+| First-play guide finger | Kenney `pointer` | no hand/finger in the pack (other style) |
+| No Ads sign | drawn ring with a bar | no no-ads sign in the pack; no screen uses it today (the No Ads button is text) |
+| Shots badge | pack yellow | the pack has no orange |
+| Settings switch | pack green/cream button track, white circle knob | the pack has no switch |
+
+Known tool issue: `snapshot.sh --size` renders without the UI layer; default-size (iPhone 1170x2532) snapshots
+were used for this check.

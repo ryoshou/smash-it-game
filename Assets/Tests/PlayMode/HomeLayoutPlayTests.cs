@@ -59,7 +59,7 @@ namespace Game.Tests
             Assert.IsTrue(ShowsText<HomeScreen>("Kitchen"));
             var home = Object.FindAnyObjectByType<HomeScreen>();
             Assert.AreEqual(Color.white, home.transform.Find("Level/Face").GetComponent<Image>().color, "the level badge");
-            Assert.AreEqual(Color.white, home.transform.Find("Room/Face/Label").GetComponent<Text>().color, "the room tag's text");
+            Assert.AreEqual(Color.white, home.transform.Find("Room/Face").GetComponent<Image>().color, "the room tag");
         }
 
         /// <summary>The owner (2026-12-04): the Rooms button is text only, no door icon.</summary>

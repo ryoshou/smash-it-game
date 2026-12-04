@@ -19,7 +19,7 @@ namespace Game.Editor
         // Sprite pixels per UI pixel for each sliced piece: how big the outline, corners and baked lip draw.
         private const float ButtonUnits = 2f;
         private const float PanelUnits = 1.25f;
-        private const float CardUnits = 1.8f;
+        private const float CardUnits = 1.4f;  // the band holds the room name (top ~48% of a 132 px card)
         private const float BarUnits = 4f;
         private const float TrackUnits = 2.5f;
         private const float RibbonSpriteHeight = 200f;
@@ -203,12 +203,14 @@ namespace Game.Editor
         {
             var label = UiSceneParts.Label("Label", face, text, fontSize, TextAnchor.MiddleCenter);
             UiSceneParts.Place(label.rectTransform, Vector2.zero, Vector2.one, new Vector2(LabelSide, LabelBottom), new Vector2(-LabelSide, -LabelTop));
-            label.color = Color.white;
+            // White text vanishes on the cream button, so cream pieces take dark ink with a light edge.
+            bool isCream = look.Pack == PackColour.Cream;
+            label.color = isCream ? Ink : Color.white;
             label.resizeTextForBestFit = true;
             label.resizeTextMinSize = minSize;
             label.resizeTextMaxSize = fontSize;
             label.raycastTarget = false;
-            Outline(label, look.Rim, TextStroke);
+            Outline(label, isCream ? look.Top : look.Rim, TextStroke);
             return label;
         }
 
