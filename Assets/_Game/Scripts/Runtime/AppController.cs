@@ -223,7 +223,7 @@ namespace Game
         {
             int saved = profile.Data.levelIndex;
             home.Show(saved + 1, strings.RoomName(RoomProgress.RoomNumberOf(bootstrap.Levels, saved)),
-                RoomTheme.AccentOf(bootstrap.Levels.At(saved).room), !profile.Data.removeAds,
+                !profile.Data.removeAds,
                 () => PlayLevel(saved), BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
         }
 

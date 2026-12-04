@@ -77,36 +77,33 @@ namespace Game.Tests
             Assert.IsFalse(ButtonNamed<RoomMapPanel>("Room 2").transform.Find("Status/Face/Icon").gameObject.activeInHierarchy, "the Kitchen has no lock");
         }
 
-        /// <summary>Room identity: the current room's card is rimmed in its accent; every stripe takes its room's accent.</summary>
+        /// <summary>One UI look, no room colours (owner, 2026-12-04): the current room's card is the yellow pack card,
+        /// the status badge shows the state (green Play, blue Replay, black locked), bars fill in the pack's yellow.</summary>
         [UnityTest]
-        public IEnumerator CurrentRoom_RimAndStripeTakeTheAccent()
+        public IEnumerator CurrentRoom_UsesTheYellowCard_StatusShowsState()
         {
             yield return Launch(SavedInKitchen);
             Tap<HomeScreen>("Rooms");
             yield return null;
 
-            var kitchen = Bootstrap.Levels.At(SavedInKitchen).room.accent;
-            var office = Bootstrap.Levels.At(0).room.accent;
-            Assert.AreEqual(kitchen, Rim("Room 2"), "the current room's rim");
-            Assert.AreEqual(kitchen, Stripe("Room 2"));
-            Assert.AreEqual(office, Stripe("Room 1"));
-            Assert.AreNotEqual(office, Rim("Room 1"), "a done room keeps the cream rim");
+            Assert.AreEqual("cardContainer_yellow", CardSprite("Room 2"), "the current room");
+            Assert.AreEqual("cardContainer_cream", CardSprite("Room 1"), "a done room");
+            Assert.AreEqual("button_blue", StatusSprite("Room 1"), "done: Replay");
+            Assert.AreEqual("button_green", StatusSprite("Room 2"), "current: Play");
+            Assert.AreEqual("button_black", StatusSprite("Room 3"), "locked");
+            Assert.AreEqual("progressBar_yellow", FillSprite("Room 1"));
+            Assert.AreEqual(UnityEngine.Color.white, Image("Room 2", "Bar/Fill").color, "no room tint");
+            Assert.IsNull(ButtonNamed<RoomMapPanel>("Room 1").transform.Find("Stripe"));
         }
 
-        /// <summary>UI/UX polish: each room's progress bar fills in that room's accent.</summary>
-        [UnityTest]
-        public IEnumerator ProgressBars_FillInTheRoomAccent()
-        {
-            yield return Launch(SavedInKitchen);
-            Tap<HomeScreen>("Rooms");
-            yield return null;
+        private static UnityEngine.UI.Image Image(string card, string path) =>
+            ButtonNamed<RoomMapPanel>(card).transform.Find(path).GetComponent<UnityEngine.UI.Image>();
 
-            Assert.AreEqual(Bootstrap.Levels.At(0).room.accent, Fill("Room 1"));
-            Assert.AreEqual(Bootstrap.Levels.At(SavedInKitchen).room.accent, Fill("Room 2"));
-        }
+        private static string CardSprite(string card) => ButtonNamed<RoomMapPanel>(card).GetComponent<UnityEngine.UI.Image>().sprite.name;
 
-        private static UnityEngine.Color Fill(string card) =>
-            ButtonNamed<RoomMapPanel>(card).transform.Find("Bar/Fill").GetComponent<UnityEngine.UI.Image>().color;
+        private static string StatusSprite(string card) => Image(card, "Status/Face").sprite.name;
+
+        private static string FillSprite(string card) => Image(card, "Bar/Fill").sprite.name;
 
         /// <summary>Rooms 6–8 spec §7: eight room cards, in a panel that fits an iPad's ~1662-tall canvas with room
         /// for its status bar.</summary>
@@ -125,12 +122,6 @@ namespace Game.Tests
         // 1536x2048 under the 1080x1920 scaler matching 0.5: 2048 / sqrt(1536 / 1080 * 2048 / 1920) ≈ 1662.
         private const float IPadCanvasHeight = 1662f;
         private const float IPadStatusBar = 60f;
-
-        private static UnityEngine.Color Rim(string card) =>
-            ButtonNamed<RoomMapPanel>(card).transform.Find("Rim").GetComponent<UnityEngine.UI.Image>().color;
-
-        private static UnityEngine.Color Stripe(string card) =>
-            ButtonNamed<RoomMapPanel>(card).transform.Find("Stripe").GetComponent<UnityEngine.UI.Image>().color;
 
         [UnityTest]
         public IEnumerator Back_ClosesTheMap_StaysHome()

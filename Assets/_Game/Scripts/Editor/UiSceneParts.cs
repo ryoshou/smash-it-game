@@ -17,7 +17,6 @@ namespace Game.Editor
         private const float HudTop = 24f;
         private const float HudSide = 36f;
         private const float HudHeight = 100f;
-        private static readonly Color BarBackColor = new Color(0.3f, 0.22f, 0.3f, 0.18f);
         private const int DebugSliderCount = 7;
         // The result card, in reference px: ribbon, the main button, the reveal bar or Retry, then Home and Replay.
         private const float ResultWidth = 864f;
@@ -84,13 +83,12 @@ namespace Game.Editor
             var shots = UiStyle.Badge(Rect("Shots", hud, Vector2.one, Vector2.one, new Vector2(-380f, -HudHeight),
                 new Vector2(-UiStyle.IconSize - 24f, 0f)), CandyLook.Orange, 54);
             var pause = UiStyle.IconButton(Rect("Pause", hud, Vector2.one, Vector2.one, -UiStyle.IconButtonSize, Vector2.zero),
-                CandyLook.Yellow, UiSprites.IconPause);
+                CandyLook.Yellow, UiSprites.IconGear);  // owner: the in-play button shows the gear, no pause icon
 
             var component = hud.gameObject.AddComponent<Hud>();
             PrototypeSceneBuilder.SetReference(component, "shotsText", shots);
             PrototypeSceneBuilder.SetReference(component, "levelText", level);
             PrototypeSceneBuilder.SetReference(component, "pauseButton", pause);
-            PrototypeSceneBuilder.SetReference(component, "levelColors", UiStyle.ColorsOf(level));
             levelLabel = level;
             return component;
         }
@@ -128,9 +126,7 @@ namespace Game.Editor
             var revealText = Label("Text", reveal, "", 44, TextAnchor.MiddleCenter);
             Place(revealText.rectTransform, new Vector2(0f, 0.45f), Vector2.one, Vector2.zero, Vector2.zero);
             var bar = Rect("Bar", reveal, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.38f), Vector2.zero, Vector2.zero);
-            UiStyle.Fill(bar, BarBackColor);
-            var fill = Rect("Fill", bar, Vector2.zero, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
-            UiStyle.Fill(fill, CandyLook.Orange.Top);
+            var fill = UiStyle.Bar(bar);
 
             var component = root.gameObject.AddComponent<ResultPanel>();
             PrototypeSceneBuilder.SetReference(component, "revealRoot", reveal.gameObject);

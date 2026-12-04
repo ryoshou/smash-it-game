@@ -10,8 +10,8 @@ namespace Game.Tests
     /// <summary>The settings switches show their state, including after PausePanel sets it without an event.</summary>
     public sealed class SwitchViewPlayTests
     {
-        private static readonly Color OnColor = Color.green;
-        private static readonly Color OffColor = Color.grey;
+        private Sprite onSprite;
+        private Sprite offSprite;
 
         private GameObject row;
         private Toggle toggle;
@@ -39,14 +39,21 @@ namespace Game.Tests
             so.FindProperty("toggle").objectReferenceValue = toggle;
             so.FindProperty("track").objectReferenceValue = track;
             so.FindProperty("knob").objectReferenceValue = knob;
-            so.FindProperty("onColor").colorValue = OnColor;
-            so.FindProperty("offColor").colorValue = OffColor;
+            onSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 4f, 4f), Vector2.one / 2f);
+            offSprite = Sprite.Create(Texture2D.blackTexture, new Rect(0f, 0f, 4f, 4f), Vector2.one / 2f);
+            so.FindProperty("onSprite").objectReferenceValue = onSprite;
+            so.FindProperty("offSprite").objectReferenceValue = offSprite;
             so.ApplyModifiedPropertiesWithoutUndo();
             row.SetActive(true);
         }
 
         [TearDown]
-        public void TearDown() => Object.Destroy(row);
+        public void TearDown()
+        {
+            Object.Destroy(row);
+            Object.Destroy(onSprite);
+            Object.Destroy(offSprite);
+        }
 
         [UnityTest]
         public IEnumerator SetOffWithoutNotify_KnobSlidesLeft_TrackTurnsOff()
@@ -57,7 +64,7 @@ namespace Game.Tests
             Assert.AreEqual(0f, knob.anchorMin.x);
             Assert.AreEqual(8f, knob.offsetMin.x, 1e-3f);
             Assert.AreEqual(78f, knob.offsetMax.x, 1e-3f);
-            Assert.AreEqual(OffColor, track.color);
+            Assert.AreSame(offSprite, track.sprite);
         }
 
         [UnityTest]
@@ -71,7 +78,7 @@ namespace Game.Tests
             Assert.AreEqual(1f, knob.anchorMin.x);
             Assert.AreEqual(-78f, knob.offsetMin.x, 1e-3f);
             Assert.AreEqual(-8f, knob.offsetMax.x, 1e-3f);
-            Assert.AreEqual(OnColor, track.color);
+            Assert.AreSame(onSprite, track.sprite);
         }
     }
 }

@@ -185,7 +185,8 @@ namespace Game.Tests
         }
 
         /// <summary>Room identity: a room's last level is a room-cleared moment that names the next room.</summary>
-        /// <summary>UI/UX polish: +3 shots plays an ad, so its button carries the video icon; Next keeps the arrow.</summary>
+        /// <summary>+3 shots plays an ad, so its button carries the pack's bolt (a flagged stand-in); Next shows the pack's
+        /// arrow, which points up in the pack and is turned to point right — the bolt is never turned.</summary>
         [UnityTest]
         public IEnumerator Lose_ContinueShowsTheAdIcon_WinShowsTheArrow()
         {
@@ -194,14 +195,16 @@ namespace Game.Tests
             var icon = ButtonNamed<ResultPanel>("Primary").transform.Find("Face/Icon").GetComponent<UnityEngine.UI.Image>();
 
             Assert.IsTrue(icon.gameObject.activeInHierarchy, "+3 shots shows an icon");
-            Assert.AreEqual("video", icon.sprite.name);
+            Assert.AreEqual("energy_icon_256px", icon.sprite.name);
+            Assert.AreEqual(0f, icon.rectTransform.localEulerAngles.z, 0.1f, "the bolt stands upright");
 
             Tap("Secondary"); // Retry
             yield return null;
             yield return Win();
 
             Assert.IsTrue(icon.gameObject.activeInHierarchy);
-            Assert.AreEqual("arrowRight", icon.sprite.name);
+            Assert.AreEqual("arrow_white", icon.sprite.name);
+            Assert.AreEqual(270f, icon.rectTransform.localEulerAngles.z, 0.1f, "the arrow points right");
         }
 
         [UnityTest]

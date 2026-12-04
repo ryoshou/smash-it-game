@@ -13,6 +13,8 @@ namespace Game.UI
     /// </summary>
     public sealed class ResultPanel : MonoBehaviour
     {
+        private const float NextIconTurn = -90f;
+
         [SerializeField] private Text title;
         [SerializeField] private Button primary;
         [SerializeField] private Text primaryLabel;
@@ -85,13 +87,14 @@ namespace Game.UI
             homeXBesideReplay = HomeRect.anchoredPosition.x;
         }
 
-        /// <summary>An icon after the main label (Next's arrow, the ad's video), with the label narrowed to leave it room;
-        /// null hides it and centres the label.</summary>
+        /// <summary>An icon after the main label (Next's arrow, the ad's bolt), with the label narrowed to leave it room;
+        /// null hides it and centres the label. The pack's arrow points up, so only it is turned to point right.</summary>
         private void ShowTrailingIcon(Sprite icon)
         {
             bool on = icon != null;
             trailingIcon.gameObject.SetActive(on);
             if (on) trailingIcon.sprite = icon;
+            trailingIcon.rectTransform.localEulerAngles = new Vector3(0f, 0f, icon == nextSprite ? NextIconTurn : 0f);
             var rect = primaryLabel.rectTransform;
             rect.offsetMax = new Vector2(on ? labelRightWithIcon : -rect.offsetMin.x, rect.offsetMax.y);
         }

@@ -124,3 +124,7 @@ download-assets/
 CodeCoverage/
 .DS_Store
 __pycache__/
+
+# dobo_ui Vector UI Pack: its licence forbids redistributing the files and this repo is public (copied by import-packs.sh)
+/Assets/_Game/Art/Packs/DoboVectorUi/
+/Assets/_Game/Art/Packs/DoboVectorUi.meta

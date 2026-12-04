@@ -50,17 +50,25 @@ namespace Game.Tests
             Assert.AreEqual("Play", ButtonNamed<HomeScreen>("Play").GetComponentInChildren<Text>().text);
         }
 
-        /// <summary>Room identity: home names the room and its level badge takes the room's accent.</summary>
+        /// <summary>Home names the room; the badges keep the one pack look in every room (owner, 2026-12-04).</summary>
         [UnityTest]
-        public IEnumerator Home_ShowsTheRoomName_InItsAccent()
+        public IEnumerator Home_ShowsTheRoomName_BadgesUntinted()
         {
             yield return Launch(savedLevel: 30); // Kitchen
 
             Assert.IsTrue(ShowsText<HomeScreen>("Kitchen"));
             var home = Object.FindAnyObjectByType<HomeScreen>();
-            var accent = Bootstrap.Level.room.accent;
-            Assert.AreEqual(accent, home.transform.Find("Level/Face").GetComponent<Image>().color, "the level badge");
-            Assert.AreEqual(accent, home.transform.Find("Room/Face/Label").GetComponent<Text>().color, "the room tag's ink");
+            Assert.AreEqual(Color.white, home.transform.Find("Level/Face").GetComponent<Image>().color, "the level badge");
+            Assert.AreEqual(Color.white, home.transform.Find("Room/Face/Label").GetComponent<Text>().color, "the room tag's text");
+        }
+
+        /// <summary>The owner (2026-12-04): the Rooms button is text only, no door icon.</summary>
+        [UnityTest]
+        public IEnumerator RoomsButton_HasNoIcon()
+        {
+            yield return Launch(savedLevel: 3);
+
+            Assert.IsNull(ButtonNamed<HomeScreen>("Rooms").transform.Find("Face/Icon"));
         }
 
         [UnityTest]

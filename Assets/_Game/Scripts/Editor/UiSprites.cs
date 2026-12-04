@@ -6,45 +6,99 @@ using UnityEngine;
 namespace Game.Editor
 {
     /// <summary>
-    /// The UI's sprites: white on transparent, at most 128 px, tinted per use. Rounded shapes are drawn here once and
-    /// 9-sliced; icons come from Kenney's CC0 icon packs (copied by import-packs.sh), never emoji.
+    /// The UI's sprites. Pieces and most icons come from dobo_ui's Vector UI Pack, copied by import-packs.sh into
+    /// DoboFolder, which is git-ignored (its licence forbids redistribution; this repo is public). Replay and the
+    /// guide's finger stay Kenney and No Ads stays drawn until the owner picks alternatives (flagged 2026-12-04).
+    /// A few plain shapes (dims, the guide's ring and spotlight) are still drawn here, white, at most 128 px.
     /// </summary>
     public static class UiSprites
     {
-        public const int RimPixels = 3;
         private const string Folder = "Assets/_Game/Art/Generated/Ui";
         public const string PackFolder = "Assets/_Game/Art/Packs/KenneyIcons";
+        public const string DoboFolder = "Assets/_Game/Art/Packs/DoboVectorUi";
+        private const int DoboMaxSize = 1024;
         private const int Size = 128;
-        public const int CornerRadius = 40;
-        private const int Radius = CornerRadius;
-        private const int RibbonRadius = 24;
-        private const float FaceBottom = 0.8f;  // the face's brightness at its bottom edge (top is 1)
-        private const float Highlight = 0.08f;  // extra brightness in the top third
+        private const int Radius = 40;
         private const float RingRadius = 58f;
         private const float RingHalfWidth = 4f;
         private const float SpotlightSoftness = 24f;  // px over which the hole's edge fades into the dim
 
+        // 9-slice borders in source pixels (left, bottom, right, top), by file-name prefix: the outline, the rounded
+        // corners and the baked lip stay in the border. Longest prefix first. Unlisted files (icons) are not sliced.
+        private static readonly (string prefix, Vector4 border)[] DoboBorders =
+        {
+            ("buttonCircle_", Vector4.zero),
+            ("button_", new Vector4(40f, 48f, 40f, 40f)),
+            ("container_default", new Vector4(100f, 50f, 120f, 40f)),
+            ("cardContainer_", new Vector4(40f, 40f, 40f, 100f)),
+            ("headerBow_", new Vector4(140f, 0f, 140f, 0f)),
+            ("progressBarBase_", new Vector4(46f, 0f, 46f, 0f)),
+            ("progressBar_", new Vector4(29f, 0f, 29f, 0f)),
+        };
+
         public static Sprite Rounded => Ensure("Rounded", () => Shape(RoundedBox(Radius)), Radius);
         public static Sprite Circle => Ensure("Circle", () => Shape(p => Disc(p, Centre, Size / 2f)), 0);
-        public static Sprite CandyFace => Ensure("CandyFace", () => Face(Radius), Radius);
-        public static Sprite CandyRim => Ensure("CandyRim", Rim, Radius);
-        public static Sprite RibbonFace => Ensure("RibbonFace", () => Face(RibbonRadius), RibbonRadius);
-        public static Sprite IconGear => Pack("gear");
-        public static Sprite IconPause => Pack("pause");
-        public static Sprite IconMap => Pack("exit");  // the Rooms button: Kenney's "exit" glyph is an open door
-        public static Sprite IconLock => Pack("locked");
-        public static Sprite IconHome => Pack("home");
-        public static Sprite IconReplay => Pack("return");
-        public static Sprite IconNext => Pack("arrowRight");
-        public static Sprite IconAd => Pack("video");  // on +3 shots: the tap plays a rewarded video
-        public static Sprite IconPointer => Pack("pointer");  // the first-play guide's finger
+
+        public static Sprite ButtonFace(PackColour colour) => Dobo($"button_{Suffix(colour)}.png");
+        public static Sprite CircleFace(PackColour colour) => Dobo($"buttonCircle_{Suffix(colour)}.png");
+        public static Sprite PanelCream => Dobo("container_default.png");
+        public static Sprite HeaderBow => Dobo("headerBow_yellow.png");
+        public static Sprite CardCream => Dobo("cardContainer_cream.png");
+        /// <summary>The room map's current room.</summary>
+        public static Sprite CardCurrent => Dobo("cardContainer_yellow.png");
+        public static Sprite BarBase => Dobo("progressBarBase_black.png");
+        public static Sprite BarFill => Dobo("progressBar_yellow.png");
+        public static Sprite SwitchTrackOn => ButtonFace(PackColour.Green);
+        public static Sprite SwitchTrackOff => ButtonFace(PackColour.Cream);
+        public static Sprite SwitchKnob => Dobo("buttonCircle_white.png");
+
+        public static Sprite IconGear => Dobo("settings_icon_256px.png");  // settings, and the in-play button (owner: no pause icon)
+        /// <summary>Points up in the pack: turned −90° where it means Next.</summary>
+        public static Sprite IconNext => Dobo("arrow_white.png");
+        public static Sprite IconHome => Dobo("shop_icon_256px.png");  // FLAG: stand-in, the pack has no home icon
+        public static Sprite IconLock => Dobo("key_icon_256px.png");  // FLAG: stand-in, the pack has no lock
+        public static Sprite IconAd => Dobo("energy_icon_256px.png");  // FLAG: stand-in for "watch a video" on +3 shots
+        public static Sprite IconReplay => Pack("return");  // FLAG: no replay icon in the pack
+        public static Sprite IconPointer => Pack("pointer");  // FLAG: the first-play guide's finger, no pack match
         /// <summary>A thin ring: the guide's pulse around the pouch.</summary>
         public static Sprite Ring => Ensure("Ring", () => Shape(p => Mathf.Abs(Disc(p, Centre, RingRadius)) - RingHalfWidth), 0);
         /// <summary>Solid but for a soft-edged round hole: the guide's dim, with the slingshot showing through.</summary>
         public static Sprite Spotlight => Ensure("Spotlight", () => Paint((p, _) =>
             (1f, Mathf.Clamp01((Vector2.Distance(p, Centre) - (Size / 2f - SpotlightSoftness)) / SpotlightSoftness))), 0);
-        /// <summary>Still drawn: no Kenney pack has a no-ads sign.</summary>
+        /// <summary>FLAG: still drawn, no pack has a no-ads sign.</summary>
         public static Sprite IconNoAds => Ensure("IconNoAds", () => Shape(NoAds), 0);
+
+        /// <summary>
+        /// A Vector UI Pack file, imported as an unmipped sprite with its 9-slice border the first time it is asked for.
+        /// </summary>
+        public static Sprite Dobo(string fileName)
+        {
+            string path = $"{DoboFolder}/{fileName}";
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path)
+                ?? throw new FileNotFoundException($"{path} is missing: the Vector UI Pack is not in git; run tools/assets/import-packs.sh");
+            var border = BorderOf(fileName);
+            if (importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled || importer.spriteBorder != border
+                || importer.maxTextureSize != DoboMaxSize)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.maxTextureSize = DoboMaxSize;
+                importer.spriteBorder = border;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        private static Vector4 BorderOf(string fileName)
+        {
+            foreach (var (prefix, border) in DoboBorders)
+                if (fileName.StartsWith(prefix)) return border;
+            return Vector4.zero;
+        }
+
+        private static string Suffix(PackColour colour) => colour.ToString().ToLowerInvariant();
 
         private static readonly Vector2 Centre = new Vector2(Size / 2f, Size / 2f);
 
@@ -85,21 +139,6 @@ namespace Game.Editor
 
         /// <summary>White where the distance is negative, with a one-pixel anti-aliased edge.</summary>
         private static Texture2D Shape(Func<Vector2, float> distance) => Paint((p, _) => (1f, Coverage(distance(p))));
-
-        /// <summary>A rounded face lit from the top: tinted, it shades from the colour down to a darker bottom.</summary>
-        private static Texture2D Face(int radius) => Paint((p, v) =>
-        {
-            float light = Mathf.Lerp(FaceBottom, 1f, v) + (v > 0.66f ? Highlight * Mathf.InverseLerp(0.66f, 0.8f, v) : 0f);
-            return (Mathf.Min(1f, light), Coverage(RoundedBox(radius)(p)));
-        });
-
-        /// <summary>The outline: the rounded shape minus itself inset by RimPixels.</summary>
-        private static Texture2D Rim() => Paint((p, _) =>
-        {
-            float outer = Coverage(RoundedBox(Radius)(p));
-            float inner = Coverage(Box(p, Centre, Vector2.one * (Size / 2f - RimPixels), Radius - RimPixels));
-            return (1f, Mathf.Clamp01(outer - inner));
-        });
 
         private static Texture2D Paint(Func<Vector2, float, (float light, float alpha)> pixel)
         {

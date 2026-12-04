@@ -9,7 +9,8 @@ namespace Game.UI
 {
     /// <summary>
     /// The room map, opened from home: one card per room with its levels, a progress bar and a Play (green) or Replay
-    /// (blue) badge, or a grey lock. Each card's stripe and progress bar take its room's accent; the current room's rim does too.
+    /// (blue) badge, or a black badge with a lock. One UI look, no room colours (owner, 2026-12-04): the current room's
+    /// card is the yellow pack card, the others cream; the badge's pack sprite shows the state.
     /// Tapping a room that isn't locked plays it (RoomProgress.PlayIndex).
     /// </summary>
     public sealed class RoomMapPanel : MonoBehaviour
@@ -20,19 +21,19 @@ namespace Game.UI
         [SerializeField] private Button backButton;
         [SerializeField] private Text backLabel;
         [SerializeField] private Button[] cards;
-        [SerializeField] private Image[] stripes;
-        [SerializeField] private Image[] rims;
+        [SerializeField] private Image[] cardFaces;
         [SerializeField] private Text[] nameTexts;
         [SerializeField] private Text[] detailTexts;
         [SerializeField] private Text[] statusTexts;
-        [SerializeField] private CandyColors[] statusColors;
+        [SerializeField] private Image[] statusFaces;
         [SerializeField] private GameObject[] locks;
         [SerializeField] private RectTransform[] fills;
         [SerializeField] private CanvasGroup[] cardGroups;
-        [SerializeField] private Color playColor;
-        [SerializeField] private Color replayColor;
-        [SerializeField] private Color lockedColor;
-        [SerializeField] private Color cardRim;
+        [SerializeField] private Sprite cardSprite;
+        [SerializeField] private Sprite currentCardSprite;
+        [SerializeField] private Sprite playSprite;
+        [SerializeField] private Sprite replaySprite;
+        [SerializeField] private Sprite lockedSprite;
 
         public void Show(IReadOnlyList<RoomEntry> rooms, UiStrings strings, Action<RoomEntry> onPick, Action onBack)
         {
@@ -53,18 +54,15 @@ namespace Game.UI
 
         private void ShowCard(int i, RoomEntry room, UiStrings strings, Action<RoomEntry> onPick)
         {
-            var accent = RoomTheme.AccentOf(room.Theme);
             bool locked = room.State == RoomState.Locked;
             bool done = room.State == RoomState.Done;
             nameTexts[i].text = strings.RoomName(room.Number);
             detailTexts[i].text = string.Format(strings.roomLevelsFormat, room.FirstIndex + 1, room.LastIndex + 1) + "  ·  " +
                                   string.Format(strings.roomProgressFormat, room.Cleared, room.Count);
             fills[i].anchorMax = new Vector2(room.Count > 0 ? (float)room.Cleared / room.Count : 0f, 1f);
-            fills[i].GetComponent<Image>().color = accent;
-            stripes[i].color = accent;
-            rims[i].color = room.State == RoomState.Current ? accent : cardRim;
+            cardFaces[i].sprite = room.State == RoomState.Current ? currentCardSprite : cardSprite;
             statusTexts[i].text = locked ? "" : done ? strings.roomReplay : strings.roomPlay;
-            statusColors[i].SetAccent(locked ? lockedColor : done ? replayColor : playColor);
+            statusFaces[i].sprite = locked ? lockedSprite : done ? replaySprite : playSprite;
             locks[i].SetActive(locked);
             cardGroups[i].alpha = room.CanPlay ? 1f : LockedAlpha;
             cards[i].interactable = room.CanPlay;

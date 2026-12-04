@@ -85,7 +85,6 @@ namespace Game
             var level = levels.At(index);
             Level = level;
             roomPresenter.Apply(level.room);
-            hud.SetAccent(RoomTheme.AccentOf(roomPresenter.Current));
             pool.DespawnAll();
             vfx.StopAll();
             gesture.Cancel();

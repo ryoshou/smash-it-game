@@ -15,8 +15,6 @@ namespace Game.UI
         [SerializeField] private Text subtitleText;
         [SerializeField] private Text levelText;
         [SerializeField] private Text roomText;
-        [SerializeField] private CandyColors levelColors;
-        [SerializeField] private CandyColors roomColors;
         [SerializeField] private Button playButton;
         [SerializeField] private Text playLabel;
         [SerializeField] private Button removeAdsButton;
@@ -29,15 +27,13 @@ namespace Game.UI
 
         public void Bind(UiStrings uiStrings) => strings = uiStrings;
 
-        public void Show(int levelNumber, string roomName, Color accent, bool showRemoveAds, Action onPlay, Action onRemoveAds,
+        public void Show(int levelNumber, string roomName, bool showRemoveAds, Action onPlay, Action onRemoveAds,
             Action onSettings, Action onRooms)
         {
             titleText.text = strings.title;
             subtitleText.text = strings.subtitle;
             levelText.text = string.Format(strings.levelFormat, levelNumber);
             roomText.text = roomName;
-            levelColors.SetAccent(accent);
-            roomColors.SetInk(accent);
             playLabel.text = strings.play;
             removeAdsLabel.text = strings.noAds;
             roomsLabel.text = strings.rooms;

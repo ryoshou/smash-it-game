@@ -163,15 +163,13 @@ namespace Game.Editor
             hud.Bind(strings, () => { });
             hud.SetLevel(levelIndex + 1, Difficulty.Normal);
             hud.SetShots(6);
-            var accent = RoomTheme.AccentOf(levels.At(levelIndex).room);
-            hud.SetAccent(accent);
             switch (screen)
             {
                 case "home":
                     hud.gameObject.SetActive(false);
                     var home = UnityEngine.Object.FindAnyObjectByType<HomeScreen>(FindObjectsInactive.Include);
                     home.Bind(strings);
-                    home.Show(levelIndex + 1, strings.RoomName(RoomProgress.RoomNumberOf(levels, levelIndex)), accent, true,
+                    home.Show(levelIndex + 1, strings.RoomName(RoomProgress.RoomNumberOf(levels, levelIndex)), true,
                         () => { }, () => { }, () => { }, () => { });
                     break;
                 case "pause":

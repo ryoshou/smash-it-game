@@ -46,14 +46,25 @@ namespace Game.Tests
             Assert.AreEqual(label.text.Length, label.cachedTextGenerator.characterCountVisible, label.text);
         }
 
-        /// <summary>Room identity: the HUD's level badge takes the room's accent when a level loads.</summary>
+        /// <summary>One UI look (owner, 2026-12-04): the HUD's level badge keeps the pack's purple in every room.</summary>
         [UnityTest]
-        public IEnumerator Hud_LevelBadgeTakesTheRoomAccent()
+        public IEnumerator Hud_LevelBadgeIsUntinted()
         {
             yield return AppTestKit.LaunchAndPlay(30); // Kitchen
 
-            var hud = Object.FindAnyObjectByType<Hud>();
-            Assert.AreEqual(AppTestKit.Bootstrap.Level.room.accent, hud.transform.Find("Level/Face").GetComponent<Image>().color);
+            var face = Object.FindAnyObjectByType<Hud>().transform.Find("Level/Face").GetComponent<Image>();
+            Assert.AreEqual(Color.white, face.color);
+            Assert.AreEqual("button_purple", face.sprite.name);
+        }
+
+        /// <summary>The owner (2026-12-04): no pause icon — the in-play button shows the settings gear.</summary>
+        [UnityTest]
+        public IEnumerator HudPause_ShowsTheGear()
+        {
+            yield return AppTestKit.LaunchAndPlay(3);
+
+            var icon = AppTestKit.ButtonNamed<Hud>("Pause").transform.Find("Face/Icon").GetComponent<Image>();
+            Assert.AreEqual("settings_icon_256px", icon.sprite.name);
         }
 
         /// <summary>Review focus 5: the pause panel is sized to its content — short as Settings from home, tall in game.</summary>

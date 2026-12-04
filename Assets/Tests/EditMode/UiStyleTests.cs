@@ -1,13 +1,12 @@
 using Game.Editor;
 using Game.UI;
 using NUnit.Framework;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Tests
 {
-    /// <summary>The candy pieces every screen is built from: thin rims, a short lip, labels that shrink to fit.</summary>
+    /// <summary>The pieces every screen is built from: Vector UI Pack sprites in fixed colours, labels that shrink to fit.</summary>
     public sealed class UiStyleTests
     {
         private GameObject canvas;
@@ -26,32 +25,53 @@ namespace Game.Tests
         public void TearDown() => Object.DestroyImmediate(canvas);
 
         [Test]
-        public void Candy_HasFaceRimLipAndBestFitLabel()
+        public void Candy_IsThePacksButtonInItsColour()
         {
             var (_, label) = UiStyle.Candy(root, CandyLook.Green, 64);
 
             var face = root.Find("Face").GetComponent<Image>();
-            Assert.AreSame(UiSprites.CandyFace, face.sprite);
-            Assert.AreEqual(CandyLook.Green.Top, face.color);
-            var rim = face.transform.Find("Rim").GetComponent<Image>();
-            Assert.AreSame(UiSprites.CandyRim, rim.sprite);
-            Assert.AreEqual(CandyLook.Green.Rim, rim.color);
-            Assert.AreEqual(-UiStyle.CandyLip, face.GetComponent<Shadow>().effectDistance.y);
-            Assert.AreEqual(8f, UiStyle.CandyLip);
+            Assert.AreSame(UiSprites.ButtonFace(PackColour.Green), face.sprite);
+            Assert.AreEqual(Image.Type.Sliced, face.type);
+            Assert.AreEqual(Color.white, face.color, "the pack's own colour, untinted");
+            Assert.IsNull(face.transform.Find("Rim"));
+            Assert.IsNull(face.GetComponent<Shadow>());
             Assert.IsTrue(label.resizeTextForBestFit);
             Assert.LessOrEqual(label.resizeTextMinSize, 24);
             Assert.AreEqual(Color.white, label.color);
-            Assert.AreEqual(2f, label.GetComponent<Outline>().effectDistance.x);
+            Assert.IsNotNull(label.GetComponent<Outline>());
         }
 
         [Test]
-        public void Candy_PressSinksTheFace()
+        public void Orange_UsesTheYellowButton() => Assert.AreEqual(PackColour.Yellow, CandyLook.Orange.Pack);
+
+        /// <summary>The room tag is 80 px tall: scaled borders must leave the face's middle, or the corners squash.</summary>
+        [Test]
+        public void Candy_BordersFitASmallButton()
+        {
+            root.sizeDelta = new Vector2(300f, 80f);
+
+            UiStyle.Candy(root, CandyLook.Blue, 40);
+
+            var face = root.Find("Face").GetComponent<Image>();
+            float scaled = (face.sprite.border.y + face.sprite.border.w) / face.pixelsPerUnitMultiplier;
+            Assert.Less(scaled, 80f);
+        }
+
+        [Test]
+        public void Candy_PressSinksAndShrinks_ThenReleasesOnDragOff()
         {
             UiStyle.Candy(root, CandyLook.Blue, 64);
+            var press = root.GetComponent<ButtonPress>();
+            var face = (RectTransform)root.Find("Face");
+            var rest = face.anchoredPosition;
 
-            var press = new SerializedObject(root.GetComponent<ButtonPress>());
-            Assert.AreSame(root.Find("Face"), press.FindProperty("face").objectReferenceValue);
-            Assert.AreSame(root.Find("Face").GetComponent<Shadow>(), press.FindProperty("lip").objectReferenceValue);
+            press.OnPointerDown(null);
+            Assert.Less(face.anchoredPosition.y, rest.y);
+            Assert.Less(face.localScale.x, 1f);
+
+            press.OnPointerExit(null);  // OnDisable takes the same Release path; EditMode never calls it
+            Assert.AreEqual(rest, face.anchoredPosition);
+            Assert.AreEqual(Vector3.one, face.localScale);
         }
 
         [Test]
@@ -62,66 +82,21 @@ namespace Game.Tests
             Assert.IsNotNull(button);
             Assert.IsEmpty(root.GetComponentsInChildren<Text>(true));
             Assert.IsTrue(System.Array.Exists(root.GetComponentsInChildren<Image>(true), i => i.sprite == UiSprites.IconGear));
+            Assert.AreSame(UiSprites.CircleFace(PackColour.Yellow), root.Find("Face").GetComponent<Image>().sprite);
             Assert.IsNotNull(root.GetComponent<ButtonPress>());
         }
 
-        /// <summary>The face sits above the lip, so the root is a lip taller than wide and the face is a true circle.</summary>
         [Test]
-        public void IconButton_FaceIsRound()
+        public void IconButton_FaceKeepsTheCirclesShape()
         {
             root.sizeDelta = UiStyle.IconButtonSize;
 
             UiStyle.IconButton(root, CandyLook.Yellow, UiSprites.IconGear);
 
-            var face = ((RectTransform)root.Find("Face")).rect;
-            Assert.AreEqual(face.width, face.height, 0.01f);
+            Assert.IsTrue(root.Find("Face").GetComponent<Image>().preserveAspect);
         }
 
-        /// <summary>A pack icon fills its box, so the box itself must clear the button's rounded corner.</summary>
-        [Test]
-        public void LeadingIcon_SitsInsideTheButton()
-        {
-            root.sizeDelta = new Vector2(432f, 112f);
-            var (_, label) = UiStyle.Candy(root, CandyLook.Blue, 56);
-
-            UiStyle.LeadingIcon(label, UiSprites.IconMap);
-
-            var face = (RectTransform)root.Find("Face");
-            var icon = (RectTransform)face.Find("Icon");
-            Assert.GreaterOrEqual(icon.localPosition.x + icon.rect.xMin, face.rect.xMin + UiSprites.CornerRadius / 2f);
-        }
-
-        /// <summary>Room identity: one accent retints a badge's face, rim, lip and text stroke at runtime.</summary>
-        [Test]
-        public void Badge_SetAccent_TintsFaceRimLipAndStroke()
-        {
-            var label = UiStyle.Badge(root, CandyLook.Purple, 54);
-            var accent = new Color(0.2f, 0.7f, 0.65f);
-
-            UiStyle.ColorsOf(label).SetAccent(accent);
-
-            var face = (RectTransform)label.transform.parent;
-            Assert.AreEqual(accent, face.GetComponent<Image>().color);
-            Assert.AreEqual(CandyShade.Rim(accent), face.Find("Rim").GetComponent<Image>().color);
-            Assert.AreEqual(CandyShade.Rim(accent), face.GetComponent<Shadow>().effectColor);
-            Assert.AreEqual(CandyShade.Rim(accent), label.GetComponent<Outline>().effectColor);
-        }
-
-        [Test]
-        public void Badge_SetInk_ColoursTheTextNotTheFace()
-        {
-            var label = UiStyle.Badge(root, CandyLook.Cream, 40);
-            var ink = new Color(0.9f, 0.4f, 0.5f);
-
-            UiStyle.ColorsOf(label).SetInk(ink);
-
-            var face = (RectTransform)label.transform.parent;
-            Assert.AreEqual(CandyLook.Cream.Top, face.GetComponent<Image>().color);
-            Assert.AreEqual(ink, label.color);
-            Assert.AreEqual(CandyShade.Rim(ink), label.GetComponent<Outline>().effectColor);
-        }
-
-        /// <summary>The arrow after "Next" clears the button's rounded corner on the right.</summary>
+        /// <summary>The arrow after "Next" stays inside the button's rounded end.</summary>
         [Test]
         public void TrailingIcon_SitsInsideTheButton()
         {
@@ -130,26 +105,25 @@ namespace Game.Tests
 
             UiStyle.TrailingIcon(label, UiSprites.IconNext);
 
-            var face = (RectTransform)root.Find("Face");
-            var icon = (RectTransform)face.Find("Icon");
-            Assert.LessOrEqual(icon.localPosition.x + icon.rect.xMax, face.rect.xMax - UiSprites.CornerRadius / 2f);
+            var face = root.Find("Face").GetComponent<Image>();
+            var icon = (RectTransform)face.transform.Find("Icon");
+            float corner = face.sprite.border.z / face.pixelsPerUnitMultiplier;
+            Assert.LessOrEqual(icon.localPosition.x + icon.rect.xMax, face.rectTransform.rect.xMax - corner);
             Assert.Less(label.rectTransform.offsetMax.x, -24f, "the label makes room on the right");
         }
 
-        /// <summary>Restore purchases and Privacy policy are plain text links at the pause panel's foot, not candy.</summary>
+        /// <summary>Privacy policy and Ad choices are plain text links at the pause panel's foot.</summary>
         [Test]
         public void TextLink_HasNoFace()
         {
-            var (button, label) = UiStyle.TextLink(root, "Restore purchases", 34);
+            var (button, label) = UiStyle.TextLink(root, "Privacy policy", 34);
 
             Assert.IsNull(root.Find("Face"));
-            Assert.AreEqual("Restore purchases", label.text);
-            Assert.AreEqual(CandyLook.Blue.Rim, label.color);
+            Assert.AreEqual("Privacy policy", label.text);
             Assert.IsNotNull(button);
             Assert.IsTrue(label.raycastTarget, "the text is the tap target");
         }
 
-        /// <summary>A white icon inside a badge's face (the lock on a locked room's status badge).</summary>
         [Test]
         public void BadgeIcon_SitsInsideTheFace()
         {
@@ -159,15 +133,15 @@ namespace Game.Tests
 
             Assert.AreSame(label.transform.parent, icon.transform.parent);
             Assert.AreEqual("Icon", icon.name);
-            Assert.AreEqual(Color.white, icon.color);
             Assert.IsFalse(icon.raycastTarget);
         }
 
         [Test]
-        public void Badge_HasWhiteBestFitLabel()
+        public void Badge_IsAFixedColourPackButton_NotAButton()
         {
             var label = UiStyle.Badge(root, CandyLook.Purple, 54);
 
+            Assert.AreSame(UiSprites.ButtonFace(PackColour.Purple), root.Find("Face").GetComponent<Image>().sprite);
             Assert.AreEqual(Color.white, label.color);
             Assert.IsTrue(label.resizeTextForBestFit);
             Assert.AreEqual(28, label.resizeTextMinSize);
@@ -175,13 +149,36 @@ namespace Game.Tests
         }
 
         [Test]
-        public void RibbonPanel_ReturnsTheRibbonsTitle()
+        public void RibbonPanel_IsTheCreamPanelUnderTheBow()
         {
             var title = UiStyle.RibbonPanel(root, "Paused");
 
             Assert.AreEqual("Paused", title.text);
             Assert.AreEqual("Ribbon", title.transform.parent.name);
-            Assert.AreEqual(CandyLook.Cream.Top, root.GetComponent<Image>().color);
+            Assert.AreSame(UiSprites.PanelCream, root.GetComponent<Image>().sprite);
+            Assert.AreSame(UiSprites.HeaderBow, title.transform.parent.GetComponent<Image>().sprite);
+        }
+
+        [Test]
+        public void Card_IsTheCreamRowCard() => Assert.AreSame(UiSprites.CardCream, UiStyle.Card(root).sprite);
+
+        [Test]
+        public void Bar_IsThePacksBarWithAYellowFill()
+        {
+            var fill = UiStyle.Bar(root);
+
+            Assert.AreSame(UiSprites.BarBase, root.GetComponent<Image>().sprite);
+            Assert.AreSame(UiSprites.BarFill, fill.GetComponent<Image>().sprite);
+            Assert.AreEqual("Fill", fill.name);
+        }
+
+        [Test]
+        public void Switch_TrackIsAPackButton_KnobIsThePacksCircle()
+        {
+            UiStyle.Switch(root);
+
+            Assert.AreSame(UiSprites.SwitchTrackOn, root.Find("Track").GetComponent<Image>().sprite);
+            Assert.AreSame(UiSprites.SwitchKnob, root.Find("Track/Knob").GetComponent<Image>().sprite);
         }
     }
 }

@@ -12,8 +12,6 @@ namespace Game.Editor
     /// </summary>
     internal static class MetaSceneParts
     {
-        private static readonly Color BarBack = new Color(0.3f, 0.22f, 0.3f, 0.18f);
-        private static readonly Color LockedGrey = new Color(0.72f, 0.69f, 0.72f);
         // The room map, in reference px: cards right under the ribbon, Back under them, the panel sized to fit.
         private const float RoomPanelWidth = 870f;  // its ribbon overhangs; both fit a tall iPhone's ~979-wide canvas
         private const float RoomPanelTop = 90f;
@@ -130,7 +128,7 @@ namespace Game.Editor
             var topRight = Vector2.one;
             var level = UiStyle.Badge(UiSceneParts.Rect("Level", root, topLeft, topLeft, new Vector2(0f, -HomeBadgeHeight),
                 new Vector2(HomeBadgeWidth, 0f)), CandyLook.Purple, 54);
-            // The room's name under the level, in the room's colour (HomeScreen.Show inks it).
+            // The room's name under the level.
             float roomTop = -HomeBadgeHeight - RoomTagGap;
             var room = UiStyle.Badge(UiSceneParts.Rect("Room", root, topLeft, topLeft, new Vector2(0f, roomTop - RoomTagHeight),
                 new Vector2(RoomTagWidth, roomTop)), CandyLook.Cream, 40);
@@ -153,15 +151,12 @@ namespace Game.Editor
             var (play, playLabel) = UiSceneParts.Button("Play", root, new Vector2(0.14f, 0.43f), new Vector2(0.86f, 0.51f), 84);
             var (rooms, roomsLabel) = UiSceneParts.Button("Rooms", root, new Vector2(0.3f, 0.355f), new Vector2(0.7f, 0.415f), 56,
                 CandyLook.Blue);
-            UiStyle.LeadingIcon(roomsLabel, UiSprites.IconMap);
 
             var component = root.gameObject.AddComponent<HomeScreen>();
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             PrototypeSceneBuilder.SetReference(component, "subtitleText", subtitle);
             PrototypeSceneBuilder.SetReference(component, "levelText", level);
             PrototypeSceneBuilder.SetReference(component, "roomText", room);
-            PrototypeSceneBuilder.SetReference(component, "levelColors", UiStyle.ColorsOf(level));
-            PrototypeSceneBuilder.SetReference(component, "roomColors", UiStyle.ColorsOf(room));
             PrototypeSceneBuilder.SetReference(component, "playButton", play);
             PrototypeSceneBuilder.SetReference(component, "playLabel", playLabel);
             PrototypeSceneBuilder.SetReference(component, "removeAdsButton", removeAds);
@@ -234,7 +229,7 @@ namespace Game.Editor
 
         /// <summary>
         /// A dimmed card list: one card per room (name, levels, progress bar, a Play/Replay badge or a lock) and Back. The
-        /// stripe, the current room's rim and the badge take the room's colours at runtime (RoomMapPanel).
+        /// current room's card and each badge's state swap pack sprites at runtime (RoomMapPanel).
         /// </summary>
         private static RoomMapPanel BuildRoomMap(Transform canvas)
         {
@@ -247,12 +242,11 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
 
             var cards = new Button[RoomCards];
-            var stripes = new Image[RoomCards];
-            var rims = new Image[RoomCards];
+            var cardFaces = new Image[RoomCards];
             var names = new Text[RoomCards];
             var details = new Text[RoomCards];
             var statuses = new Text[RoomCards];
-            var statusColors = new CandyColors[RoomCards];
+            var statusFaces = new Image[RoomCards];
             var locks = new GameObject[RoomCards];
             var fills = new RectTransform[RoomCards];
             var groups = new CanvasGroup[RoomCards];
@@ -260,13 +254,7 @@ namespace Game.Editor
             {
                 float cardTop = RoomPanelTop + i * (RoomCardHeight + RoomCardGap);
                 var card = UiSceneParts.Row($"Room {i + 1}", panel, cardTop, RoomCardHeight, RoomCardInset);
-                var (face, rim) = UiStyle.Card(card);
-                rims[i] = rim;
-                // A stripe down the card's left edge in the room's own colour.
-                var stripe = UiSceneParts.Rect("Stripe", card, Vector2.zero, new Vector2(0f, 1f), new Vector2(14f, 18f), new Vector2(34f, -14f));
-                stripes[i] = UiStyle.Fill(stripe, Color.white);
-                stripes[i].pixelsPerUnitMultiplier = 4f;
-                stripes[i].raycastTarget = false;
+                var face = cardFaces[i] = UiStyle.Card(card);
                 groups[i] = card.gameObject.AddComponent<CanvasGroup>();
                 cards[i] = card.gameObject.AddComponent<Button>();
                 cards[i].targetGraphic = face;
@@ -279,13 +267,11 @@ namespace Game.Editor
                 details[i].resizeTextMinSize = 20;
                 details[i].resizeTextMaxSize = 28;
                 var bar = UiSceneParts.Rect("Bar", card, new Vector2(0.05f, 0.1f), new Vector2(0.66f, 0.24f), Vector2.zero, Vector2.zero);
-                UiStyle.Fill(bar, BarBack).pixelsPerUnitMultiplier = 3f;
-                fills[i] = UiSceneParts.Rect("Fill", bar, Vector2.zero, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
-                UiStyle.Fill(fills[i], CandyLook.Orange.Top).pixelsPerUnitMultiplier = 3f;
+                fills[i] = UiStyle.Bar(bar);
 
                 var status = UiSceneParts.Rect("Status", card, new Vector2(0.71f, 0.24f), new Vector2(0.95f, 0.76f), Vector2.zero, Vector2.zero);
                 statuses[i] = UiStyle.Badge(status, CandyLook.Green, 38);
-                statusColors[i] = UiStyle.ColorsOf(statuses[i]);
+                statusFaces[i] = statuses[i].transform.parent.GetComponent<Image>();
                 locks[i] = UiStyle.BadgeIcon(statuses[i], UiSprites.IconLock).gameObject;
             }
             var backRect = UiSceneParts.Rect("Back", panel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
@@ -297,19 +283,19 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "backButton", back);
             PrototypeSceneBuilder.SetReference(component, "backLabel", backLabel);
             UiSceneParts.SetArray(component, "cards", cards);
-            UiSceneParts.SetArray(component, "stripes", stripes);
-            UiSceneParts.SetArray(component, "rims", rims);
+            UiSceneParts.SetArray(component, "cardFaces", cardFaces);
             UiSceneParts.SetArray(component, "nameTexts", names);
             UiSceneParts.SetArray(component, "detailTexts", details);
             UiSceneParts.SetArray(component, "statusTexts", statuses);
-            UiSceneParts.SetArray(component, "statusColors", statusColors);
+            UiSceneParts.SetArray(component, "statusFaces", statusFaces);
             UiSceneParts.SetArray(component, "locks", locks);
             UiSceneParts.SetArray(component, "fills", fills);
             UiSceneParts.SetArray(component, "cardGroups", groups);
-            UiSceneParts.SetColor(component, "playColor", CandyLook.Green.Top);
-            UiSceneParts.SetColor(component, "replayColor", CandyLook.Blue.Top);
-            UiSceneParts.SetColor(component, "lockedColor", LockedGrey);
-            UiSceneParts.SetColor(component, "cardRim", CandyLook.Cream.Rim);
+            PrototypeSceneBuilder.SetReference(component, "cardSprite", UiSprites.CardCream);
+            PrototypeSceneBuilder.SetReference(component, "currentCardSprite", UiSprites.CardCurrent);
+            PrototypeSceneBuilder.SetReference(component, "playSprite", UiSprites.ButtonFace(CandyLook.Green.Pack));
+            PrototypeSceneBuilder.SetReference(component, "replaySprite", UiSprites.ButtonFace(CandyLook.Blue.Pack));
+            PrototypeSceneBuilder.SetReference(component, "lockedSprite", UiSprites.ButtonFace(CandyLook.Black.Pack));
             dim.gameObject.SetActive(false);
             return component;
         }

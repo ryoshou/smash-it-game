@@ -84,11 +84,9 @@ Tiny_Treats_Baked_Goods_1.0_FREE/Assets/fbx(unity)/cupcake.fbx	TinyTreatsBakedGo
 Tiny_Treats_Baked_Goods_1.0_FREE/Assets/fbx(unity)/croissant.fbx	TinyTreatsBakedGoods/croissant.fbx
 # UI icons (Kenney Game Icons + Board Game Icons, CC0), replacing the drawn ones
 kenney_game_icons/pack/PNG/White/2x/gear.png	KenneyIcons/gear.png
-kenney_game_icons/pack/PNG/White/2x/pause.png	KenneyIcons/pause.png
 kenney_game_icons/pack/PNG/White/2x/home.png	KenneyIcons/home.png
 kenney_game_icons/pack/PNG/White/2x/return.png	KenneyIcons/return.png
 kenney_game_icons/pack/PNG/White/2x/arrowRight.png	KenneyIcons/arrowRight.png
-kenney_game_icons/pack/PNG/White/2x/exit.png	KenneyIcons/exit.png
 kenney_game_icons/pack/PNG/White/2x/locked.png	KenneyIcons/locked.png
 kenney_game_icons/pack/PNG/White/2x/video.png	KenneyIcons/video.png
 # The first-play guide's finger (Kenney Game Icons Expansion, CC0)
@@ -152,3 +150,25 @@ KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/gravestone.fbx	KayKitHalloween/g
 KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/candle_melted.fbx	KayKitHalloween/candle_melted.fbx
 KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/lantern_hanging.fbx	KayKitHalloween/lantern_hanging.fbx
 KayKit_HalloweenBits_1.0_FREE/Assets/fbx(unity)/plaque_candles.fbx	KayKitHalloween/plaque_candles.fbx
+# UI pieces + icons (dobo_ui Vector UI Pack; licence forbids redistribution, so DoboVectorUi/ is git-ignored)
+Vector_UI_Pack_dobo_ui/Buttons/button_green.png	DoboVectorUi/button_green.png
+Vector_UI_Pack_dobo_ui/Buttons/button_blue.png	DoboVectorUi/button_blue.png
+Vector_UI_Pack_dobo_ui/Buttons/button_red.png	DoboVectorUi/button_red.png
+Vector_UI_Pack_dobo_ui/Buttons/button_yellow.png	DoboVectorUi/button_yellow.png
+Vector_UI_Pack_dobo_ui/Buttons/button_purple.png	DoboVectorUi/button_purple.png
+Vector_UI_Pack_dobo_ui/Buttons/button_cream.png	DoboVectorUi/button_cream.png
+Vector_UI_Pack_dobo_ui/Buttons/button_black.png	DoboVectorUi/button_black.png
+Vector_UI_Pack_dobo_ui/Buttons/buttonCircle_yellow.png	DoboVectorUi/buttonCircle_yellow.png
+Vector_UI_Pack_dobo_ui/Buttons/buttonCircle_blue.png	DoboVectorUi/buttonCircle_blue.png
+Vector_UI_Pack_dobo_ui/Buttons/buttonCircle_white.png	DoboVectorUi/buttonCircle_white.png
+Vector_UI_Pack_dobo_ui/Containers/container_default.png	DoboVectorUi/container_default.png
+Vector_UI_Pack_dobo_ui/Headers/headerBow_yellow.png	DoboVectorUi/headerBow_yellow.png
+Vector_UI_Pack_dobo_ui/Containers/cardContainer_cream.png	DoboVectorUi/cardContainer_cream.png
+Vector_UI_Pack_dobo_ui/Containers/cardContainer_yellow.png	DoboVectorUi/cardContainer_yellow.png
+Vector_UI_Pack_dobo_ui/ProgressBars/progressBarBase_black.png	DoboVectorUi/progressBarBase_black.png
+Vector_UI_Pack_dobo_ui/ProgressBars/progressBar_yellow.png	DoboVectorUi/progressBar_yellow.png
+Vector_UI_Pack_dobo_ui/Arrows/arrow_white.png	DoboVectorUi/arrow_white.png
+Vector_UI_Pack_dobo_ui/Icons/256px/settings_icon_256px.png	DoboVectorUi/settings_icon_256px.png
+Vector_UI_Pack_dobo_ui/Icons/256px/shop_icon_256px.png	DoboVectorUi/shop_icon_256px.png
+Vector_UI_Pack_dobo_ui/Icons/256px/key_icon_256px.png	DoboVectorUi/key_icon_256px.png
+Vector_UI_Pack_dobo_ui/Icons/256px/energy_icon_256px.png	DoboVectorUi/energy_icon_256px.png

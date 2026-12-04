@@ -5,33 +5,79 @@ using UnityEngine;
 
 namespace Game.Tests
 {
-    /// <summary>The candy UI's generated sprites: small, thin-rimmed, lit from the top, icons clear of their corners.</summary>
+    /// <summary>
+    /// The UI's sprites: pieces and most icons from dobo_ui's Vector UI Pack (git-ignored, copied by import-packs.sh),
+    /// a few drawn helpers, and the flagged stand-ins the owner reviews (2026-12-04).
+    /// </summary>
     public sealed class UiSpritesTests
     {
-        private static Sprite[] All => new[]
+        private static Sprite[] Drawn => new[]
         {
-            UiSprites.Rounded, UiSprites.Circle, UiSprites.CandyFace, UiSprites.CandyRim, UiSprites.RibbonFace,
-            UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay,
-            UiSprites.IconNext, UiSprites.IconLock, UiSprites.IconNoAds, UiSprites.IconPointer, UiSprites.Ring,
-            UiSprites.Spotlight,
+            UiSprites.Rounded, UiSprites.Circle, UiSprites.IconNoAds, UiSprites.Ring, UiSprites.Spotlight,
         };
 
-        private static Sprite[] Icons => new[]
+        private static Sprite[] PackPieces => new[]
         {
-            UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay,
-            UiSprites.IconNext, UiSprites.IconLock, UiSprites.IconNoAds,
+            UiSprites.ButtonFace(PackColour.Green), UiSprites.CircleFace(PackColour.Yellow), UiSprites.PanelCream,
+            UiSprites.HeaderBow, UiSprites.CardCream, UiSprites.CardCurrent, UiSprites.BarBase, UiSprites.BarFill,
+            UiSprites.SwitchTrackOn, UiSprites.SwitchTrackOff, UiSprites.SwitchKnob,
+            UiSprites.IconGear, UiSprites.IconNext, UiSprites.IconHome, UiSprites.IconLock, UiSprites.IconAd,
         };
 
         [Test]
-        public void EverySprite_IsGeneratedAndSmall()
+        public void DrawnSprites_AreGeneratedAndSmall()
         {
-            foreach (var sprite in All)
+            foreach (var sprite in Drawn)
             {
                 Assert.IsNotNull(sprite);
                 Assert.LessOrEqual(sprite.texture.width, 128, sprite.name);
                 Assert.LessOrEqual(sprite.texture.height, 128, sprite.name);
                 Assert.AreEqual(1, sprite.texture.mipmapCount, $"{sprite.name} has mipmaps");
             }
+        }
+
+        [Test]
+        public void PackPieces_ComeFromTheDoboPack()
+        {
+            foreach (var sprite in PackPieces)
+            {
+                StringAssert.StartsWith(UiSprites.DoboFolder + "/", AssetDatabase.GetAssetPath(sprite), sprite.name);
+                Assert.AreEqual(1, sprite.texture.mipmapCount, $"{sprite.name} has mipmaps");
+            }
+        }
+
+        [Test]
+        public void SlicedPieces_HaveBorders()
+        {
+            foreach (var sprite in new[] { UiSprites.ButtonFace(PackColour.Blue), UiSprites.PanelCream, UiSprites.CardCream, UiSprites.BarFill, UiSprites.HeaderBow })
+                Assert.Greater(sprite.border.x, 0f, sprite.name);
+        }
+
+        [Test]
+        public void EveryPackColour_HasAButton()
+        {
+            foreach (PackColour colour in System.Enum.GetValues(typeof(PackColour)))
+                Assert.IsNotNull(UiSprites.ButtonFace(colour), colour.ToString());
+        }
+
+        /// <summary>No pack has these; the owner reviews each stand-in once the rest is done (2026-12-04).</summary>
+        [Test]
+        public void FlaggedIcons_KeepTheirStandIns()
+        {
+            StringAssert.EndsWith("/shop_icon_256px.png", AssetDatabase.GetAssetPath(UiSprites.IconHome));
+            StringAssert.EndsWith("/key_icon_256px.png", AssetDatabase.GetAssetPath(UiSprites.IconLock));
+            StringAssert.EndsWith("/energy_icon_256px.png", AssetDatabase.GetAssetPath(UiSprites.IconAd));
+            StringAssert.EndsWith("KenneyIcons/return.png", AssetDatabase.GetAssetPath(UiSprites.IconReplay));
+            StringAssert.EndsWith("KenneyIcons/pointer.png", AssetDatabase.GetAssetPath(UiSprites.IconPointer));
+        }
+
+        /// <summary>A fresh clone has no pack files (they are not in git): the error says how to get them.</summary>
+        [Test]
+        public void PackSprite_Missing_NamesImportScript()
+        {
+            var error = Assert.Throws<System.IO.FileNotFoundException>(() => UiSprites.Dobo("nope.png"));
+
+            StringAssert.Contains("tools/assets/import-packs.sh", error.Message);
         }
 
         [Test]
@@ -44,60 +90,22 @@ namespace Game.Tests
         }
 
         [Test]
-        public void Rim_IsThin()
+        public void NoAds_HasInkAndClearCorners()
         {
-            var rim = Readable(UiSprites.CandyRim);
-            int mid = rim.height / 2;
+            var texture = Readable(UiSprites.IconNoAds);
 
-            Assert.AreEqual(0f, rim.GetPixel(rim.width / 2, mid).a, 0.01f, "the rim's middle should be clear");
-            Assert.AreEqual(0f, rim.GetPixel(UiSprites.RimPixels + 1, mid).a, 0.01f, "the rim is wider than RimPixels");
-            Assert.Greater(rim.GetPixel(1, mid).a, 0.5f, "the rim's edge should be solid");
+            Assert.That(System.Array.Exists(texture.GetPixels(), p => p.a > 0.5f), Is.True, "empty");
+            Assert.AreEqual(0f, texture.GetPixel(0, 0).a, 0.01f, "corner is not clear");
         }
 
+        /// <summary>The UI pack folders sit under Packs/ but hold UI sprites, not a model atlas.</summary>
         [Test]
-        public void Face_IsLighterAtTheTop()
-        {
-            var face = Readable(UiSprites.CandyFace);
-            int x = face.width / 2;
-
-            Assert.Greater(face.GetPixel(x, face.height - 4).grayscale, face.GetPixel(x, 3).grayscale);
-        }
-
-        [Test]
-        public void Icons_HaveInkAndClearCorners()
-        {
-            foreach (var icon in Icons)
-            {
-                var texture = Readable(icon);
-                var pixels = texture.GetPixels();
-                Assert.That(System.Array.Exists(pixels, p => p.a > 0.5f), Is.True, $"{icon.name} is empty");
-                Assert.AreEqual(0f, texture.GetPixel(0, 0).a, 0.01f, $"{icon.name} corner is not clear");
-            }
-        }
-
-        /// <summary>Icons a CC0 pack has come from that pack (owner, 2026-11-12); only No Ads is still drawn.</summary>
-        [Test]
-        public void PackIcons_ComeFromKenney()
-        {
-            foreach (var icon in new[] { UiSprites.IconGear, UiSprites.IconPause, UiSprites.IconMap, UiSprites.IconHome, UiSprites.IconReplay, UiSprites.IconNext, UiSprites.IconLock })
-                StringAssert.StartsWith("Assets/_Game/Art/Packs/KenneyIcons/", AssetDatabase.GetAssetPath(icon), icon.name);
-        }
-
-        /// <summary>Rooms is an open door (the house reads as Home); locked rooms show the pack's lock.</summary>
-        [Test]
-        public void RoomsIcon_IsADoor_LockIsALock()
-        {
-            StringAssert.EndsWith("/exit.png", AssetDatabase.GetAssetPath(UiSprites.IconMap));
-            StringAssert.EndsWith("/locked.png", AssetDatabase.GetAssetPath(UiSprites.IconLock));
-        }
-
-        /// <summary>The icon folder sits under Packs/ but holds UI sprites, not a model atlas.</summary>
-        [Test]
-        public void AtlasMaterials_SkipTheIconPack()
+        public void AtlasMaterials_SkipTheUiPacks()
         {
             AtlasMaterialBuilder.BuildAll();
 
             Assert.IsNull(AtlasMaterialBuilder.Load("KenneyIcons"));
+            Assert.IsNull(AtlasMaterialBuilder.Load("DoboVectorUi"));
             Assert.IsNotNull(AtlasMaterialBuilder.Load("TinyTreats"));
         }
 
