@@ -125,3 +125,5 @@ Work on a new branch `feat/vector-ui-b` cut from `feat/vector-ui`, so step A can
   the old badges sat. Long level names shrink to 20 px.
 - Snapshots: `/private/tmp/claude-501/s/167875295008/scratchpad/b/` (win, lose, pause, rooms, coach, all.png = the
   top of one level per room).
+- `snapshot.sh --size` does draw the UI when a `--screen` is given (only a bare level snapshot draws none): iPhone SE
+  pause and iPad win checked, both fit (`se-pause.png`, `ipad-win.png` in the same folder).
