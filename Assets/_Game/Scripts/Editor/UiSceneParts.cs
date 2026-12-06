@@ -14,9 +14,19 @@ namespace Game.Editor
     internal static class UiSceneParts
     {
         private static readonly Vector2 ReferenceResolution = new Vector2(1080f, 1920f);
-        private const float HudTop = 24f;
-        private const float HudSide = 36f;
-        private const float HudHeight = 100f;
+        // The top bar (topBarEmpty, 1180x203 source px), mirrored so its tall block is on the right.
+        private const float BarScale = 0.85f;  // canvas units per source px: the bar spans a ~979-wide iPhone canvas
+        private const float BarRise = 400f;  // the bar's dark reaches this far above the safe area (behind any notch)
+        private const float BarBlockHeight = 203f;
+        private const float BarStripHeight = 125f;
+        private const float BarSquareCentre = 100f;  // the cream square's centre, from the bar's top and right edges
+        private const float BarPillLeft = 205f;  // from the right edge, inside the pill's rounded ends
+        private const float BarPillRight = 450f;
+        private const float BarPillTop = 28f;
+        private const float BarPillBottom = 98f;
+        private const float BarShotsWidth = 360f;
+        private const int BarLabelMinSize = 20;
+        private const float HudSide = 36f;  // in from the screen's rounded corners
         private const int DebugSliderCount = 7;
         // The result card, in reference px: the notebook strip, the main button, the reveal bar or Retry, then Home and Replay.
         private const float ResultWidth = 864f;
@@ -74,17 +84,28 @@ namespace Game.Editor
 
         private static Hud BuildHud(Transform canvas, out Text levelLabel)
         {
-            // Below the safe area's top by a margin, and in from the screen's rounded corners.
-            var hud = Rect("HUD", canvas, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(HudSide, -HudHeight - HudTop),
-                new Vector2(-HudSide, -HudTop));
+            // The pack's dark top bar, mirrored: its tall block (cream square + pill) on the right holds the gear and the
+            // level, the lower strip on the left the shots. Positions are the sprite's, in source px, times BarScale.
+            var hud = Rect("HUD", canvas, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -Bar(BarBlockHeight)), Vector2.zero);
+            var bar = Rect("Top Bar", hud, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0f, BarRise));
+            var art = Rect("Art", bar, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            art.localScale = new Vector3(-1f, 1f, 1f);
+            var artImage = art.gameObject.AddComponent<Image>();
+            artImage.sprite = UiSprites.TopBar;
+            artImage.type = Image.Type.Sliced;
+            artImage.pixelsPerUnitMultiplier = 1f / BarScale;
+            artImage.raycastTarget = false;
+
+            var topRight = Vector2.one;
+            var level = BarLabel(Rect("Level", hud, topRight, topRight, new Vector2(-Bar(BarPillRight), -Bar(BarPillBottom)),
+                new Vector2(-Bar(BarPillLeft), -Bar(BarPillTop))), 44);
             var topLeft = new Vector2(0f, 1f);
-            var level = UiStyle.Badge(Rect("Level", hud, topLeft, topLeft, new Vector2(0f, -HudHeight), new Vector2(420f, 0f)),
-                CandyLook.Purple, 54);
-            // Right of centre, clear of the pause button; the pouch sits at the bottom, far from all of it.
-            var shots = UiStyle.Badge(Rect("Shots", hud, Vector2.one, Vector2.one, new Vector2(-380f, -HudHeight),
-                new Vector2(-UiStyle.IconSize - 24f, 0f)), CandyLook.Orange, 54);
-            var pause = UiStyle.IconButton(Rect("Pause", hud, Vector2.one, Vector2.one, -UiStyle.IconButtonSize, Vector2.zero),
-                CandyLook.Yellow, UiSprites.IconGear);  // owner: the in-play button shows the gear, no pause icon
+            var shots = BarLabel(Rect("Shots", hud, topLeft, topLeft, new Vector2(HudSide, -Bar(BarStripHeight)),
+                new Vector2(HudSide + BarShotsWidth, 0f)), 50);
+            shots.alignment = TextAnchor.MiddleLeft;
+            var squareCentre = new Vector2(-Bar(BarSquareCentre), -Bar(BarSquareCentre));
+            var pause = UiStyle.IconButton(Rect("Pause", hud, topRight, topRight, squareCentre - UiStyle.IconButtonSize / 2f,
+                squareCentre + UiStyle.IconButtonSize / 2f), CandyLook.Yellow, UiSprites.IconGear);  // owner: the gear, no pause icon
 
             var component = hud.gameObject.AddComponent<Hud>();
             PrototypeSceneBuilder.SetReference(component, "shotsText", shots);
@@ -92,6 +113,22 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "pauseButton", pause);
             levelLabel = level;
             return component;
+        }
+
+        private static float Bar(float sourcePixels) => sourcePixels * BarScale;
+
+        /// <summary>White text with a dark edge straight on the bar, shrinking to fit (long level names).</summary>
+        private static Text BarLabel(RectTransform root, int size)
+        {
+            var label = Label("Label", root, "", size, TextAnchor.MiddleCenter);
+            Place(label.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            label.color = Color.white;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = BarLabelMinSize;
+            label.resizeTextMaxSize = size;
+            label.raycastTarget = false;
+            UiStyle.Outline(label, CandyLook.Black.Rim, 2f);
+            return label;
         }
 
         private static ResultPanel BuildResult(Transform canvas)

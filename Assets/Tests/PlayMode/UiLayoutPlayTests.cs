@@ -39,22 +39,47 @@ namespace Game.Tests
         {
             yield return AppTestKit.LaunchAndPlay();
             var hud = Object.FindAnyObjectByType<Hud>();
-            hud.SetLevel(37, Difficulty.Feast);
+            hud.SetLevel(137, Difficulty.Feast);
             Canvas.ForceUpdateCanvases();
 
-            var label = hud.transform.Find("Level/Face/Label").GetComponent<Text>();
+            var label = hud.transform.Find("Level/Label").GetComponent<Text>();
             Assert.AreEqual(label.text.Length, label.cachedTextGenerator.characterCountVisible, label.text);
         }
 
-        /// <summary>One UI look (owner, 2026-12-04): the HUD's level badge keeps the pack's purple in every room.</summary>
+        /// <summary>Step B: the HUD sits on the pack's dark top bar, mirrored so its tall block (and the gear) is on the
+        /// right; Level is beside the gear, Shots on the strip to the left, plain text on the bar (no badge faces).</summary>
         [UnityTest]
-        public IEnumerator Hud_LevelBadgeIsUntinted()
+        public IEnumerator Hud_SitsOnTheMirroredTopBar_GearOnTheRight()
         {
-            yield return AppTestKit.LaunchAndPlay(30); // Kitchen
+            yield return AppTestKit.LaunchAndPlay(30);
+            var hud = Object.FindAnyObjectByType<Hud>().transform;
 
-            var face = Object.FindAnyObjectByType<Hud>().transform.Find("Level/Face").GetComponent<Image>();
-            Assert.AreEqual(Color.white, face.color);
-            Assert.AreEqual("button_purple", face.sprite.name);
+            var art = hud.Find("Top Bar/Art").GetComponent<Image>();
+            Assert.AreEqual("topBarEmpty", art.sprite.name);
+            Assert.AreEqual(-1f, art.rectTransform.localScale.x, "tall block on the right");
+            Assert.IsFalse(art.raycastTarget, "taps on the bar reach nothing behind it anyway; it never blocks");
+            var pause = (RectTransform)hud.Find("Pause");
+            var level = (RectTransform)hud.Find("Level");
+            var shots = (RectTransform)hud.Find("Shots");
+            Assert.Greater(pause.position.x, level.position.x, "gear right of Level");
+            Assert.Greater(level.position.x, shots.position.x, "Shots on the left");
+            Assert.IsNull(hud.Find("Level/Face"), "no badge face on the bar");
+            Assert.IsNull(hud.Find("Shots/Face"), "no badge face on the bar");
+        }
+
+        /// <summary>On a notched phone the bar's dark reaches the screen's top edge, behind the notch.</summary>
+        [UnityTest]
+        public IEnumerator Hud_TopBarReachesAboveTheSafeArea()
+        {
+            yield return AppTestKit.LaunchAndPlay(3);
+            var bar = (RectTransform)Object.FindAnyObjectByType<Hud>().transform.Find("Top Bar");
+            var safe = (RectTransform)bar.GetComponentInParent<SafeArea>().transform;
+
+            var corners = new Vector3[4];
+            bar.GetWorldCorners(corners);
+            var safeCorners = new Vector3[4];
+            safe.GetWorldCorners(safeCorners);
+            Assert.Greater(corners[1].y, safeCorners[1].y + 100f, "dark behind the notch");
         }
 
         /// <summary>The owner (2026-12-04): no pause icon — the in-play button shows the settings gear.</summary>
