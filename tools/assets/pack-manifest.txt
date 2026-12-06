@@ -172,3 +172,7 @@ Vector_UI_Pack_dobo_ui/Icons/256px/settings_icon_256px.png	DoboVectorUi/settings
 Vector_UI_Pack_dobo_ui/Icons/256px/shop_icon_256px.png	DoboVectorUi/shop_icon_256px.png
 Vector_UI_Pack_dobo_ui/Icons/256px/key_icon_256px.png	DoboVectorUi/key_icon_256px.png
 Vector_UI_Pack_dobo_ui/Icons/256px/energy_icon_256px.png	DoboVectorUi/energy_icon_256px.png
+Vector_UI_Pack_dobo_ui/Modals/notebookModal_v2.png	DoboVectorUi/notebookModal_v2.png
+Vector_UI_Pack_dobo_ui/Headers/notebook_yellow.png	DoboVectorUi/notebook_yellow.png
+Vector_UI_Pack_dobo_ui/Effects/effect_yellow.png	DoboVectorUi/effect_yellow.png
+Vector_UI_Pack_dobo_ui/Modals/topBarEmpty.png	DoboVectorUi/topBarEmpty.png

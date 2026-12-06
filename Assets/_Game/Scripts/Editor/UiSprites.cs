@@ -29,6 +29,11 @@ namespace Game.Editor
         // corners and the baked lip stay in the border. Longest prefix first. Unlisted files (icons) are not sliced.
         private static readonly (string prefix, Vector4 border)[] DoboBorders =
         {
+            // The paper's middle is tiled: it starts on a grid line and spans whole cells (6 x 7) so tiles join cleanly.
+            ("notebookModal_", new Vector4(134f, 145f, 73f, 108f)),
+            ("notebook_", new Vector4(200f, 0f, 200f, 0f)),  // the rings stay in the ends
+            // The tall block and its curve stay in the left slice; only the top rows stretch, so the bar grows upward.
+            ("topBarEmpty", new Vector4(560f, 190f, 0f, 0f)),
             ("buttonCircle_", Vector4.zero),
             ("button_", new Vector4(40f, 48f, 40f, 40f)),
             ("container_default", new Vector4(100f, 50f, 120f, 40f)),
@@ -50,6 +55,16 @@ namespace Game.Editor
         public static Sprite CardCurrent => Dobo("cardContainer_yellow.png");
         public static Sprite BarBase => Dobo("progressBarBase_black.png");
         public static Sprite BarFill => Dobo("progressBar_yellow.png");
+        /// <summary>Squared paper in a dark frame (the notebook's page, no spiral strip).</summary>
+        public static Sprite NotebookPaper => Dobo("notebookModal_v2.png");
+        /// <summary>The paper's grid pitch in source pixels.</summary>
+        public const float NotebookCell = 118.6f;
+        /// <summary>The yellow spiral strip across a notebook's top, rings standing above it.</summary>
+        public static Sprite NotebookStrip => Dobo("notebook_yellow.png");
+        /// <summary>Yellow rays fading out: turns behind the win.</summary>
+        public static Sprite Sunburst => Dobo("effect_yellow.png");
+        /// <summary>The dark top bar: a tall block (cream square + pill) on the left, a lower strip to the right.</summary>
+        public static Sprite TopBar => Dobo("topBarEmpty.png");
         public static Sprite SwitchTrackOn => ButtonFace(PackColour.Green);
         public static Sprite SwitchTrackOff => ButtonFace(PackColour.Cream);
         public static Sprite SwitchKnob => Dobo("buttonCircle_white.png");

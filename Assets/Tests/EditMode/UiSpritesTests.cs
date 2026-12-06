@@ -22,6 +22,7 @@ namespace Game.Tests
             UiSprites.HeaderBow, UiSprites.CardCream, UiSprites.CardCurrent, UiSprites.BarBase, UiSprites.BarFill,
             UiSprites.SwitchTrackOn, UiSprites.SwitchTrackOff, UiSprites.SwitchKnob,
             UiSprites.IconGear, UiSprites.IconNext, UiSprites.IconHome, UiSprites.IconLock, UiSprites.IconAd,
+            UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.Sunburst, UiSprites.TopBar,
         };
 
         [Test]
@@ -49,8 +50,27 @@ namespace Game.Tests
         [Test]
         public void SlicedPieces_HaveBorders()
         {
-            foreach (var sprite in new[] { UiSprites.ButtonFace(PackColour.Blue), UiSprites.PanelCream, UiSprites.CardCream, UiSprites.BarFill, UiSprites.HeaderBow })
+            foreach (var sprite in new[] { UiSprites.ButtonFace(PackColour.Blue), UiSprites.PanelCream, UiSprites.CardCream, UiSprites.BarFill, UiSprites.HeaderBow,
+                         UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.TopBar })
                 Assert.Greater(sprite.border.x, 0f, sprite.name);
+        }
+
+        /// <summary>The paper's middle is tiled, not stretched: it must be whole grid cells, or the joins show seams.</summary>
+        [Test]
+        public void NotebookPaper_TilesAWholeNumberOfCells()
+        {
+            var paper = UiSprites.NotebookPaper;
+            var b = paper.border;
+            // The import cap (1024) can shrink the page: the cell shrinks with it.
+            var importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(paper));
+            importer.GetSourceTextureWidthAndHeight(out int sourceWidth, out _);
+            float cell = UiSprites.NotebookCell * paper.rect.width / sourceWidth;
+            float cellsWide = (paper.rect.width - b.x - b.z) / cell;
+            float cellsHigh = (paper.rect.height - b.y - b.w) / cell;
+
+            Assert.AreEqual(Mathf.Round(cellsWide), cellsWide, 0.05f, "width");
+            Assert.AreEqual(Mathf.Round(cellsHigh), cellsHigh, 0.05f, "height");
+            Assert.GreaterOrEqual(Mathf.Round(cellsWide), 1f);
         }
 
         [Test]
