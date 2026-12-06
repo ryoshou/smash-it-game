@@ -12,6 +12,8 @@ namespace Game.Editor
     /// </summary>
     internal static class MetaSceneParts
     {
+        private const float TitleInset = 48f;  // the tilted title clears the screen edges
+        private const int TitleMinFontSize = 80;  // "Kitty Knockout" on the narrowest phone still reads as a title
         // The room map, in reference px: cards right under the notebook strip, Back under them, the panel sized to fit.
         private const float RoomPanelWidth = 870f;  // fits a tall iPhone's ~979-wide canvas
         private const float RoomPanelTop = 112f;  // clear of the notebook strip
@@ -103,6 +105,14 @@ namespace Game.Editor
             return fade;
         }
 
+        /// <summary>"Kitty Knockout" is wider than the screen at 170: shrink to fit, two lines if that is larger.</summary>
+        private static void FitTitle(Text title)
+        {
+            title.resizeTextForBestFit = true;
+            title.resizeTextMinSize = TitleMinFontSize;
+            title.resizeTextMaxSize = title.fontSize;
+        }
+
         private static SplashScreen BuildSplash(Transform canvas)
         {
             var root = UiSceneParts.Rect("Splash", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
@@ -110,6 +120,7 @@ namespace Game.Editor
             var title = UiSceneParts.Label("Title", root, "Kitty Knockout", 170, TextAnchor.MiddleCenter);
             UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.45f), new Vector2(1f, 0.6f), Vector2.zero, Vector2.zero);
             UiStyle.Title(title);
+            FitTitle(title);
             var component = root.gameObject.AddComponent<SplashScreen>();
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             return component;
@@ -139,9 +150,11 @@ namespace Game.Editor
                 new Vector2(-NoAdsWidth, noAdsTop - NoAdsHeight), new Vector2(0f, noAdsTop)), CandyLook.Red, 40);
 
             var title = UiSceneParts.Label("Title", root, "Kitty Knockout", 170, TextAnchor.MiddleCenter);
-            UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.74f), new Vector2(1f, 0.86f), Vector2.zero, Vector2.zero);
+            UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.74f), new Vector2(1f, 0.88f), new Vector2(TitleInset, 0f),
+                new Vector2(-TitleInset, 0f));
             title.rectTransform.localEulerAngles = new Vector3(0f, 0f, TitleTilt);
             UiStyle.Title(title);
+            FitTitle(title);
             var subtitle = UiSceneParts.Label("Subtitle", root, "", 72, TextAnchor.MiddleCenter);
             UiSceneParts.Place(subtitle.rectTransform, new Vector2(0f, 0.7f), new Vector2(1f, 0.75f), Vector2.zero, Vector2.zero);
             subtitle.rectTransform.localEulerAngles = new Vector3(0f, 0f, TitleTilt);
