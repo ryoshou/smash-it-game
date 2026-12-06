@@ -30,6 +30,15 @@ namespace Game.Tests
             AssetDatabase.LoadAssetAtPath<UiStrings>(StringsPath) ?? throw new AssertionException($"missing {StringsPath}");
 
         [Test]
+        public void AppConfig_PurchasesAreOffForV1()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<AppConfig>(AppConfigPath);
+
+            Assert.IsNotNull(config, AppConfigPath);
+            Assert.IsFalse(config.purchasesEnabled);
+        }
+
+        [Test]
         public void UiStrings_HasANameForEveryPropKind()
         {
             var strings = Strings();

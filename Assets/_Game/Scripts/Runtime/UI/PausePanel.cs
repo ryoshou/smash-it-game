@@ -42,7 +42,7 @@ namespace Game.UI
 
         private UiStrings strings;
 
-        /// <summary>A null onPrivacy hides the privacy button (no policy URL yet).</summary>
+        /// <summary>A null onRestore hides Restore (purchases off); a null onPrivacy hides the privacy button (no policy URL yet).</summary>
         public void Bind(UiStrings uiStrings, Action<bool> onSound, Action<bool> onMusic, Action<bool> onHaptics,
             Action onResume, Action onRestart, Action onHome, Action onRestore, Action onPrivacy, Action onPrivacyChoices)
         {
@@ -62,12 +62,15 @@ namespace Game.UI
             Listen(resumeButton, onResume);
             Listen(restartButton, onRestart);
             Listen(homeButton, onHome);
-            Listen(restoreButton, onRestore);
+            restoreButton.gameObject.SetActive(onRestore != null);
+            if (onRestore != null) Listen(restoreButton, onRestore);
             privacyButton.gameObject.SetActive(onPrivacy != null);
             if (onPrivacy != null) Listen(privacyButton, onPrivacy);
-            // Built as the left half of the links row; alone, Restore takes the whole row so it sits centred.
+            // Built as the two halves of the links row; a link shown alone takes the whole row so it sits centred.
             var restoreRow = (RectTransform)restoreButton.transform;
             restoreRow.anchorMax = new Vector2(onPrivacy != null ? 0.5f : 1f, restoreRow.anchorMax.y);
+            var privacyRow = (RectTransform)privacyButton.transform;
+            privacyRow.anchorMin = new Vector2(onRestore != null ? 0.5f : 0f, privacyRow.anchorMin.y);
         }
 
         /// <summary>showPrivacyChoices: the ad SDK says this player may change their consent (GDPR regions).</summary>

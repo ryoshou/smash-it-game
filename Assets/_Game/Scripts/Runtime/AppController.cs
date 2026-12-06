@@ -89,7 +89,8 @@ namespace Game
             hud.Bind(strings, () => flow.Pause());
             resultPanel.Bind(strings);
             home.Bind(strings);
-            pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped, Restore,
+            pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped,
+                StoreUi.ShowRestore(config.purchasesEnabled) ? Restore : (Action)null,
                 string.IsNullOrEmpty(config.privacyPolicyUrl) ? null : OpenPrivacyPolicy, OpenPrivacyChoices);
             bootstrap.RoundFinished += OnRoundFinished;
             bootstrap.LevelLoaded += OnLevelLoaded;
@@ -223,7 +224,7 @@ namespace Game
         {
             int saved = profile.Data.levelIndex;
             home.Show(saved + 1, strings.RoomName(RoomProgress.RoomNumberOf(bootstrap.Levels, saved)),
-                !profile.Data.removeAds,
+                StoreUi.ShowNoAds(config.purchasesEnabled, profile.Data.removeAds),
                 () => PlayLevel(saved), BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
         }
 

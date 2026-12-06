@@ -28,6 +28,10 @@ namespace Game.Meta
         [Tooltip("Live rewarded unit (ca-app-pub-…/…). Release builds only; development builds use Google's test units.")]
         public string iosRewardedAdUnit = "";
 
+        [Header("Purchases")]
+        [Tooltip("v1 ships without purchases: hides No Ads and Restore purchases.")]
+        public bool purchasesEnabled;
+
         [Header("Simulated services (M3)")]
         public float simulatedAdSeconds = 3f;
         public string removeAdsProductId = "remove_ads";
