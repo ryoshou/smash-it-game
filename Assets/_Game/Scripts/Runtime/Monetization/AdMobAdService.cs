@@ -37,6 +37,8 @@ namespace Game.Monetization
             InterstitialPreloadId);
         public bool RewardedReady => !IsShowing && IsAvailable(rewardedUnit, RewardedAdPreloader.IsAdAvailable,
             RewardedPreloadId);
+        public event Action<bool> ConsentResolved;
+
         public bool PrivacyOptionsRequired =>
             ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
 
@@ -116,6 +118,7 @@ namespace Game.Monetization
                     isPrivacyFormOpen = false;
                     if (message != null) Debug.LogWarning($"[Ads] Privacy options form: {message}");
                     if (!isInitialized && ConsentInformation.CanRequestAds()) InitializeSdk();
+                    ConsentResolved?.Invoke(ConsentInformation.CanRequestAds());
                     closed?.Invoke();
                 });
             });
@@ -177,6 +180,7 @@ namespace Game.Monetization
                             isConsentInFlight = false;
                             if (formMessage != null) Debug.LogWarning($"[Ads] Consent form failed: {formMessage}");
                             if (ConsentInformation.CanRequestAds()) InitializeSdk();
+                            ConsentResolved?.Invoke(ConsentInformation.CanRequestAds());
                         });
                     });
                 });

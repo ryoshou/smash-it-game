@@ -100,20 +100,13 @@ namespace Game.Tests
             Assert.AreEqual(bootstrap.Levels.At(26), bootstrap.Level);
         }
 
+        /// <summary>v1 ships without purchases (AppConfig.purchasesEnabled off): home offers no Remove Ads.</summary>
         [UnityTest]
-        public IEnumerator RemoveAds_Purchase_HidesButtonAndSetsFlag()
+        public IEnumerator RemoveAds_HiddenWhilePurchasesAreOff()
         {
             yield return Launch();
-            var removeAds = ButtonNamed<HomeScreen>("Remove Ads");
-            Assert.IsTrue(removeAds.gameObject.activeSelf);
-            Assert.IsTrue(ShowsText<HomeScreen>("No Ads"));
-
-            removeAds.onClick.Invoke();
-            yield return null;
-            Object.FindAnyObjectByType<SimulatedPurchaseService>().Confirm();
-
-            Assert.IsFalse(removeAds.gameObject.activeSelf);
-            Assert.IsTrue(new Profile(new PlayerPrefsSaveStore()).Data.removeAds);
+            Assert.IsFalse(ButtonNamed<HomeScreen>("Remove Ads").gameObject.activeSelf);
+            Assert.IsFalse(new Profile(new PlayerPrefsSaveStore()).Data.removeAds);
         }
 
         [UnityTest]

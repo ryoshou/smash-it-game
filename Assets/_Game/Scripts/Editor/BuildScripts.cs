@@ -16,6 +16,8 @@ namespace Game.Editor
         public const string IosOutput = "Builds/iOS";
         public const string AndroidOutputFolder = "Builds/Android";
         public const string AndroidDevelopmentApk = AndroidOutputFolder + "/smashit-dev.apk";
+        /// <summary>Firebase's Android config (crash reports and play events); release builds refuse without it.</summary>
+        public const string FirebaseConfigPath = "Assets/google-services.json";
 
         /// <summary>Development Xcode project for the Game scene, with Google's test ads. Signing happens in Xcode.</summary>
         [MenuItem("Smash/Build iOS (development)")]
@@ -42,6 +44,9 @@ namespace Game.Editor
         [MenuItem("Smash/Build Android (release)")]
         public static void BuildAndroidRelease()
         {
+            if (!File.Exists(FirebaseConfigPath))
+                throw new InvalidOperationException(
+                    $"[BuildScripts] {FirebaseConfigPath} is missing: download it from the Firebase console (Android app).");
             PrepareAndroid(isRelease: true);
             AndroidSigning.Apply(Environment.GetEnvironmentVariable, File.Exists);
             EditorUserBuildSettings.buildAppBundle = true;

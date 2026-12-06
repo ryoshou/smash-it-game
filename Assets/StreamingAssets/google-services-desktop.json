@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "625301769317",
+    "project_id": "smash-it-6b7d8",
+    "storage_bucket": "smash-it-6b7d8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:625301769317:android:cda3746fc91723ddcbca8c",
+        "android_client_info": {
+          "package_name": "com.ryoshou.smashit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtJmd6V78cfx5Eqni7oD0Z8_r2joCi8OQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

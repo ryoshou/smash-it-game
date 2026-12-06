@@ -75,6 +75,11 @@ namespace Game.Monetization
             rewardedAd?.Invoke(rewarded);
         }
 
+        public event Action<bool> ConsentResolved;
+
+        /// <summary>The editor has no consent form: consent is settled from the first frame.</summary>
+        private void Start() => ConsentResolved?.Invoke(true);
+
         private void Awake()
         {
             overlay.SetActive(false);

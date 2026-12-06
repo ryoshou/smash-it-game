@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Firebase starts silent: the game turns play events on after the consent flow (AnalyticsGate) and crash reports on
+     for release builds (FirebaseAnalyticsService). Play soft-launch spec §5.4. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.ryoshou.smashit.firebasedefaults">
+  <application>
+    <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
+    <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
+  </application>
+</manifest>
