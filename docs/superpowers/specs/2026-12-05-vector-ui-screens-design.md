@@ -113,3 +113,15 @@ the gear's exact treatment, text sizes on the bar — all by snapshot within the
 ## Delivery
 
 Work on a new branch `feat/vector-ui-b` cut from `feat/vector-ui`, so step A can still be merged on its own.
+
+## As built (2026-12-07)
+
+- Notebook strip 120 canvas px tall (reaches 91 px into the panel); result, room-map and coach content moved down
+  20–40 px to clear it. Paper cell ≈ 60 canvas px. The cream panel and the bow left the pack list.
+- Sunburst 1.6× the card's width, 20°/s clockwise; it runs past the screen's sides (fading out) and does not pop in
+  with the card.
+- Top bar at 0.85 canvas units per source px: Shots on the left strip, Level in the pill, the yellow gear button on
+  the cream square. Its dark reaches 400 units above the safe area. In all 8 rooms it covers only the ceiling, where
+  the old badges sat. Long level names shrink to 20 px.
+- Snapshots: `/private/tmp/claude-501/s/167875295008/scratchpad/b/` (win, lose, pause, rooms, coach, all.png = the
+  top of one level per room).
