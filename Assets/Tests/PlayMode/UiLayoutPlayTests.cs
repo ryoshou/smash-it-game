@@ -118,23 +118,23 @@ namespace Game.Tests
             Assert.GreaterOrEqual(restore.rect.height, MinTapHeight);
         }
 
-        /// <summary>UI/UX polish: every panel's ribbon (it overhangs the card) fits a tall iPhone's canvas with a gutter,
+        /// <summary>UI/UX polish: every popup's spiral strip (it spans the card) fits a tall iPhone's canvas with a gutter,
         /// so nothing runs off the screen's sides.</summary>
         [UnityTest]
-        public IEnumerator Panels_RibbonsFitATallIPhone()
+        public IEnumerator Panels_StripsFitATallIPhone()
         {
             yield return SceneManager.LoadSceneAsync("Game");
 
-            int ribbons = 0;
-            foreach (var ribbon in Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include))
+            int strips = 0;
+            foreach (var strip in Object.FindObjectsByType<RectTransform>(FindObjectsInactive.Include))
             {
-                if (ribbon.name != "Ribbon") continue;
-                ribbons++;
+                if (strip.name != "Strip") continue;
+                strips++;
                 // Widths at the iPhone's canvas, not this run's window: panels sit in full-screen dims.
-                float panel = WidthIn((RectTransform)ribbon.parent, TallIPhoneCanvasWidth);
-                Assert.LessOrEqual(WidthIn(ribbon, panel), TallIPhoneCanvasWidth - 2f * Gutter, ribbon.parent.parent.name);
+                float panel = WidthIn((RectTransform)strip.parent, TallIPhoneCanvasWidth);
+                Assert.LessOrEqual(WidthIn(strip, panel), TallIPhoneCanvasWidth - 2f * Gutter, strip.parent.parent.name);
             }
-            Assert.Greater(ribbons, 0);
+            Assert.Greater(strips, 0);
         }
 
         private static float WidthIn(RectTransform rect, float parentWidth) =>

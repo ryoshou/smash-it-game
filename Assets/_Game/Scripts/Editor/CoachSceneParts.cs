@@ -7,7 +7,7 @@ namespace Game.Editor
 {
     /// <summary>
     /// The first-play guide on the main canvas: a dim with a spotlight hole and a pulsing ring over the pouch, a finger
-    /// and a ghost ball with its trail, and a ribbon card up top. Nothing on it takes a tap.
+    /// and a ghost ball with its trail, and a notebook card up top. Nothing on it takes a tap.
     /// </summary>
     internal static class CoachSceneParts
     {
@@ -25,7 +25,7 @@ namespace Game.Editor
         private const float TrailDotSize = 34f;
         private const int TrailDots = 7;
         private const float CardWidth = 860f;
-        private const float CardHeight = 250f;
+        private const float CardHeight = 280f;
         private const float CardCentreY = 0.76f;  // above the desk, well clear of the slingshot and the demo arc
         private const float HintInset = 40f;
 
@@ -90,9 +90,9 @@ namespace Game.Editor
         {
             var anchor = new Vector2(0.5f, CardCentreY);
             var card = Rect("Card", root, anchor, anchor, new Vector2(-CardWidth / 2f, -CardHeight / 2f), new Vector2(CardWidth / 2f, CardHeight / 2f));
-            var title = UiStyle.RibbonPanel(card, "Pull back, let go!");
+            var title = UiStyle.Notebook(card, "Pull back, let go!");
             var hint = Label("Hint", card, "", 44, TextAnchor.MiddleCenter);
-            Place(hint.rectTransform, Vector2.zero, Vector2.one, new Vector2(HintInset, HintInset / 2f), new Vector2(-HintInset, -HintInset));
+            Place(hint.rectTransform, Vector2.zero, Vector2.one, new Vector2(HintInset, HintInset / 2f), new Vector2(-HintInset, -UiStyle.StripReach));
             return (title, hint);
         }
 

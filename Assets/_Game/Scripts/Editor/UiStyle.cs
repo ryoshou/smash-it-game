@@ -7,7 +7,7 @@ namespace Game.Editor
 {
     /// <summary>
     /// The UI's look: the Lilita One font, Vector UI Pack sprites from UiSprites in fixed colours (no per-room tint,
-    /// owner 2026-12-04), and the pieces every screen shares (buttons, badges, the cream panel under a bow, row cards,
+    /// owner 2026-12-04), and the pieces every screen shares (buttons, badges, the notebook popup, row cards,
     /// bars, switches). Each piece is a root with a "Face" image (the pack sprite, 9-sliced) and its label or icon.
     /// </summary>
     public static class UiStyle
@@ -18,11 +18,14 @@ namespace Game.Editor
         public static readonly Vector2 IconButtonSize = new Vector2(IconSize, IconSize + 8f);
         // Sprite pixels per UI pixel for each sliced piece: how big the outline, corners and baked lip draw.
         private const float ButtonUnits = 2f;
-        private const float PanelUnits = 1.25f;
+        private const float PaperUnits = 1.9f;  // a grid cell reads ~60 canvas px
         private const float CardUnits = 1.4f;  // the band holds the room name (top ~48% of a 132 px card)
         private const float BarUnits = 4f;
         private const float TrackUnits = 2.5f;
-        private const float RibbonSpriteHeight = 200f;
+        private const float StripSpriteHeight = 209f;
+        private const float StripRingsHeight = 50f;  // source px of ring standing above the strip's top edge
+        private const float StripRingsWidth = 190f;  // source px from each end clear of the rings
+        private const float StripBottomBand = 16f;  // source px of the darker band along the strip's foot
         private const float BarInset = 4f;  // the fill sits inside the bar's dark outline
         private const float LabelSide = 24f;
         private const float LabelTop = 6f;
@@ -30,10 +33,9 @@ namespace Game.Editor
         private const float TextStroke = 2f;
         private const float TitleStroke = 3f;
         private const float TitleDrop = 8f;
-        private const float RibbonHeight = 104f;
+        public const float StripHeight = 120f;
         private const float LeadingIconWidth = 72f;
         private const float LeadingIconInset = 28f;  // clear of the rounded corner
-        private const float RibbonOverhang = 0.04f;
         private static readonly Color TitleInk = CandyLook.Hex(0x5A2A00);
 
         public static readonly Color Ink = new Color(0.3f, 0.22f, 0.3f);
@@ -117,21 +119,33 @@ namespace Game.Editor
             return PieceLabel(face, root.name, look, fontSize, 28);
         }
 
-        /// <summary>The cream pack panel with the yellow bow across its top edge holding the title; returns the title.</summary>
-        public static Text RibbonPanel(RectTransform panel, string ribbon)
+        /// <summary>
+        /// The pack's notebook: squared paper (tiled, so its cells stay square at any size) with the yellow spiral strip
+        /// across the top holding the title, rings standing above the panel's edge. Returns the title. Content below
+        /// should start at least <see cref="StripReach"/> under the panel's top.
+        /// </summary>
+        public static Text Notebook(RectTransform panel, string title)
         {
-            var image = Sliced(panel.gameObject, UiSprites.PanelCream, PanelUnits);
-            image.raycastTarget = true;
+            var paper = panel.gameObject.AddComponent<Image>();
+            paper.sprite = UiSprites.NotebookPaper;
+            paper.type = Image.Type.Tiled;
+            paper.pixelsPerUnitMultiplier = PaperUnits;
+            paper.raycastTarget = true;
 
-            var band = UiSceneParts.Rect("Ribbon", panel, new Vector2(-RibbonOverhang, 1f), new Vector2(1f + RibbonOverhang, 1f),
-                new Vector2(0f, -RibbonHeight / 2f), new Vector2(0f, RibbonHeight / 2f));
-            Sliced(band.gameObject, UiSprites.HeaderBow, RibbonSpriteHeight / RibbonHeight).raycastTarget = false;
-            var title = PieceLabel(band, ribbon, CandyLook.Yellow, 64, 32);
-            title.rectTransform.offsetMin = new Vector2(LeadingIconWidth, LabelBottom);
-            title.rectTransform.offsetMax = new Vector2(-LeadingIconWidth, -LabelTop);
-            title.text = ribbon;
-            return title;
+            float scale = StripHeight / StripSpriteHeight;
+            float rise = StripRingsHeight * scale;
+            var strip = UiSceneParts.Rect("Strip", panel, new Vector2(0f, 1f), Vector2.one,
+                new Vector2(0f, rise - StripHeight), new Vector2(0f, rise));
+            Sliced(strip.gameObject, UiSprites.NotebookStrip, 1f / scale).raycastTarget = false;
+            var label = PieceLabel(strip, title, CandyLook.Yellow, 60, 32);
+            label.rectTransform.offsetMin = new Vector2(StripRingsWidth * scale, StripBottomBand * scale);
+            label.rectTransform.offsetMax = new Vector2(-StripRingsWidth * scale, -rise);
+            label.text = title;
+            return label;
         }
+
+        /// <summary>How far the strip reaches down into a notebook panel from its top edge.</summary>
+        public static float StripReach => StripHeight * (1f - StripRingsHeight / StripSpriteHeight);
 
         /// <summary>A cream pack row card (a list row is built on it); the image is the button's graphic.</summary>
         public static Image Card(RectTransform card) => Sliced(card.gameObject, UiSprites.CardCream, CardUnits);

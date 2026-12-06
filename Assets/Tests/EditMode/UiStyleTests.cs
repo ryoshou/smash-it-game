@@ -167,15 +167,19 @@ namespace Game.Tests
             Assert.GreaterOrEqual(band / 132f, 0.47f, "a 132 px room card's band reaches below its name (top 48%)");
         }
 
+        /// <summary>Every popup is the pack's notebook: squared paper (tiled, so cells stay square) under the spiral strip.</summary>
         [Test]
-        public void RibbonPanel_IsTheCreamPanelUnderTheBow()
+        public void Notebook_IsTiledPaperUnderTheSpiralStrip()
         {
-            var title = UiStyle.RibbonPanel(root, "Paused");
+            var title = UiStyle.Notebook(root, "Paused");
 
+            var paper = root.GetComponent<Image>();
+            Assert.AreSame(UiSprites.NotebookPaper, paper.sprite);
+            Assert.AreEqual(Image.Type.Tiled, paper.type, "cells stay square");
             Assert.AreEqual("Paused", title.text);
-            Assert.AreEqual("Ribbon", title.transform.parent.name);
-            Assert.AreSame(UiSprites.PanelCream, root.GetComponent<Image>().sprite);
-            Assert.AreSame(UiSprites.HeaderBow, title.transform.parent.GetComponent<Image>().sprite);
+            Assert.AreEqual("Strip", title.transform.parent.name);
+            Assert.AreSame(UiSprites.NotebookStrip, title.transform.parent.GetComponent<Image>().sprite);
+            Assert.IsFalse(title.transform.parent.GetComponent<Image>().raycastTarget);
         }
 
         [Test]

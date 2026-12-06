@@ -36,9 +36,7 @@ namespace Game.Editor
             ("topBarEmpty", new Vector4(560f, 190f, 0f, 0f)),
             ("buttonCircle_", Vector4.zero),
             ("button_", new Vector4(40f, 48f, 40f, 40f)),
-            ("container_default", new Vector4(100f, 50f, 120f, 40f)),
             ("cardContainer_", new Vector4(40f, 40f, 40f, 100f)),
-            ("headerBow_", new Vector4(140f, 0f, 140f, 0f)),
             ("progressBarBase_", new Vector4(46f, 0f, 46f, 0f)),
             ("progressBar_", new Vector4(29f, 0f, 29f, 0f)),
         };
@@ -48,8 +46,6 @@ namespace Game.Editor
 
         public static Sprite ButtonFace(PackColour colour) => Dobo($"button_{Suffix(colour)}.png");
         public static Sprite CircleFace(PackColour colour) => Dobo($"buttonCircle_{Suffix(colour)}.png");
-        public static Sprite PanelCream => Dobo("container_default.png");
-        public static Sprite HeaderBow => Dobo("headerBow_yellow.png");
         public static Sprite CardCream => Dobo("cardContainer_cream.png");
         /// <summary>The room map's current room.</summary>
         public static Sprite CardCurrent => Dobo("cardContainer_yellow.png");

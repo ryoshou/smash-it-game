@@ -12,9 +12,9 @@ namespace Game.Editor
     /// </summary>
     internal static class MetaSceneParts
     {
-        // The room map, in reference px: cards right under the ribbon, Back under them, the panel sized to fit.
-        private const float RoomPanelWidth = 870f;  // its ribbon overhangs; both fit a tall iPhone's ~979-wide canvas
-        private const float RoomPanelTop = 90f;
+        // The room map, in reference px: cards right under the notebook strip, Back under them, the panel sized to fit.
+        private const float RoomPanelWidth = 870f;  // fits a tall iPhone's ~979-wide canvas
+        private const float RoomPanelTop = 112f;  // clear of the notebook strip
         private const float RoomCardHeight = 132f;  // eight cards fit an iPad's ~1662-tall canvas (rooms 6–8 spec §7)
         private const float RoomCardGap = 12f;
         private const float RoomPanelFoot = 36f;
@@ -173,7 +173,7 @@ namespace Game.Editor
             var dim = UiSceneParts.Rect("Pause", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
             var panel = UiSceneParts.Centred("Panel", dim, PauseWidth, PausePanel.InGameHeight);
-            var title = UiStyle.RibbonPanel(panel, "Paused");
+            var title = UiStyle.Notebook(panel, "Paused");
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
 
@@ -237,7 +237,7 @@ namespace Game.Editor
             dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
             float backTop = RoomPanelTop + RoomCards * RoomCardHeight + (RoomCards - 1) * RoomCardGap + RoomBackGap;
             var panel = UiSceneParts.Centred("Panel", dim, RoomPanelWidth, backTop + RoomBackHeight + RoomPanelFoot);
-            var title = UiStyle.RibbonPanel(panel, "Rooms");
+            var title = UiStyle.Notebook(panel, "Rooms");
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
 

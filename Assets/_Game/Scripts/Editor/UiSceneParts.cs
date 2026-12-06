@@ -18,10 +18,10 @@ namespace Game.Editor
         private const float HudSide = 36f;
         private const float HudHeight = 100f;
         private const int DebugSliderCount = 7;
-        // The result card, in reference px: ribbon, the main button, the reveal bar or Retry, then Home and Replay.
+        // The result card, in reference px: the notebook strip, the main button, the reveal bar or Retry, then Home and Replay.
         private const float ResultWidth = 864f;
-        private const float ResultHeight = 544f;
-        private const float ResultTop = 70f;
+        private const float ResultHeight = 584f;
+        private const float ResultTop = 110f;  // clear of the notebook strip
         private const float ResultInset = 60f;
         private const float ResultPrimaryHeight = 140f;
         private const float ResultGap = 24f;
@@ -102,7 +102,7 @@ namespace Game.Editor
             dim.color = UiStyle.LightDim;
             dim.raycastTarget = false;
             var panel = Centred("Card", root, ResultWidth, ResultHeight);
-            var title = UiStyle.RibbonPanel(panel, "Desk cleared!");
+            var title = UiStyle.Notebook(panel, "Desk cleared!");
             var pop = root.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
             var (primary, primaryLabel) = UiStyle.Candy(Row("Primary", panel, ResultTop, ResultPrimaryHeight, ResultInset), CandyLook.Green, 64);

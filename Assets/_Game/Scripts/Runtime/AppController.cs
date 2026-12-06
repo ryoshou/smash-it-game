@@ -279,7 +279,7 @@ namespace Game
         }
 
         /// <summary>
-        /// A room's last level is a room-cleared moment: the ribbon names the room and Next invites the player into the
+        /// A room's last level is a room-cleared moment: the title names the room and Next invites the player into the
         /// next one. After the last room there is none, so Next stays Next (and wraps to level 1, as before).
         /// </summary>
         private void ShowWin()

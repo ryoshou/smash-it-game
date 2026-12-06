@@ -18,8 +18,8 @@ namespace Game.Tests
 
         private static Sprite[] PackPieces => new[]
         {
-            UiSprites.ButtonFace(PackColour.Green), UiSprites.CircleFace(PackColour.Yellow), UiSprites.PanelCream,
-            UiSprites.HeaderBow, UiSprites.CardCream, UiSprites.CardCurrent, UiSprites.BarBase, UiSprites.BarFill,
+            UiSprites.ButtonFace(PackColour.Green), UiSprites.CircleFace(PackColour.Yellow),
+            UiSprites.CardCream, UiSprites.CardCurrent, UiSprites.BarBase, UiSprites.BarFill,
             UiSprites.SwitchTrackOn, UiSprites.SwitchTrackOff, UiSprites.SwitchKnob,
             UiSprites.IconGear, UiSprites.IconNext, UiSprites.IconHome, UiSprites.IconLock, UiSprites.IconAd,
             UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.Sunburst, UiSprites.TopBar,
@@ -50,7 +50,7 @@ namespace Game.Tests
         [Test]
         public void SlicedPieces_HaveBorders()
         {
-            foreach (var sprite in new[] { UiSprites.ButtonFace(PackColour.Blue), UiSprites.PanelCream, UiSprites.CardCream, UiSprites.BarFill, UiSprites.HeaderBow,
+            foreach (var sprite in new[] { UiSprites.ButtonFace(PackColour.Blue), UiSprites.CardCream, UiSprites.BarFill,
                          UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.TopBar })
                 Assert.Greater(sprite.border.x, 0f, sprite.name);
         }
