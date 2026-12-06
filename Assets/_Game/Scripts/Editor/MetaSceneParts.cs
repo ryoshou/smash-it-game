@@ -107,7 +107,7 @@ namespace Game.Editor
         {
             var root = UiSceneParts.Rect("Splash", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             root.gameObject.AddComponent<Image>().color = UiStyle.Splash;
-            var title = UiSceneParts.Label("Title", root, "Smash It", 170, TextAnchor.MiddleCenter);
+            var title = UiSceneParts.Label("Title", root, "Kitty Knockout", 170, TextAnchor.MiddleCenter);
             UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.45f), new Vector2(1f, 0.6f), Vector2.zero, Vector2.zero);
             UiStyle.Title(title);
             var component = root.gameObject.AddComponent<SplashScreen>();
@@ -138,7 +138,7 @@ namespace Game.Editor
             var (removeAds, removeAdsLabel) = UiStyle.Candy(UiSceneParts.Rect("Remove Ads", root, topRight, topRight,
                 new Vector2(-NoAdsWidth, noAdsTop - NoAdsHeight), new Vector2(0f, noAdsTop)), CandyLook.Red, 40);
 
-            var title = UiSceneParts.Label("Title", root, "Smash It", 170, TextAnchor.MiddleCenter);
+            var title = UiSceneParts.Label("Title", root, "Kitty Knockout", 170, TextAnchor.MiddleCenter);
             UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.74f), new Vector2(1f, 0.86f), Vector2.zero, Vector2.zero);
             title.rectTransform.localEulerAngles = new Vector3(0f, 0f, TitleTilt);
             UiStyle.Title(title);

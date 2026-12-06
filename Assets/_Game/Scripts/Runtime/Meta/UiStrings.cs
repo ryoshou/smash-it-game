@@ -39,12 +39,12 @@ namespace Game.Meta
         public string privacyChoices = "Privacy choices";
         [Tooltip("Apple's tracking prompt (Info.plist NSUserTrackingUsageDescription), written at build time.")]
         public string trackingUsageDescription =
-            "Your data will be used to show you more relevant ads and keep Smash It free.";
+            "Your data will be used to show you more relevant ads and keep Kitty Knockout free.";
         public string testAd = "Test ad";
         public string close = "Close";
         public string buy = "Buy";
         public string cancel = "Cancel";
-        public string title = "Smash It";
+        public string title = "Kitty Knockout";
         public string subtitle = "cat chaos!";
         public string play = "Play";
         public string noAds = "No Ads";

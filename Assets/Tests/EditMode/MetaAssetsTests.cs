@@ -30,6 +30,19 @@ namespace Game.Tests
             AssetDatabase.LoadAssetAtPath<UiStrings>(StringsPath) ?? throw new AssertionException($"missing {StringsPath}");
 
         [Test]
+        public void Strings_TitleIsKittyKnockout() => Assert.AreEqual("Kitty Knockout", Strings().title);
+
+        [Test]
+        public void Strings_NoWorkingTitleLeft()
+        {
+            var strings = Strings();
+
+            foreach (var field in typeof(UiStrings).GetFields(BindingFlags.Public | BindingFlags.Instance))
+                if (field.GetValue(strings) is string text)
+                    StringAssert.DoesNotContain("Smash It", text, field.Name);
+        }
+
+        [Test]
         public void AppConfig_PurchasesAreOffForV1()
         {
             var config = AssetDatabase.LoadAssetAtPath<AppConfig>(AppConfigPath);
