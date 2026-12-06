@@ -15,6 +15,20 @@ namespace Game.Monetization
         /// <summary>Google's public iOS test App ID, for development builds before the live one is set.</summary>
         public const string TestAppIdIos = "ca-app-pub-3940256099942544~1458002511";
 
+        /// <summary>Google's public Android test units (developers.google.com/admob/android/test-ads).</summary>
+        public const string TestInterstitialAndroid = "ca-app-pub-3940256099942544/1033173712";
+        public const string TestRewardedAndroid = "ca-app-pub-3940256099942544/5224354917";
+
+        /// <summary>Google's public Android test App ID, for development builds before the live one is set.</summary>
+        public const string TestAppIdAndroid = "ca-app-pub-3940256099942544~3347511713";
+
+        /// <summary>The active build target: Android when building for it, iOS for every other target.</summary>
+#if UNITY_ANDROID
+        public const AdPlatform Current = AdPlatform.Android;
+#else
+        public const AdPlatform Current = AdPlatform.Ios;
+#endif
+
         private static readonly Regex UnitPattern = new Regex(@"^ca-app-pub-\d{16}/\d{10}$");
         private static readonly Regex AppPattern = new Regex(@"^ca-app-pub-\d{16}~\d{10}$");
 

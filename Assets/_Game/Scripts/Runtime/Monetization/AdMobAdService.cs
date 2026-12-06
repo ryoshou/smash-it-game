@@ -8,7 +8,7 @@ using UnityEngine;
 namespace Game.Monetization
 {
     /// <summary>
-    /// AdMob on device. At Start: ask for consent (UMP: the GDPR form and Apple's tracking prompt, as set up in AdMob's
+    /// AdMob on device. At Start: ask for consent (UMP: the GDPR form and, on iOS, Apple's tracking prompt, as set up in AdMob's
     /// Privacy &amp; messaging), then initialize the SDK and start AdMob's preloaders for one interstitial and one
     /// rewarded unit. The SDK keeps their buffers full: it refills after each show, retries failed loads and replaces
     /// expired ads. Every SDK callback is moved onto the main thread before it touches Unity. AppController disables
@@ -124,8 +124,13 @@ namespace Game.Monetization
         private void Start()
         {
             MobileAdsEventExecutor.Initialize(); // the plugin also does this at load; UMP callbacks need it before Initialize
-            interstitialUnit = AdUnitIds.Pick(Debug.isDebugBuild, config.iosInterstitialAdUnit, AdUnitIds.TestInterstitialIos);
-            rewardedUnit = AdUnitIds.Pick(Debug.isDebugBuild, config.iosRewardedAdUnit, AdUnitIds.TestRewardedIos);
+            bool isAndroid = AdUnitIds.Current == AdPlatform.Android;
+            interstitialUnit = AdUnitIds.Pick(Debug.isDebugBuild,
+                isAndroid ? config.androidInterstitialAdUnit : config.iosInterstitialAdUnit,
+                isAndroid ? AdUnitIds.TestInterstitialAndroid : AdUnitIds.TestInterstitialIos);
+            rewardedUnit = AdUnitIds.Pick(Debug.isDebugBuild,
+                isAndroid ? config.androidRewardedAdUnit : config.iosRewardedAdUnit,
+                isAndroid ? AdUnitIds.TestRewardedAndroid : AdUnitIds.TestRewardedIos);
             if (interstitialUnit == null || rewardedUnit == null)
                 Debug.LogError("[Ads] Release build without live AdMob unit ids in AppConfig: those ads stay off.");
             // A full-screen ad pauses the game (and its audio) like going to the background; IsShowing tells them apart.

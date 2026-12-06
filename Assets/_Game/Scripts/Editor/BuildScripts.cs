@@ -1,6 +1,7 @@
 using System;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
+using Game.Monetization;
 using UnityEngine;
 
 namespace Game.Editor
@@ -22,7 +23,7 @@ namespace Game.Editor
         {
             UiSprites.RequirePack();  // the UI pack is not in git: without it the build would ship white boxes
             ReleaseSettings.Apply();
-            AdMobSetup.Apply(isRelease: (buildOptions & BuildOptions.Development) == 0);
+            AdMobSetup.Apply(isRelease: (buildOptions & BuildOptions.Development) == 0, AdPlatform.Ios);
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { PrototypeSceneBuilder.ScenePath },

@@ -22,6 +22,10 @@ MonoBehaviour:
   iosAdMobAppId: ca-app-pub-2966863592908236~9306996332
   iosInterstitialAdUnit: ca-app-pub-2966863592908236/2605856618
   iosRewardedAdUnit: ca-app-pub-2966863592908236/9087504487
+  androidAdMobAppId: ca-app-pub-2966863592908236~4993818017
+  androidInterstitialAdUnit: ca-app-pub-2966863592908236/1054573009
+  androidRewardedAdUnit: ca-app-pub-2966863592908236/7146559825
+  purchasesEnabled: 0
   simulatedAdSeconds: 3
   removeAdsProductId: remove_ads
   simulatedPrice: $3.99

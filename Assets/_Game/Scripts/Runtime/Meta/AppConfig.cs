@@ -28,6 +28,14 @@ namespace Game.Meta
         [Tooltip("Live rewarded unit (ca-app-pub-…/…). Release builds only; development builds use Google's test units.")]
         public string iosRewardedAdUnit = "";
 
+        [Header("AdMob (Android)")]
+        [Tooltip("ca-app-pub-…~… from AdMob → Apps → App settings. Required for Android release builds.")]
+        public string androidAdMobAppId = "";
+        [Tooltip("Live interstitial unit (ca-app-pub-…/…). Release builds only.")]
+        public string androidInterstitialAdUnit = "";
+        [Tooltip("Live rewarded unit (ca-app-pub-…/…). Release builds only.")]
+        public string androidRewardedAdUnit = "";
+
         [Header("Purchases")]
         [Tooltip("v1 ships without purchases: hides No Ads and Restore purchases.")]
         public bool purchasesEnabled;
