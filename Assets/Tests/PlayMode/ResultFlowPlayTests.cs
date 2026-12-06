@@ -207,6 +207,34 @@ namespace Game.Tests
             Assert.AreEqual(270f, icon.rectTransform.localEulerAngles.z, 0.1f, "the arrow points right");
         }
 
+        /// <summary>Step B: yellow rays turn behind the win card; they are drawn first, so the card sits on them.</summary>
+        [UnityTest]
+        public IEnumerator Win_ShowsTheSunburst_Turning()
+        {
+            yield return LaunchAndPlay();
+            yield return Win();
+
+            var rays = Object.FindAnyObjectByType<ResultPanel>().transform.Find("Sunburst");
+            Assert.IsTrue(rays.gameObject.activeInHierarchy);
+            Assert.IsNotNull(rays.GetComponent<Spin>());
+            Assert.Less(rays.GetSiblingIndex(), rays.parent.Find("Card").GetSiblingIndex(), "behind the card");
+        }
+
+        /// <summary>A loss after a win never keeps the win's rays.</summary>
+        [UnityTest]
+        public IEnumerator Lose_HidesTheSunburst()
+        {
+            yield return LaunchAndPlay();
+            Ads.Offline = true;
+            yield return Win();
+            Tap("Primary"); // Next
+            yield return null;
+
+            yield return Lose();
+
+            Assert.IsFalse(Object.FindAnyObjectByType<ResultPanel>().transform.Find("Sunburst").gameObject.activeSelf);
+        }
+
         [UnityTest]
         public IEnumerator Win_OnARoomsLastLevel_SaysClearedAndEnterTheNext()
         {

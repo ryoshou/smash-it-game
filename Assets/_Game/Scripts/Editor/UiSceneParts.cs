@@ -27,6 +27,7 @@ namespace Game.Editor
         private const float ResultGap = 24f;
         private const float ResultSecondaryHeight = 110f;
         private const float ResultIconGap = 40f;
+        private const float SunburstScale = 1.6f;  // the rays' side, by the card's width
 
         public readonly struct Parts
         {
@@ -101,6 +102,12 @@ namespace Game.Editor
             var dim = root.gameObject.AddComponent<Image>();
             dim.color = UiStyle.LightDim;
             dim.raycastTarget = false;
+            // The win's rays, drawn before the card so they turn behind it (ResultPanel shows them on a win only).
+            var rays = Centred("Sunburst", root, ResultWidth * SunburstScale, ResultWidth * SunburstScale);
+            var raysImage = rays.gameObject.AddComponent<Image>();
+            raysImage.sprite = UiSprites.Sunburst;
+            raysImage.raycastTarget = false;
+            rays.gameObject.AddComponent<Spin>();
             var panel = Centred("Card", root, ResultWidth, ResultHeight);
             var title = UiStyle.Notebook(panel, "Desk cleared!");
             var pop = root.gameObject.AddComponent<PopIn>();
@@ -132,6 +139,7 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "revealRoot", reveal.gameObject);
             PrototypeSceneBuilder.SetReference(component, "revealText", revealText);
             PrototypeSceneBuilder.SetReference(component, "revealFill", fill);
+            PrototypeSceneBuilder.SetReference(component, "sunburst", rays.gameObject);
             PrototypeSceneBuilder.SetReference(component, "title", title);
             PrototypeSceneBuilder.SetReference(component, "primary", primary);
             PrototypeSceneBuilder.SetReference(component, "primaryLabel", primaryLabel);

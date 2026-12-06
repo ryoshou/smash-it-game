@@ -28,6 +28,7 @@ namespace Game.UI
         [SerializeField] private GameObject revealRoot;
         [SerializeField] private Text revealText;
         [SerializeField] private RectTransform revealFill;
+        [SerializeField] private GameObject sunburst;
 
         private UiStrings strings;
         private bool isLocked;
@@ -42,6 +43,7 @@ namespace Game.UI
             Action onHome)
         {
             CacheLayout();
+            sunburst.SetActive(true);
             title.text = winTitle;
             SetButton(primary, primaryLabel, nextLabel, onNext);
             ShowTrailingIcon(nextSprite);
@@ -63,6 +65,7 @@ namespace Game.UI
         public void ShowLose(bool offerContinue, Action onContinue, Action onRetry, Action onHome)
         {
             CacheLayout();
+            sunburst.SetActive(false);
             title.text = strings.loseTitle;
             SetButton(primary, primaryLabel, offerContinue ? strings.continueAd : null, offerContinue ? onContinue : null);
             ShowTrailingIcon(offerContinue ? adSprite : null);
