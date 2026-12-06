@@ -73,6 +73,48 @@ namespace Game.Tests
             Assert.GreaterOrEqual(Mathf.Round(cellsWide), 1f);
         }
 
+        /// <summary>
+        /// Final review: the paper's torn notch (right edge) and bump (bottom left) must sit in never-tiled corners, or
+        /// they repeat down the edges of tall popups. Inside the tiled spans every row and column is plain paper and
+        /// grid line only, so two colours cover at least 97% of it.
+        /// </summary>
+        [Test]
+        public void NotebookPaper_TiledSpansHoldOnlyPaperAndGrid()
+        {
+            var paper = UiSprites.NotebookPaper;
+            var source = new Texture2D(2, 2);
+            source.LoadImage(System.IO.File.ReadAllBytes(AssetDatabase.GetAssetPath(paper)));
+            float shrink = source.width / paper.rect.width;  // borders are in imported px; the 1024 cap may have shrunk them
+            var b = paper.border * shrink;
+            int left = Mathf.RoundToInt(b.x), bottom = Mathf.RoundToInt(b.y);
+            int right = source.width - Mathf.RoundToInt(b.z), top = source.height - Mathf.RoundToInt(b.w);
+
+            for (int x = 0; x < source.width; x++)
+                AssertTwoColours(source, x, bottom, x, top - 1, $"column {x}");
+            for (int y = 0; y < source.height; y++)
+                AssertTwoColours(source, left, y, right - 1, y, $"row {y}");
+            Object.DestroyImmediate(source);
+        }
+
+        private static void AssertTwoColours(Texture2D texture, int x0, int y0, int x1, int y1, string where)
+        {
+            var counts = new System.Collections.Generic.Dictionary<int, int>();
+            int total = 0;
+            for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                Color32 c = texture.GetPixel(x, y);
+                int key = (c.r >> 4) | (c.g >> 4) << 4 | (c.b >> 4) << 8 | (c.a >> 4) << 12;
+                counts.TryGetValue(key, out int n);
+                counts[key] = n + 1;
+                total++;
+            }
+            var sorted = new System.Collections.Generic.List<int>(counts.Values);
+            sorted.Sort((a, c) => c.CompareTo(a));
+            int covered = sorted[0] + (sorted.Count > 1 ? sorted[1] : 0);
+            Assert.GreaterOrEqual(covered / (float)total, 0.97f, where);
+        }
+
         [Test]
         public void EveryPackColour_HasAButton()
         {

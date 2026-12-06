@@ -117,7 +117,8 @@ Work on a new branch `feat/vector-ui-b` cut from `feat/vector-ui`, so step A can
 ## As built (2026-12-07)
 
 - Notebook strip 120 canvas px tall (reaches 91 px into the panel); result, room-map and coach content moved down
-  20–40 px to clear it. Paper cell ≈ 60 canvas px. The cream panel and the bow left the pack list.
+  20–40 px to clear it. Paper cell ≈ 60 canvas px; the tiled middle is 4×6 cells, so the torn notch and bump sit in
+  the never-tiled corners (final review). The cream panel and the bow left the pack list.
 - Sunburst 1.6× the card's width, 20°/s clockwise; it runs past the screen's sides (fading out) and does not pop in
   with the card.
 - Top bar at 0.85 canvas units per source px: Shots on the left strip, Level in the pill, the yellow gear button on

@@ -29,8 +29,9 @@ namespace Game.Editor
         // corners and the baked lip stay in the border. Longest prefix first. Unlisted files (icons) are not sliced.
         private static readonly (string prefix, Vector4 border)[] DoboBorders =
         {
-            // The paper's middle is tiled: it starts on a grid line and spans whole cells (6 x 7) so tiles join cleanly.
-            ("notebookModal_", new Vector4(134f, 145f, 73f, 108f)),
+            // The paper's middle is tiled: it starts on a grid line and spans whole cells (4 x 6) so tiles join cleanly;
+            // the torn notch (right) and bump (bottom left) sit in the corners, which are never tiled.
+            ("notebookModal_", new Vector4(253f, 263f, 191f, 108f)),
             ("notebook_", new Vector4(200f, 0f, 200f, 0f)),  // the rings stay in the ends
             // The tall block and its curve stay in the left slice; only the top rows stretch, so the bar grows upward.
             ("topBarEmpty", new Vector4(560f, 190f, 0f, 0f)),
