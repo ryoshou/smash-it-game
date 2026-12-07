@@ -1,0 +1,8 @@
+# GitHub Pages serves only the public pages from docs/: the privacy policy. Design notes stay in the repo.
+title: Kitty Knockout
+exclude:
+  - superpowers
+  - playtest
+  - licenses
+  - store
+  - asset-licenses.md

@@ -113,7 +113,8 @@ namespace Game.Tests
             Assert.AreEqual(PausePanel.InGameHeight, panel.rect.height, 0.5f, "in game");
         }
 
-        /// <summary>v1 ships without purchases: settings has nothing to restore, so Restore is hidden.</summary>
+        /// <summary>v1 ships without purchases: settings has nothing to restore, so Restore is hidden and the privacy
+        /// policy link takes the row.</summary>
         [UnityTest]
         public IEnumerator Pause_RestoreHiddenWhilePurchasesAreOff()
         {
@@ -122,6 +123,10 @@ namespace Game.Tests
             yield return null;
 
             Assert.IsFalse(AppTestKit.ButtonNamed<PausePanel>("Restore").gameObject.activeSelf);
+            var privacy = AppTestKit.ButtonNamed<PausePanel>("Privacy");
+            Assert.IsTrue(privacy.gameObject.activeSelf, "the privacy policy link shows");
+            var row = (RectTransform)privacy.transform;
+            Assert.AreEqual(0f, row.anchorMin.x, 0.001f, "Privacy takes the whole row when it is alone");
         }
 
         /// <summary>UI/UX polish: the text links keep Apple's 44 pt minimum tap height (110 reference px on a

@@ -15,7 +15,7 @@ MonoBehaviour:
   splashSeconds: 1.2
   winPanelDelaySeconds: 1.3
   screenFadeSeconds: 0.3
-  privacyPolicyUrl: 
+  privacyPolicyUrl: https://ryoshou.github.io/smash-it-game/privacy/
   firstInterstitialLevel: 6
   minLevelsBetweenInterstitials: 2
   minSecondsBetweenInterstitials: 90

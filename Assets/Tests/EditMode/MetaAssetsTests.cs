@@ -51,6 +51,15 @@ namespace Game.Tests
             Assert.IsFalse(config.purchasesEnabled);
         }
 
+        /// <summary>Play requires a privacy policy; settings links to the page on GitHub Pages (spec §5.6).</summary>
+        [Test]
+        public void AppConfig_HasPrivacyPolicyUrl()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<AppConfig>(AppConfigPath);
+
+            Assert.AreEqual("https://ryoshou.github.io/smash-it-game/privacy/", config.privacyPolicyUrl);
+        }
+
         [Test]
         public void UiStrings_HasANameForEveryPropKind()
         {
