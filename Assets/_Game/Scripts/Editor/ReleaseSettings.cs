@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Android;
 using UnityEditor.Build;
+using UnityEngine;
 
 namespace Game.Editor
 {
@@ -35,7 +37,32 @@ namespace Game.Editor
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
             // "Auto" is the highest installed platform; Android builds check it is at least MinimumTargetSdk.
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
+            ApplyIcons();
         }
+
+        /// <summary>
+        /// AppIconBuilder's renders: Android adaptive (background, foreground) at every size, and every iOS icon from the
+        /// 1024 master. Refuses when the renders are missing, so a build never ships Unity's default icon.
+        /// </summary>
+        private static void ApplyIcons()
+        {
+            var master = LoadIcon(AppIconBuilder.MasterPath);
+            var foreground = LoadIcon(AppIconBuilder.AdaptiveForegroundPath);
+            var background = LoadIcon(AppIconBuilder.AdaptiveBackgroundPath);
+            var adaptive = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive);
+            foreach (var icon in adaptive) icon.SetTextures(background, foreground);
+            PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive, adaptive);
+            foreach (var kind in PlayerSettings.GetSupportedIconKinds(NamedBuildTarget.iOS))
+            {
+                var icons = PlayerSettings.GetPlatformIcons(NamedBuildTarget.iOS, kind);
+                foreach (var icon in icons) icon.SetTexture(master);
+                PlayerSettings.SetPlatformIcons(NamedBuildTarget.iOS, kind, icons);
+            }
+        }
+
+        private static Texture2D LoadIcon(string path) =>
+            AssetDatabase.LoadAssetAtPath<Texture2D>(path) ?? throw new InvalidOperationException(
+                $"[ReleaseSettings] {path} is missing: run Smash/Render App Icon (AppIconBuilder).");
 
         /// <summary>Every Play upload needs a new code: a release build uses the current one, then moves to the next.</summary>
         public static int NextVersionCode(int current) => Math.Max(current, 0) + 1;

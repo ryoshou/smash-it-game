@@ -2,7 +2,9 @@ using System;
 using Game.Editor;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.Android;
 using UnityEditor.Build;
+using UnityEditor.iOS;
 
 namespace Game.Tests
 {
@@ -17,7 +19,26 @@ namespace Game.Tests
             Assert.AreEqual("Kitty KO", PlayerSettings.productName);
             Assert.AreEqual("1.0.0", PlayerSettings.bundleVersion);
         }
-    
+
+        [Test]
+        public void Apply_SetsAppIcons()
+        {
+            ReleaseSettings.Apply();
+
+            var adaptive = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive);
+            Assert.IsNotEmpty(adaptive);
+            foreach (var icon in adaptive)
+            {
+                var layers = icon.GetTextures();
+                Assert.AreEqual(2, layers.Length);
+                Assert.IsNotNull(layers[0], "adaptive background");
+                Assert.IsNotNull(layers[1], "adaptive foreground");
+            }
+            var marketing = PlayerSettings.GetPlatformIcons(NamedBuildTarget.iOS, iOSPlatformIconKind.Marketing);
+            Assert.IsNotEmpty(marketing);
+            Assert.IsNotNull(marketing[0].GetTexture(), "iOS marketing icon");
+        }
+
 
         [TestCase(1, 2)]
         [TestCase(0, 1)]
