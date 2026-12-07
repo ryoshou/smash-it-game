@@ -18,7 +18,7 @@ MonoBehaviour:
   enableGradleBuildPreProcessor: 1
   disableOptimizeInitialization: 0
   disableOptimizeAdLoading: 0
-  userTrackingUsageDescription: Your data will be used to show you more relevant ads and keep Smash It free.
+  userTrackingUsageDescription: Your data will be used to show you more relevant ads and keep Kitty Knockout free.
   userLanguage: en
   overrideDefaultGmaAndroidSdk: 0
   selectedGmaAndroidSdk: 0
