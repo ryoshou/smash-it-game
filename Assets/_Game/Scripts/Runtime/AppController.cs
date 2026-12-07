@@ -139,7 +139,7 @@ namespace Game
 
         private void Report(AnalyticsEvent analyticsEvent) => analytics?.Log(analyticsEvent);
 
-        private int LevelNumber => bootstrap.LevelIndex + 1;
+        private int LevelNumber => bootstrap.Levels.NumberOf(bootstrap.LevelIndex);
 
         private int RoomNumber => RoomProgress.RoomNumberOf(bootstrap.Levels, bootstrap.LevelIndex);
 
@@ -289,13 +289,13 @@ namespace Game
             ReportLevelStart();
         }
 
-        /// <summary>Pause → Home: a fresh desk at the saved level, so home shows where Play continues.</summary>
+        /// <summary>Pause or result panel → Home: a fresh desk at the saved level, so home shows where Play continues.</summary>
         private void GoHomeTapped()
         {
             isWinPanelDue = false;
             resultPanel.Hide();
+            flow.GoHome(); // first, so the reload isn't reported as a level_start while the screen still says Playing
             bootstrap.LoadLevel(profile.Data.levelIndex);
-            flow.GoHome();
         }
 
         private void OnResumeTapped()
@@ -369,7 +369,7 @@ namespace Game
                 return;
             }
             pacing.InterstitialShown(clock());
-            Report(AnalyticsEvents.AdShown(AdFormat.Interstitial, wonLevelNumber));
+            Report(AnalyticsEvents.AdShown(AdFormat.Interstitial, LevelNumber));
             ads.ShowInterstitial(bootstrap.Next);
         }
 

@@ -158,8 +158,13 @@ namespace Game.Monetization
         /// <summary>UMP on every launch: it decides whether a form is due (new player, expired or changed consent).</summary>
         private void GatherConsent()
         {
-            // Ads consented to in an earlier session can start loading while the update runs.
-            if (ConsentInformation.CanRequestAds()) InitializeSdk();
+            // Consent from an earlier session counts at once: ads start loading and play events flow even when the
+            // update below fails (offline launch). A later result is raised again; the analytics gate is idempotent.
+            if (ConsentInformation.CanRequestAds())
+            {
+                InitializeSdk();
+                ConsentResolved?.Invoke(true);
+            }
             isConsentInFlight = true;
             ConsentInformation.Update(new ConsentRequestParameters(), updateError =>
             {

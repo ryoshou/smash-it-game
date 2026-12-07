@@ -52,6 +52,9 @@ Text and graphics: `docs/store/play-listing.md`, `docs/store/feature-graphic.png
 ## 6. Countries (soft launch)
 Philippines, Canada, Australia, New Zealand (English listing; no EU/UK, so the consent form isn't on the day-one path).
 Change in *Production → Countries/regions* and for each testing track.
+Before adding any EEA/UK/Swiss country: play events must follow the player's consent choice (TCF purpose 1 →
+`FirebaseAnalytics.SetConsent`). v1 starts them once the consent step finishes, whatever the choice, which is only
+right where no form is shown.
 
 ## 7. Release path
 1. **Internal testing**: upload `Builds/Android/smashit-1.0.0-<code>.aab`, add yourself, install from the Play link.
@@ -62,8 +65,9 @@ Every upload needs a new version code: `tools/unity/build.sh android-release` us
 commit `ProjectSettings/ProjectSettings.asset` after each release build.
 
 ## 8. Before the first release (AdMob / Firebase)
-- AdMob → Privacy & messaging: a **European regulations (GDPR) message for the Android app**, published (without it the
-  consent check fails and no ads load).
+- AdMob → Privacy & messaging: a **European regulations (GDPR) message for the Android app**, published. Without it
+  the consent check fails in **every** country: no ads and no play events. **Blocker:** after publishing it, rerun the
+  emulator ads/consent check (plan Task 5) and see a test ad before promoting the internal-test build.
 - AdMob → Apps → Kitty Knockout (Android): link it to the Play listing once it is live.
 - Google Cloud console → APIs & Services → Credentials: restrict the Android API key in `google-services.json` to
   package `com.ryoshou.smashit` + the Play app-signing SHA-1 (the key is public in the repo and inside the app).
