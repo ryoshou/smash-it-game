@@ -44,10 +44,15 @@ namespace Game.Editor
             PlayerSettings.Android.keyaliasPass = env(KeyPassVariable);
         }
 
-        /// <summary>Development builds use Unity's debug key; also clears passwords from the editor session.</summary>
+        /// <summary>
+        /// Development builds use Unity's debug key. Also clears the passwords from the editor session and the keystore
+        /// path and alias from ProjectSettings (committed to a public repo).
+        /// </summary>
         public static void UseDebugKey()
         {
             PlayerSettings.Android.useCustomKeystore = false;
+            PlayerSettings.Android.keystoreName = "";
+            PlayerSettings.Android.keyaliasName = "";
             PlayerSettings.Android.keystorePass = "";
             PlayerSettings.Android.keyaliasPass = "";
         }

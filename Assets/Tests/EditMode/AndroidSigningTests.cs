@@ -59,5 +59,19 @@ namespace Game.Tests
                 StringAssert.DoesNotContain("key-secret", problem);
             }
         }
+
+        /// <summary>ProjectSettings is committed to a public repo: after a release build it keeps no trace of the key.</summary>
+        [Test]
+        public void UseDebugKey_ClearsKeystorePathAndAlias()
+        {
+            UnityEditor.PlayerSettings.Android.keystoreName = KeystorePath;
+            UnityEditor.PlayerSettings.Android.keyaliasName = "smashit-upload";
+
+            AndroidSigning.UseDebugKey();
+
+            Assert.IsEmpty(UnityEditor.PlayerSettings.Android.keystoreName);
+            Assert.IsEmpty(UnityEditor.PlayerSettings.Android.keyaliasName);
+            Assert.IsFalse(UnityEditor.PlayerSettings.Android.useCustomKeystore);
+        }
     }
 }
