@@ -20,5 +20,10 @@ namespace Game.Monetization
         bool PrivacyOptionsRequired { get; }
         /// <summary>The consent form again; closed() once it is dismissed (or at once when there is none).</summary>
         void ShowPrivacyOptions(Action closed);
+        /// <summary>
+        /// Raised (main thread) whenever the consent flow settles: at launch once the form is done or not needed, and after
+        /// the privacy options form closes. true = ads may be requested, which also allows play analytics (AnalyticsGate).
+        /// </summary>
+        event Action<bool> ConsentResolved;
     }
 }

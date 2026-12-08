@@ -12,6 +12,8 @@ namespace Game.Editor
     /// </summary>
     internal static class MetaSceneParts
     {
+        private const float TitleInset = 48f;  // the tilted title clears the screen edges
+        private const int TitleMinFontSize = 80;  // "Kitty Knockout" on the narrowest phone still reads as a title
         // The room map, in reference px: cards right under the notebook strip, Back under them, the panel sized to fit.
         private const float RoomPanelWidth = 870f;  // fits a tall iPhone's ~979-wide canvas
         private const float RoomPanelTop = 112f;  // clear of the notebook strip
@@ -72,15 +74,20 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(app, "editorAdService", money.Ads);
             PrototypeSceneBuilder.SetReference(app, "deviceAdService", money.DeviceAds);
             PrototypeSceneBuilder.SetReference(app, "purchaseService", money.Store);
+            PrototypeSceneBuilder.SetReference(app, "editorAnalytics", money.EditorAnalytics);
+            PrototypeSceneBuilder.SetReference(app, "deviceAnalytics", money.DeviceAnalytics);
             return app;
         }
 
-        /// <summary>Three buttons under the hidden tuning panel, shown and hidden with it.</summary>
+        /// <summary>Playtest buttons under the hidden tuning panel, shown and hidden with it.</summary>
         public static void BuildDebugButtons(Transform debugPanel, AppController app, SimulatedAdService ads)
         {
             var (reset, _) = UiSceneParts.Button("Reset save", debugPanel, new Vector2(0f, -0.16f), new Vector2(0.48f, -0.03f), 40);
             var (offline, offlineLabel) = UiSceneParts.Button("Ads offline", debugPanel, new Vector2(0.52f, -0.16f), new Vector2(1f, -0.03f), 40);
             var (nextRoom, _) = UiSceneParts.Button("Next room", debugPanel, new Vector2(0f, -0.30f), new Vector2(0.48f, -0.17f), 40);
+            var (firebase, firebaseLabel) = UiSceneParts.Button("Firebase", debugPanel, new Vector2(0.52f, -0.30f),
+                new Vector2(1f, -0.17f), 40);
+            var (crash, _) = UiSceneParts.Button("Test crash", debugPanel, new Vector2(0f, -0.44f), new Vector2(0.48f, -0.31f), 40);
             var component = debugPanel.gameObject.AddComponent<DebugMetaButtons>();
             PrototypeSceneBuilder.SetReference(component, "app", app);
             PrototypeSceneBuilder.SetReference(component, "ads", ads);
@@ -88,6 +95,9 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "adsOfflineButton", offline);
             PrototypeSceneBuilder.SetReference(component, "adsOfflineLabel", offlineLabel);
             PrototypeSceneBuilder.SetReference(component, "nextRoomButton", nextRoom);
+            PrototypeSceneBuilder.SetReference(component, "firebaseButton", firebase);
+            PrototypeSceneBuilder.SetReference(component, "firebaseLabel", firebaseLabel);
+            PrototypeSceneBuilder.SetReference(component, "testCrashButton", crash);
         }
 
         /// <summary>The flash-in cover: full screen, the splash's cream, no raycast, off until AppController flashes it.</summary>
@@ -103,13 +113,22 @@ namespace Game.Editor
             return fade;
         }
 
+        /// <summary>"Kitty Knockout" is wider than the screen at 170: shrink to fit, two lines if that is larger.</summary>
+        private static void FitTitle(Text title)
+        {
+            title.resizeTextForBestFit = true;
+            title.resizeTextMinSize = TitleMinFontSize;
+            title.resizeTextMaxSize = title.fontSize;
+        }
+
         private static SplashScreen BuildSplash(Transform canvas)
         {
             var root = UiSceneParts.Rect("Splash", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             root.gameObject.AddComponent<Image>().color = UiStyle.Splash;
-            var title = UiSceneParts.Label("Title", root, "Smash It", 170, TextAnchor.MiddleCenter);
+            var title = UiSceneParts.Label("Title", root, "Kitty Knockout", 170, TextAnchor.MiddleCenter);
             UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.45f), new Vector2(1f, 0.6f), Vector2.zero, Vector2.zero);
             UiStyle.Title(title);
+            FitTitle(title);
             var component = root.gameObject.AddComponent<SplashScreen>();
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             return component;
@@ -138,10 +157,12 @@ namespace Game.Editor
             var (removeAds, removeAdsLabel) = UiStyle.Candy(UiSceneParts.Rect("Remove Ads", root, topRight, topRight,
                 new Vector2(-NoAdsWidth, noAdsTop - NoAdsHeight), new Vector2(0f, noAdsTop)), CandyLook.Red, 40);
 
-            var title = UiSceneParts.Label("Title", root, "Smash It", 170, TextAnchor.MiddleCenter);
-            UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.74f), new Vector2(1f, 0.86f), Vector2.zero, Vector2.zero);
+            var title = UiSceneParts.Label("Title", root, "Kitty Knockout", 170, TextAnchor.MiddleCenter);
+            UiSceneParts.Place(title.rectTransform, new Vector2(0f, 0.74f), new Vector2(1f, 0.88f), new Vector2(TitleInset, 0f),
+                new Vector2(-TitleInset, 0f));
             title.rectTransform.localEulerAngles = new Vector3(0f, 0f, TitleTilt);
             UiStyle.Title(title);
+            FitTitle(title);
             var subtitle = UiSceneParts.Label("Subtitle", root, "", 72, TextAnchor.MiddleCenter);
             UiSceneParts.Place(subtitle.rectTransform, new Vector2(0f, 0.7f), new Vector2(1f, 0.75f), Vector2.zero, Vector2.zero);
             subtitle.rectTransform.localEulerAngles = new Vector3(0f, 0f, TitleTilt);

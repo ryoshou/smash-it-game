@@ -34,9 +34,15 @@ namespace Game
         [SerializeField] private AdMobAdService deviceAdService;
         [Tooltip("An IPurchaseService.")]
         [SerializeField] private MonoBehaviour purchaseService;
+        [Tooltip("An IAnalytics that only logs, used in the editor.")]
+        [SerializeField] private MonoBehaviour editorAnalytics;
+        [Tooltip("Firebase, on device; disabled in the editor.")]
+        [SerializeField] private FirebaseAnalyticsService deviceAnalytics;
 
         private IAdService ads;
         private IPurchaseService store;
+        private IAnalytics analytics;
+        private int shotsThisAttempt;
         private Profile profile;
         private AppFlow flow;
         private AdPacing pacing;
@@ -77,9 +83,12 @@ namespace Game
         private void Awake()
         {
             ads = PickAdService();
+            analytics = PickAnalytics();
             store = purchaseService as IPurchaseService;
             if (ads == null) Debug.LogError($"{nameof(AppController)} has no {nameof(IAdService)} for this platform.", this);
             if (store == null) Debug.LogError($"{nameof(AppController)}.{nameof(purchaseService)} is not an {nameof(IPurchaseService)}.", this);
+            if (analytics == null) Debug.LogError($"{nameof(AppController)} has no {nameof(IAnalytics)} for this platform.", this);
+            if (ads != null) ads.ConsentResolved += OnConsentResolved;
 
             profile = new Profile(new PlayerPrefsSaveStore());
             flow = new AppFlow(!profile.Data.firstRunDone);
@@ -89,7 +98,8 @@ namespace Game
             hud.Bind(strings, () => flow.Pause());
             resultPanel.Bind(strings);
             home.Bind(strings);
-            pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped, Restore,
+            pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped,
+                StoreUi.ShowRestore(config.purchasesEnabled) ? Restore : (Action)null,
                 string.IsNullOrEmpty(config.privacyPolicyUrl) ? null : OpenPrivacyPolicy, OpenPrivacyChoices);
             bootstrap.RoundFinished += OnRoundFinished;
             bootstrap.LevelLoaded += OnLevelLoaded;
@@ -106,6 +116,38 @@ namespace Game
             }
             if (editorAdService != null) editorAdService.enabled = false;
             return deviceAdService;
+        }
+
+        /// <summary>Like PickAdService: Firebase only runs on device.</summary>
+        private IAnalytics PickAnalytics()
+        {
+            if (Application.isEditor || deviceAnalytics == null)
+            {
+                if (deviceAnalytics != null) deviceAnalytics.enabled = false;
+                return editorAnalytics as IAnalytics;
+            }
+            if (editorAnalytics != null) editorAnalytics.enabled = false;
+            return deviceAnalytics;
+        }
+
+        /// <summary>Debug panel: a test crash for Crashlytics (development builds with Firebase on).</summary>
+        public void TestCrash() => analytics?.TestCrash();
+
+        private void OnConsentResolved(bool canRequestAds) =>
+            analytics?.SetCollection(AnalyticsGate.ShouldCollect(Debug.isDebugBuild, FirebaseDevSwitch.IsOn,
+                isConsentResolved: true, canRequestAds));
+
+        private void Report(AnalyticsEvent analyticsEvent) => analytics?.Log(analyticsEvent);
+
+        private int LevelNumber => bootstrap.Levels.NumberOf(bootstrap.LevelIndex);
+
+        private int RoomNumber => RoomProgress.RoomNumberOf(bootstrap.Levels, bootstrap.LevelIndex);
+
+        /// <summary>An attempt starts: from home, or by Next, Retry or Restart while playing.</summary>
+        private void ReportLevelStart()
+        {
+            shotsThisAttempt = 0;
+            Report(AnalyticsEvents.LevelStart(LevelNumber, RoomNumber));
         }
 
         private void Start()
@@ -131,6 +173,7 @@ namespace Game
                 bootstrap.LevelLoaded -= OnLevelLoaded;
                 if (bootstrap.Events != null) bootstrap.Events.Fired -= OnFired;
             }
+            if (ads != null) ads.ConsentResolved -= OnConsentResolved;
             Time.timeScale = 1f;
         }
 
@@ -138,6 +181,7 @@ namespace Game
         private void OnLevelLoaded()
         {
             if (flow.Screen != AppScreen.Splash) fade.FlashIn(config.screenFadeSeconds);
+            if (flow.Screen == AppScreen.Playing) ReportLevelStart();
             UpdateCoach();
         }
 
@@ -153,7 +197,12 @@ namespace Game
         /// <summary>The first shot is the guide's lesson learned: it goes, and never comes back.</summary>
         private void OnFired(Vector3 velocity)
         {
-            if (!profile.Data.coachDone) profile.MarkCoachDone();
+            shotsThisAttempt++;
+            if (!profile.Data.coachDone)
+            {
+                profile.MarkCoachDone();
+                Report(AnalyticsEvents.TutorialComplete());
+            }
             coach.Hide();
         }
 
@@ -223,7 +272,7 @@ namespace Game
         {
             int saved = profile.Data.levelIndex;
             home.Show(saved + 1, strings.RoomName(RoomProgress.RoomNumberOf(bootstrap.Levels, saved)),
-                !profile.Data.removeAds,
+                StoreUi.ShowNoAds(config.purchasesEnabled, profile.Data.removeAds),
                 () => PlayLevel(saved), BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
         }
 
@@ -237,15 +286,16 @@ namespace Game
             roomMap.Hide();
             if (bootstrap.LevelIndex != levelIndex) bootstrap.LoadLevel(levelIndex);
             flow.Play();
+            ReportLevelStart();
         }
 
-        /// <summary>Pause → Home: a fresh desk at the saved level, so home shows where Play continues.</summary>
+        /// <summary>Pause or result panel → Home: a fresh desk at the saved level, so home shows where Play continues.</summary>
         private void GoHomeTapped()
         {
             isWinPanelDue = false;
             resultPanel.Hide();
+            flow.GoHome(); // first, so the reload isn't reported as a level_start while the screen still says Playing
             bootstrap.LoadLevel(profile.Data.levelIndex);
-            flow.GoHome();
         }
 
         private void OnResumeTapped()
@@ -267,6 +317,10 @@ namespace Game
         /// </summary>
         private void OnRoundFinished(RoundState state)
         {
+            int shotsAllowed = shotsThisAttempt + bootstrap.Budget.Remaining;
+            Report(state == RoundState.Won
+                ? AnalyticsEvents.LevelWin(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed)
+                : AnalyticsEvents.LevelFail(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed));
             if (state == RoundState.Won)
             {
                 profile.RecordWin(bootstrap.LevelIndex);
@@ -315,6 +369,7 @@ namespace Game
                 return;
             }
             pacing.InterstitialShown(clock());
+            Report(AnalyticsEvents.AdShown(AdFormat.Interstitial, LevelNumber));
             ads.ShowInterstitial(bootstrap.Next);
         }
 
@@ -322,16 +377,21 @@ namespace Game
         /// +3 shots only for a rewarded ad watched to the end; an early close, or an ad that went away since the panel
         /// opened, leaves the lose panel up (re-shown, so Retry works and +3 hides if no ad is ready).
         /// </summary>
-        private void OnContinueTapped() => ads.ShowRewarded(watched =>
+        private void OnContinueTapped()
         {
-            if (!watched)
+            if (ads.RewardedReady) Report(AnalyticsEvents.AdShown(AdFormat.Rewarded, LevelNumber));
+            ads.ShowRewarded(watched =>
             {
-                ShowLose();
-                return;
-            }
-            resultPanel.Hide();
-            bootstrap.Continue();
-        });
+                if (!watched)
+                {
+                    ShowLose();
+                    return;
+                }
+                resultPanel.Hide();
+                bootstrap.Continue();
+                Report(AnalyticsEvents.ContinueUsed(LevelNumber));
+            });
+        }
 
         private void BuyRemoveAds() => store?.BuyRemoveAds(purchased =>
         {

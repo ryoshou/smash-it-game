@@ -23,6 +23,9 @@ namespace Game.Levels
             return 0;
         }
 
+        /// <summary>The level's number as players see it, 1..Count, wrapping like At (play events report this).</summary>
+        public int NumberOf(int index) => Wrap(index) + 1;
+
         private int Wrap(int index) => ((index % Count) + Count) % Count;
     }
 }

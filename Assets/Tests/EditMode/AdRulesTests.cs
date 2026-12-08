@@ -1,5 +1,8 @@
+using Game.Editor;
+using Game.Meta;
 using Game.Monetization;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace Game.Tests
 {
@@ -8,6 +11,77 @@ namespace Game.Tests
     {
         private const string Live = "ca-app-pub-1111111111111111/2222222222";
         private const string Test = "ca-app-pub-3940256099942544/4411468910";
+
+        private const string LiveApp = "ca-app-pub-1111111111111111~2222222222";
+
+        private static AppConfig Config(bool hasIos, bool hasAndroid)
+        {
+            var config = ScriptableObject.CreateInstance<AppConfig>();
+            if (hasIos)
+            {
+                config.iosAdMobAppId = LiveApp;
+                config.iosInterstitialAdUnit = Live;
+                config.iosRewardedAdUnit = Live;
+            }
+            if (hasAndroid)
+            {
+                config.androidAdMobAppId = LiveApp;
+                config.androidInterstitialAdUnit = Live;
+                config.androidRewardedAdUnit = Live;
+            }
+            return config;
+        }
+
+        [Test]
+        public void AndroidTestIds_AreWellFormed()
+        {
+            Assert.IsTrue(AdUnitIds.IsUnitId(AdUnitIds.TestInterstitialAndroid));
+            Assert.IsTrue(AdUnitIds.IsUnitId(AdUnitIds.TestRewardedAndroid));
+            Assert.IsTrue(AdUnitIds.IsAppId(AdUnitIds.TestAppIdAndroid));
+        }
+
+        [Test]
+        public void Problems_ReleaseAndroid_RequiresAndroidIds()
+        {
+            var config = Config(hasIos: true, hasAndroid: false);
+
+            var problems = AdMobSetup.Problems(config, isRelease: true, AdPlatform.Android);
+
+            Assert.AreEqual(3, problems.Count);
+            foreach (string problem in problems) StringAssert.Contains("android", problem);
+            Object.DestroyImmediate(config);
+        }
+
+        [Test]
+        public void Problems_ReleaseAndroid_IgnoresMissingIosIds()
+        {
+            var config = Config(hasIos: false, hasAndroid: true);
+
+            CollectionAssert.IsEmpty(AdMobSetup.Problems(config, isRelease: true, AdPlatform.Android));
+            Object.DestroyImmediate(config);
+        }
+
+        [Test]
+        public void Problems_ReleaseIos_Unchanged()
+        {
+            var config = Config(hasIos: false, hasAndroid: true);
+
+            var problems = AdMobSetup.Problems(config, isRelease: true, AdPlatform.Ios);
+
+            Assert.AreEqual(3, problems.Count);
+            foreach (string problem in problems) StringAssert.Contains("ios", problem);
+            Object.DestroyImmediate(config);
+        }
+
+        [Test]
+        public void Problems_Development_AllowsEmpty()
+        {
+            var config = Config(hasIos: false, hasAndroid: false);
+
+            CollectionAssert.IsEmpty(AdMobSetup.Problems(config, isRelease: false, AdPlatform.Android));
+            CollectionAssert.IsEmpty(AdMobSetup.Problems(config, isRelease: false, AdPlatform.Ios));
+            Object.DestroyImmediate(config);
+        }
 
         [Test]
         public void DevelopmentBuild_UsesTestUnit() => Assert.AreEqual(Test, AdUnitIds.Pick(true, Live, Test));

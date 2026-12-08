@@ -30,6 +30,38 @@ namespace Game.Tests
 
         private static void Tap(string button) => ButtonNamed<ResultPanel>(button).onClick.Invoke();
 
+        /// <summary>Home from the win panel starts nothing: the next level_start is the Play tap's, once.</summary>
+        [UnityTest]
+        public IEnumerator WinThenHomeThenPlay_ReportsOneLevelStart()
+        {
+            int starts = 0;
+            void Count(string message, string stack, LogType type)
+            {
+                if (message.StartsWith("[Analytics] level_start")) starts++;
+            }
+            PlayerPrefs.SetInt("smash.dev.firebase", 1); // the editor is a dev build: collection needs the dev switch
+            Application.logMessageReceived += Count;
+            try
+            {
+                yield return LaunchAndPlay();
+                yield return Win();
+                yield return WaitFor(IsShown<ResultPanel>);
+                starts = 0;
+
+                Tap("Home");
+                yield return null;
+                ButtonNamed<HomeScreen>("Play").onClick.Invoke();
+                yield return null;
+
+                Assert.AreEqual(1, starts);
+            }
+            finally
+            {
+                Application.logMessageReceived -= Count;
+                PlayerPrefs.DeleteKey("smash.dev.firebase");
+            }
+        }
+
         [UnityTest]
         public IEnumerator Win_SavesProgressBeforeNext()
         {

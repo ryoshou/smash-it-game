@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace Game.Editor
 {
     /// <summary>
-    /// The simulated ad overlay and purchase dialog, on their own canvas above every other UI, and the AdMob service that
-    /// replaces the simulated ads on device.
+    /// The simulated ad overlay and purchase dialog, on their own canvas above every other UI, the AdMob service that
+    /// replaces the simulated ads on device, and analytics (a logger in the editor, Firebase on device).
     /// </summary>
     internal static class MonetizationSceneParts
     {
@@ -22,12 +22,17 @@ namespace Game.Editor
             public readonly SimulatedAdService Ads;
             public readonly SimulatedPurchaseService Store;
             public readonly AdMobAdService DeviceAds;
+            public readonly LogAnalyticsService EditorAnalytics;
+            public readonly FirebaseAnalyticsService DeviceAnalytics;
 
-            public Parts(SimulatedAdService ads, SimulatedPurchaseService store, AdMobAdService deviceAds)
+            public Parts(SimulatedAdService ads, SimulatedPurchaseService store, AdMobAdService deviceAds,
+                LogAnalyticsService editorAnalytics, FirebaseAnalyticsService deviceAnalytics)
             {
                 Ads = ads;
                 Store = store;
                 DeviceAds = deviceAds;
+                EditorAnalytics = editorAnalytics;
+                DeviceAnalytics = deviceAnalytics;
             }
         }
 
@@ -44,7 +49,10 @@ namespace Game.Editor
             root.AddComponent<GraphicRaycaster>();
             var deviceAds = new GameObject("AdMob").AddComponent<AdMobAdService>();
             PrototypeSceneBuilder.SetReference(deviceAds, "config", config);
-            return new Parts(BuildAds(root.transform, config, strings), BuildStore(root.transform, config, strings), deviceAds);
+            var deviceAnalytics = new GameObject("Firebase").AddComponent<FirebaseAnalyticsService>();
+            var editorAnalytics = root.AddComponent<LogAnalyticsService>();
+            return new Parts(BuildAds(root.transform, config, strings), BuildStore(root.transform, config, strings), deviceAds,
+                editorAnalytics, deviceAnalytics);
         }
 
         private static SimulatedAdService BuildAds(Transform canvas, AppConfig config, UiStrings strings)

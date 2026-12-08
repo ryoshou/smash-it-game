@@ -155,6 +155,21 @@ namespace Game.Tests
             Assert.AreSame(second, list.At(4));
         }
 
+        /// <summary>Play events name the level the player sees in the list: 1..Count, wrapping like At.</summary>
+        [TestCase(0, 1)]
+        [TestCase(2, 3)]
+        [TestCase(3, 1)]
+        [TestCase(5, 3)]
+        public void LevelList_NumberOf_WrapsToOneBased(int index, int number)
+        {
+            var list = ScriptableObject.CreateInstance<LevelList>();
+            created.Add(list);
+            list.levels = new[] { Level(new[] { Target(Vector3.zero) }, id: "a"), Level(new[] { Target(Vector3.zero) }, id: "b"),
+                Level(new[] { Target(Vector3.zero) }, id: "c") };
+
+            Assert.AreEqual(number, list.NumberOf(index));
+        }
+
         [Test]
         public void PlaceholderMass_GrowsWithKeycapWidth()
         {

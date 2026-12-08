@@ -30,6 +30,37 @@ namespace Game.Tests
             AssetDatabase.LoadAssetAtPath<UiStrings>(StringsPath) ?? throw new AssertionException($"missing {StringsPath}");
 
         [Test]
+        public void Strings_TitleIsKittyKnockout() => Assert.AreEqual("Kitty Knockout", Strings().title);
+
+        [Test]
+        public void Strings_NoWorkingTitleLeft()
+        {
+            var strings = Strings();
+
+            foreach (var field in typeof(UiStrings).GetFields(BindingFlags.Public | BindingFlags.Instance))
+                if (field.GetValue(strings) is string text)
+                    StringAssert.DoesNotContain("Smash It", text, field.Name);
+        }
+
+        [Test]
+        public void AppConfig_PurchasesAreOffForV1()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<AppConfig>(AppConfigPath);
+
+            Assert.IsNotNull(config, AppConfigPath);
+            Assert.IsFalse(config.purchasesEnabled);
+        }
+
+        /// <summary>Play requires a privacy policy; settings links to the page on GitHub Pages (spec §5.6).</summary>
+        [Test]
+        public void AppConfig_HasPrivacyPolicyUrl()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<AppConfig>(AppConfigPath);
+
+            Assert.AreEqual("https://ryoshou.github.io/smash-it-game/privacy/", config.privacyPolicyUrl);
+        }
+
+        [Test]
         public void UiStrings_HasANameForEveryPropKind()
         {
             var strings = Strings();
