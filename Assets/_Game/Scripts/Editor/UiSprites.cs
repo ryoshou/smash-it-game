@@ -33,8 +33,10 @@ namespace Game.Editor
             // the torn notch (right) and bump (bottom left) sit in the corners, which are never tiled.
             ("notebookModal_", new Vector4(253f, 263f, 191f, 108f)),
             ("notebook_", new Vector4(200f, 0f, 200f, 0f)),  // the rings stay in the ends
-            // The tall block and its curve stay in the left slice; only the top rows stretch, so the bar grows upward.
-            ("topBarEmpty", new Vector4(560f, 190f, 0f, 0f)),
+            // The ribbon's wings and feet stay in the side slices; only the flat banner stretches.
+            ("headerAsim_", new Vector4(150f, 60f, 150f, 40f)),
+            // The tab: the top highlight and the bottom lip stay in the border; the flat yellow between stretches.
+            ("header_", new Vector4(40f, 35f, 40f, 90f)),
             ("buttonCircle_", Vector4.zero),
             ("button_", new Vector4(40f, 48f, 40f, 40f)),
             ("cardContainer_", new Vector4(40f, 40f, 40f, 100f)),
@@ -60,8 +62,10 @@ namespace Game.Editor
         public static Sprite NotebookStrip => Dobo("notebook_yellow.png");
         /// <summary>Yellow rays fading out: turns behind the win.</summary>
         public static Sprite Sunburst => Dobo("effect_yellow.png");
-        /// <summary>The dark top bar: a tall block (cream square + pill) on the left, a lower strip to the right.</summary>
-        public static Sprite TopBar => Dobo("topBarEmpty.png");
+        /// <summary>A yellow rounded tab: the HUD's Level label and the Shots tile's title.</summary>
+        public static Sprite HeaderTab => Dobo("header_yellow.png");
+        /// <summary>A yellow ribbon with folded ends: the room's name over the home Play button.</summary>
+        public static Sprite Ribbon => Dobo("headerAsim_yellow.png");
         public static Sprite SwitchTrackOn => ButtonFace(PackColour.Green);
         public static Sprite SwitchTrackOff => ButtonFace(PackColour.Cream);
         public static Sprite SwitchKnob => Dobo("buttonCircle_white.png");

@@ -22,7 +22,7 @@ namespace Game.Tests
             UiSprites.CardCream, UiSprites.CardCurrent, UiSprites.BarBase, UiSprites.BarFill,
             UiSprites.SwitchTrackOn, UiSprites.SwitchTrackOff, UiSprites.SwitchKnob,
             UiSprites.IconGear, UiSprites.IconNext, UiSprites.IconHome, UiSprites.IconLock, UiSprites.IconAd,
-            UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.Sunburst, UiSprites.TopBar,
+            UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.Sunburst, UiSprites.HeaderTab, UiSprites.Ribbon,
         };
 
         [Test]
@@ -51,7 +51,7 @@ namespace Game.Tests
         public void SlicedPieces_HaveBorders()
         {
             foreach (var sprite in new[] { UiSprites.ButtonFace(PackColour.Blue), UiSprites.CardCream, UiSprites.BarFill,
-                         UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.TopBar })
+                         UiSprites.NotebookPaper, UiSprites.NotebookStrip, UiSprites.HeaderTab, UiSprites.Ribbon })
                 Assert.Greater(sprite.border.x, 0f, sprite.name);
         }
 

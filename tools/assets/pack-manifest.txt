@@ -173,4 +173,5 @@ Vector_UI_Pack_dobo_ui/Icons/256px/energy_icon_256px.png	DoboVectorUi/energy_ico
 Vector_UI_Pack_dobo_ui/Modals/notebookModal_v2.png	DoboVectorUi/notebookModal_v2.png
 Vector_UI_Pack_dobo_ui/Headers/notebook_yellow.png	DoboVectorUi/notebook_yellow.png
 Vector_UI_Pack_dobo_ui/Effects/effect_yellow.png	DoboVectorUi/effect_yellow.png
-Vector_UI_Pack_dobo_ui/Modals/topBarEmpty.png	DoboVectorUi/topBarEmpty.png
+Vector_UI_Pack_dobo_ui/Headers/header_yellow.png	DoboVectorUi/header_yellow.png
+Vector_UI_Pack_dobo_ui/Headers/headerAsim_yellow.png	DoboVectorUi/headerAsim_yellow.png

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 049b45126bb67435896dd0d40433cb25
+guid: 3f0ddc17b07534b0684b570f7d3dab4d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1344949753936492675
-    second: topBarEmpty_0
+      213: 1879184801916777022
+    second: header_yellow_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  spriteBorder: {x: 560, y: 190, z: 0, w: 0}
+  spriteBorder: {x: 40, y: 35, z: 40, w: 90}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -128,13 +128,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: topBarEmpty_0
+      name: header_yellow_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1180
-        height: 203
+        width: 919
+        height: 158
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -143,8 +143,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d77cddb1357c55de0800000000000000
-      internalID: -1344949753936492675
+      spriteID: e32ff89fe94341a10800000000000000
+      internalID: 1879184801916777022
       vertices: []
       indices: 
       edges: []

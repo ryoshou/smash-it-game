@@ -16,7 +16,6 @@ namespace Game.Editor
         private static readonly Vector2 ReferenceResolution = new Vector2(1080f, 1920f);
         // The top bar (topBarEmpty, 1180x203 source px), mirrored so its tall block is on the right.
         private const float BarScale = 0.85f;  // canvas units per source px: the bar spans a ~979-wide iPhone canvas
-        private const float BarRise = 400f;  // the bar's dark reaches this far above the safe area (behind any notch)
         private const float BarBlockHeight = 203f;
         private const float BarStripHeight = 125f;
         private const float BarSquareCentre = 100f;  // the cream square's centre, from the bar's top and right edges
@@ -87,14 +86,6 @@ namespace Game.Editor
             // The pack's dark top bar, mirrored: its tall block (cream square + pill) on the right holds the gear and the
             // level, the lower strip on the left the shots. Positions are the sprite's, in source px, times BarScale.
             var hud = Rect("HUD", canvas, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -Bar(BarBlockHeight)), Vector2.zero);
-            var bar = Rect("Top Bar", hud, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0f, BarRise));
-            var art = Rect("Art", bar, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            art.localScale = new Vector3(-1f, 1f, 1f);
-            var artImage = art.gameObject.AddComponent<Image>();
-            artImage.sprite = UiSprites.TopBar;
-            artImage.type = Image.Type.Sliced;
-            artImage.pixelsPerUnitMultiplier = 1f / BarScale;
-            artImage.raycastTarget = false;
 
             var topRight = Vector2.one;
             var level = BarLabel(Rect("Level", hud, topRight, topRight, new Vector2(-Bar(BarPillRight), -Bar(BarPillBottom)),
