@@ -124,20 +124,22 @@ namespace Game.Tests
         [UnityTest]
         public IEnumerator Map_OpensScrolledToTheCurrentRoom()
         {
-            yield return Launch(SavedInHauntedHall);
+            yield return Launch(SavedInMarket);
             Tap<HomeScreen>("Rooms");
             yield return null;
             UnityEngine.Canvas.ForceUpdateCanvases();
 
+            // Eight cards fill the viewport exactly, so the last room's card is only on screen if the map scrolled.
             var scroll = UnityEngine.Object.FindAnyObjectByType<RoomMapPanel>().GetComponentInChildren<UnityEngine.UI.ScrollRect>();
-            var card = (UnityEngine.RectTransform)ButtonNamed<RoomMapPanel>("Room 8").transform;
+            var card = (UnityEngine.RectTransform)ButtonNamed<RoomMapPanel>("Room 12").transform;
             var view = WorldRect(scroll.viewport);
             var shown = WorldRect(card);
+            Assert.Less(scroll.verticalNormalizedPosition, 1f, "scrolled down from the top");
             Assert.GreaterOrEqual(shown.yMin, view.yMin - 1f, "card bottom inside the viewport");
             Assert.LessOrEqual(shown.yMax, view.yMax + 1f, "card top inside the viewport");
         }
 
-        private const int SavedInHauntedHall = 180; // level 181
+        private const int SavedInMarket = 280; // level 281, room 12
 
         private static UnityEngine.Rect WorldRect(UnityEngine.RectTransform rect)
         {
