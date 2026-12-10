@@ -47,3 +47,15 @@ only, built from our dobo_ui pieces; nothing copied.
 
 Exact sizes, gaps, text sizes, and the precise height of the Next button (centre or a little above) — by snapshot on
 iPhone, iPhone SE and iPad, in at least one bright and one dark room.
+
+## As built (2026-12-10)
+
+- HUD (reference px): Shots tile 170 on `cardContainer_cream` at 2.4 units (thin band, hidden under the tab), number 96
+  in dark ink; tab 150×58 rising 16 above the tile. Level label 380×76 on `header_yellow`, text 44 (min 20). Gear: the
+  yellow round button, 36 in from the right, nothing behind it.
+- Result card and sunburst sit 112 below the screen centre, so the main button's centre is mid-screen.
+- Home: Play reads "Level N"; ribbon 560×110 on `headerAsim_yellow`, dipping 28 into Play's top edge, text 52.
+- `shotsFormat` is `"{0}"` and `shotsTitle` is "Shots"; `MetaAssetBuilder` migrates the shipped "Shots: {0}".
+- Snapshots in `/private/tmp/claude-501/s/167875295008/scratchpad/c/`: HUD (`hud3t.png`, `hudset.png` SE), win
+  (`win.png`, `win-se.png`), lose SE (`lose-se.png`), home (`home.png`, `home-se.png` with "Haunted Hall",
+  `home-ipad.png`).

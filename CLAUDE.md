@@ -22,7 +22,7 @@ nothing may stay stuck there). Player settings are code (`ReleaseSettings`), app
   - `Juice/` feedback (listens to GameEvents, never referenced by gameplay) · `Audio/` sfxr synth (ported from ant-game)
   - `GameBootstrap.cs` owns and ticks the round · `AppController.cs` owns the app around it (flow, save, panels, ads)
 - `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts, ReleaseSettings (player settings + icons), AppIconBuilder (`Smash/Render App Icon`: icon + Play feature graphic from the game), prop sources (PropPrefabBuilder, KitchenPropSources, RoomPropSources for rooms 6–8); UI look in UiStyle (buttons,
-  badges, every popup as the pack's spiral notebook, row cards, bars; fixed CandyLook colours, no per-room tint; the in-play HUD sits on the pack's mirrored top bar, the win has a turning sunburst — `Spin`) over UiSprites (dobo_ui Vector UI
+  badges, every popup as the pack's spiral notebook, row cards, bars; fixed CandyLook colours, no per-room tint; the in-play HUD floats over the room — Shots tile under its tab, Level label, bare gear; the result's main button sits mid-screen; home shows the level on Play under the room's ribbon; the win has a turning sunburst — `Spin`) over UiSprites (dobo_ui Vector UI
   Pack in `Art/Packs/DoboVectorUi/` — git-ignored, its licence forbids redistribution and the repo is public, so run
   `tools/assets/import-packs.sh` after cloning (it also copies the pack's tracked `.meta` files from `tools/assets/dobo-meta/`,
   keeping the scene's sprite GUIDs; builds refuse to run without the pack); replay + guide finger still Kenney, no-ads still drawn: flagged stand-ins); `Rooms/` (RoomKit + one
