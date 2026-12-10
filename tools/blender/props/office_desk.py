@@ -30,6 +30,10 @@ STYLES = {
     "GardenDesk": ("white", "sage", None, None),  # a garden table: white top, green legs
     "GameNightDesk": ("tan", "charcoal", "grass", None),  # a game table: green felt inlay
     "HauntedDesk": ("charcoal", "charcoal", None, "orange"),  # dark wood, an orange band
+    "DinerDesk": ("white", "silver", None, "red"),  # a diner counter: white top, chrome legs, red band
+    "BakeryDesk": ("cream", "tan", None, "pink"),  # a pastry table with a pink band
+    "ToyDesk": ("yellow", "blue", None, "red"),  # a kids' play table
+    "MarketDesk": ("tan", "brown", None, "red"),  # a market stall table
 }
 
 
