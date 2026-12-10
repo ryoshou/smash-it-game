@@ -6,17 +6,16 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Home (spec §7): title, the level badge and the room's name in the room's colour, Play, the room map, No Ads (until
+    /// Home (spec §7): title, Play reading the level under a ribbon with the room's name, the room map, No Ads (until
     /// bought) and the settings gear, over the live desk.
     /// </summary>
     public sealed class HomeScreen : MonoBehaviour
     {
         [SerializeField] private Text titleText;
         [SerializeField] private Text subtitleText;
-        [SerializeField] private Text levelText;
+        [SerializeField] private Text levelText;  // Play's own label: Play reads "Level N"
         [SerializeField] private Text roomText;
         [SerializeField] private Button playButton;
-        [SerializeField] private Text playLabel;
         [SerializeField] private Button removeAdsButton;
         [SerializeField] private Text removeAdsLabel;
         [SerializeField] private Button settingsButton;
@@ -34,7 +33,6 @@ namespace Game.UI
             subtitleText.text = strings.subtitle;
             levelText.text = string.Format(strings.levelFormat, levelNumber);
             roomText.text = roomName;
-            playLabel.text = strings.play;
             removeAdsLabel.text = strings.noAds;
             roomsLabel.text = strings.rooms;
             Listen(playButton, onPlay);

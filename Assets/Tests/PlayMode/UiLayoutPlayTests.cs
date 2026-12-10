@@ -99,6 +99,41 @@ namespace Game.Tests
             Assert.IsNull(level.Find("Face"));
         }
 
+        /// <summary>Owner feedback (2026-12-10): Play reads the level; a yellow ribbon over its top edge names the room.
+        /// Nothing left in the top-left corner.</summary>
+        [UnityTest]
+        public IEnumerator Home_PlayShowsTheLevel_RibbonShowsTheRoom()
+        {
+            yield return AppTestKit.Launch(savedLevel: 3);
+            var home = Object.FindAnyObjectByType<HomeScreen>().transform;
+
+            var play = (RectTransform)AppTestKit.ButtonNamed<HomeScreen>("Play").transform;
+            Assert.AreEqual("Level 4", play.GetComponentInChildren<Text>().text);
+            var ribbon = (RectTransform)home.Find("Room Ribbon");
+            Assert.AreEqual("Home Office", ribbon.Find("Label").GetComponent<Text>().text);
+            Assert.AreEqual("headerAsim_yellow", ribbon.GetComponent<Image>().sprite.name);
+            var r = Corners(ribbon);
+            var p = Corners(play);
+            Assert.Less(r[0].y, p[1].y, "the ribbon overlaps Play's top edge");
+            Assert.Greater(r[1].y, p[1].y, "and rises above it");
+            Assert.Greater(ribbon.GetSiblingIndex(), play.GetSiblingIndex(), "drawn over Play");
+            Assert.IsNull(home.Find("Level"));
+            Assert.IsNull(home.Find("Room"));
+        }
+
+        /// <summary>Review focus 2: the longest room name fits the ribbon.</summary>
+        [UnityTest]
+        public IEnumerator Home_LongestRoomNameFitsTheRibbon()
+        {
+            yield return AppTestKit.Launch();
+            var home = Object.FindAnyObjectByType<HomeScreen>();
+            home.Show(176, "Haunted Hall", true, () => { }, () => { }, () => { }, () => { });
+            Canvas.ForceUpdateCanvases();
+
+            var label = home.transform.Find("Room Ribbon/Label").GetComponent<Text>();
+            Assert.AreEqual(label.text.Length, label.cachedTextGenerator.characterCountVisible, label.text);
+        }
+
         private static Vector3[] Corners(RectTransform rect)
         {
             var corners = new Vector3[4];
