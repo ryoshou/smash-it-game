@@ -40,6 +40,7 @@ namespace Game.Editor
         private const float ResultGap = 24f;
         private const float ResultSecondaryHeight = 110f;
         private const float ResultIconGap = 40f;
+        private const float ResultDrop = ResultHeight / 2f - ResultTop - ResultPrimaryHeight / 2f;
         private const float SunburstScale = 1.6f;  // the rays' side, by the card's width
 
         public readonly struct Parts
@@ -138,12 +139,17 @@ namespace Game.Editor
             dim.color = UiStyle.LightDim;
             dim.raycastTarget = false;
             // The win's rays, drawn before the card so they turn behind it (ResultPanel shows them on a win only).
+            // Card and rays sit ResultDrop below the screen's centre, so the main button (Next) lands mid-screen, where the
+            // thumb reaches easily (owner, 2026-12-10).
+            var drop = new Vector2(0f, -ResultDrop);
             var rays = Centred("Sunburst", root, ResultWidth * SunburstScale, ResultWidth * SunburstScale);
+            rays.anchoredPosition = drop;
             var raysImage = rays.gameObject.AddComponent<Image>();
             raysImage.sprite = UiSprites.Sunburst;
             raysImage.raycastTarget = false;
             rays.gameObject.AddComponent<Spin>();
             var panel = Centred("Card", root, ResultWidth, ResultHeight);
+            panel.anchoredPosition = drop;
             var title = UiStyle.Notebook(panel, "Desk cleared!");
             var pop = root.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);

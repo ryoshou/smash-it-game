@@ -252,6 +252,32 @@ namespace Game.Tests
             Assert.Less(rays.GetSiblingIndex(), rays.parent.Find("Card").GetSiblingIndex(), "behind the card");
         }
 
+        /// <summary>Owner feedback (2026-12-10): the main button (Next) sits mid-screen, in easy thumb reach; the rays stay
+        /// centred on the card, and Home/Replay stay on screen.</summary>
+        [UnityTest]
+        public IEnumerator Win_NextIsCentredOnTheScreen()
+        {
+            yield return LaunchAndPlay();
+            yield return Win();
+            yield return new WaitForSecondsRealtime(1f);  // the card's pop-in has settled
+
+            var panel = Object.FindAnyObjectByType<ResultPanel>().transform;
+            var primary = (RectTransform)ButtonNamed<ResultPanel>("Primary").transform;
+            Assert.AreEqual(Screen.height / 2f, Centre(primary).y, 0.04f * Screen.height, "Next mid-screen");
+            var card = (RectTransform)panel.Find("Card");
+            Assert.AreEqual(Centre(card).y, Centre((RectTransform)panel.Find("Sunburst")).y, 1f, "rays centred on the card");
+            var corners = new Vector3[4];
+            ((RectTransform)ButtonNamed<ResultPanel>("Home").transform).GetWorldCorners(corners);
+            Assert.Greater(corners[0].y, 0f, "Home on screen");
+        }
+
+        private static Vector3 Centre(RectTransform rect)
+        {
+            var corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            return (corners[0] + corners[2]) / 2f;
+        }
+
         /// <summary>A loss after a win never keeps the win's rays.</summary>
         [UnityTest]
         public IEnumerator Lose_HidesTheSunburst()
