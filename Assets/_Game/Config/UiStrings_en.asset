@@ -67,6 +67,10 @@ MonoBehaviour:
   - Garden
   - Game Night
   - Haunted Hall
+  - Diner
+  - Bakery
+  - Toy Room
+  - Farmers' Market
   propNames:
   - Keycap
   - Wide Keycap
