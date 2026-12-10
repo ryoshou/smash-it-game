@@ -173,10 +173,10 @@
         },
         {
             "id": "R11_L270",
-            "fingerprint": "23ffab46e1c49b3d",
+            "fingerprint": "6580f1879f6c09f1",
             "attempts": 30,
-            "wins": 13,
-            "clearRate": 0.4333333373069763,
+            "wins": 15,
+            "clearRate": 0.5,
             "medianShotsOnWin": 5.0,
             "band": "hard"
         },

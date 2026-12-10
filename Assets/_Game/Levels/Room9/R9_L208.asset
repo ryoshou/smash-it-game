@@ -97,28 +97,28 @@ MonoBehaviour:
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 4
+  - kind: 24
     basePosition: {x: -0.5, y: 0, z: -0.5}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 4
+  - kind: 24
     basePosition: {x: 0.5, y: 0, z: -0.5}
     yawDegrees: 0
     isTarget: 1
-    variant: 1
+    variant: 0
     desk: 0
-  - kind: 4
+  - kind: 24
     basePosition: {x: -0.85, y: 0, z: 0.05}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 4
+  - kind: 24
     basePosition: {x: 0.85, y: 0, z: 0.05}
     yawDegrees: 0
     isTarget: 1
-    variant: 1
+    variant: 0
     desk: 0
   room: {fileID: 11400000, guid: e35a1c46d911e4618a707c04f14c700e, type: 2}

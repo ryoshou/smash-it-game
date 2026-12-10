@@ -32,7 +32,7 @@ namespace Game.Editor
             Row(PropKind.FlourSack, -0.1f, -0.6f, 0.6f)
                 .Concat(Row(PropKind.MixingBowl, 0.35f, -0.5f, 0.5f))
                 .Append(P(PropKind.Egg, 0f, 0.35f))
-                .Concat(Row(PropKind.Muffin, -0.35f, -0.25f, 0f, 0.25f))
+                .Concat(Row(PropKind.Muffin, -0.45f, -0.3f, 0f, 0.3f))
                 .Concat(Row(PropKind.Macaron, -0.5f, -0.85f, 0.85f)).ToArray();
 
         /// <summary>Macarons along the back desk; flour sacks at the main desk's sides, eggs and rolls between.</summary>
@@ -46,7 +46,7 @@ namespace Game.Editor
         public static PropPlacement[] BreadBoard() =>
             new[] { -0.5f, 0.5f }.SelectMany(x => new[] { P(PropKind.Bread, x, 0.3f), P(PropKind.Muffin, x, 0.3f, Bread) })
                 .Append(P(PropKind.CinnamonRoll, 0f, 0.3f))
-                .Append(P(PropKind.Baguette, 0f, -0.2f))
+                .Append(P(PropKind.Baguette, 0f, -0.2f, yaw: 90f))
                 .Concat(Row(PropKind.Egg, -0.5f, -0.4f, 0.4f))
                 .Concat(Row(PropKind.Macaron, -0.5f, -0.8f, 0.8f)).ToArray();
 

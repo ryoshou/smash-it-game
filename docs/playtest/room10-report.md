@@ -20,9 +20,9 @@
 | R10_L239 | normal | 9 | 0.47 | 8 | yes |
 | R10_L240 | hard | 6 | 0.57 | 6 | yes |
 | R10_L241 | normal | 7 | 0.63 | 6 | yes |
-| R10_L242 | normal | 7 | 0.77 | 6 | yes |
+| R10_L242 | normal | 7 | 0.67 | 6 | yes |
 | R10_L243 | normal | 9 | 0.50 | 8 | yes |
-| R10_L244 | normal | 7 | 0.53 | 6 | yes |
+| R10_L244 | normal | 7 | 0.63 | 6 | yes |
 | R10_L245 | hard | 5 | 0.33 | 5 | yes |
 | R10_L246 | feast | 14 | 0.97 | 8 | yes |
 | R10_L247 | normal | 9 | 0.43 | 8 | yes |

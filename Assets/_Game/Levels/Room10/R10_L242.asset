@@ -50,19 +50,19 @@ MonoBehaviour:
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.25, y: 0, z: -0.35}
+    basePosition: {x: -0.3, y: 0, z: -0.45}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0, y: 0, z: -0.35}
+    basePosition: {x: 0, y: 0, z: -0.45}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.25, y: 0, z: -0.35}
+    basePosition: {x: 0.3, y: 0, z: -0.45}
     yawDegrees: 0
     isTarget: 1
     variant: 0

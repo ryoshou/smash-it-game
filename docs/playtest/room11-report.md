@@ -23,7 +23,7 @@
 | R11_L267 | normal | 7 | 0.90 | 5 | yes |
 | R11_L268 | normal | 10 | 0.50 | 9 | yes |
 | R11_L269 | normal | 7 | 0.83 | 6 | yes |
-| R11_L270 | hard | 5 | 0.43 | 5 | yes |
+| R11_L270 | hard | 5 | 0.50 | 5 | yes |
 | R11_L271 | normal | 8 | 0.90 | 7 | yes |
 | R11_L272 | normal | 10 | 0.70 | 8 | yes |
 | R11_L273 | normal | 7 | 0.80 | 6 | yes |

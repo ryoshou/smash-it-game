@@ -49,9 +49,9 @@ namespace Game.Editor
                 .Concat(Room7Layouts.DiceTower(3, -0.4f, 0f)).Concat(Room7Layouts.DiceTower(3, 0.4f, 0f))
                 .Concat(Row(PropKind.Pawn, -0.35f, -0.6f, 0f, 0.6f)).ToArray();
 
-        /// <summary>Hard: the big tower, five blocks and a gem die between parcel piles, meeples in front.</summary>
+        /// <summary>Hard: the big tower, four blocks and a gem die between parcel piles, meeples in front.</summary>
         public static PropPlacement[] BigTower() =>
-            Stack(PropKind.ToyBlock, ToyBlock, 5, 0f, 0.3f).Append(P(PropKind.GemDie, 0f, 0.3f, 5 * ToyBlock))
+            Stack(PropKind.ToyBlock, ToyBlock, 4, 0f, 0.3f).Append(P(PropKind.GemDie, 0f, 0.3f, 4 * ToyBlock))
                 .Concat(new[] { -0.6f, 0.6f }.SelectMany(x => Stack(PropKind.Parcel, Parcel, 3, x, 0.3f)))
                 .Concat(Row(PropKind.Meeple, -0.3f, -0.3f, 0.3f)).ToArray();
 

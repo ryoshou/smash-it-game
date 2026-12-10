@@ -51,7 +51,7 @@ MonoBehaviour:
     desk: 0
   - kind: 33
     basePosition: {x: 0, y: 0, z: -0.2}
-    yawDegrees: 0
+    yawDegrees: 90
     isTarget: 1
     variant: 0
     desk: 0

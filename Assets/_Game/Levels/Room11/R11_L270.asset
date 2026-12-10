@@ -43,14 +43,8 @@ MonoBehaviour:
     isTarget: 1
     variant: 3
     desk: 0
-  - kind: 64
-    basePosition: {x: 0, y: 1, z: 0.3}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 0
-    desk: 0
   - kind: 65
-    basePosition: {x: 0, y: 1.25, z: 0.3}
+    basePosition: {x: 0, y: 1, z: 0.3}
     yawDegrees: 0
     isTarget: 1
     variant: 0

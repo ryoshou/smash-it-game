@@ -34,8 +34,8 @@ namespace Game.Editor
         public static PropPlacement[] Picnic() =>
             new[]
             {
-                P(PropKind.PicnicBasket, 0f, 0.3f), P(PropKind.Cooler, -0.55f, -0.2f), P(PropKind.Grapes, -0.55f, -0.2f, Cooler),
-                P(PropKind.WineBottle, 0.6f, -0.2f),
+                P(PropKind.PicnicBasket, 0f, 0.4f), P(PropKind.Cooler, -0.55f, -0.25f), P(PropKind.Grapes, -0.55f, -0.25f, Cooler),
+                P(PropKind.WineBottle, 0.6f, -0.25f),
             }
                 .Concat(Row(PropKind.Cheese, 0.3f, -0.75f, 0.75f))
                 .Concat(Row(PropKind.Tomato, -0.5f, 0.1f, 0.35f)).ToArray();
@@ -66,23 +66,22 @@ namespace Game.Editor
             Row(PropKind.WineBottle, 0.35f, -0.6f, 0.6f)
                 .Concat(Row(PropKind.Cheese, 0.35f, -0.2f, 0.2f))
                 .Concat(Row(PropKind.Grapes, 0f, -0.35f, 0.35f))
-                .Append(P(PropKind.Bread, 0f, -0.4f))
+                .Append(P(PropKind.Bread, 0f, -0.4f, yaw: 90f))
                 .Concat(Row(PropKind.Apple, -0.45f, -0.75f, 0.75f)).ToArray();
 
-        /// <summary>Carrots along the back desk; pumpkins at the main desk's sides, lettuce and onions between.</summary>
+        /// <summary>Carrots along the back desk; pumpkins at the main desk's sides, onions in front.</summary>
         public static PropPlacement[] CarrotsOnTheBackDesk() =>
             Row(PropKind.Carrot, 0f, -0.45f, -0.15f, 0.15f, 0.45f).Select(OnBack)
                 .Concat(Row(PropKind.Pumpkin, 0.3f, -0.75f, 0.75f))
-                .Concat(Row(PropKind.Lettuce, -0.1f, -0.35f, 0.35f))
                 .Concat(Row(PropKind.Onion, -0.45f, -0.6f, 0f, 0.6f)).ToArray();
 
         /// <summary>Market day: grape-topped crates, a cooler between, lettuce, a carrot and potatoes in front.</summary>
         public static PropPlacement[] MarketDay() =>
             new[] { -0.66f, 0.66f }.SelectMany(x => new[] { TallCrate(x, 0.35f), P(PropKind.Grapes, x, 0.35f, Crate) })
                 .Append(P(PropKind.Cooler, 0f, 0.35f))
-                .Concat(Row(PropKind.Lettuce, 0f, -0.5f, 0.5f))
-                .Append(P(PropKind.Carrot, 0f, 0f))
-                .Concat(Row(PropKind.Potato, -0.4f, -0.6f, -0.2f, 0.2f, 0.6f)).ToArray();
+                .Concat(Row(PropKind.Lettuce, -0.15f, -0.35f, 0.35f))
+                .Append(P(PropKind.Carrot, 0f, -0.1f))
+                .Concat(Row(PropKind.Potato, -0.55f, -0.6f, -0.2f, 0.2f, 0.6f)).ToArray();
 
         /// <summary>Everything fresh: an onion pyramid, a lettuce-topped crate, carrots, grapes and a potato.</summary>
         public static PropPlacement[] EverythingFresh() =>
@@ -94,8 +93,8 @@ namespace Game.Editor
 
         /// <summary>
         /// Hard grand finale, the game's last level: a piece of each new room along the back desk (a macaron, a gem die,
-        /// a cinnamon roll, an egg, a toy block); pumpkin-topped crates at the main desk's sides, grapes, a soup bowl,
-        /// potatoes and onions before it.
+        /// a cinnamon roll, an egg, a toy block); pumpkin-topped crates at the main desk's sides, grapes, a soup bowl
+        /// and potatoes before it.
         /// </summary>
         public static PropPlacement[] GrandFinale() =>
             new[]
@@ -104,9 +103,8 @@ namespace Game.Editor
                 P(PropKind.Egg, 0.25f, 0f), P(PropKind.ToyBlock, 0.5f, 0f),
             }.Select(OnBack)
                 .Concat(new[] { -0.75f, 0.75f }.SelectMany(x => new[] { TallCrate(x, 0.3f), P(PropKind.Pumpkin, x, 0.3f, Crate) }))
-                .Concat(Row(PropKind.Grapes, 0.3f, -0.3f, 0.3f))
+                .Concat(Row(PropKind.Grapes, 0.3f, -0.28f, 0.28f))
                 .Append(P(PropKind.SoupBowl, 0f, -0.15f))
-                .Concat(Row(PropKind.Potato, -0.4f, -0.6f, -0.2f, 0.2f, 0.6f))
-                .Concat(Row(PropKind.Onion, -0.15f, -0.5f, 0.5f)).ToArray();
+                .Concat(Row(PropKind.Potato, -0.4f, -0.6f, -0.25f, 0.25f, 0.6f)).ToArray();
     }
 }

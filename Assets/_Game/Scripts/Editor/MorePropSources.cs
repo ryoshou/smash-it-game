@@ -85,7 +85,8 @@ namespace Game.Editor
             yield return Pops(PropKind.Parcel, TinyTreats, Models(TinyTreats, "package"), 0.08f, paper, ParcelScale, PropColliderShape.Box);
 
             yield return Pops(PropKind.Crate, Restaurant, Models(Restaurant, "crate", "crate_potatoes"), 0.2f, wood, CrateScale, PropColliderShape.Box);
-            yield return Pops(PropKind.Carrot, Restaurant, Models(Restaurant, "food_ingredient_carrot"), 0.05f, food, CarrotScale);
+            yield return Pops(PropKind.Carrot, Restaurant, Models(Restaurant, "food_ingredient_carrot"), 0.05f, food, CarrotScale,
+                PropColliderShape.Box); // stands up: a convex hull tips over on the carrot's point
             yield return Pops(PropKind.Onion, Restaurant, Models(Restaurant, "food_ingredient_onion"), 0.05f, food, OnionScale, PropColliderShape.Box);
             yield return Pops(PropKind.Potato, Restaurant, Models(Restaurant, "food_ingredient_potato"), 0.05f, food, PotatoScale, PropColliderShape.Box);
             yield return Pops(PropKind.Lettuce, Restaurant, Models(Restaurant, "food_ingredient_lettuce"), 0.06f, food, LettuceScale, PropColliderShape.Box);

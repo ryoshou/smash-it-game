@@ -816,7 +816,7 @@ MonoBehaviour:
     size: {x: 0.22064, y: 0.50038, z: 0.21784154}
     mass: 0.05
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
-    collider: 1
+    collider: 0
     breakMode: 1
     splashesOnTouch: 0
   - kind: 70

@@ -17,10 +17,10 @@ namespace Game.Editor
                 .Concat(Row(PropKind.SpiceJar, -0.45f, -0.3f, 0.3f))
                 .Concat(Row(PropKind.Mustard, -0.45f, -0.85f, 0.85f)).ToArray();
 
-        /// <summary>Hard: meals on plates at the sides, a spice-jar pyramid between, a menu line and mustard in front.</summary>
+        /// <summary>Hard: meals on plates at the sides, a spice-jar stack between, a menu line and mustard in front.</summary>
         public static PropPlacement[] BluePlatePyramid() =>
             new[] { -0.64f, 0.64f }.SelectMany(x => new[] { P(PropKind.DinnerPlate, x, 0.35f), P(PropKind.DinerMeal, x, 0.35f, DinnerPlate) })
-                .Concat(Pyramid(PropKind.SpiceJar, SpiceJar, JarPitch, 2, 0f, 0.4f))
+                .Concat(Stack(PropKind.SpiceJar, SpiceJar, 2, 0f, 0.4f))
                 .Concat(Row(PropKind.MenuCard, -0.2f, -0.48f, -0.16f, 0.16f, 0.48f))
                 .Concat(Row(PropKind.Mustard, -0.45f, -0.85f, 0.85f)).ToArray();
 
@@ -56,20 +56,20 @@ namespace Game.Editor
         /// <summary>The milkshake bar: paper cups along the back, mugs in the middle, mustard and a soup bowl in front.</summary>
         public static PropPlacement[] MilkshakeBar() =>
             Row(PropKind.PaperCup, 0.35f, -0.6f, -0.2f, 0.2f, 0.6f)
-                .Concat(Row(PropKind.Mug, 0f, -0.4f, 0f, 0.4f))
+                .Concat(Row(PropKind.Mug, -0.05f, -0.32f, 0.32f))
                 .Concat(Row(PropKind.Mustard, -0.4f, -0.6f, 0.6f))
-                .Append(P(PropKind.SoupBowl, 0f, -0.45f)).ToArray();
+                .Append(P(PropKind.SoupBowl, 0f, -0.52f)).ToArray();
 
-        /// <summary>Two rows of spice jars on the back desk; menu lines at the main desk's sides.</summary>
+        /// <summary>Spice jars two high along the back desk; menu lines at the main desk's sides.</summary>
         public static PropPlacement[] JarsOnTheBackDesk() =>
-            Row(PropKind.SpiceJar, -0.12f, -0.45f, -0.15f, 0.15f, 0.45f).Concat(Row(PropKind.SpiceJar, 0.14f, -0.45f, -0.15f, 0.15f, 0.45f)).Select(OnBack)
+            Row(PropKind.SpiceJar, 0f, -0.48f, -0.16f, 0.16f, 0.48f).Concat(RowOn(PropKind.SpiceJar, SpiceJar, 0f, -0.48f, -0.16f, 0.16f, 0.48f)).Select(OnBack)
                 .Concat(Chain(PropKind.MenuCard, -0.78f, 0.3f, 0.05f)).Concat(Chain(PropKind.MenuCard, 0.78f, 0.3f, 0.05f)).ToArray();
 
         /// <summary>Everything on the menu: a meal at the back, pots with mustard on them, bowls, a jar and menus.</summary>
         public static PropPlacement[] EverythingOnTheMenu() =>
             new[] { P(PropKind.DinerMeal, 0f, 0.4f) }
-                .Concat(new[] { -0.62f, 0.62f }.SelectMany(x => new[] { P(PropKind.StockPot, x, 0.35f), P(PropKind.Mustard, x, 0.35f, StockPot) }))
-                .Concat(Row(PropKind.SoupBowl, -0.1f, -0.5f, 0.5f)).Append(P(PropKind.SpiceJar, 0f, -0.15f))
+                .Concat(new[] { -0.65f, 0.65f }.SelectMany(x => new[] { P(PropKind.StockPot, x, 0.35f), P(PropKind.Mustard, x, 0.35f, StockPot) }))
+                .Concat(Row(PropKind.SoupBowl, -0.15f, -0.5f, 0.5f)).Append(P(PropKind.SpiceJar, 0f, -0.15f))
                 .Concat(Row(PropKind.MenuCard, -0.5f, -0.3f, 0.3f)).ToArray();
 
         /// <summary>The spice wall: spice jars three high and four wide, mustard in front.</summary>
