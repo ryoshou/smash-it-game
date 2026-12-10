@@ -4,7 +4,7 @@ Answers below match what v1.0.0 ships: Google Mobile Ads (AdMob + UMP consent), 
 Crashlytics, no purchases, no accounts, progress saved only on the phone. Change them if the app changes.
 
 ## 1. Create the app
-- App name: **Kitty Knockout: Desk Smash** · Default language: English (United States)
+- App name: **Kitty Knockout: Cat Chaos** · Default language: English (United States)
 - App or game: **Game** · Free or paid: **Free**
 - Accept the declarations (Developer Program Policies, US export laws).
 

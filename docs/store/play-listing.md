@@ -3,7 +3,7 @@
 Edit freely; Play Console limits are noted in brackets.
 
 ## App name [30]
-Kitty Knockout: Desk Smash
+Kitty Knockout: Cat Chaos
 
 ## Short description [80]
 Pull, aim, smash! Help a cheeky cat knock everything off the desk. 200 levels.
