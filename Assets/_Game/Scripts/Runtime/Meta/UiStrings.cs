@@ -7,8 +7,10 @@ namespace Game.Meta
     [CreateAssetMenu(menuName = "Smash/UI Strings")]
     public sealed class UiStrings : ScriptableObject
     {
+        public string shotsTitle = "Shots";
+
         [Header("Formats ({0} is the value)")]
-        public string shotsFormat = "Shots: {0}";
+        public string shotsFormat = "{0}";  // the HUD tile shows the bare number under shotsTitle
         public string levelFormat = "Level {0}";
         public string levelHardFormat = "Level {0} · Hard";
         public string levelFeastFormat = "Level {0} · Feast!";

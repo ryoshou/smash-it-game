@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9de86faf62fc4096b62362caa758f75, type: 3}
   m_Name: UiStrings_en
   m_EditorClassIdentifier: Game.Runtime::Game.Meta.UiStrings
-  shotsFormat: 'Shots: {0}'
+  shotsTitle: Shots
+  shotsFormat: '{0}'
   levelFormat: Level {0}
   levelHardFormat: "Level {0} \xB7 Hard"
   levelFeastFormat: "Level {0} \xB7 Feast!"

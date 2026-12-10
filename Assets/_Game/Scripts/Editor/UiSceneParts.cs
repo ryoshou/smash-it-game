@@ -14,18 +14,22 @@ namespace Game.Editor
     internal static class UiSceneParts
     {
         private static readonly Vector2 ReferenceResolution = new Vector2(1080f, 1920f);
-        // The top bar (topBarEmpty, 1180x203 source px), mirrored so its tall block is on the right.
-        private const float BarScale = 0.85f;  // canvas units per source px: the bar spans a ~979-wide iPhone canvas
-        private const float BarBlockHeight = 203f;
-        private const float BarStripHeight = 125f;
-        private const float BarSquareCentre = 100f;  // the cream square's centre, from the bar's top and right edges
-        private const float BarPillLeft = 205f;  // from the right edge, inside the pill's rounded ends
-        private const float BarPillRight = 450f;
-        private const float BarPillTop = 28f;
-        private const float BarPillBottom = 98f;
-        private const float BarShotsWidth = 360f;
-        private const int BarLabelMinSize = 20;
+        // The floating HUD (owner, 2026-12-10): no bar behind it. Shots tile top left under its tab, Level label in the
+        // middle, the gear top right. Reference px.
+        private const float HudHeight = 230f;
         private const float HudSide = 36f;  // in from the screen's rounded corners
+        private const float ShotsTileSize = 170f;
+        private const float ShotsTabWidth = 150f;
+        private const float ShotsTabHeight = 58f;
+        private const float ShotsTabRise = 16f;  // the tab's top above the tile's: it covers the tile's top band
+        private const float ShotsTileUnits = 2.4f;  // a thin top band, hidden under the tab
+        private const int ShotsNumberSize = 96;
+        private const float LevelWidth = 380f;
+        private const float LevelHeight = 76f;
+        private const float LevelTop = 30f;
+        private const float GearTop = 10f;
+        private const int LevelTextSize = 44;
+        private const int HudLabelMinSize = 20;
         private const int DebugSliderCount = 7;
         // The result card, in reference px: the notebook strip, the main button, the reveal bar or Retry, then Home and Replay.
         private const float ResultWidth = 864f;
@@ -83,43 +87,46 @@ namespace Game.Editor
 
         private static Hud BuildHud(Transform canvas, out Text levelLabel)
         {
-            // The pack's dark top bar, mirrored: its tall block (cream square + pill) on the right holds the gear and the
-            // level, the lower strip on the left the shots. Positions are the sprite's, in source px, times BarScale.
-            var hud = Rect("HUD", canvas, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -Bar(BarBlockHeight)), Vector2.zero);
-
-            var topRight = Vector2.one;
-            var level = BarLabel(Rect("Level", hud, topRight, topRight, new Vector2(-Bar(BarPillRight), -Bar(BarPillBottom)),
-                new Vector2(-Bar(BarPillLeft), -Bar(BarPillTop))), 44);
+            var hud = Rect("HUD", canvas, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -HudHeight), Vector2.zero);
             var topLeft = new Vector2(0f, 1f);
-            var shots = BarLabel(Rect("Shots", hud, topLeft, topLeft, new Vector2(HudSide, -Bar(BarStripHeight)),
-                new Vector2(HudSide + BarShotsWidth, 0f)), 50);
-            shots.alignment = TextAnchor.MiddleLeft;
-            var squareCentre = new Vector2(-Bar(BarSquareCentre), -Bar(BarSquareCentre));
-            var pause = UiStyle.IconButton(Rect("Pause", hud, topRight, topRight, squareCentre - UiStyle.IconButtonSize / 2f,
-                squareCentre + UiStyle.IconButtonSize / 2f), CandyLook.Yellow, UiSprites.IconGear);  // owner: the gear, no pause icon
+            var topRight = Vector2.one;
+            var topCentre = new Vector2(0.5f, 1f);
+
+            // Shots: the number on a cream tile, its "Shots" tab across the tile's top edge (the tile's band).
+            float tileTop = -ShotsTabRise;
+            var shots = Rect("Shots", hud, topLeft, topLeft, new Vector2(HudSide, tileTop - ShotsTileSize),
+                new Vector2(HudSide + ShotsTileSize, 0f));
+            var tile = Rect("Tile", shots, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(0f, tileTop));
+            var tileImage = UiStyle.Card(tile);
+            tileImage.pixelsPerUnitMultiplier = ShotsTileUnits;
+            tileImage.raycastTarget = false;
+            var number = Label("Label", shots, "", ShotsNumberSize, TextAnchor.MiddleCenter);
+            Place(number.rectTransform, Vector2.zero, Vector2.one, new Vector2(12f, 14f), new Vector2(-12f, -ShotsTabHeight));
+            number.color = UiStyle.Ink;
+            number.resizeTextForBestFit = true;
+            number.resizeTextMinSize = HudLabelMinSize;
+            number.resizeTextMaxSize = ShotsNumberSize;
+            number.raycastTarget = false;
+            var tab = Rect("Tab", shots, topCentre, topCentre, new Vector2(-ShotsTabWidth / 2f, -ShotsTabHeight), new Vector2(ShotsTabWidth / 2f, 0f));
+            var title = UiStyle.Tab(tab, UiSprites.HeaderTab, ShotsTabHeight, 34);
+
+            var level = Rect("Level", hud, topCentre, topCentre, new Vector2(-LevelWidth / 2f, -LevelTop - LevelHeight),
+                new Vector2(LevelWidth / 2f, -LevelTop));
+            var levelText = UiStyle.Tab(level, UiSprites.HeaderTab, LevelHeight, LevelTextSize);
+            levelText.resizeTextMinSize = HudLabelMinSize;
+
+            // owner: the gear, no pause icon, nothing behind it
+            var pause = UiStyle.IconButton(Rect("Pause", hud, topRight, topRight,
+                new Vector2(-HudSide - UiStyle.IconButtonSize.x, -GearTop - UiStyle.IconButtonSize.y),
+                new Vector2(-HudSide, -GearTop)), CandyLook.Yellow, UiSprites.IconGear);
 
             var component = hud.gameObject.AddComponent<Hud>();
-            PrototypeSceneBuilder.SetReference(component, "shotsText", shots);
-            PrototypeSceneBuilder.SetReference(component, "levelText", level);
+            PrototypeSceneBuilder.SetReference(component, "shotsText", number);
+            PrototypeSceneBuilder.SetReference(component, "shotsTitleText", title);
+            PrototypeSceneBuilder.SetReference(component, "levelText", levelText);
             PrototypeSceneBuilder.SetReference(component, "pauseButton", pause);
-            levelLabel = level;
+            levelLabel = levelText;
             return component;
-        }
-
-        private static float Bar(float sourcePixels) => sourcePixels * BarScale;
-
-        /// <summary>White text with a dark edge straight on the bar, shrinking to fit (long level names).</summary>
-        private static Text BarLabel(RectTransform root, int size)
-        {
-            var label = Label("Label", root, "", size, TextAnchor.MiddleCenter);
-            Place(label.rectTransform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            label.color = Color.white;
-            label.resizeTextForBestFit = true;
-            label.resizeTextMinSize = BarLabelMinSize;
-            label.resizeTextMaxSize = size;
-            label.raycastTarget = false;
-            UiStyle.Outline(label, CandyLook.Black.Rim, 2f);
-            return label;
         }
 
         private static ResultPanel BuildResult(Transform canvas)

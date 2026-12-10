@@ -31,6 +31,7 @@ namespace Game.Editor
         private const float LabelTop = 6f;
         private const float LabelBottom = 14f;  // clear of the lip drawn under the face
         private const float TextStroke = 2f;
+        private const float TabFootShare = 0.5f;  // a tab's label sits over half its foot border (the lip)
         private const float TitleStroke = 3f;
         private const float TitleDrop = 8f;
         public const float StripHeight = 120f;
@@ -146,6 +147,21 @@ namespace Game.Editor
 
         /// <summary>How far the strip reaches down into a notebook panel from its top edge.</summary>
         public static float StripReach => StripHeight * (1f - StripRingsHeight / StripSpriteHeight);
+
+        /// <summary>
+        /// A pack header piece (tab or ribbon) on `root`, drawn so the whole sprite's height fits `height`, with a white
+        /// outlined label inside its side and foot borders that shrinks to fit. Not a button.
+        /// </summary>
+        public static Text Tab(RectTransform root, Sprite sprite, float height, int fontSize)
+        {
+            float units = sprite.rect.height / height;
+            Sliced(root.gameObject, sprite, units).raycastTarget = false;
+            var border = sprite.border / units;
+            var label = PieceLabel(root, "", CandyLook.Yellow, fontSize, 20);
+            label.rectTransform.offsetMin = new Vector2(border.x, border.y * TabFootShare);
+            label.rectTransform.offsetMax = new Vector2(-border.z, 0f);
+            return label;
+        }
 
         /// <summary>A cream pack row card (a list row is built on it); the image is the button's graphic.</summary>
         public static Image Card(RectTransform card) => Sliced(card.gameObject, UiSprites.CardCream, CardUnits);

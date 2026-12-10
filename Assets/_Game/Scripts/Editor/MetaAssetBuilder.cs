@@ -11,6 +11,7 @@ namespace Game.Editor
     public static class MetaAssetBuilder
     {
         public const string AppConfigPath = PrototypeAssetBuilder.ConfigFolder + "/AppConfig.asset";
+        private const string LegacyShotsFormat = "Shots: {0}";
         public const string StringsPath = PrototypeAssetBuilder.ConfigFolder + "/UiStrings_en.asset";
 
         private static readonly Dictionary<PropKind, string> PropNames = new Dictionary<PropKind, string>
@@ -90,6 +91,9 @@ namespace Game.Editor
                 for (int i = 0; strings.roomNames != null && i < strings.roomNames.Length; i++) rooms[i] = strings.roomNames[i];
                 strings.roomNames = rooms;
             }
+            // Owner feedback (2026-12-10): the shipped "Shots: N" became the bare number under a "Shots" tab.
+            if (strings.shotsFormat == LegacyShotsFormat) strings.shotsFormat = "{0}";
+            if (string.IsNullOrEmpty(strings.shotsTitle)) strings.shotsTitle = "Shots";
             EditorUtility.SetDirty(strings);
             AssetDatabase.SaveAssets();
         }

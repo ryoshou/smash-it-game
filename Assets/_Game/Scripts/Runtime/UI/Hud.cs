@@ -6,10 +6,11 @@ using UnityEngine.UI;
 
 namespace Game.UI
 {
-    /// <summary>Shot counter, level number (labelled when Hard or a Feast, spec §6.1) and the pause button.</summary>
+    /// <summary>Shot counter (a number under its title), level number (labelled when Hard or a Feast, spec §6.1) and the pause button.</summary>
     public sealed class Hud : MonoBehaviour
     {
         [SerializeField] private Text shotsText;
+        [SerializeField] private Text shotsTitleText;
         [SerializeField] private Text levelText;
         [SerializeField] private Button pauseButton;
 
@@ -19,6 +20,7 @@ namespace Game.UI
         public void Bind(UiStrings uiStrings, Action onPause)
         {
             strings = uiStrings;
+            if (shotsTitleText != null) shotsTitleText.text = strings.shotsTitle;
             if (pauseButton == null) return;
             pauseButton.onClick.RemoveAllListeners();
             pauseButton.gameObject.SetActive(onPause != null);

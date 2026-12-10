@@ -42,6 +42,14 @@ namespace Game.Tests
                     StringAssert.DoesNotContain("Smash It", text, field.Name);
         }
 
+        /// <summary>Owner feedback (2026-12-10): the HUD shows the bare number under a "Shots" tab.</summary>
+        [Test]
+        public void Strings_ShotsAreANumberUnderAShotsTitle()
+        {
+            Assert.AreEqual("{0}", Strings().shotsFormat);
+            Assert.AreEqual("Shots", Strings().shotsTitle);
+        }
+
         [Test]
         public void AppConfig_PurchasesAreOffForV1()
         {
@@ -149,7 +157,7 @@ namespace Game.Tests
             hud.SetShots(4);
 
             Assert.AreEqual("L5!", level.text);
-            Assert.AreEqual("Shots: 4", shots.text);
+            Assert.AreEqual("4", shots.text);
         }
     }
 }

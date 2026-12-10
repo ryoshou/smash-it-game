@@ -46,40 +46,62 @@ namespace Game.Tests
             Assert.AreEqual(label.text.Length, label.cachedTextGenerator.characterCountVisible, label.text);
         }
 
-        /// <summary>Step B: the HUD sits on the pack's dark top bar, mirrored so its tall block (and the gear) is on the
-        /// right; Level is beside the gear, Shots on the strip to the left, plain text on the bar (no badge faces).</summary>
+        /// <summary>Owner feedback (2026-12-10): no bar behind the HUD; Shots left, Level in the middle, the bare gear right.</summary>
         [UnityTest]
-        public IEnumerator Hud_SitsOnTheMirroredTopBar_GearOnTheRight()
+        public IEnumerator Hud_FloatsWithoutABar_GearOnTheRight()
         {
             yield return AppTestKit.LaunchAndPlay(30);
             var hud = Object.FindAnyObjectByType<Hud>().transform;
 
-            var art = hud.Find("Top Bar/Art").GetComponent<Image>();
-            Assert.AreEqual("topBarEmpty", art.sprite.name);
-            Assert.AreEqual(-1f, art.rectTransform.localScale.x, "tall block on the right");
-            Assert.IsFalse(art.raycastTarget, "taps on the bar reach nothing behind it anyway; it never blocks");
+            Assert.IsNull(hud.Find("Top Bar"));
+            Assert.IsNull(hud.GetComponent<Image>(), "nothing behind the pieces");
             var pause = (RectTransform)hud.Find("Pause");
             var level = (RectTransform)hud.Find("Level");
             var shots = (RectTransform)hud.Find("Shots");
             Assert.Greater(pause.position.x, level.position.x, "gear right of Level");
             Assert.Greater(level.position.x, shots.position.x, "Shots on the left");
-            Assert.IsNull(hud.Find("Level/Face"), "no badge face on the bar");
-            Assert.IsNull(hud.Find("Shots/Face"), "no badge face on the bar");
+            Assert.AreEqual(2, pause.GetComponentsInChildren<Image>(true).Length, "the gear's face and icon only: no square behind it");
         }
 
-        /// <summary>On a notched phone the bar's dark reaches the screen's top edge, behind the notch.</summary>
+        /// <summary>Owner feedback (2026-12-10): shots left is a big number on a tile under a small "Shots" tab.</summary>
         [UnityTest]
-        public IEnumerator Hud_TopBarReachesAboveTheSafeArea()
+        public IEnumerator Hud_ShotsIsANumberUnderAShotsTab()
         {
             yield return AppTestKit.LaunchAndPlay(3);
-            var bar = (RectTransform)Object.FindAnyObjectByType<Hud>().transform.Find("Top Bar");
-            var safe = (RectTransform)bar.GetComponentInParent<SafeArea>().transform;
+            var hud = Object.FindAnyObjectByType<Hud>();
+            hud.SetShots(20);
+            Canvas.ForceUpdateCanvases();
 
+            var shots = hud.transform.Find("Shots");
+            var number = shots.Find("Label").GetComponent<Text>();
+            Assert.AreEqual("20", number.text);
+            Assert.AreEqual(2, number.cachedTextGenerator.characterCountVisible, "both digits show");
+            Assert.GreaterOrEqual(number.cachedTextGenerator.fontSizeUsedForBestFit, 60, "big enough to read at a glance");
+            Assert.AreEqual("Shots", shots.Find("Tab/Label").GetComponent<Text>().text);
+            Assert.AreEqual("cardContainer_cream", shots.Find("Tile").GetComponent<Image>().sprite.name);
+            Assert.AreEqual("header_yellow", shots.Find("Tab").GetComponent<Image>().sprite.name);
+            var tile = Corners((RectTransform)shots.Find("Tile"));
+            var tab = Corners((RectTransform)shots.Find("Tab"));
+            Assert.Greater(tab[1].y, tile[1].y, "the tab rises above the tile");
+            Assert.Less(tab[0].y, tile[1].y, "and overlaps its top edge");
+        }
+
+        /// <summary>Owner feedback (2026-12-10): the level sits on a small yellow label, no button face.</summary>
+        [UnityTest]
+        public IEnumerator Hud_LevelSitsOnAYellowLabel()
+        {
+            yield return AppTestKit.LaunchAndPlay(3);
+            var level = Object.FindAnyObjectByType<Hud>().transform.Find("Level");
+
+            Assert.AreEqual("header_yellow", level.GetComponent<Image>().sprite.name);
+            Assert.IsNull(level.Find("Face"));
+        }
+
+        private static Vector3[] Corners(RectTransform rect)
+        {
             var corners = new Vector3[4];
-            bar.GetWorldCorners(corners);
-            var safeCorners = new Vector3[4];
-            safe.GetWorldCorners(safeCorners);
-            Assert.Greater(corners[1].y, safeCorners[1].y + 100f, "dark behind the notch");
+            rect.GetWorldCorners(corners);
+            return corners;
         }
 
         /// <summary>The owner (2026-12-04): no pause icon — the in-play button shows the settings gear.</summary>
