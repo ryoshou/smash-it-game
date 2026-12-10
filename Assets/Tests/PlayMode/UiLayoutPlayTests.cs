@@ -76,7 +76,9 @@ namespace Game.Tests
             var number = shots.Find("Label").GetComponent<Text>();
             Assert.AreEqual("20", number.text);
             Assert.AreEqual(2, number.cachedTextGenerator.characterCountVisible, "both digits show");
-            Assert.GreaterOrEqual(number.cachedTextGenerator.fontSizeUsedForBestFit, 60, "big enough to read at a glance");
+            // The generator works in screen pixels: divide by the canvas scale to get reference px.
+            float size = number.cachedTextGenerator.fontSizeUsedForBestFit / number.canvas.scaleFactor;
+            Assert.GreaterOrEqual(size, 60f, "big enough to read at a glance");
             Assert.AreEqual("Shots", shots.Find("Tab/Label").GetComponent<Text>().text);
             Assert.AreEqual("cardContainer_cream", shots.Find("Tile").GetComponent<Image>().sprite.name);
             Assert.AreEqual("header_yellow", shots.Find("Tab").GetComponent<Image>().sprite.name);
