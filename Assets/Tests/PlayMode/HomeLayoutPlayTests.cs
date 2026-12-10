@@ -8,7 +8,8 @@ using static Game.Tests.AppTestKit;
 
 namespace Game.Tests
 {
-    /// <summary>The owner's home layout (2026-11-12): gear top right with No Ads under it, Rooms centred under Play.</summary>
+    /// <summary>The owner's home layout (2026-11-12): gear top right with No Ads under it, Rooms centred under Play;
+    /// the level on Play under the room's ribbon (2026-12-10).</summary>
     public sealed class HomeLayoutPlayTests
     {
         [SetUp]
@@ -41,25 +42,17 @@ namespace Game.Tests
             Assert.Less(rooms.yMax, play.yMin, "Rooms is under Play");
         }
 
+        /// <summary>Home names the room on its ribbon, in the one pack look in every room (owner, 2026-12-04); the level
+        /// is on Play (owner, 2026-12-10; see UiLayoutPlayTests.Home_PlayShowsTheLevel_RibbonShowsTheRoom).</summary>
         [UnityTest]
-        public IEnumerator Home_LevelOnTheBadge_PlaySaysPlay()
-        {
-            yield return Launch(savedLevel: 3);
-
-            Assert.IsTrue(ShowsText<HomeScreen>("Level 4"));
-            Assert.AreEqual("Play", ButtonNamed<HomeScreen>("Play").GetComponentInChildren<Text>().text);
-        }
-
-        /// <summary>Home names the room; the badges keep the one pack look in every room (owner, 2026-12-04).</summary>
-        [UnityTest]
-        public IEnumerator Home_ShowsTheRoomName_BadgesUntinted()
+        public IEnumerator Home_ShowsTheRoomName_RibbonUntinted()
         {
             yield return Launch(savedLevel: 30); // Kitchen
 
             Assert.IsTrue(ShowsText<HomeScreen>("Kitchen"));
             var home = Object.FindAnyObjectByType<HomeScreen>();
-            Assert.AreEqual(Color.white, home.transform.Find("Level/Face").GetComponent<Image>().color, "the level badge");
-            Assert.AreEqual(Color.white, home.transform.Find("Room/Face").GetComponent<Image>().color, "the room tag");
+            Assert.AreEqual(Color.white, home.transform.Find("Room Ribbon").GetComponent<Image>().color, "the room ribbon");
+            Assert.AreEqual(Color.white, ButtonNamed<HomeScreen>("Play").transform.Find("Face").GetComponent<Image>().color, "Play");
         }
 
         /// <summary>The owner (2026-12-04): the Rooms button is text only, no door icon.</summary>
