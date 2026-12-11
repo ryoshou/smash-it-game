@@ -21,8 +21,8 @@ namespace Game.Core
         public float gravityY = -9.81f;
 
         [Header("Preview")]
-        public float previewSeconds = 0.2f;
-        public int previewDots = 8;
+        [Tooltip("How far ahead the aim dots reach, in seconds of flight. The scene gets one dot per physics step to cover it.")]
+        public float previewSeconds = 0.35f;
 
         [Header("Ball")]
         public float ballRadius = 0.09f;

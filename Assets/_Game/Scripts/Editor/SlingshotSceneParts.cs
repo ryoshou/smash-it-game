@@ -1,4 +1,5 @@
 using System;
+using Game.Core;
 using Game.Juice;
 using Game.View;
 using UnityEditor;
@@ -10,7 +11,6 @@ namespace Game.Editor
     internal static class SlingshotSceneParts
     {
         private const string JuiceConfigPath = PrototypeAssetBuilder.ConfigFolder + "/JuiceConfig.asset";
-        private const int PreviewDots = 8;
         private const float ForkHeight = 0.16f;
         private const float BandWidth = 0.02f;
         private const float PouchSize = 0.12f;
@@ -20,8 +20,10 @@ namespace Game.Editor
         private const float BandGripShare = 0.42f;
         private static readonly Color Rubber = new Color(0.86f, 0.33f, 0.28f);
         private const float DotSize = 0.035f;
+        /// <summary>The last dot's size, as a share of the first: the line thins toward where the ball is going.</summary>
+        private const float DotTipScale = 0.5f;
 
-        public static SlingshotView BuildSlingshot(Transform pouch, string materialsFolder, Func<string, Color, Material> material)
+        public static SlingshotView BuildSlingshot(Transform pouch, float previewSeconds, string materialsFolder, Func<string, Color, Material> material)
         {
             var rubber = material("SlingshotBand", Rubber);
             var root = new GameObject("Slingshot").transform;
@@ -49,7 +51,7 @@ namespace Game.Editor
             var settings = new SerializedObject(view);
             settings.FindProperty("bandGrip").floatValue = PouchSize * BandGripShare;
             settings.ApplyModifiedPropertiesWithoutUndo();
-            SetDots(view, root, material("PreviewDot", Color.white));
+            SetDots(view, root, previewSeconds, material("PreviewDot", Color.white));
             return view;
         }
 
@@ -65,15 +67,16 @@ namespace Game.Editor
             return band;
         }
 
-        private static void SetDots(SlingshotView view, Transform root, Material dotMaterial)
+        private static void SetDots(SlingshotView view, Transform root, float previewSeconds, Material dotMaterial)
         {
             var so = new SerializedObject(view);
             var dots = so.FindProperty("dots");
-            dots.arraySize = PreviewDots;
-            for (int i = 0; i < PreviewDots; i++)
+            int count = TrajectoryMath.DotCount(previewSeconds, Time.fixedDeltaTime);
+            dots.arraySize = count;
+            for (int i = 0; i < count; i++)
             {
                 var dot = PrototypeSceneBuilder.Visual(PrimitiveType.Sphere, root, $"Dot {i}", dotMaterial);
-                dot.localScale = Vector3.one * DotSize;
+                dot.localScale = Vector3.one * (DotSize * TrajectoryMath.DotScale(i, count, DotTipScale));
                 dot.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 dots.GetArrayElementAtIndex(i).objectReferenceValue = dot;
             }

@@ -23,8 +23,7 @@ MonoBehaviour:
   maxDragAngleDeg: 80
   reloadSeconds: 0.5
   gravityY: -9.81
-  previewSeconds: 0.2
-  previewDots: 8
+  previewSeconds: 0.35
   ballRadius: 0.09
   ballMass: 0.25
   impactSpeedMultiplier: 1.6
