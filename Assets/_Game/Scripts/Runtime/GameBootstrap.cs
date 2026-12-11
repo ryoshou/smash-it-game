@@ -149,7 +149,7 @@ namespace Game
             impactFeedback.Bind(Events, juice, sfx, shake);
             propFeedback.Bind(Events, juice, propFeel, sfx, vfx);
             winFeedback.Bind(Events, vfx, confetti, confettiAnchor);
-            catReactions.Bind(Events, catAnimator);
+            catReactions.Bind(Events, catAnimator, juice);
         }
 
         private void OnDestroy()

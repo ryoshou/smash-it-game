@@ -10,6 +10,7 @@ namespace Game.Tests
     public sealed class CatPlayTests
     {
         private const float ReactSeconds = 0.5f;
+        private const float CheerSeconds = 1f; // Release (7 frames) then the blend into Cheer
 
         private GameBootstrap bootstrap;
         private Animator cat;
@@ -38,6 +39,17 @@ namespace Game.Tests
             bootstrap.FireForTest(new Vector2(0f, -0.2f));
 
             yield return WaitForState("Release");
+        }
+
+        [UnityTest]
+        public IEnumerator Fired_CatCheersWhileTheBallFlies()
+        {
+            bootstrap.FireForTest(new Vector2(0f, -0.2f));
+
+            float deadline = Time.time + CheerSeconds;
+            while (Time.time < deadline && !cat.GetCurrentAnimatorStateInfo(0).IsName("Cheer")) yield return null;
+
+            Assert.IsTrue(cat.GetCurrentAnimatorStateInfo(0).IsName("Cheer"), "the cat should cheer after the release");
         }
 
         [UnityTest]

@@ -1,5 +1,6 @@
 {
   "comment": "Bone heads/tails in metres (Blender: Z up, origin at the cat's base centre, face towards -Y). Task 10 writes one of these per mesh.",
+  "head_region": {"center_xy": [0, -0.05], "radii_xy": [0.19, 0.2], "min_z": 0.45},
   "bones": {
     "root":      {"head": [0, 0, 0],        "tail": [0, 0, 0.1],      "parent": null},
     "spine":     {"head": [0, 0.02, 0.1],   "tail": [0, 0, 0.3],      "parent": "root"},
