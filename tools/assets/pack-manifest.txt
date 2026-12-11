@@ -175,3 +175,67 @@ Vector_UI_Pack_dobo_ui/Headers/notebook_yellow.png	DoboVectorUi/notebook_yellow.
 Vector_UI_Pack_dobo_ui/Effects/effect_yellow.png	DoboVectorUi/effect_yellow.png
 Vector_UI_Pack_dobo_ui/Headers/header_yellow.png	DoboVectorUi/header_yellow.png
 Vector_UI_Pack_dobo_ui/Headers/headerAsim_yellow.png	DoboVectorUi/headerAsim_yellow.png
+# Rooms 9–12 kinds (rooms 9–12 spec §4)
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/mustard.fbx	KayKitRestaurant/mustard.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/jar_A_small.fbx	KayKitRestaurant/jar_A_small.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/jar_B_small.fbx	KayKitRestaurant/jar_B_small.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/jar_C_small.fbx	KayKitRestaurant/jar_C_small.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/jar_D_small.fbx	KayKitRestaurant/jar_D_small.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/stew_bowl.fbx	KayKitRestaurant/stew_bowl.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/pot_A.fbx	KayKitRestaurant/pot_A.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/menu.fbx	KayKitRestaurant/menu.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/food_dinner.fbx	KayKitRestaurant/food_dinner.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/macaron_pink.fbx	TinyTreats/macaron_pink.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/macaron_blue.fbx	TinyTreats/macaron_blue.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/macaron_yellow.fbx	TinyTreats/macaron_yellow.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/cream_puff.fbx	TinyTreats/cream_puff.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/egg_A.fbx	TinyTreats/egg_A.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/egg_B.fbx	TinyTreats/egg_B.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/tin_B_beige.fbx	TinyTreats/tin_B_beige.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/tin_B_brown.fbx	TinyTreats/tin_B_brown.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/tin_B_grey.fbx	TinyTreats/tin_B_grey.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/flour_sack_closed.fbx	TinyTreats/flour_sack_closed.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/mixing_bowl.fbx	TinyTreats/mixing_bowl.fbx
+Tiny_Treats_Baked_Goods_1.0_FREE/Assets/fbx(unity)/cinnamon_roll.fbx	TinyTreatsBakedGoods/cinnamon_roll.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/cube_red.fbx	KayKitBoardGame/cube_red.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/cube_blue.fbx	KayKitBoardGame/cube_blue.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/cube_green.fbx	KayKitBoardGame/cube_green.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/cube_yellow.fbx	KayKitBoardGame/cube_yellow.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/D8_red.fbx	KayKitBoardGame/D8_red.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/D8_blue.fbx	KayKitBoardGame/D8_blue.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/D8_green.fbx	KayKitBoardGame/D8_green.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/D8_yellow.fbx	KayKitBoardGame/D8_yellow.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/pillow_A.fbx	KayKitFurniture/pillow_A.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/pillow_B.fbx	KayKitFurniture/pillow_B.fbx
+Tiny_Treats_Homely_House_1.0_FREE/Assets/fbx(unity)/package.fbx	TinyTreats/package.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/crate.fbx	KayKitRestaurant/crate.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/crate_potatoes.fbx	KayKitRestaurant/crate_potatoes.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/food_ingredient_carrot.fbx	KayKitRestaurant/food_ingredient_carrot.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/food_ingredient_onion.fbx	KayKitRestaurant/food_ingredient_onion.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/food_ingredient_potato.fbx	KayKitRestaurant/food_ingredient_potato.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/food_ingredient_lettuce.fbx	KayKitRestaurant/food_ingredient_lettuce.fbx
+Tiny_Treats_Pleasant_Picnic_1.0_FREE/Assets/fbx(unity)/grapes.fbx	TinyTreats/grapes.fbx
+Tiny_Treats_Pleasant_Picnic_1.0_FREE/Assets/fbx(unity)/cooler.fbx	TinyTreats/cooler.fbx
+# Rooms 9–12 backdrops (rooms 9–12 spec §6)
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/kitchencounter_straight_decorated.fbx	KayKitRestaurant/kitchencounter_straight_decorated.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/shelf_papertowel_decorated.fbx	KayKitRestaurant/shelf_papertowel_decorated.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/fridge_B.fbx	KayKitRestaurant/fridge_B.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/stove_single.fbx	KayKitRestaurant/stove_single.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/table_round_A_small_decorated.fbx	KayKitRestaurant/table_round_A_small_decorated.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/countertop_closet_A_large.fbx	TinyTreats/countertop_closet_A_large.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/wall_shelf_bakery_A.fbx	TinyTreats/wall_shelf_bakery_A.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/bread_oven.fbx	TinyTreats/bread_oven.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/display_case_short.fbx	TinyTreats/display_case_short.fbx
+Tiny_Treats_Bakery_Interior_1.1_FREE/Assets/fbx(unity)/flour_sack_open.fbx	TinyTreats/flour_sack_open.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/rug_oval_B.fbx	KayKitFurniture/rug_oval_B.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/shelf_B_small_decorated.fbx	KayKitFurniture/shelf_B_small_decorated.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/cabinet_small_decorated.fbx	KayKitFurniture/cabinet_small_decorated.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/bed_single_A.fbx	KayKitFurniture/bed_single_A.fbx
+KayKit_Furniture_Bits_1.0_FREE/Assets/fbx (unity)/armchair.fbx	KayKitFurniture/armchair.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/flag_B_blue.fbx	KayKitBoardGame/flag_B_blue.fbx
+KayKit_BoardGameBits_1.0_FREE/Assets/fbx(unity)/flag_A_yellow.fbx	KayKitBoardGame/flag_A_yellow.fbx
+Tiny_Treats_Homely_House_1.0_FREE/Assets/fbx(unity)/fence_straight_long.fbx	TinyTreats/fence_straight_long.fbx
+Tiny_Treats_Homely_House_1.0_FREE/Assets/fbx(unity)/tree_large.fbx	TinyTreats/tree_large.fbx
+Tiny_Treats_Homely_House_1.0_FREE/Assets/fbx(unity)/bench_A.fbx	TinyTreats/bench_A.fbx
+Tiny_Treats_Pretty_Park_1.0_FREE/Assets/fbx(unity)/trashcan.fbx	TinyTreats/trashcan.fbx
+KayKit_Restaurant_Bits_1.0_FREE/Assets/fbx (unity)/crate_cheese.fbx	KayKitRestaurant/crate_cheese.fbx

@@ -34,6 +34,10 @@ STYLES = {
     "RoomShell_Garden": ("grass", "sky", "sky", "white", "butter"),  # a sunlit garden room
     "RoomShell_GameNight": ("brown", "terracotta", "terracotta", "cream", "butter"),  # a warm living room at night
     "RoomShell_Haunted": ("gray_dark", "slate", "slate", "charcoal", "orange"),  # a dusky stone hall
+    "RoomShell_Diner": ("white", "red", "cream", "silver", "yellow"),  # a retro diner: red back wall, chrome trim
+    "RoomShell_Bakery": ("tan", "pink", "pink", "white", "cream"),  # a pastel bakery
+    "RoomShell_Toy": ("butter", "sky", "sky", "white", "red"),  # a bright toy room
+    "RoomShell_Market": ("brown", "butter", "butter", "pine", "pine"),  # a market stall under a pine awning
 }
 
 

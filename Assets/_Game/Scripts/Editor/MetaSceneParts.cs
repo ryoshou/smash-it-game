@@ -14,10 +14,12 @@ namespace Game.Editor
     {
         private const float TitleInset = 48f;  // the tilted title clears the screen edges
         private const int TitleMinFontSize = 80;  // "Kitty Knockout" on the narrowest phone still reads as a title
-        // The room map, in reference px: cards right under the notebook strip, Back under them, the panel sized to fit.
+        // The room map, in reference px: a scrolling card list right under the notebook strip, Back under it; the panel
+        // fits an iPad's ~1662-tall canvas (rooms 9–12 spec §7: twelve cards don't fit, so the list scrolls).
         private const float RoomPanelWidth = 870f;  // fits a tall iPhone's ~979-wide canvas
         private const float RoomPanelTop = 112f;  // clear of the notebook strip
-        private const float RoomCardHeight = 132f;  // eight cards fit an iPad's ~1662-tall canvas (rooms 6–8 spec §7)
+        private const float RoomCardHeight = 132f;
+        private const float RoomListHeight = 1140f;  // about eight cards in view; panel 1458 tall
         private const float RoomCardGap = 12f;
         private const float RoomPanelFoot = 36f;
         private const float RoomCardInset = 48f;
@@ -48,7 +50,7 @@ namespace Game.Editor
         private const float NoAdsWidth = 300f;
         private const float NoAdsHeight = 96f;
         private const float TitleTilt = 4f;
-        private const int RoomCards = 8;
+        private const int RoomCards = 12;
 
         public static AppController Build(UiSceneParts.Parts ui, MonetizationSceneParts.Parts money, GameBootstrap bootstrap,
             SfxPlayer sfx, MusicPlayer music, AppConfig config, UiStrings strings)
@@ -254,12 +256,12 @@ namespace Game.Editor
         {
             var dim = UiSceneParts.Rect("Room Map", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
-            float backTop = RoomPanelTop + RoomCards * RoomCardHeight + (RoomCards - 1) * RoomCardGap + RoomBackGap;
+            float backTop = RoomPanelTop + RoomListHeight + RoomBackGap;
             var panel = UiSceneParts.Centred("Panel", dim, RoomPanelWidth, backTop + RoomBackHeight + RoomPanelFoot);
             var title = UiStyle.Notebook(panel, "Rooms");
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
-
+            var (scroll, list) = RoomList(panel);
             var cards = new Button[RoomCards];
             var cardFaces = new Image[RoomCards];
             var names = new Text[RoomCards];
@@ -271,8 +273,8 @@ namespace Game.Editor
             var groups = new CanvasGroup[RoomCards];
             for (int i = 0; i < RoomCards; i++)
             {
-                float cardTop = RoomPanelTop + i * (RoomCardHeight + RoomCardGap);
-                var card = UiSceneParts.Row($"Room {i + 1}", panel, cardTop, RoomCardHeight, RoomCardInset);
+                var card = UiSceneParts.Row($"Room {i + 1}", list, 0f, RoomCardHeight, 0f);
+                card.gameObject.AddComponent<LayoutElement>().preferredHeight = RoomCardHeight;
                 var face = cardFaces[i] = UiStyle.Card(card);
                 groups[i] = card.gameObject.AddComponent<CanvasGroup>();
                 cards[i] = card.gameObject.AddComponent<Button>();
@@ -298,6 +300,7 @@ namespace Game.Editor
             var (back, backLabel) = UiStyle.Candy(backRect, CandyLook.Blue, 56);
 
             var component = dim.gameObject.AddComponent<RoomMapPanel>();
+            PrototypeSceneBuilder.SetReference(component, "scroll", scroll);
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             PrototypeSceneBuilder.SetReference(component, "backButton", back);
             PrototypeSceneBuilder.SetReference(component, "backLabel", backLabel);
@@ -317,6 +320,31 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "lockedSprite", UiSprites.ButtonFace(CandyLook.Black.Pack));
             dim.gameObject.SetActive(false);
             return component;
+        }
+
+        /// <summary>The cards' scroll view: a masked viewport under the title, its content stacking the active cards
+        /// top-down (inactive ones take no room) and growing to fit them.</summary>
+        private static (ScrollRect, RectTransform) RoomList(RectTransform panel)
+        {
+            var viewport = UiSceneParts.Row("Cards", panel, RoomPanelTop, RoomListHeight, RoomCardInset);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0f); // drag anywhere in the list
+            var content = UiSceneParts.Row("Content", viewport, 0f, 0f, 0f);
+            content.pivot = new Vector2(0.5f, 1f);
+            var stack = content.gameObject.AddComponent<VerticalLayoutGroup>();
+            stack.spacing = RoomCardGap;
+            stack.childControlWidth = true;
+            stack.childControlHeight = true;
+            stack.childForceExpandWidth = true;
+            stack.childForceExpandHeight = false;
+            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Elastic;
+            scroll.scrollSensitivity = 30f;
+            return (scroll, content);
         }
 
         /// <summary>A label on the left and an on/off switch on the right, `top` px down the panel; the whole row is the tap target.</summary>

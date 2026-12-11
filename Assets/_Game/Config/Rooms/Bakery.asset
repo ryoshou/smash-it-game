@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e3581bb1101c4ef2b10ac84839416ee, type: 3}
+  m_Name: Bakery
+  m_EditorClassIdentifier: Game.Runtime::Game.Levels.RoomTheme
+  backdropPrefab: {fileID: 5008605642165745858, guid: c393f82b6768a4ab587ff85c7f10bc35, type: 3}
+  music: {fileID: 8300000, guid: fa32fa11510994a4fa0e7b41b67d325f, type: 3}
+  background: {r: 0.99, g: 0.88, b: 0.9, a: 1}
+  accent: {r: 0.9254902, g: 0.3529412, b: 0.5882353, a: 1}

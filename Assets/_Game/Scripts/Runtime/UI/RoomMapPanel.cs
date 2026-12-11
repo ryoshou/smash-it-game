@@ -11,12 +11,14 @@ namespace Game.UI
     /// The room map, opened from home: one card per room with its levels, a progress bar and a Play (green) or Replay
     /// (blue) badge, or a black badge with a lock. One UI look, no room colours (owner, 2026-12-04): the current room's
     /// card is the yellow pack card, the others cream; the badge's pack sprite shows the state.
-    /// Tapping a room that isn't locked plays it (RoomProgress.PlayIndex).
+    /// Tapping a room that isn't locked plays it (RoomProgress.PlayIndex). The cards scroll (twelve don't fit a phone,
+    /// rooms 9–12 spec §7); the map opens with the current room's card centred where the list allows.
     /// </summary>
     public sealed class RoomMapPanel : MonoBehaviour
     {
         private const float LockedAlpha = 0.45f;
 
+        [SerializeField] private ScrollRect scroll;
         [SerializeField] private Text titleText;
         [SerializeField] private Button backButton;
         [SerializeField] private Text backLabel;
@@ -48,9 +50,43 @@ namespace Game.UI
                 if (hasRoom) ShowCard(i, rooms[i], strings, onPick);
             }
             gameObject.SetActive(true);
+            ScrollToCurrent(rooms);
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        private void ScrollToCurrent(IReadOnlyList<RoomEntry> rooms)
+        {
+            int current = 0;
+            for (int i = 0; i < rooms.Count && i < cards.Length; i++)
+                if (rooms[i].State == RoomState.Current) current = i;
+            ScrollToCard(current);
+        }
+
+        /// <summary>Scrolls the list so card `index` sits in the middle of the viewport, clamped to the list's ends.</summary>
+        private void ScrollToCard(int index)
+        {
+            if (scroll == null) return;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
+            Canvas.ForceUpdateCanvases();
+            var content = scroll.content;
+            float viewHeight = scroll.viewport.rect.height;
+            float overflow = content.rect.height - viewHeight;
+            if (overflow <= 0f) return;
+            var card = (RectTransform)cards[index].transform;
+            float top = Mathf.Clamp(CardMiddleFromTop(card) - viewHeight / 2f, 0f, overflow);
+            scroll.verticalNormalizedPosition = 1f - top / overflow;
+        }
+
+        /// <summary>Distance from the content's top edge to the card's middle (cards hang from the top).</summary>
+        private static float CardMiddleFromTop(RectTransform card)
+        {
+            var corners = new Vector3[4];
+            card.GetLocalCorners(corners);
+            float middle = card.localPosition.y + (corners[0].y + corners[1].y) / 2f;
+            var content = (RectTransform)card.parent;
+            return content.rect.yMax - middle;
+        }
 
         private void ShowCard(int i, RoomEntry room, UiStrings strings, Action<RoomEntry> onPick)
         {

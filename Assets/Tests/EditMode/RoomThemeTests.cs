@@ -22,6 +22,10 @@ namespace Game.Tests
         [TestCase(6, "GardenBackdrop")]
         [TestCase(7, "GameNightBackdrop")]
         [TestCase(8, "HauntedHallBackdrop")]
+        [TestCase(9, "DinerBackdrop")]
+        [TestCase(10, "BakeryBackdrop")]
+        [TestCase(11, "ToyRoomBackdrop")]
+        [TestCase(12, "MarketBackdrop")]
         public void RoomTheme_HasBackdropMusicAndColour(int room, string backdrop)
         {
             var theme = Theme(room);

@@ -58,6 +58,7 @@ namespace Game.Editor
 
             var kitchen = KitchenSets();
             foreach (var pair in RoomSets()) kitchen.Add(pair.Key, pair.Value);
+            foreach (var pair in MoreSets()) kitchen.Add(pair.Key, pair.Value);
             var library = VfxBuilder.LoadOrCreateLibrary();
             var feels = library.feels;
             for (int i = 0; i < feels.Length; i++)
@@ -170,6 +171,62 @@ namespace Game.Editor
                 Set("Break_CandleTrio", 0.75f, Breaking + "misc_05.ogg", Breaking + "misc_06.ogg", Pops + "pop1.ogg")),
             [PropKind.Lantern] = (Set("Hit_Lantern", 0.7f, Breaking + "metal_hit_02.ogg", Kenney + "glass_006.ogg", Breaking + "glass_hit_01.ogg"),
                 Set("Break_Lantern", 0.9f, Breaking + "glass_breaking_03.ogg", Breaking + "glass_breaking_05.ogg", Breaking + "metal_falling_03.ogg")),
+        };
+
+        /// <summary>
+        /// Rooms 9–12 kinds (rooms 9–12 spec §4): each its own sets, mixed from the clips already in the game by material.
+        /// Ceramics clink, pots and tins clang, food squishes, wood and toys clack, cloth thuds softly.
+        /// </summary>
+        private static Dictionary<PropKind, (SoundSet hit, SoundSet breakSound)> MoreSets() => new Dictionary<PropKind, (SoundSet, SoundSet)>
+        {
+            [PropKind.Mustard] = (Set("Hit_Mustard", 0.6f, Breaking + "hit_03.ogg", Kenney + "drop_001.ogg", Kenney + "tick_001.ogg"),
+                Set("Break_Mustard", 0.7f, Splats + "squish_05.mp3", Pops + "pop2.ogg", Splats + "impactsplat01.wav")),
+            [PropKind.SpiceJar] = (Set("Hit_SpiceJar", 0.6f, Kenney + "glass_001.ogg", Breaking + "hit_05.ogg", Kenney + "glass_003.ogg"),
+                Set("Break_SpiceJar", 0.7f, Breaking + "misc_01.ogg", Pops + "pop1.ogg", Breaking + "breaking_01.ogg")),
+            [PropKind.SoupBowl] = (Set("Hit_SoupBowl", 0.6f, Kenney + "glass_005.ogg", Breaking + "hit_07.ogg", Kenney + "bong_001.ogg"),
+                Set("Break_SoupBowl", 0.75f, Splats + "impactsplat03.wav", Breaking + "breaking_02.ogg", Splats + "squish_06.mp3")),
+            [PropKind.StockPot] = (Set("Hit_StockPot", 0.75f, Breaking + "metal_hit_01.ogg", Breaking + "metal_hit_04.ogg", Kenney + "bong_001.ogg"),
+                Set("Break_StockPot", 0.8f, Breaking + "metal_falling_01.ogg", Breaking + "metal_falling_05.ogg", Pops + "pop3.ogg")),
+            [PropKind.MenuCard] = (Set("Hit_MenuCard", 0.5f, Kenney + "scratch_002.ogg", Kenney + "scroll_003.ogg", Kenney + "switch_002.ogg"),
+                Set("Break_MenuCard", 0.6f, Kenney + "scroll_004.ogg", Pops + "pop2.ogg", Kenney + "close_001.ogg")),
+            [PropKind.DinerMeal] = (Set("Hit_DinerMeal", 0.65f, Breaking + "falling_03.ogg", Kenney + "drop_003.ogg", Breaking + "hit_09.ogg"),
+                Set("Break_DinerMeal", 0.8f, Splats + "impactsplat05.wav", Splats + "squishsplat_impact.mp3", Splats + "squish_02.mp3")),
+            [PropKind.Macaron] = (Set("Hit_Macaron", 0.5f, Kenney + "select_002.ogg", Kenney + "tick_002.ogg", Kenney + "select_004.ogg"),
+                Set("Break_Macaron", 0.6f, Splats + "squishpop.mp3", Pops + "pop1.ogg", Kenney + "pluck_001.ogg")),
+            [PropKind.CreamPuff] = (Set("Hit_CreamPuff", 0.5f, Kenney + "select_005.ogg", Kenney + "close_004.ogg", Kenney + "select_001.ogg"),
+                Set("Break_CreamPuff", 0.65f, Splats + "squish_01.mp3", Splats + "squishpop.mp3", Pops + "pop3.ogg")),
+            [PropKind.Egg] = (Set("Hit_Egg", 0.55f, Kenney + "tick_004.ogg", Breaking + "hit_11.ogg", Kenney + "click_001.ogg"),
+                Set("Break_Egg", 0.75f, Breaking + "breaking_03.ogg", Splats + "impactsplat06.wav", Splats + "squish_03.mp3")),
+            [PropKind.CookieTin] = (Set("Hit_CookieTin", 0.7f, Breaking + "metal_hit_02.ogg", Breaking + "metal_hit_03.ogg", Kenney + "toggle_001.ogg"),
+                Set("Break_CookieTin", 0.75f, Breaking + "metal_falling_02.ogg", Breaking + "metal_falling_03.ogg", Kenney + "open_002.ogg")),
+            [PropKind.FlourSack] = (Set("Hit_FlourSack", 0.7f, Breaking + "falling_04.ogg", Kenney + "drop_004.ogg", Breaking + "falling_05.ogg"),
+                Set("Break_FlourSack", 0.8f, Breaking + "misc_03.ogg", Splats + "impactsplat08.wav", Pops + "pop2.ogg")),
+            [PropKind.MixingBowl] = (Set("Hit_MixingBowl", 0.65f, Kenney + "glass_002.ogg", Breaking + "hit_13.ogg", Breaking + "glass_hit_01.ogg"),
+                Set("Break_MixingBowl", 0.75f, Breaking + "misc_04.ogg", Breaking + "rock_breaking_01.ogg", Pops + "pop1.ogg")),
+            [PropKind.CinnamonRoll] = (Set("Hit_CinnamonRoll", 0.55f, Kenney + "back_002.ogg", Kenney + "scroll_001.ogg", Kenney + "drop_002.ogg"),
+                Set("Break_CinnamonRoll", 0.7f, Splats + "squish_04.mp3", Splats + "impactsplat02.wav", Pops + "pop3.ogg")),
+            [PropKind.ToyBlock] = (Set("Hit_ToyBlock", 0.6f, Breaking + "wood_hit_01.ogg", Breaking + "wood_hit_02.ogg", Kenney + "click_002.ogg"),
+                Set("Break_ToyBlock", 0.7f, Breaking + "wood_breaking_03.ogg", Pops + "pop1.ogg", Kenney + "maximize_001.ogg")),
+            [PropKind.GemDie] = (Set("Hit_GemDie", 0.6f, Kenney + "glass_004.ogg", Kenney + "click_003.ogg", Kenney + "tick_001.ogg"),
+                Set("Break_GemDie", 0.65f, Kenney + "maximize_002.ogg", Pops + "pop2.ogg", Kenney + "glass_006.ogg")),
+            [PropKind.Pillow] = (Set("Hit_Pillow", 0.5f, Kenney + "back_003.ogg", Kenney + "back_004.ogg", Kenney + "drop_001.ogg"),
+                Set("Break_Pillow", 0.6f, Kenney + "minimize_001.ogg", Pops + "pop3.ogg", Kenney + "maximize_003.ogg")),
+            [PropKind.Parcel] = (Set("Hit_Parcel", 0.6f, Breaking + "wood_falling_01.ogg", Kenney + "close_002.ogg", Kenney + "scratch_003.ogg"),
+                Set("Break_Parcel", 0.7f, Breaking + "wood_breaking_02.ogg", Kenney + "open_001.ogg", Pops + "pop1.ogg")),
+            [PropKind.Crate] = (Set("Hit_Crate", 0.75f, Breaking + "wood_hit_03.ogg", Breaking + "wood_falling_02.ogg", Breaking + "hit_01.ogg"),
+                Set("Break_Crate", 0.85f, Breaking + "wood_breaking_01.ogg", Breaking + "wood_breaking_04.ogg", Pops + "pop2.ogg")),
+            [PropKind.Carrot] = (Set("Hit_Carrot", 0.55f, Kenney + "switch_004.ogg", Breaking + "hit_06.ogg", Kenney + "tick_004.ogg"),
+                Set("Break_Carrot", 0.7f, Breaking + "misc_07.ogg", Splats + "squish_05.mp3", Pops + "pop3.ogg")),
+            [PropKind.Onion] = (Set("Hit_Onion", 0.55f, Kenney + "back_001.ogg", Breaking + "falling_01.ogg", Kenney + "drop_003.ogg"),
+                Set("Break_Onion", 0.7f, Splats + "impactsplat04.wav", Splats + "squish_06.mp3", Pops + "pop1.ogg")),
+            [PropKind.Potato] = (Set("Hit_Potato", 0.6f, Breaking + "rock_hit_01.ogg", Breaking + "falling_02.ogg", Kenney + "drop_004.ogg"),
+                Set("Break_Potato", 0.7f, Breaking + "rock_falling_02.ogg", Splats + "squish_01.mp3", Pops + "pop2.ogg")),
+            [PropKind.Lettuce] = (Set("Hit_Lettuce", 0.55f, Kenney + "scratch_001.ogg", Kenney + "scroll_005.ogg", Kenney + "scratch_005.ogg"),
+                Set("Break_Lettuce", 0.7f, Splats + "squish_02.mp3", Splats + "impactsplat07.wav", Kenney + "minimize_002.ogg")),
+            [PropKind.Grapes] = (Set("Hit_Grapes", 0.55f, Kenney + "select_003.ogg", Kenney + "pluck_002.ogg", Kenney + "tick_002.ogg"),
+                Set("Break_Grapes", 0.7f, Splats + "squishsplat_impact.mp3", Splats + "impactsplat01.wav", Pops + "pop3.ogg")),
+            [PropKind.Cooler] = (Set("Hit_Cooler", 0.75f, Breaking + "hit_10.ogg", Breaking + "metal_hit_05.ogg", Kenney + "bong_001.ogg"),
+                Set("Break_Cooler", 0.85f, Breaking + "breaking_01.ogg", Breaking + "metal_falling_04.ogg", Kenney + "open_002.ogg")),
         };
 
         private static SoundSet Set(string name, float volume, params string[] clipPaths)

@@ -64,7 +64,10 @@ namespace Game.Meta
         public string[] roomNames = (string[])DefaultRoomNames.Clone();
 
         public static readonly string[] DefaultRoomNames =
-            { "Home Office", "Kitchen", "Café", "Library", "Gaming Den", "Garden", "Game Night", "Haunted Hall" };
+            {
+                "Home Office", "Kitchen", "Café", "Library", "Gaming Den", "Garden", "Game Night", "Haunted Hall",
+                "Diner", "Bakery", "Toy Room", "Farmers' Market",
+            };
 
         [Tooltip("Indexed by (int)PropKind.")]
         public string[] propNames = new string[0];
