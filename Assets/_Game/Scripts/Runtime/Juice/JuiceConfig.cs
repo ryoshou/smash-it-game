@@ -55,6 +55,12 @@ namespace Game.Juice
         [Tooltip("World metres the pouch moves per screen height of pull.")]
         public float pouchTravel = 2f;
 
+        [Header("Cat")]
+        [Tooltip("Seconds the cat is left alone before each idle fidget (paw lick, then shadow-boxing, taking turns).")]
+        [Min(0.5f)] public float catFidgetSeconds = 7f;
+        [Tooltip("Seconds the cat is left alone before it dozes off; any pull or shot wakes it. Must exceed the fidget time.")]
+        [Min(1f)] public float catDozeSeconds = 25f;
+
         public HapticPulse FiredHaptic => new HapticPulse(firedHapticMilliseconds, firedHapticAmount);
         public HapticPulse FirstContactHaptic => new HapticPulse(firstContactHapticMilliseconds, firstContactHapticAmount);
         public HapticPulse WinHaptic => new HapticPulse(winHapticMilliseconds, winHapticAmount);

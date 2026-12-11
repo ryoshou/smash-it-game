@@ -3,7 +3,7 @@
 ## Goal right now
 Google Play soft launch of **Kitty Knockout** v1.0.0 per `docs/superpowers/specs/2026-12-04-play-soft-launch-design.md`
 (plan: `docs/superpowers/plans/2026-12-07-play-soft-launch.md`): Android first, a few English-speaking non-EU countries,
-no purchase (`AppConfig.purchasesEnabled` off), Firebase crash reports + play events, blockout cat ships. iOS store
+no purchase (`AppConfig.purchasesEnabled` off), Firebase crash reports + play events, the Meshy cat ships (`tools/blender/cat/PROMPT.md`). iOS store
 release later (no Apple developer account yet); iOS builds must keep working. 200 levels in 8 rooms: Home Office 1–25,
 Kitchen 26–50, Café 51–75, Library 76–100, Gaming Den 101–125, Garden 126–150, Game Night 151–175, Haunted Hall
 176–200; after 200 play wraps to 1. Approved feel is frozen: don't change existing ShotTuning defaults, keycap

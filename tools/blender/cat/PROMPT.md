@@ -1,26 +1,28 @@
 # Generating the AI cat (owner, with Meshy)
 
-The game ships the blockout cat until this is done. Nothing here is required for checkpoint 2.
+The shipped cat (2026-12-10) was made this way on the owner's Meshy Pro plan (commercial use allowed). Re-run it
+only to replace the cat; `build.sh cat` still builds the blockout fallback.
 
-## Before you start
-- Use a Meshy plan whose terms allow **commercial use** of generated models, and note the plan name and date.
-  Claude records it in `docs/asset-licenses.md` (spec §12.3).
+## In Meshy (web)
+1. Concept image (Meshy offered GPT Image, 1:1):
+   > cute chunky cartoon cat toy sitting upright, full body, front three-quarter view, centered, big round head, big
+   > dark oval eyes, small pink nose, small rounded ears with pink insides, orange tabby body with soft stripes, cream
+   > muzzle chest and paws, short thick tail curled up beside the body, smooth simple shapes, flat colours, plain
+   > white background, no shadow, no text, no props
+2. Image to 3D from that image: texture **on**, **add low-poly** on with a middle face count (~19k triangles).
+3. Download both as GLB into `download-assets/ai/cat/<yyyy-mm-dd>/`:
+   - `cat.glb`: the untextured low-poly (the shape)
+   - `cat_textured.glb`: the textured high-poly (the colours)
 
-## In Meshy: Image to 3D
-1. Upload `refs/cat_front.png` (and `refs/cat_three_quarter.png` if multi-view is offered). They show the blockout
-   cat beside a pack mug and keycaps, so the style matches the game's other props.
-2. If a text prompt is accepted, use:
+## Then Claude
+`tools/blender/build.sh cat-ai` (cleanup.py): welds glTF seams, decimates to < 8,000 triangles, colours each face
+from the nearest point on `cat_textured.glb` → nearest atlas cell (stripes become plain orange), smooths stray
+faces, scales to 0.8 m, rigs from `landmarks_ai.json` (joints + `head_region`: the column above the chin line, measured from orthographic renders of
+the fitted mesh; the head moves rigidly), adds the takes (`actions.py`: Idle, Aim, Release, Celebrate, Annoyed, plus the sitting extras Cheer, Box, Lick, Doze). Then rebuild the scene and check
+`tools/unity/snapshot.sh … --cat Aim:1` etc.
 
-   > cute chunky low-poly cartoon cat, sitting upright, facing forward, big round head, small rounded ears,
-   > big dark oval eyes, small pink nose, cream muzzle and chest, orange tabby body, cream paws, short thick tail
-   > curling up behind, soft smooth shapes, flat simple colours, toy-like, no fur detail, no clothing
-
-3. Settings: target polycount around 10,000 (cleanup reduces to under 8,000), texture **on**, PBR/normal maps **off**
-   (only the base colour is used), A-pose/T-pose **off** (the cat must stay sitting).
-4. Generate a few, pick the cutest from the front and three-quarter views.
-5. Download as **GLB** and save it as `download-assets/ai/cat/<yyyy-mm-dd>/cat.glb`.
-
-## Then tell Claude
-Claude runs `tools/blender/build.sh cat-ai` (decimate, recolour onto the atlas, rig, five animations), places the
-joints in `landmarks_ai.json`, and rebuilds the scene. If the cat isn't cute enough, the spec's fallback is
-commissioning just the cat from an artist.
+## The cat in the game
+`CatAnimatorBuilder` shows the model at ×0.825 (0.66 m). `CatReactions` drives it: Aim while pulling, Release then
+Cheer (looping paw wave) while the ball flies, Celebrate/Annoyed at the result; left alone, `CatIdleClock` plays Lick
+and Box in turns every `JuiceConfig.catFidgetSeconds` and Doze at `catDozeSeconds`; any pull wakes it. No walking:
+the model has no hind-leg bones (owner 2026-12-11: don't change the model for it).

@@ -51,8 +51,9 @@ def _action(rig, name, keys):
 
 
 def build(rig):
-    aim = {"spine": (-12, 0, 0), "chest": (-8, 0, 0), "head": (10, 0, 0), "arm.L": (-45, 0, 0),
-           "arm.R": (-45, 0, 0), "forearm.L": (20, 0, 0), "forearm.R": (20, 0, 0), "tail.1": (25, 0, 0)}
+    # arms lift 25° (was 45°): the Meshy cat's short legs otherwise cover its muzzle at full pull (owner 2026-12-10)
+    aim = {"spine": (-12, 0, 0), "chest": (-8, 0, 0), "head": (10, 0, 0), "arm.L": (-25, 0, 0),
+           "arm.R": (-25, 0, 0), "forearm.L": (20, 0, 0), "forearm.R": (20, 0, 0), "tail.1": (25, 0, 0)}
     forward = {"spine": (8, 0, 0), "chest": (6, 0, 0), "arm.L": (30, 0, 0), "arm.R": (30, 0, 0), "tail.1": (-15, 0, 0)}
     smug = {"head": (-16, 0, 6), "neck": (-6, 0, 0), "ear.L": (-10, 0, 0), "ear.R": (-10, 0, 0),
             "tail.1": (-25, 0, 0), "tail.2": (-20, 0, 0), "tail.3": (-15, 0, 0), "tail.4": (-10, 0, 0)}
@@ -79,6 +80,53 @@ def build(rig):
             (0, {}), (3, {**flat, "head": (0, 0, 12), **sway(25)}), (7, {**flat, "head": (0, 0, -12), **sway(-25)}),
             (11, {**flat, "head": (0, 0, 10), **sway(20)}), (15, {**flat, "head": (0, 0, -8)}), (24, {}),
         ]),
+        *_fidgets(rig, sway),
     ]
     rig.animation_data.action = actions[0]
     return actions
+
+
+def _mirror(pose):
+    """Swaps .L/.R bones and flips the sideways (Z) and twist (Y) angles: the other paw doing the same."""
+    out = {}
+    for bone, (rx, ry, rz) in pose.items():
+        side = bone.replace(".L", ".#").replace(".R", ".L").replace(".#", ".R")
+        out[side] = (rx, -ry, -rz)
+    return out
+
+
+def _fidgets(rig, sway):
+    """The sitting extras (owner 2026-12-10): Cheer loops while the ball flies (a bouncy two-paw wave), Box and Lick
+    are idle fidgets, Doze loops after a long idle. Arm X < 0 lifts a paw forward, arm Z > 0 swings arm.L outward."""
+    perky = {"ear.L": (-10, 0, 0), "ear.R": (-10, 0, 0)}
+    curl = {"forearm.L": (-40, 0, 0), "forearm.R": (-40, 0, 0)}
+    wave_l = {"arm.L": (-100, 0, 70), "arm.R": (-90, 0, -30), "head": (0, 0, 8), **curl, **perky}
+    wave_r = {**_mirror(wave_l), **curl, **perky, "head": (0, 0, -8)}
+    wave_mid = {"arm.L": (-95, 0, 50), "arm.R": (-95, 0, -50), **curl, **perky}
+    hop = 0.035
+
+    guard = {"arm.L": (-70, 0, 15), "arm.R": (-70, 0, -15), "forearm.L": (-70, 0, 0), "forearm.R": (-70, 0, 0),
+             "spine": (4, 0, 0), "ear.L": (15, 0, -10), "ear.R": (15, 0, 10)}
+    jab_l = {**guard, "arm.L": (-95, 0, -5), "forearm.L": (-5, 0, 0), "chest": (0, -12, 0), "head": (0, 0, -4)}
+    jab_r = {**guard, "arm.R": (-95, 0, 5), "forearm.R": (-5, 0, 0), "chest": (0, 12, 0), "head": (0, 0, 4)}
+
+    lick = {"arm.R": (-100, 0, 20), "forearm.R": (-90, 0, 0), "head": (15, 0, -15)}
+    lick_in = {**lick, "head": (21, 0, -15)}
+
+    doze = {"head": (15, 0, 6), "neck": (8, 0, 0), "spine": (5, 0, 0), "ear.L": (15, 0, 8), "ear.R": (15, 0, -8)}
+    doze_in = {**doze, "chest": (3, 0, 0), "head": (18, 0, 6)}
+
+    return [
+        _action(rig, "Cheer", [
+            (0, wave_l), (4, {**wave_mid, "root.loc": (0, 0, hop)}), (8, wave_r),
+            (12, {**wave_mid, "root.loc": (0, 0, hop)}), (16, wave_l),
+        ]),
+        _action(rig, "Box", [
+            (0, {}), (4, guard), (8, jab_l), (12, guard), (16, jab_r), (20, guard), (24, jab_l), (28, guard), (36, {}),
+        ]),
+        _action(rig, "Lick", [
+            (0, {}), (8, lick), (12, lick_in), (16, lick), (20, lick_in), (24, lick), (28, lick_in), (32, lick),
+            (36, lick_in), (40, lick), (48, {}),
+        ]),
+        _action(rig, "Doze", [(0, {**doze, **sway(-3)}), (36, {**doze_in, **sway(3)}), (72, {**doze, **sway(-3)})]),
+    ]
