@@ -5,6 +5,14 @@ namespace Game.Core
     /// <summary>Aim-preview dots integrated exactly like PhysX (semi-implicit Euler), so the preview equals the flight.</summary>
     public static class TrajectoryMath
     {
+        /// <summary>One dot per physics step, enough to cover <paramref name="previewSeconds"/>: close enough to read as a line.</summary>
+        public static int DotCount(float previewSeconds, float fixedDt) =>
+            Mathf.Max(1, Mathf.CeilToInt(previewSeconds / fixedDt - 1e-3f));
+
+        /// <summary>Dot <paramref name="index"/>'s size: full at the pouch, shrinking to <paramref name="tipScale"/> at the far end, so the line points the way the ball goes.</summary>
+        public static float DotScale(int index, int count, float tipScale) =>
+            count <= 1 ? 1f : Mathf.Lerp(1f, tipScale, index / (count - 1f));
+
         public static int StepsPerDot(float previewSeconds, int dots, float fixedDt) =>
             Mathf.Max(1, Mathf.RoundToInt(previewSeconds / dots / fixedDt));
 

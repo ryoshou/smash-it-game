@@ -183,7 +183,8 @@ namespace Game.Editor
 
             var pouch = new GameObject("Pouch").transform;
             pouch.position = PouchPosition;
-            var view = SlingshotSceneParts.BuildSlingshot(pouch, MaterialsFolder, Material);
+            var tuning = AssetDatabase.LoadAssetAtPath<ShotTuning>(ConfigFolder + "/ShotTuning.asset");
+            var view = SlingshotSceneParts.BuildSlingshot(pouch, tuning.previewSeconds, MaterialsFolder, Material);
             var pool = new GameObject("Ball Pool").AddComponent<BallPool>();
             SetReference(pool, "ballPrefab", ballPrefab.GetComponent<YarnBall>());
             var spawner = new GameObject("Level Spawner").AddComponent<LevelSpawner>();
@@ -205,7 +206,6 @@ namespace Game.Editor
             var bootstrap = new GameObject("Bootstrap");
             var input = bootstrap.AddComponent<SlingshotInput>();
             var game = bootstrap.AddComponent<GameBootstrap>();
-            var tuning = AssetDatabase.LoadAssetAtPath<ShotTuning>(ConfigFolder + "/ShotTuning.asset");
             // Over the HUD; under the tuning panel (so its sliders stay clear) and the meta screens.
             var coach = CoachSceneParts.Build(ui.Canvas, pouch, camera);
             var debugPanel = UiSceneParts.BuildDebugPanel(ui, game, tuning);
