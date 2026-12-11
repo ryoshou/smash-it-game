@@ -61,5 +61,33 @@ namespace Game.Levels
         SkullCandle,
         CandleTrio,
         Lantern,
+        // Diner (levels 201–225; rooms 9–12 spec §4)
+        Mustard,
+        SpiceJar,
+        SoupBowl,
+        StockPot,
+        MenuCard,
+        DinerMeal,
+        // Bakery (levels 226–250)
+        Macaron,
+        CreamPuff,
+        Egg,
+        CookieTin,
+        FlourSack,
+        MixingBowl,
+        CinnamonRoll,
+        // Toy Room (levels 251–275): toys at toy size
+        ToyBlock,
+        GemDie,
+        Pillow,
+        Parcel,
+        // Farmers' Market (levels 276–300)
+        Crate,
+        Carrot,
+        Onion,
+        Potato,
+        Lettuce,
+        Grapes,
+        Cooler,
     }
 }

@@ -37,10 +37,10 @@ namespace Game.Tests
         }
 
         [Test]
-        public void EveryKind_IsInTheCatalog_51Kinds()
+        public void EveryKind_IsInTheCatalog_75Kinds()
         {
-            Assert.AreEqual(51, Enum.GetValues(typeof(PropKind)).Length);
-            Assert.AreEqual(51, catalog.specs.Length);
+            Assert.AreEqual(75, Enum.GetValues(typeof(PropKind)).Length);
+            Assert.AreEqual(75, catalog.specs.Length);
         }
 
         /// <summary>

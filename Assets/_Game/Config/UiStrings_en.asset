@@ -67,6 +67,10 @@ MonoBehaviour:
   - Garden
   - Game Night
   - Haunted Hall
+  - Diner
+  - Bakery
+  - Toy Room
+  - Farmers' Market
   propNames:
   - Keycap
   - Wide Keycap
@@ -119,3 +123,27 @@ MonoBehaviour:
   - Skull Candle
   - Candle Trio
   - Lantern
+  - Mustard
+  - Spice Jar
+  - Soup Bowl
+  - Stock Pot
+  - Menu
+  - Blue-Plate Special
+  - Macaron
+  - Cream Puff
+  - Egg
+  - Cookie Tin
+  - Flour Sack
+  - Mixing Bowl
+  - Cinnamon Roll
+  - Toy Block
+  - Gem Die
+  - Pillow
+  - Parcel
+  - Crate
+  - Carrot
+  - Onion
+  - Potato
+  - Lettuce
+  - Grapes
+  - Cooler

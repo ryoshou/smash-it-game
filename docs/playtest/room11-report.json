@@ -1,0 +1,229 @@
+{
+    "rows": [
+        {
+            "id": "R11_L251",
+            "fingerprint": "0f3ce95afa1e279a",
+            "attempts": 30,
+            "wins": 25,
+            "clearRate": 0.8333333134651184,
+            "medianShotsOnWin": 5.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L252",
+            "fingerprint": "da10e0cb2848bfec",
+            "attempts": 30,
+            "wins": 13,
+            "clearRate": 0.4333333373069763,
+            "medianShotsOnWin": 6.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L253",
+            "fingerprint": "f64cb1ea5c35f324",
+            "attempts": 30,
+            "wins": 20,
+            "clearRate": 0.6666666865348816,
+            "medianShotsOnWin": 7.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L254",
+            "fingerprint": "8c3fe0eb9c2fdc15",
+            "attempts": 30,
+            "wins": 14,
+            "clearRate": 0.46666666865348816,
+            "medianShotsOnWin": 7.5,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L255",
+            "fingerprint": "6237d10d1d77f155",
+            "attempts": 30,
+            "wins": 12,
+            "clearRate": 0.4000000059604645,
+            "medianShotsOnWin": 6.0,
+            "band": "hard"
+        },
+        {
+            "id": "R11_L256",
+            "fingerprint": "1cd052ea85636108",
+            "attempts": 30,
+            "wins": 26,
+            "clearRate": 0.8666666746139526,
+            "medianShotsOnWin": 5.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L257",
+            "fingerprint": "45da554d1f2de08c",
+            "attempts": 30,
+            "wins": 27,
+            "clearRate": 0.8999999761581421,
+            "medianShotsOnWin": 7.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L258",
+            "fingerprint": "6fafd5d828ba63e4",
+            "attempts": 30,
+            "wins": 28,
+            "clearRate": 0.9333333373069763,
+            "medianShotsOnWin": 6.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L259",
+            "fingerprint": "0abdc01f21206f4e",
+            "attempts": 30,
+            "wins": 16,
+            "clearRate": 0.5333333611488342,
+            "medianShotsOnWin": 8.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L260",
+            "fingerprint": "90d38b56308f7ba7",
+            "attempts": 30,
+            "wins": 19,
+            "clearRate": 0.6333333253860474,
+            "medianShotsOnWin": 5.0,
+            "band": "hard"
+        },
+        {
+            "id": "R11_L261",
+            "fingerprint": "dfb71ce8fc43880a",
+            "attempts": 30,
+            "wins": 28,
+            "clearRate": 0.9333333373069763,
+            "medianShotsOnWin": 6.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L262",
+            "fingerprint": "ca31afc1103c4614",
+            "attempts": 30,
+            "wins": 28,
+            "clearRate": 0.9333333373069763,
+            "medianShotsOnWin": 5.5,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L263",
+            "fingerprint": "4126b93c4dae7164",
+            "attempts": 30,
+            "wins": 16,
+            "clearRate": 0.5333333611488342,
+            "medianShotsOnWin": 8.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L264",
+            "fingerprint": "fabfc6884973fecb",
+            "attempts": 30,
+            "wins": 15,
+            "clearRate": 0.5,
+            "medianShotsOnWin": 7.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L265",
+            "fingerprint": "263a196164fc9fcf",
+            "attempts": 30,
+            "wins": 7,
+            "clearRate": 0.23333333432674408,
+            "medianShotsOnWin": 6.0,
+            "band": "hard"
+        },
+        {
+            "id": "R11_L266",
+            "fingerprint": "7afd67b1e7a693d3",
+            "attempts": 30,
+            "wins": 23,
+            "clearRate": 0.7666666507720947,
+            "medianShotsOnWin": 5.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L267",
+            "fingerprint": "7cdbe1df8b44e4d8",
+            "attempts": 30,
+            "wins": 27,
+            "clearRate": 0.8999999761581421,
+            "medianShotsOnWin": 5.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L268",
+            "fingerprint": "f85e62cd1932dd9b",
+            "attempts": 30,
+            "wins": 15,
+            "clearRate": 0.5,
+            "medianShotsOnWin": 9.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L269",
+            "fingerprint": "ebfb658090253806",
+            "attempts": 30,
+            "wins": 25,
+            "clearRate": 0.8333333134651184,
+            "medianShotsOnWin": 6.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L270",
+            "fingerprint": "6580f1879f6c09f1",
+            "attempts": 30,
+            "wins": 15,
+            "clearRate": 0.5,
+            "medianShotsOnWin": 5.0,
+            "band": "hard"
+        },
+        {
+            "id": "R11_L271",
+            "fingerprint": "34c8ee3a4370260c",
+            "attempts": 30,
+            "wins": 27,
+            "clearRate": 0.8999999761581421,
+            "medianShotsOnWin": 7.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L272",
+            "fingerprint": "1fdf1a7f0ecc5dc3",
+            "attempts": 30,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
+            "medianShotsOnWin": 8.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L273",
+            "fingerprint": "2631cc76c2db1a40",
+            "attempts": 30,
+            "wins": 24,
+            "clearRate": 0.800000011920929,
+            "medianShotsOnWin": 6.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L274",
+            "fingerprint": "e7a85025b0e0e7e6",
+            "attempts": 30,
+            "wins": 24,
+            "clearRate": 0.800000011920929,
+            "medianShotsOnWin": 8.0,
+            "band": "normal"
+        },
+        {
+            "id": "R11_L275",
+            "fingerprint": "3de8608ee4bc6e48",
+            "attempts": 30,
+            "wins": 14,
+            "clearRate": 0.46666666865348816,
+            "medianShotsOnWin": 9.0,
+            "band": "hard"
+        }
+    ]
+}

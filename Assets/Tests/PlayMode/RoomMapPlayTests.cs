@@ -105,18 +105,47 @@ namespace Game.Tests
 
         private static string FillSprite(string card) => Image(card, "Bar/Fill").sprite.name;
 
-        /// <summary>Rooms 6–8 spec §7: eight room cards, in a panel that fits an iPad's ~1662-tall canvas with room
-        /// for its status bar.</summary>
+        /// <summary>Rooms 9–12 spec §7: twelve room cards in a scroll view, in a panel that fits an iPad's ~1662-tall
+        /// canvas with room for its status bar.</summary>
         [UnityTest]
-        public IEnumerator Map_HasEightCards_AndFitsAnIPad()
+        public IEnumerator Map_HasTwelveCards_AndFitsAnIPad()
         {
             yield return Launch(SavedInKitchen);
             var map = UnityEngine.Object.FindAnyObjectByType<RoomMapPanel>(UnityEngine.FindObjectsInactive.Include);
 
-            for (int room = 1; room <= 8; room++)
-                Assert.IsNotNull(map.transform.Find($"Panel/Room {room}"), $"Room {room}");
+            for (int room = 1; room <= 12; room++)
+                Assert.IsNotNull(ButtonNamed<RoomMapPanel>($"Room {room}"), $"Room {room}");
+            Assert.IsNotNull(map.GetComponentInChildren<UnityEngine.UI.ScrollRect>(true), "the cards scroll");
             var panel = (UnityEngine.RectTransform)map.transform.Find("Panel");
             Assert.LessOrEqual(panel.sizeDelta.y, IPadCanvasHeight - IPadStatusBar);
+        }
+
+        /// <summary>Rooms 9–12 spec §7: the map opens scrolled so the current room's card is in view.</summary>
+        [UnityTest]
+        public IEnumerator Map_OpensScrolledToTheCurrentRoom()
+        {
+            yield return Launch(SavedInMarket);
+            Tap<HomeScreen>("Rooms");
+            yield return null;
+            UnityEngine.Canvas.ForceUpdateCanvases();
+
+            // Eight cards fill the viewport exactly, so the last room's card is only on screen if the map scrolled.
+            var scroll = UnityEngine.Object.FindAnyObjectByType<RoomMapPanel>().GetComponentInChildren<UnityEngine.UI.ScrollRect>();
+            var card = (UnityEngine.RectTransform)ButtonNamed<RoomMapPanel>("Room 12").transform;
+            var view = WorldRect(scroll.viewport);
+            var shown = WorldRect(card);
+            Assert.Less(scroll.verticalNormalizedPosition, 1f, "scrolled down from the top");
+            Assert.GreaterOrEqual(shown.yMin, view.yMin - 1f, "card bottom inside the viewport");
+            Assert.LessOrEqual(shown.yMax, view.yMax + 1f, "card top inside the viewport");
+        }
+
+        private const int SavedInMarket = 280; // level 281, room 12
+
+        private static UnityEngine.Rect WorldRect(UnityEngine.RectTransform rect)
+        {
+            var corners = new UnityEngine.Vector3[4];
+            rect.GetWorldCorners(corners);
+            return UnityEngine.Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
         }
 
         // 1536x2048 under the 1080x1920 scaler matching 0.5: 2048 / sqrt(1536 / 1080 * 2048 / 1920) ≈ 1662.

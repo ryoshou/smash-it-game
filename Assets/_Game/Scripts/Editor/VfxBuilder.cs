@@ -67,6 +67,7 @@ namespace Game.Editor
             };
             AddKitchen(kindBursts, material);
             AddRooms(kindBursts, material);
+            AddMore(kindBursts, material);
             FillLibrary(puff, sparkle, paperPuff, sparks, kindBursts);
             AssetDatabase.SaveAssets();
         }
@@ -112,6 +113,36 @@ namespace Game.Editor
             bursts[PropKind.SkullCandle] = Save(Crumbs("WaxCrumbs", material, new Color(0.95f, 0.9f, 0.75f)));
             bursts[PropKind.CandleTrio] = Save(Burst("CandleEmbers", material, 18, 0.45f, new Vector2(0.015f, 0.04f), new Vector2(1f, 2.2f), 0.5f, new Color(1f, 0.75f, 0.3f), Butter));
             bursts[PropKind.Lantern] = Save(Burst("LanternSparkle", material, 22, 0.45f, new Vector2(0.02f, 0.05f), new Vector2(1.3f, 2.7f), 0.7f, new Color(1f, 0.85f, 0.5f), Color.white));
+        }
+
+        /// <summary>Rooms 9–12 kinds (rooms 9–12 spec §4): food puffs crumbs in its colour, pots and tins throw flecks,
+        /// toys pop confetti, cloth and paper drift.</summary>
+        private static void AddMore(Dictionary<PropKind, ParticleSystem> bursts, Material material)
+        {
+            bursts[PropKind.Mustard] = Save(Crumbs("MustardDrops", material, new Color(0.98f, 0.8f, 0.15f)));
+            bursts[PropKind.SpiceJar] = Save(Crumbs("SpiceDust", material, new Color(0.75f, 0.35f, 0.15f)));
+            bursts[PropKind.SoupBowl] = Save(Burst("SoupChips", material, 18, 0.45f, new Vector2(0.03f, 0.06f), new Vector2(1.1f, 2.3f), 0.9f, Color.white, new Color(0.85f, 0.45f, 0.2f)));
+            bursts[PropKind.StockPot] = Save(Burst("PotFlecks", material, 20, 0.45f, new Vector2(0.02f, 0.05f), new Vector2(1.2f, 2.5f), 0.8f, Silver, Smoke));
+            bursts[PropKind.MenuCard] = Save(Burst("MenuScraps", material, 14, 0.6f, new Vector2(0.03f, 0.07f), new Vector2(0.6f, 1.4f), 0.4f, Cream, new Color(0.85f, 0.25f, 0.2f)));
+            bursts[PropKind.DinerMeal] = Save(Crumbs("MealCrumbs", material, new Color(0.7f, 0.45f, 0.25f)));
+            bursts[PropKind.Macaron] = Save(Confetti("MacaronCrumbs", material, Pink, Sky));
+            bursts[PropKind.CreamPuff] = Save(Burst("CreamPuffs", material, 20, 0.5f, new Vector2(0.03f, 0.07f), new Vector2(0.6f, 1.4f), 0.4f, Milk, Butter));
+            bursts[PropKind.Egg] = Save(Burst("EggShell", material, 18, 0.45f, new Vector2(0.02f, 0.05f), new Vector2(1f, 2.2f), 0.9f, Milk, new Color(1f, 0.8f, 0.2f)));
+            bursts[PropKind.CookieTin] = Save(Burst("TinFlecks", material, 18, 0.4f, new Vector2(0.02f, 0.045f), new Vector2(1.1f, 2.4f), 0.8f, Sand, Silver));
+            bursts[PropKind.FlourSack] = Save(Burst("FlourCloud", material, 34, 0.8f, new Vector2(0.05f, 0.12f), new Vector2(0.4f, 1.2f), 0.1f, Milk, Cream));
+            bursts[PropKind.MixingBowl] = Save(Burst("BowlChips", material, 18, 0.45f, new Vector2(0.03f, 0.06f), new Vector2(1.1f, 2.3f), 0.9f, Color.white, Mint));
+            bursts[PropKind.CinnamonRoll] = Save(Crumbs("CinnamonCrumbs", material, new Color(0.7f, 0.42f, 0.22f)));
+            bursts[PropKind.ToyBlock] = Save(Confetti("BlockConfetti", material, new Color(0.95f, 0.35f, 0.35f), new Color(0.35f, 0.6f, 0.95f)));
+            bursts[PropKind.GemDie] = Save(Burst("GemSparkle", material, 20, 0.4f, new Vector2(0.02f, 0.05f), new Vector2(1.2f, 2.6f), 0.7f, Violet, Color.white));
+            bursts[PropKind.Pillow] = Save(Burst("PillowFluff", material, 24, 0.9f, new Vector2(0.04f, 0.09f), new Vector2(0.4f, 1.1f), -0.02f, Color.white, Pink));
+            bursts[PropKind.Parcel] = Save(Confetti("ParcelScraps", material, Sand, Wood));
+            bursts[PropKind.Crate] = Save(Burst("CrateSplinters", material, 20, 0.45f, new Vector2(0.025f, 0.06f), new Vector2(1f, 2.2f), 0.9f, Wood, Sand));
+            bursts[PropKind.Carrot] = Save(Crumbs("CarrotBits", material, new Color(1f, 0.5f, 0.1f)));
+            bursts[PropKind.Onion] = Save(Crumbs("OnionBits", material, new Color(0.85f, 0.6f, 0.75f)));
+            bursts[PropKind.Potato] = Save(Crumbs("PotatoBits", material, new Color(0.8f, 0.65f, 0.4f)));
+            bursts[PropKind.Lettuce] = Save(Crumbs("LettuceBits", material, new Color(0.45f, 0.82f, 0.3f)));
+            bursts[PropKind.Grapes] = Save(Crumbs("GrapeDrops", material, new Color(0.55f, 0.25f, 0.65f)));
+            bursts[PropKind.Cooler] = Save(Burst("CoolerIce", material, 24, 0.5f, new Vector2(0.03f, 0.07f), new Vector2(1f, 2.2f), 0.8f, Sky, Color.white));
         }
 
         /// <summary>Game pieces: a quick pop of square-ish bits in two colours.</summary>

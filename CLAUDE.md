@@ -4,9 +4,9 @@
 Google Play soft launch of **Kitty Knockout** v1.0.0 per `docs/superpowers/specs/2026-12-04-play-soft-launch-design.md`
 (plan: `docs/superpowers/plans/2026-12-07-play-soft-launch.md`): Android first, a few English-speaking non-EU countries,
 no purchase (`AppConfig.purchasesEnabled` off), Firebase crash reports + play events, the Meshy cat ships (`tools/blender/cat/PROMPT.md`). iOS store
-release later (no Apple developer account yet); iOS builds must keep working. 200 levels in 8 rooms: Home Office 1–25,
+release later (no Apple developer account yet); iOS builds must keep working. 300 levels in 12 rooms: Home Office 1–25,
 Kitchen 26–50, Café 51–75, Library 76–100, Gaming Den 101–125, Garden 126–150, Game Night 151–175, Haunted Hall
-176–200; after 200 play wraps to 1. Approved feel is frozen: don't change existing ShotTuning defaults, keycap
+176–200, Diner 201–225, Bakery 226–250, Toy Room 251–275, Farmers' Market 276–300; after 300 play wraps to 1. Approved feel is frozen: don't change existing ShotTuning defaults, keycap
 colliders/masses, camera, pouch, ball physics, Room 1 layouts or the back desk's position. A prop resting over the gap
 between the desks for `wedgeStuckSeconds` is let through the back desk's top to fall (`WedgeRule`, owner 2026-11-10:
 nothing may stay stuck there). Player settings are code (`ReleaseSettings`), applied by every build.
@@ -21,12 +21,12 @@ nothing may stay stuck there). Player settings are code (`ReleaseSettings`), app
   - `Controls/` SlingshotInput · `View/` SlingshotView · `UI/` Hud, ResultPanel, HomeScreen, RoomMapPanel, PausePanel, ScreenFade (cream flash-in on level loads), CoachOverlay (first-play guide: finger + ghost ball over the slingshot, shown while `FirstPlayCoach.IsDue`, posed by CoachTimeline), DebugTuningPanel
   - `Juice/` feedback (listens to GameEvents, never referenced by gameplay) · `Audio/` sfxr synth (ported from ant-game)
   - `GameBootstrap.cs` owns and ticks the round · `AppController.cs` owns the app around it (flow, save, panels, ads)
-- `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts, ReleaseSettings (player settings + icons), AppIconBuilder (`Smash/Render App Icon`: icon + Play feature graphic from the game), prop sources (PropPrefabBuilder, KitchenPropSources, RoomPropSources for rooms 6–8); UI look in UiStyle (buttons,
+- `Assets/_Game/Scripts/Editor/` → `Game.Editor.asmdef`: PrototypeSceneBuilder, BuildScripts, ReleaseSettings (player settings + icons), AppIconBuilder (`Smash/Render App Icon`: icon + Play feature graphic from the game), prop sources (PropPrefabBuilder, KitchenPropSources, RoomPropSources for rooms 6–8, MorePropSources for rooms 9–12); UI look in UiStyle (buttons,
   badges, every popup as the pack's spiral notebook, row cards, bars; fixed CandyLook colours, no per-room tint; the in-play HUD floats over the room — Shots tile under its tab, Level label, bare gear; the result's main button sits mid-screen; home shows the level on Play under the room's ribbon; the win has a turning sunburst — `Spin`) over UiSprites (dobo_ui Vector UI
   Pack in `Art/Packs/DoboVectorUi/` — git-ignored, its licence forbids redistribution and the repo is public, so run
   `tools/assets/import-packs.sh` after cloning (it also copies the pack's tracked `.meta` files from `tools/assets/dobo-meta/`,
   keeping the scene's sprite GUIDs; builds refuse to run without the pack); replay + guide finger still Kenney, no-ads still drawn: flagged stand-ins); `Rooms/` (RoomKit + one
-  builder per room); `Levels/` (LayoutKit, Room<N>Layouts, Room<N>LevelBuilder, GameLevelListBuilder)
+  builder per room); `Levels/` (LayoutKit, MoreLayoutKit, Room<N>Layouts, Room<N>LevelBuilder, GameLevelListBuilder)
 - `Assets/_Game/Config/` ScriptableObject assets · `Assets/_Game/Levels/` level data · `Assets/_Game/Scenes/Game.unity`
 - `Assets/_Game/Art/` Packs/ (copied by `tools/assets/import-packs.sh` from `pack-manifest.txt`), Generated/ (Blender output), Materials/
   — every file needs a row in `docs/asset-licenses.md`; `ArtPostprocessor` + `ArtCheck` enforce budgets on import

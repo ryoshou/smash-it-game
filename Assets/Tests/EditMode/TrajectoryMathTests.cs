@@ -39,6 +39,24 @@ namespace Game.Tests
         }
 
         [Test]
+        public void DotCount_OneDotPerPhysicsStep_CoversThePreviewTime()
+        {
+            Assert.AreEqual(18, TrajectoryMath.DotCount(0.35f, 0.02f));
+            Assert.AreEqual(10, TrajectoryMath.DotCount(0.2f, 0.02f));
+            Assert.AreEqual(1, TrajectoryMath.DotCount(0.01f, 0.02f));
+            Assert.AreEqual(1, TrajectoryMath.DotCount(0f, 0.02f));
+        }
+
+        [Test]
+        public void DotScale_FullSizeAtThePouch_TaperingToTheTip()
+        {
+            Assert.AreEqual(1f, TrajectoryMath.DotScale(0, 18, 0.5f), Tolerance);
+            Assert.AreEqual(0.5f, TrajectoryMath.DotScale(17, 18, 0.5f), Tolerance);
+            Assert.Greater(TrajectoryMath.DotScale(8, 18, 0.5f), TrajectoryMath.DotScale(9, 18, 0.5f));
+            Assert.AreEqual(1f, TrajectoryMath.DotScale(0, 1, 0.5f), Tolerance);
+        }
+
+        [Test]
         public void StepsPerDot_Defaults()
         {
             Assert.AreEqual(1, TrajectoryMath.StepsPerDot(0.2f, 8, 0.02f));

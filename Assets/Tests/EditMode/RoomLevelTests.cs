@@ -31,8 +31,14 @@ namespace Game.Tests
         private static readonly HashSet<int> GardenFeasts = new HashSet<int> { 127, 133, 138, 143, 148 };
         private static readonly HashSet<int> GardenHard = new HashSet<int> { 130, 135, 140, 145, 150 };
 
+        private const int BakeryRoom = 10;
+        // Rooms 9–12 spec §5: three bakery feasts, never on a Hard slot.
+        private static readonly HashSet<int> BakeryFeasts = new HashSet<int> { 228, 238, 246 };
+        private static readonly HashSet<int> BakeryHard = new HashSet<int> { 230, 235, 240, 245, 250 };
+
         private static (HashSet<int> feasts, HashSet<int> hard) FeastSchedule(int room) =>
-            room == KitchenRoom ? (KitchenFeasts, KitchenHard) : (GardenFeasts, GardenHard);
+            room == KitchenRoom ? (KitchenFeasts, KitchenHard)
+            : room == BakeryRoom ? (BakeryFeasts, BakeryHard) : (GardenFeasts, GardenHard);
 
         private static int FirstNumber(int room) => (room - 1) * LevelsPerRoom + 1;
 
@@ -42,6 +48,9 @@ namespace Game.Tests
         [TestCase(5)]
         [TestCase(7)]
         [TestCase(8)]
+        [TestCase(9)]
+        [TestCase(11)]
+        [TestCase(12)]
         public void Room_Has25Levels_WithHardEveryFifth(int room)
         {
             var list = Room(room);
@@ -63,6 +72,9 @@ namespace Game.Tests
         [TestCase(5)]
         [TestCase(7)]
         [TestCase(8)]
+        [TestCase(9)]
+        [TestCase(11)]
+        [TestCase(12)]
         public void Room_ShotsWithinFiveToTen(int room)
         {
             var list = Room(room);
@@ -79,6 +91,10 @@ namespace Game.Tests
         [TestCase(6)]
         [TestCase(7)]
         [TestCase(8)]
+        [TestCase(9)]
+        [TestCase(10)]
+        [TestCase(11)]
+        [TestCase(12)]
         public void Room_EveryPropIsATarget(int room)
         {
             var list = Room(room);
@@ -95,6 +111,10 @@ namespace Game.Tests
         [TestCase(6, new[] { 129, 134, 139, 144, 147, 150 })]
         [TestCase(7, new[] { 154, 158, 163, 168, 172, 175 })]
         [TestCase(8, new[] { 179, 184, 188, 193, 197, 200 })]
+        [TestCase(9, new[] { 204, 209, 213, 218, 222, 225 })]
+        [TestCase(10, new[] { 229, 234, 239, 243, 247, 250 })]
+        [TestCase(11, new[] { 254, 259, 263, 268, 272, 275 })]
+        [TestCase(12, new[] { 279, 284, 288, 293, 297, 300 })]
         public void Room_TwoDeskLevels_UseTheBackDesk(int room, int[] twoDeskNumbers)
         {
             var list = Room(room);
@@ -117,6 +137,10 @@ namespace Game.Tests
         [TestCase(6)]
         [TestCase(7)]
         [TestCase(8)]
+        [TestCase(9)]
+        [TestCase(10)]
+        [TestCase(11)]
+        [TestCase(12)]
         public void Room_LevelsUseItsOwnTheme(int room)
         {
             var theme = AssetDatabase.LoadAssetAtPath<RoomTheme>(GameLevelListBuilder.ThemePath(room));
@@ -126,9 +150,10 @@ namespace Game.Tests
         }
 
         /// <summary>Kitchen spec §4: 8 feasts spread through the room (the first within three levels), Hard every 5th;
-        /// the Garden (rooms 6–8 spec §5) has five feasts.</summary>
+        /// the Garden (rooms 6–8 spec §5) has five feasts, the Bakery (rooms 9–12 spec §5) three.</summary>
         [TestCase(KitchenRoom)]
         [TestCase(GardenRoom)]
+        [TestCase(BakeryRoom)]
         public void FeastRoom_FeastsAndHardOnSchedule(int room)
         {
             var list = Room(room);
@@ -149,6 +174,7 @@ namespace Game.Tests
         /// <summary>Feasts get extra shots: they are a reward, never a puzzle.</summary>
         [TestCase(KitchenRoom)]
         [TestCase(GardenRoom)]
+        [TestCase(BakeryRoom)]
         public void FeastRoom_ShotsWithinBands(int room)
         {
             var list = Room(room);
@@ -189,6 +215,23 @@ namespace Game.Tests
             Assert.Greater(list.At(list.Count - 1).props.Length, most, "level 50 should be the biggest feast");
         }
 
+        /// <summary>Rooms 9–12 spec §5: Normal and Hard levels hold 8–18 props, feasts 25–40 with 12–18 shots.</summary>
+        [TestCase(9)]
+        [TestCase(10)]
+        [TestCase(11)]
+        [TestCase(12)]
+        public void NewRoom_PropCountsAndFeastShots(int room)
+        {
+            var list = Room(room);
+            for (int i = 0; i < list.Count; i++)
+            {
+                var level = list.At(i);
+                bool feast = level.difficulty == Difficulty.Feast;
+                Assert.That(level.props.Length, feast ? Is.InRange(25, 40) : Is.InRange(8, 18), level.id);
+                if (feast) Assert.That(level.shots, Is.InRange(12, 18), level.id);
+            }
+        }
+
         /// <summary>Next room (debug panel) and the reveal bar step 1 → 26 → 51 → 76 → 101 → 126 → back to 1.</summary>
         [Test]
         public void GameList_RoomStartsEvery25()
@@ -218,7 +261,7 @@ namespace Game.Tests
             Assert.AreEqual(GameLevelListBuilder.RoomCount * LevelsPerRoom, game.Count, "25 levels a room");
             for (int i = 0; i < game.Count; i++)
             {
-                var match = Regex.Match(game.At(i).id, @"^R(\d)_L(\d{2,})$");
+                var match = Regex.Match(game.At(i).id, @"^R(\d+)_L(\d{2,})$");
                 Assert.IsTrue(match.Success, game.At(i).id);
                 Assert.AreEqual(i + 1, int.Parse(match.Groups[2].Value), game.At(i).id);
                 Assert.AreEqual(i / LevelsPerRoom + 1, int.Parse(match.Groups[1].Value), game.At(i).id);
@@ -240,7 +283,11 @@ namespace Game.Tests
                 "101:SodaCan", "111:GameController", "116:FizzySoda",
                 "126:Pie,Muffin", "128:Bread", "131:Baguette", "132:WaffleStack", "136:Thermos", "141:WineBottle", "146:PicnicBasket",
                 "151:Die", "153:Domino", "156:Meeple", "161:Pawn", "166:BoardHouse",
-                "176:Pumpkin", "178:Skull", "181:CandleTrio", "186:JackOLantern", "191:Lantern", "194:SkullCandle" };
+                "176:Pumpkin", "178:Skull", "181:CandleTrio", "186:JackOLantern", "191:Lantern", "194:SkullCandle",
+                "201:Mustard", "203:SpiceJar", "206:SoupBowl", "208:MenuCard", "211:StockPot", "214:DinerMeal",
+                "226:Macaron", "227:CinnamonRoll", "231:CreamPuff", "232:Egg", "233:MixingBowl", "236:CookieTin", "241:FlourSack",
+                "251:ToyBlock", "253:GemDie", "256:Pillow", "261:Parcel",
+                "276:Crate", "277:Carrot", "278:Onion", "281:Potato", "282:Lettuce", "286:Grapes", "291:Cooler" };
             var game = GameList();
             var seen = new HashSet<PropKind>();
             var intros = new List<string>();
