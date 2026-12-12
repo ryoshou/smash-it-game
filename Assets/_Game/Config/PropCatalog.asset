@@ -27,6 +27,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1
   - kind: 1
     variants:
     - prefab: {fileID: 3536519658118663959, guid: 8cd0ef84713fb4797be17967222c886b, type: 3}
@@ -41,6 +43,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1
   - kind: 2
     variants:
     - prefab: {fileID: 897052089361910094, guid: 7ce5e9fda0ea6496e839d9ee6def8277, type: 3}
@@ -55,6 +59,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1
   - kind: 3
     variants:
     - prefab: {fileID: 4698254244580445477, guid: b998f2a7f9e9245a59167f8c2ef5d25c, type: 3}
@@ -69,6 +75,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1
   - kind: 4
     variants:
     - prefab: {fileID: 2051277144958418116, guid: ffcb7d1a6490c432bbd1e670a8625185, type: 3}
@@ -83,6 +91,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 1
   - kind: 5
     variants:
     - prefab: {fileID: 8507893776585656187, guid: 5fb6055ab8d824cfc91ef5fe96dcefcd, type: 3}
@@ -93,6 +103,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 1
   - kind: 6
     variants:
     - prefab: {fileID: 5047200358938770020, guid: 9d810f88441c14331818d9607a32df20, type: 3}
@@ -103,6 +115,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 7
     variants:
     - prefab: {fileID: 5925604682420044174, guid: 53e0b0309945c461da51423397f38ed2, type: 3}
@@ -113,6 +127,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 1
   - kind: 8
     variants:
     - prefab: {fileID: 6679627716603554586, guid: 7acf6f2dac1fe440bb566c9c020a7f3a, type: 3}
@@ -123,6 +139,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 0
   - kind: 9
     variants:
     - prefab: {fileID: 2190144749066342658, guid: 7e9ff421426e84316883585d19d8be0f, type: 3}
@@ -133,6 +151,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 1
   - kind: 10
     variants:
     - prefab: {fileID: 1567952256981389242, guid: d049f0e1be58e43ba90f3839e47e19e1, type: 3}
@@ -147,6 +167,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 1
   - kind: 11
     variants:
     - prefab: {fileID: 8323992310772923183, guid: 145f7c96fdee34c1ba1a3694e4246c7e, type: 3}
@@ -157,6 +179,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 1
+    hasFlatTop: 0
   - kind: 12
     variants:
     - prefab: {fileID: 1858815410445388282, guid: ddd106196574e4b8293e79f54e2e562d, type: 3}
@@ -169,6 +193,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 6
+    hasFlatTop: 0
   - kind: 13
     variants:
     - prefab: {fileID: 6314240468035738439, guid: 6af823161611a44e0a835edd23198d90, type: 3}
@@ -179,6 +205,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 1
+    hasFlatTop: 0
   - kind: 14
     variants:
     - prefab: {fileID: 603821487826563583, guid: b530c26e1084a453288b91747e57a025, type: 3}
@@ -193,6 +221,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 15
     variants:
     - prefab: {fileID: 7578372077136963960, guid: b2e43fd92b1514a8ebbf8225b342d77a, type: 3}
@@ -207,6 +237,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 1
   - kind: 16
     variants:
     - prefab: {fileID: 850116905741001557, guid: fdad1b2a8add447d1b0e152198ec1121, type: 3}
@@ -221,6 +253,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 0
   - kind: 17
     variants:
     - prefab: {fileID: 7411768833347630432, guid: ecd88adb218d64736801bcd5d68d0ab0, type: 3}
@@ -231,6 +265,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 3
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 0
   - kind: 18
     variants:
     - prefab: {fileID: 6531845891251215846, guid: c3b18e173e6b84081b3c5fc1f80bc151, type: 3}
@@ -241,6 +277,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 1
   - kind: 19
     variants:
     - prefab: {fileID: 3983038080623513683, guid: 5ede240e0392741a3aa0d40d634331ee, type: 3}
@@ -251,6 +289,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 1
   - kind: 20
     variants:
     - prefab: {fileID: 5463838187759836092, guid: 9555910d1e54648c1b84762276145116, type: 3}
@@ -261,6 +301,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 21
     variants:
     - prefab: {fileID: 5947138022068199735, guid: be87bdb7af526456ab6d1d1b07bebd57, type: 3}
@@ -271,6 +313,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 1
+    hasFlatTop: 0
   - kind: 22
     variants:
     - prefab: {fileID: 950906465515788657, guid: 90a34d33192524ff3bc77ac83473137d, type: 3}
@@ -281,6 +325,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 1
+    hasFlatTop: 1
   - kind: 23
     variants:
     - prefab: {fileID: 3950799812342131795, guid: 0f4deb96cb6b04ee798469a5399c0f32, type: 3}
@@ -291,6 +337,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 1
+    hasFlatTop: 0
   - kind: 24
     variants:
     - prefab: {fileID: 6930836825290932150, guid: cb367cdf9a63b4d7fa8da6e94f06785d, type: 3}
@@ -301,6 +349,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 1
   - kind: 25
     variants:
     - prefab: {fileID: 1565110214441328480, guid: 098362ef99bc34aeea62f28b24b64407, type: 3}
@@ -311,6 +361,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 26
     variants:
     - prefab: {fileID: 4240956890412952952, guid: dd71f1fc682f5468790d73739fe92e95, type: 3}
@@ -321,6 +373,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 27
     variants:
     - prefab: {fileID: 4582594880664263385, guid: 0a2846109dbc34fd894f8ac328d5356b, type: 3}
@@ -331,6 +385,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 1
   - kind: 28
     variants:
     - prefab: {fileID: 3662612269356026287, guid: 873dd27253d0f423da5f68065f9d1ab7, type: 3}
@@ -341,6 +397,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 29
     variants:
     - prefab: {fileID: 4540883498433352713, guid: f848057caf6c849b495a5092b2db79d4, type: 3}
@@ -351,6 +409,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 30
     variants:
     - prefab: {fileID: 6142747126979732699, guid: d3334ee6a237048af979c2e37dd791c0, type: 3}
@@ -361,6 +421,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 31
     variants:
     - prefab: {fileID: 2151304450886862460, guid: 9f108444385ed43acb55d583166f59b1, type: 3}
@@ -371,6 +433,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 1
   - kind: 32
     variants:
     - prefab: {fileID: 2049560267637807310, guid: b9998a149a4f243a48f0ca833cc51b9a, type: 3}
@@ -383,6 +447,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 1
   - kind: 33
     variants:
     - prefab: {fileID: 4452418519125384986, guid: e8ba1251687194351b2de2a741adbb40, type: 3}
@@ -393,6 +459,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 34
     variants:
     - prefab: {fileID: 9081175469739588106, guid: a72ee7f0e4aae42c589ffc07677ef631, type: 3}
@@ -403,6 +471,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 1
   - kind: 35
     variants:
     - prefab: {fileID: 9157183725647296648, guid: 4b80488e425354e8ca3c70d4f98a1300, type: 3}
@@ -413,6 +483,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 1
+    hasFlatTop: 0
   - kind: 36
     variants:
     - prefab: {fileID: 46678437528012611, guid: d120d9263c4824ae0b94760ac5ab60b5, type: 3}
@@ -423,6 +495,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 0
   - kind: 37
     variants:
     - prefab: {fileID: 4910060935388824655, guid: d7f93ea2e73754eac94d5171d4ec4d85, type: 3}
@@ -433,6 +507,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 6
+    hasFlatTop: 1
   - kind: 38
     variants:
     - prefab: {fileID: 4889694354532439118, guid: 77783964786f346debe71beb6085d3ec, type: 3}
@@ -443,6 +519,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 39
     variants:
     - prefab: {fileID: 7197196331717365334, guid: 173c53f8085464b708b18b401fa3900e, type: 3}
@@ -453,6 +531,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 40
     variants:
     - prefab: {fileID: 149236448967138269, guid: 9e9699d52738d4d5980cee24e9392c59, type: 3}
@@ -469,6 +549,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1
   - kind: 41
     variants:
     - prefab: {fileID: 1589254916535919098, guid: 49134cb7bfdf94e35850bd50af82ed78, type: 3}
@@ -485,6 +567,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 6
+    hasFlatTop: 0
   - kind: 42
     variants:
     - prefab: {fileID: 2469465119966269969, guid: 431fc7171fb3f4c69b3e883e42fd0301, type: 3}
@@ -501,6 +585,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 0
   - kind: 43
     variants:
     - prefab: {fileID: 7248914468299467569, guid: e1b46595ec8054a50830a5b005c565fb, type: 3}
@@ -517,6 +603,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 0
   - kind: 44
     variants:
     - prefab: {fileID: 3417355151907388704, guid: a18db0524c5f24e47aa58e6387b202b0, type: 3}
@@ -533,6 +621,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 6
+    hasFlatTop: 0
   - kind: 45
     variants:
     - prefab: {fileID: 2378382981106971842, guid: 8f5cbe4ac790b4f8580c7267d789c8ff, type: 3}
@@ -545,6 +635,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 46
     variants:
     - prefab: {fileID: 1374959944390388816, guid: c734f08caddda410a9b6f37e7a234487, type: 3}
@@ -557,6 +649,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 47
     variants:
     - prefab: {fileID: 7382073598131888989, guid: 497791ce24c364c8bba87bf5f04a8df1, type: 3}
@@ -567,6 +661,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 48
     variants:
     - prefab: {fileID: 5642804168870332285, guid: a59321173b502469086e63946da4a8ab, type: 3}
@@ -577,6 +673,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 49
     variants:
     - prefab: {fileID: 5829007237984525072, guid: cdef492048a024c41910d43349525d68, type: 3}
@@ -587,6 +685,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 6
+    hasFlatTop: 0
   - kind: 50
     variants:
     - prefab: {fileID: 663799693167541628, guid: ce65109153b6646cca886120d2c92d9a, type: 3}
@@ -597,6 +697,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 2
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 0
   - kind: 51
     variants:
     - prefab: {fileID: 4458160914056588771, guid: 18e27dcbab8b548ee87fdcb99b223d9f, type: 3}
@@ -607,6 +709,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 0
   - kind: 52
     variants:
     - prefab: {fileID: 6430027650041978623, guid: 34e62bfea874b46f18299d5a9903f78d, type: 3}
@@ -623,6 +727,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 1
+    hasFlatTop: 1
   - kind: 53
     variants:
     - prefab: {fileID: 4246914055021372143, guid: bf99d60859228454fa942ad2b423922e, type: 3}
@@ -633,6 +739,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 54
     variants:
     - prefab: {fileID: 4722663954114637320, guid: 7e904472595b14ee496c8cde260888ba, type: 3}
@@ -643,6 +751,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 1
   - kind: 55
     variants:
     - prefab: {fileID: 1415385480028833165, guid: 90925cf20f32545de90405bd2309b18a, type: 3}
@@ -653,6 +763,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 0
   - kind: 56
     variants:
     - prefab: {fileID: 7760953178393097233, guid: 89e1b6655fae94d45884517449dc75e7, type: 3}
@@ -663,6 +775,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 57
     variants:
     - prefab: {fileID: 2426740494177103390, guid: caf9e8139679540eb9fb61bf722ef07f, type: 3}
@@ -677,6 +791,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 1
   - kind: 58
     variants:
     - prefab: {fileID: 6868130432739896322, guid: 135213a1e9ecd42509cb6f93be3d537c, type: 3}
@@ -687,6 +803,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 59
     variants:
     - prefab: {fileID: 4335858944576483191, guid: 5ccfc3eb417bf417a82ca792a9537c2d, type: 3}
@@ -699,6 +817,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 60
     variants:
     - prefab: {fileID: 2087390987905441617, guid: 4aebd6d7628fc42df8829d95ae4443ba, type: 3}
@@ -713,6 +833,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 7
+    hasFlatTop: 1
   - kind: 61
     variants:
     - prefab: {fileID: 816074459581756030, guid: cac2b82eb6e3f4101a84e0af16d988af, type: 3}
@@ -723,6 +845,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 0
   - kind: 62
     variants:
     - prefab: {fileID: 7081887343301921368, guid: e156b163f186d477b8ca7c9373083598, type: 3}
@@ -733,6 +857,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 0
+    hasFlatTop: 0
   - kind: 63
     variants:
     - prefab: {fileID: 608564121504045221, guid: e0c5aa15c01ae46bab8f5c3b3982e7da, type: 3}
@@ -743,6 +869,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 1
   - kind: 64
     variants:
     - prefab: {fileID: 513468860632168149, guid: 34f3027e515cd4171ba121ac79df273e, type: 3}
@@ -759,6 +887,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 6
+    hasFlatTop: 1
   - kind: 65
     variants:
     - prefab: {fileID: 2089724105805189222, guid: da396065e99bb4dd3b4d9f6389f1afca, type: 3}
@@ -775,6 +905,8 @@ MonoBehaviour:
     collider: 1
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1
   - kind: 66
     variants:
     - prefab: {fileID: 7186851647700997181, guid: 10766ff9df9664dee966f460478fda56, type: 3}
@@ -787,6 +919,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1
   - kind: 67
     variants:
     - prefab: {fileID: 2100002736803308448, guid: 6613a18f14f33443a84d368d3d07274b, type: 3}
@@ -797,6 +931,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 1
   - kind: 68
     variants:
     - prefab: {fileID: 618882765559348389, guid: cb477dd3fc9aa44eaaf91ceff0524faa, type: 3}
@@ -809,6 +945,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 6
+    hasFlatTop: 1
   - kind: 69
     variants:
     - prefab: {fileID: 8715000865402874967, guid: 5f566e1e629394836967132ee359bcee, type: 3}
@@ -819,6 +957,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 70
     variants:
     - prefab: {fileID: 2666823852416144037, guid: c7643b0fcc34542569361707a23f4fe3, type: 3}
@@ -829,6 +969,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 71
     variants:
     - prefab: {fileID: 8022633719642558036, guid: 2527190f63130404eb3344079f410c0f, type: 3}
@@ -839,6 +981,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 3
+    hasFlatTop: 0
   - kind: 72
     variants:
     - prefab: {fileID: 708076704358917425, guid: 69d01d362e92e4d479e55221e77bb278, type: 3}
@@ -849,6 +993,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 73
     variants:
     - prefab: {fileID: 478119671250748532, guid: 7df936cd2953442ffbdfed08e8ba29e7, type: 3}
@@ -859,6 +1005,8 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 0
   - kind: 74
     variants:
     - prefab: {fileID: 8776101209913436747, guid: e914794ed2f144691a95adbbbda4d874, type: 3}
@@ -869,3 +1017,5 @@ MonoBehaviour:
     collider: 0
     breakMode: 1
     splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 1

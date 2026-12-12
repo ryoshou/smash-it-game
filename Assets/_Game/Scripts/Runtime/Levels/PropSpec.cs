@@ -17,6 +17,10 @@ namespace Game.Levels
         public BreakMode breakMode;
         /// <summary>Splashes the moment the ball (or a hard hit) touches it, not only on the floor.</summary>
         public bool splashesOnTouch;
+        /// <summary>What it is made of (how hard a hit breaks it, how it reacts).</summary>
+        public PropMaterial propMaterial;
+        /// <summary>Its top is flat enough for another prop to rest on (StackRule).</summary>
+        public bool hasFlatTop;
 
         /// <summary>The variant at index, or the first one when the index is out of range.</summary>
         public PropVariant Variant(int index) => variants[VariantIndex(index)];

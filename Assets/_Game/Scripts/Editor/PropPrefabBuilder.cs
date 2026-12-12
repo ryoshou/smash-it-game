@@ -228,6 +228,7 @@ namespace Game.Editor
             {
                 kind = source.kind, mass = source.mass, material = source.physics, collider = source.collider,
                 breakMode = source.breakMode, splashesOnTouch = source.splashesOnTouch, variants = new PropVariant[source.variants.Length],
+                propMaterial = PropTraits.Material(source.kind), hasFlatTop = PropTraits.HasFlatTop(source.kind),
             };
             for (int i = 0; i < source.variants.Length; i++)
             {
