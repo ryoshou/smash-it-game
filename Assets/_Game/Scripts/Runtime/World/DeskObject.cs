@@ -89,6 +89,10 @@ namespace Game.World
 
             if (!IsCleared && ClearRule.IsCleared(Body.position, deskTopY, tuning.clearMargin, playVolume)) LatchCleared();
             if (!playVolume.Contains(Body.position)) Break(BreakMode.Pop, raiseEvent: false);
+            // Soft food only splats on what it lands on, so a glancing touch lets it fall on; but once it has touched the
+            // floor (or furniture that counts as floor) and come to rest, it is lying there: splat it, never leave it wedged.
+            else if (BreakMode == BreakMode.Splash && HasTouchedFloor && !IsMoving())
+                Break(BreakMode, raiseEvent: true, GroundUnder());
         }
 
         private void OnCollisionEnter(Collision collision)
