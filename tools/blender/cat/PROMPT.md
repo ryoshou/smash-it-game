@@ -47,3 +47,26 @@ Credits used: 27 (concepts) + 15 (model) + 5 (rig) + 27 (takes) = **74**.
 ## 5. Then
 `tools/blender/build.sh cat-rig` joins the takes onto the rig, keeps them in place, recolours to the atlas and writes
 `Assets/_Game/Art/Generated/Cat.fbx`; then `tools/unity/run-method.sh Game.Editor.PrototypeSceneBuilder.Rebuild`.
+
+# Coat variants (2026-12-12): calico "tam thể" and white-and-grey "happy" coat
+
+Same pipeline, the same 9 takes reused from the orange cat (same 24-bone Meshy skeleton). Design:
+`docs/superpowers/specs/2026-12-12-cat-variants-design.md`. Sources: `download-assets/ai/cat/2026-12-12-calico/` and
+`…-happy/`.
+
+1. **Pictures** — `image-to-image create --ai-model gpt-image-2 --aspect-ratio 1:1`, 12 credits each, three rounds:
+   coat only (refs `concept_1.png`; 3 per coat), then chubbier (refs orange + pick 2; 2 per coat), then chibi
+   proportions (refs orange + pick 5; 2 per coat; prompt in `concept_prompt_v3.txt`: head almost half the height,
+   barrel body, stubby legs as long as the feet are wide, stubby arms to mid-belly). Owner picked `concept_7.png`
+   of each.
+2. **Model** — as the orange cat (`image-to-3d … smart-topology, 10000, textured, a-pose`), 15 credits each.
+3. **Rig** — `rigging create --height-meters 1.0`, 5 credits each.
+
+| Cat | Picture task | Model task | Rig task |
+|---|---|---|---|
+| Calico | 01a26a74-641b-70a3-ae8f-6c481fc43859 | 01a26aa6-4443-76f4-bfcd-83f2c1231f77 | 01a26aaa-a252-725d-bbe6-656478c39dd7 |
+| Happy | 01a26a74-789c-71fe-b1f0-887086157d34 | 01a26aa6-5210-74c3-89e4-7e94a610b7f9 | 01a26aaa-b4e8-74d5-920e-a2eb5bb9d8b3 |
+
+Credits used: 168 (14 pictures) + 30 (models) + 10 (rigs) = **208**.
+
+Then `tools/blender/build.sh cat-rig` builds every cat (`Cat.fbx`, `Cat_Calico.fbx`, `Cat_Happy.fbx`).
