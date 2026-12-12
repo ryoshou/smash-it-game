@@ -26,7 +26,7 @@ namespace Game.Editor
             "tuningAsset", "levels", "catalog", "spawner", "pool", "pouch", "cam", "input", "view", "hud",
             "juice", "sfx", "shake", "shotFeedback", "impactFeedback", "debris",
             "propFeel", "vfx", "propFeedback", "winFeedback", "confetti", "confettiAnchor", "roomPresenter",
-            "catReactions", "catAnimator", "comboFeedback", "slowMo",
+            "catReactions", "catRoster", "comboFeedback", "slowMo",
         };
         private const string LitShader = "Universal Render Pipeline/Lit";
 
@@ -219,7 +219,7 @@ namespace Game.Editor
                 debris, VfxBuilder.LoadOrCreateLibrary(), juiceObject.AddComponent<VfxPool>(),
                 juiceObject.AddComponent<PropFeedback>(), juiceObject.AddComponent<WinFeedback>(),
                 VfxBuilder.LoadConfetti(), ConfettiAnchor(), Room(camera, juice, juiceObject, out var music),
-                juiceObject.AddComponent<CatReactions>(), PlaceCat(),
+                juiceObject.AddComponent<CatReactions>(), PlaceCats(),
                 ComboSceneParts.Build(juiceObject, ui.Canvas, camera), juiceObject.AddComponent<SlowMo>(),
             });
             var app = MetaSceneParts.Build(ui, money, game, sfx, music, appConfig, strings);
@@ -243,15 +243,24 @@ namespace Game.Editor
         }
 
         /// <summary>
-        /// The cat sits on the floor just left of the slingshot, turned to face the camera in three-quarter view (its
-        /// model faces +z), leaning towards the slingshot. It stays below the desk and away from the preview dots.
+        /// Every cat sits on the floor just left of the slingshot, turned to face the camera in three-quarter view (its
+        /// model faces +z), leaning towards the slingshot. It stays below the desk and away from the preview dots. Only
+        /// the first (orange) cat is shown; the debug panel's cat button switches (spec 2026-12-12-cat-variants).
         /// </summary>
-        private static Animator PlaceCat()
+        private static CatRoster PlaceCats()
         {
-            var prefab = CatAnimatorBuilder.BuildAll();
-            var cat = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
-            cat.transform.SetPositionAndRotation(CatPosition, Quaternion.Euler(0f, CatYaw, 0f));
-            return cat.GetComponentInChildren<Animator>();
+            var roster = new GameObject("Cats").AddComponent<CatRoster>();
+            var prefabs = CatAnimatorBuilder.BuildAll();
+            var animators = new Animator[prefabs.Length];
+            for (int i = 0; i < prefabs.Length; i++)
+            {
+                var cat = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[i], roster.transform);
+                cat.transform.SetPositionAndRotation(CatPosition, Quaternion.Euler(0f, CatYaw, 0f));
+                animators[i] = cat.GetComponentInChildren<Animator>();
+                cat.SetActive(i == 0);
+            }
+            UiSceneParts.SetArray(roster, "cats", animators);
+            return roster;
         }
 
         private static Transform ConfettiAnchor()

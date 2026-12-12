@@ -3,57 +3,60 @@ using System;
 namespace Game.Core
 {
     /// <summary>
-    /// When the player leaves the cat alone (owner 2026-12-10): every <c>fidgetSeconds</c> it licks a paw or
-    /// shadow-boxes, taking turns; at <c>dozeSeconds</c> it falls asleep until woken. While a shot is in play it is busy.
+    /// The cat's posture when the player leaves it alone (owner 2026-12-12): it starts sitting; once stood up it sits
+    /// back down <c>sitDelaySeconds</c> after the last activity, and dozes <c>dozeSeconds</c> after sitting down
+    /// (or after the clock started). While aiming or a shot is in play it is busy and never sits.
     /// </summary>
     public sealed class CatIdleClock
     {
-        private readonly float fidgetSeconds;
+        private readonly float sitDelaySeconds;
         private readonly float dozeSeconds;
-        private float idleSeconds;
-        private float nextFidget;
-        private int fidgets;
+        private float waitedSeconds;
         private bool isBusy;
 
-        public CatIdleClock(float fidgetSeconds, float dozeSeconds)
+        public CatIdleClock(float sitDelaySeconds, float dozeSeconds)
         {
-            if (fidgetSeconds <= 0f) throw new ArgumentException("fidgetSeconds must be positive", nameof(fidgetSeconds));
-            if (dozeSeconds <= fidgetSeconds)
-                throw new ArgumentException("dozeSeconds must come after fidgetSeconds", nameof(dozeSeconds));
-            this.fidgetSeconds = fidgetSeconds;
+            if (sitDelaySeconds <= 0f)
+                throw new ArgumentException("sitDelaySeconds must be positive", nameof(sitDelaySeconds));
+            if (dozeSeconds <= sitDelaySeconds)
+                throw new ArgumentException("dozeSeconds must exceed sitDelaySeconds", nameof(dozeSeconds));
+            this.sitDelaySeconds = sitDelaySeconds;
             this.dozeSeconds = dozeSeconds;
-            Wake();
+            IsSitting = true;
         }
 
+        public bool IsSitting { get; private set; }
         public bool IsDozing { get; private set; }
 
-        /// <summary>The player did something: wake up and start waiting again.</summary>
-        public void Wake()
+        /// <summary>The player pulled or fired: the cat stands (waking if asleep) and the wait starts again.</summary>
+        public void Stand()
         {
-            idleSeconds = 0f;
-            nextFidget = fidgetSeconds;
+            IsSitting = false;
             IsDozing = false;
+            waitedSeconds = 0f;
         }
 
-        /// <summary>A shot is in play (busy) or over; either way the wait starts again.</summary>
+        /// <summary>Aiming or a shot in play (busy), or over; either way the wait starts again.</summary>
         public void SetBusy(bool busy)
         {
             isBusy = busy;
-            Wake();
+            waitedSeconds = 0f;
         }
 
         public CatIdleAction Tick(float deltaSeconds)
         {
             if (isBusy || IsDozing) return CatIdleAction.None;
-            idleSeconds += deltaSeconds;
-            if (idleSeconds >= dozeSeconds)
+            waitedSeconds += deltaSeconds;
+            if (!IsSitting)
             {
-                IsDozing = true;
-                return CatIdleAction.Doze;
+                if (waitedSeconds < sitDelaySeconds) return CatIdleAction.None;
+                IsSitting = true;
+                waitedSeconds = 0f;
+                return CatIdleAction.SitDown;
             }
-            if (idleSeconds < nextFidget) return CatIdleAction.None;
-            nextFidget += fidgetSeconds;
-            return fidgets++ % 2 == 0 ? CatIdleAction.Lick : CatIdleAction.Box;
+            if (waitedSeconds < dozeSeconds) return CatIdleAction.None;
+            IsDozing = true;
+            return CatIdleAction.Doze;
         }
     }
 }

@@ -7,36 +7,46 @@ using UnityEngine;
 namespace Game.Editor
 {
     /// <summary>
-    /// The cat's Animator: Idle (loops) ↔ Aim (pose sampled by the Pull parameter); Release / Celebrate / Annoyed
-    /// triggers from any state, each returning to Idle; Idle ↔ Cheer (loops while Cheering: the ball is in flight);
-    /// Idle → Lick / Box (idle fidget triggers, back to Idle); Idle ↔ Doze (loops while Dozing). Also writes the Cat
-    /// prefab, scaled by <see cref="CatScale"/>. Safe to re-run.
+    /// The standing Meshy cat's Animator (spec 2026-12-12-meshy-standing-cat-design): it rests in Sit (↔ Doze), gets
+    /// up through StandUp to Idle while not Sitting, boxes in Guard while Aiming, cheers in Cheer while the ball flies,
+    /// plays Celebrate / Dance / Annoyed on their triggers, and sits back down through SitDown. One controller and
+    /// prefab per cat in <see cref="Skins"/> (all share the takes, spec 2026-12-12-cat-variants-design), each scaled by
+    /// <see cref="CatScale"/>. Safe to re-run.
     /// </summary>
     public static class CatAnimatorBuilder
     {
-        public const string ModelPath = "Assets/_Game/Art/Generated/Cat.fbx";
-        public const string ControllerPath = "Assets/_Game/Animation/Cat.controller";
-        public const string PrefabPath = "Assets/_Game/Prefabs/Cat.prefab";
-        /// <summary>The 0.8 m model shown at 0.66 m: smaller on screen beside the slingshot (owner 2026-12-11).</summary>
-        public const float CatScale = 0.825f;
+        /// <summary>Every cat, orange (the default) first; each is Generated/&lt;skin&gt;.fbx from build.sh cat-rig.</summary>
+        public static readonly string[] Skins = { "Cat", "Cat_Calico", "Cat_Happy" };
+        public static readonly string ModelPath = ModelPathOf(Skins[0]);
+        /// <summary>The 1.0 m Meshy rig shown 0.66 m tall standing (owner 2026-12-11/12).</summary>
+        public const float CatScale = 0.66f;
         private const float BlendSeconds = 0.12f;
+        private const float PostureBlendSeconds = 0.3f;
         private const float DozeBlendSeconds = 0.5f;
-        private static readonly string[] LoopingTakes = { "Idle", "Cheer", "Doze" };
-        private static readonly string[] AnyStateTriggers = { "Release", "Celebrate", "Annoyed" };
-        private static readonly string[] FidgetTriggers = { "Lick", "Box" };
+        /// <summary>Getting up when the player pulls: Meshy's 2.5 s stand-up played faster so the guard comes in time.</summary>
+        private const float StandUpSpeed = 1.6f;
+        private static readonly string[] LoopingTakes = { "Sit", "Doze", "Guard", "Cheer", "Idle" };
+        private static readonly string[] Reactions = { "Celebrate", "Dance", "Annoyed" };
+
+        public static string ModelPathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}.fbx";
+        private static string ControllerPathOf(string skin) => $"Assets/_Game/Animation/{skin}.controller";
+        private static string PrefabPathOf(string skin) => $"Assets/_Game/Prefabs/{skin}.prefab";
 
         [MenuItem("Smash/Build Cat Animator")]
-        public static GameObject BuildAll()
+        public static GameObject[] BuildAll() => Skins.Select(Build).ToArray();
+
+        private static GameObject Build(string skin)
         {
-            NameAndLoopClips();
-            var controller = BuildController();
-            return BuildPrefab(controller);
+            NameAndLoopClips(skin);
+            var controller = BuildController(skin);
+            return BuildPrefab(skin, controller);
         }
 
         /// <summary>Always from the FBX's own takes, so takes added in Blender reach Unity.</summary>
-        private static void NameAndLoopClips()
+        private static void NameAndLoopClips(string skin)
         {
-            var importer = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
+            var importer = AssetImporter.GetAtPath(ModelPathOf(skin)) as ModelImporter
+                ?? throw new FileNotFoundException($"{ModelPathOf(skin)} missing (run tools/blender/build.sh cat-rig)");
             var clips = importer.defaultClipAnimations;
             foreach (var clip in clips)
             {
@@ -47,101 +57,100 @@ namespace Game.Editor
             importer.SaveAndReimport();
         }
 
-        /// <summary>FBX takes are named "Rig|Action"; the clip keeps the action name.</summary>
+        /// <summary>FBX takes are named "Armature|…|Action"; the clip keeps the action name.</summary>
         private static string TakeName(string take) => take.Contains("|") ? take.Substring(take.LastIndexOf('|') + 1) : take;
 
-        private static AnimatorController BuildController()
+        private static AnimatorController BuildController(string skin)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(ControllerPath));
-            AssetDatabase.DeleteAsset(ControllerPath);
-            var controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
-            controller.AddParameter("Aiming", AnimatorControllerParameterType.Bool);
-            controller.AddParameter("Pull", AnimatorControllerParameterType.Float);
-            controller.AddParameter("Cheering", AnimatorControllerParameterType.Bool);
-            controller.AddParameter("Dozing", AnimatorControllerParameterType.Bool);
-            foreach (var trigger in AnyStateTriggers.Concat(FidgetTriggers))
+            string path = ControllerPathOf(skin);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            AssetDatabase.DeleteAsset(path);
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+            controller.AddParameter(new AnimatorControllerParameter
+                { name = "Sitting", type = AnimatorControllerParameterType.Bool, defaultBool = true });
+            foreach (var flag in new[] { "Dozing", "Aiming", "Cheering" })
+                controller.AddParameter(flag, AnimatorControllerParameterType.Bool);
+            foreach (var trigger in Reactions)
                 controller.AddParameter(trigger, AnimatorControllerParameterType.Trigger);
 
             var machine = controller.layers[0].stateMachine;
-            var idle = machine.AddState("Idle");
-            idle.motion = Clip("Idle");
-            machine.defaultState = idle;
+            var sit = State(machine, skin, "Sit");
+            machine.defaultState = sit;
+            var doze = State(machine, skin, "Doze");
+            var standUp = State(machine, skin, "StandUp");
+            standUp.speed = StandUpSpeed;
+            var idle = State(machine, skin, "Idle");
+            var guard = State(machine, skin, "Guard");
+            var cheer = State(machine, skin, "Cheer");
+            var sitDown = State(machine, skin, "SitDown");
 
-            var aim = machine.AddState("Aim");
-            aim.motion = Clip("Aim");
-            aim.timeParameterActive = true;
-            aim.timeParameter = "Pull";
-            BoolTransition(idle.AddTransition(aim), "Aiming", true, BlendSeconds);
-            BoolTransition(aim.AddTransition(idle), "Aiming", false, BlendSeconds);
-
-            AddLoop(machine, idle, "Cheer", "Cheering", BlendSeconds);
-            AddLoop(machine, idle, "Doze", "Dozing", DozeBlendSeconds);
-            foreach (var name in AnyStateTriggers) AddAnyStateOneShot(machine, idle, name);
-            foreach (var name in FidgetTriggers) AddIdleOneShot(machine, idle, name);
+            When(sit.AddTransition(doze), "Dozing", true, DozeBlendSeconds);
+            When(doze.AddTransition(sit), "Dozing", false, PostureBlendSeconds);
+            When(sit.AddTransition(standUp), "Sitting", false, PostureBlendSeconds);
+            When(doze.AddTransition(standUp), "Sitting", false, PostureBlendSeconds);
+            AtEnd(standUp, idle);
+            When(idle.AddTransition(guard), "Aiming", true, BlendSeconds);
+            When(idle.AddTransition(cheer), "Cheering", true, BlendSeconds);
+            When(guard.AddTransition(cheer), "Cheering", true, BlendSeconds);
+            When(guard.AddTransition(idle), "Aiming", false, BlendSeconds);
+            When(cheer.AddTransition(idle), "Cheering", false, BlendSeconds);
+            When(idle.AddTransition(sitDown), "Sitting", true, PostureBlendSeconds);
+            When(sitDown.AddTransition(standUp), "Sitting", false, PostureBlendSeconds); // a pull landing mid-blend
+            AtEnd(sitDown, sit);
+            foreach (var name in Reactions) AddReaction(machine, skin, name, idle, guard, cheer);
             AssetDatabase.SaveAssets();
             return controller;
         }
 
-        /// <summary>Idle ↔ a looping state while a bool holds.</summary>
-        private static void AddLoop(AnimatorStateMachine machine, AnimatorState idle, string name, string flag, float blend)
+        private static AnimatorState State(AnimatorStateMachine machine, string skin, string take)
         {
-            var state = machine.AddState(name);
-            state.motion = Clip(name);
-            BoolTransition(idle.AddTransition(state), flag, true, blend);
-            BoolTransition(state.AddTransition(idle), flag, false, BlendSeconds);
+            var state = machine.AddState(take);
+            state.motion = Clip(skin, take);
+            return state;
         }
 
-        /// <summary>A trigger from any state, back to Idle when the take ends.</summary>
-        private static void AddAnyStateOneShot(AnimatorStateMachine machine, AnimatorState idle, string name)
+        /// <summary>A trigger from any state; back to Idle when the take ends, or cut short by a new pull or shot.</summary>
+        private static void AddReaction(AnimatorStateMachine machine, string skin, string name, AnimatorState idle,
+            AnimatorState guard, AnimatorState cheer)
         {
-            var state = machine.AddState(name);
-            state.motion = Clip(name);
+            var state = State(machine, skin, name);
             var enter = machine.AddAnyStateTransition(state);
             enter.AddCondition(AnimatorConditionMode.If, 0f, name);
             enter.duration = BlendSeconds;
             enter.hasExitTime = false;
             enter.canTransitionToSelf = false;
-            ReturnToIdle(state, idle);
+            AtEnd(state, idle);
+            When(state.AddTransition(guard), "Aiming", true, BlendSeconds);
+            When(state.AddTransition(cheer), "Cheering", true, BlendSeconds);
         }
 
-        /// <summary>A trigger only from Idle (a fidget never interrupts aiming or a reaction).</summary>
-        private static void AddIdleOneShot(AnimatorStateMachine machine, AnimatorState idle, string name)
+        private static void AtEnd(AnimatorState from, AnimatorState to)
         {
-            var state = machine.AddState(name);
-            state.motion = Clip(name);
-            var enter = idle.AddTransition(state);
-            enter.AddCondition(AnimatorConditionMode.If, 0f, name);
-            enter.duration = BlendSeconds;
-            enter.hasExitTime = false;
-            ReturnToIdle(state, idle);
-        }
-
-        private static void ReturnToIdle(AnimatorState state, AnimatorState idle)
-        {
-            var leave = state.AddTransition(idle);
+            var leave = from.AddTransition(to);
             leave.hasExitTime = true;
             leave.exitTime = 1f;
-            leave.duration = BlendSeconds;
+            leave.duration = PostureBlendSeconds;
         }
 
-        private static void BoolTransition(AnimatorStateTransition transition, string parameter, bool value, float blend)
+        private static void When(AnimatorStateTransition transition, string parameter, bool value, float blend)
         {
             transition.AddCondition(value ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot, 0f, parameter);
             transition.hasExitTime = false;
             transition.duration = blend;
         }
 
-        private static AnimationClip Clip(string name)
+        /// <summary>A take of that cat's FBX (Snapshot poses the cat with it too).</summary>
+        public static AnimationClip Clip(string skin, string name)
         {
-            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(ModelPath))
+            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(ModelPathOf(skin)))
                 if (asset is AnimationClip clip && clip.name == name && !clip.name.StartsWith("__preview")) return clip;
-            throw new FileNotFoundException($"Cat take '{name}' missing in {ModelPath} (run tools/blender/build.sh cat-ai)");
+            throw new FileNotFoundException($"Cat take '{name}' missing in {ModelPathOf(skin)} (run tools/blender/build.sh cat-rig)");
         }
 
-        private static GameObject BuildPrefab(AnimatorController controller)
+        private static GameObject BuildPrefab(string skin, AnimatorController controller)
         {
-            var root = new GameObject("Cat");
-            var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath), root.transform);
+            var root = new GameObject(skin);
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPathOf(skin)), root.transform);
             model.name = "Model";
             model.transform.localScale = Vector3.one * CatScale;
             var material = AtlasMaterialBuilder.Load("TinyTreats");
@@ -150,7 +159,7 @@ namespace Game.Editor
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPathOf(skin));
             Object.DestroyImmediate(root);
             return prefab;
         }

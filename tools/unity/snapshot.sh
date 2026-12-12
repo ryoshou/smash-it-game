@@ -1,7 +1,7 @@
 #!/bin/bash
 # Usage: snapshot.sh out.png [level-index] [--break] [--win] [--cat Take:seconds] — renders the Game scene camera (portrait
 # 1170x2532) with that level's props placed; --break stages a mug mid-shatter with effects; --win freezes the win confetti mid-air; --cat poses the cat from
-# one of its takes (Idle, Aim, Release, Celebrate, Annoyed); --screen home|pause|pause-gdpr|rooms|lose|win|coach|coach-flight shows that UI screen; --room N shows the
+# one of its takes (Sit, StandUp, Guard, Cheer, Celebrate, Dance, Annoyed, Idle, Doze, SitDown); --skin Cat_Calico|Cat_Happy shows that cat; --screen home|pause|pause-gdpr|rooms|lose|win|coach|coach-flight shows that UI screen; --room N shows the
 # level inside room N's backdrop (a room with no levels yet); --theme Assets/…/X.asset shows it in that RoomTheme; --size WxH renders
 # at another device's pixels (iPad 1536x2048, iPhone SE 750x1334); --sheet 125,126,127 puts those levels (indices)
 # side by side in one image, four across. Editor CLOSED (headless).
@@ -15,6 +15,7 @@ while [ $# -gt 0 ]; do
     --break) args+=(-snapshotBreak) ;;
     --win) args+=(-snapshotWin) ;;
     --cat) args+=(-snapshotCatPose "$2"); shift ;;
+    --skin) args+=(-snapshotSkin "$2"); shift ;;
     --screen) args+=(-snapshotScreen "$2"); shift ;;
     --room) args+=(-snapshotRoom "$2"); shift ;;
     --theme) args+=(-snapshotTheme "$2"); shift ;;

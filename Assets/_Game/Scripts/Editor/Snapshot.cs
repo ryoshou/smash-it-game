@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Game.Juice;
 using Game.Levels;
 using Game.Meta;
 using Game.UI;
@@ -25,7 +26,7 @@ namespace Game.Editor
 
         /// <summary>Command line: -snapshotOut path.png [-snapshotLevel n] [-snapshotBreak] [-snapshotCatPose Take:seconds]
         /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own)
-        /// [-snapshotSize WxH] (another device's pixels, e.g. 1536x2048 for an iPad)
+        /// [-snapshotSize WxH] (another device's pixels, e.g. 1536x2048 for an iPad) [-snapshotSkin Cat_Calico] (show that cat)
         /// [-snapshotSheet a,b,c] (those levels side by side in one image, SheetColumns wide, each SheetCell pixels).</summary>
         public static void FromCommandLine()
         {
@@ -43,7 +44,8 @@ namespace Game.Editor
                 CaptureSheet(output, Array.ConvertAll(sheet.Split(','), int.Parse));
                 return;
             }
-            Capture(output, level, null, stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"), theme, stageWin);
+            Capture(output, level, null, stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"), theme, stageWin,
+                Arg(args, "-snapshotSkin"));
         }
 
         public static void Capture(string output, int levelIndex, bool stageBreak, string catPose = null, string screen = null) =>
@@ -53,7 +55,7 @@ namespace Game.Editor
         public static void Capture(string output, LevelDef layout) => Capture(output, 0, layout, false, null, null);
 
         private static void Capture(string output, int levelIndex, LevelDef layout, bool stageBreak, string catPose, string screen,
-            string themeOverride = null, bool stageWin = false)
+            string themeOverride = null, bool stageWin = false, string skin = null)
         {
             // Opening the scene destroys an unsaved level, so carry it across as JSON.
             string layoutJson = layout != null ? JsonUtility.ToJson(layout) : null;
@@ -72,7 +74,8 @@ namespace Game.Editor
             PlaceProps(level, catalog);
             if (stageBreak) StageBreak(catalog);
             if (stageWin) Burst(VfxBuilder.LoadConfetti().gameObject, WinConfettiAt, WinConfettiSeconds);
-            if (catPose != null) PoseCat(catPose);
+            var cat = ShowCat(skin);
+            if (catPose != null) PoseCat(cat, catPose);
             if (screen != null) ShowScreen(screen, levelIndex, levels);
             DrawBands();
             Render(Camera.main, output);
@@ -151,16 +154,27 @@ namespace Game.Editor
             }
         }
 
-        /// <summary>"Take:seconds" — samples one of the cat's takes onto the scene cat (edit mode cannot run the Animator).</summary>
-        private static void PoseCat(string pose)
+        /// <summary>Shows that cat (default: the scene's own, orange) and returns the roster.</summary>
+        private static CatRoster ShowCat(string skinName)
+        {
+            var roster = UnityEngine.Object.FindAnyObjectByType<CatRoster>();
+            if (skinName == null) return roster;
+            for (int i = 0; i < roster.Count; i++)
+            {
+                if (roster.NameOf(i) != skinName) continue;
+                roster.Show(i);
+                return roster;
+            }
+            throw new ArgumentException($"unknown cat '{skinName}'; known: {string.Join(", ", CatAnimatorBuilder.Skins)}");
+        }
+
+        /// <summary>"Take:seconds" — samples one of the cat's takes onto the shown cat (edit mode cannot run the Animator).</summary>
+        private static void PoseCat(CatRoster roster, string pose)
         {
             string[] parts = pose.Split(':');
             float seconds = parts.Length > 1 && float.TryParse(parts[1], System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out float s) ? s : 0f;
-            var animator = GameObject.Find("Cat").GetComponentInChildren<Animator>();
-            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(CatAnimatorBuilder.ModelPath))
-                if (asset is AnimationClip clip && clip.name == parts[0])
-                    clip.SampleAnimation(animator.gameObject, seconds);
+            CatAnimatorBuilder.Clip(roster.CurrentName, parts[0]).SampleAnimation(roster.CurrentAnimator.gameObject, seconds);
         }
 
         /// <summary>Shows a UI screen as AppController would, and moves the canvases onto the camera so the render has them.</summary>

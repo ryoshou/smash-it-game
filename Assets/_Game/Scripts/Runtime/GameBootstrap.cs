@@ -40,7 +40,7 @@ namespace Game
         [SerializeField] private Transform confettiAnchor;
         [SerializeField] private RoomPresenter roomPresenter;
         [SerializeField] private CatReactions catReactions;
-        [SerializeField] private Animator catAnimator;
+        [SerializeField] private CatRoster catRoster;
         [SerializeField] private ComboFeedback comboFeedback;
         [SerializeField] private SlowMo slowMo;
 
@@ -54,6 +54,7 @@ namespace Game
 
         /// <summary>The runtime clone of the tuning asset; the debug panel edits this, never the asset.</summary>
         public ShotTuning Tuning { get; private set; }
+        public JuiceConfig Juice => juice;
         public GameEvents Events { get; private set; }
         public ShotBudget Budget { get; private set; }
         public RoundState State { get; private set; }
@@ -99,6 +100,7 @@ namespace Game
             lastFireTime = float.NegativeInfinity;
             hud.SetLevel(index + 1, level.difficulty);
             hud.SetShots(Budget.Remaining);
+            catReactions.ResetRound();
             LevelLoaded?.Invoke();
         }
 
@@ -120,6 +122,14 @@ namespace Game
         public void Next() => LoadLevel(levelIndex + 1);
 
         public void Retry() => LoadLevel(levelIndex);
+
+        /// <summary>Debug switch: shows the next cat (it starts sitting) and returns its skin name.</summary>
+        public string NextCat()
+        {
+            int next = CatChoice.Next(catRoster.Current, catRoster.Count);
+            catReactions.UseAnimator(catRoster.Show(next));
+            return catRoster.CurrentName;
+        }
 
         public void Continue()
         {
@@ -152,7 +162,7 @@ namespace Game
             comboFeedback.Bind(Events, juice, slowMo, catReactions);
             propFeedback.Bind(Events, juice, propFeel, sfx, vfx, comboFeedback);
             winFeedback.Bind(Events, vfx, confetti, confettiAnchor);
-            catReactions.Bind(Events, catAnimator, juice);
+            catReactions.Bind(Events, catRoster.Show(catRoster.Current), juice);
         }
 
         private void OnDestroy()

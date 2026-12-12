@@ -3,7 +3,7 @@
 ## Goal right now
 Google Play soft launch of **Kitty Knockout** v1.0.0 per `docs/superpowers/specs/2026-12-04-play-soft-launch-design.md`
 (plan: `docs/superpowers/plans/2026-12-07-play-soft-launch.md`): Android first, a few English-speaking non-EU countries,
-no purchase (`AppConfig.purchasesEnabled` off), Firebase crash reports + play events, the Meshy cat ships (`tools/blender/cat/PROMPT.md`). iOS store
+no purchase (`AppConfig.purchasesEnabled` off), Firebase crash reports + play events, the Meshy standing cat ships (rigged and animated by Meshy, `tools/blender/cat/PROMPT.md`; orange by default, calico and happy-coat variants switchable from the debug panel until the owner picks). iOS store
 release later (no Apple developer account yet); iOS builds must keep working. 300 levels in 12 rooms: Home Office 1–25,
 Kitchen 26–50, Café 51–75, Library 76–100, Gaming Den 101–125, Garden 126–150, Game Night 151–175, Haunted Hall
 176–200, Diner 201–225, Bakery 226–250, Toy Room 251–275, Farmers' Market 276–300; after 300 play wraps to 1. Approved feel is frozen: don't change existing ShotTuning defaults, keycap
@@ -57,9 +57,9 @@ nothing may stay stuck there). Player settings are code (`ReleaseSettings`), app
 | Packages | `unity command package_add` / `package_remove`, then wait for domain reload |
 | Tests | `tools/unity/edit-tests.sh [Fixture]`, `tools/unity/playmode.sh` (editor open); `tools/unity/batch-tests.sh editmode|playmode [--coverage]` (editor closed) |
 | Pack models | add a line to `tools/assets/pack-manifest.txt`, run `tools/assets/import-packs.sh`, add the license row |
-| Generated models | edit `tools/blender/…` scripts, run `tools/blender/build.sh [name]` (never hand-edit fbx) |
+| Generated models | edit `tools/blender/…` scripts, run `tools/blender/build.sh [name]` (never hand-edit fbx); the cats: `build.sh cat-rig` builds every cat in `build_rigged.CATS` from the Meshy files |
 | Build | `tools/unity/build.sh android` (development APK for the emulator, test ads) or `android-release` (signed .aab for Play, live ads; needs `SMASH_KEYSTORE_PATH/_PASS`, `SMASH_KEY_ALIAS/_PASS`; commit ProjectSettings after, the version code moved on); `ios` / `ios-release` (Xcode project). Release builds refuse without the platform's AdMob ids in AppConfig |
-| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s] [--screen home\|pause\|pause-gdpr\|rooms\|lose\|win\|coach\|coach-flight] [--size WxH] [--sheet i,j,k]` (editor closed; `--size 1536x2048` iPad, `750x1334` iPhone SE; `--sheet` puts several levels in one image) or `unity command capture_game_view` |
+| Visual check | `tools/unity/snapshot.sh out.png [level] [--break] [--cat Take:s] [--skin Cat_Calico\|Cat_Happy] [--screen home\|pause\|pause-gdpr\|rooms\|lose\|win\|coach\|coach-flight] [--size WxH] [--sheet i,j,k]` (editor closed; `--size 1536x2048` iPad, `750x1334` iPhone SE; `--sheet` puts several levels in one image) or `unity command capture_game_view` |
 | Level balance | `tools/unity/playtest-bot.sh` (editor closed; `SMASH_BOT_ROOMS="2 3"` picks rooms, `SMASH_BOT_LEVELS="26,27"` re-plays global level numbers) rewrites `docs/playtest/room<N>-report.*`; re-run after any layout change or `PlaytestReportTests` fails |
 | Editor builders | `tools/unity/run-method.sh Game.Editor.PrototypeSceneBuilder.Rebuild` rebuilds props, vfx, sounds, rooms (`Editor/Rooms/`), cat, levels (`Editor/Levels/`, joined by `GameLevelListBuilder`) and the scene |
 | Blender tests | `tools/blender/build.sh --tests`; authored models: Blender +Y = Unity +Z (export bakes the turn) |

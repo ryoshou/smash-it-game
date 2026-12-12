@@ -224,7 +224,9 @@ namespace Game.Editor
             }
             var readout = Label("Readout", panel, "", 22, TextAnchor.UpperLeft);
             readout.verticalOverflow = VerticalWrapMode.Overflow;
-            Place(readout.rectTransform, new Vector2(0.04f, 0.02f), new Vector2(0.76f, 0.19f), Vector2.zero, Vector2.zero);
+            Place(readout.rectTransform, new Vector2(0.04f, 0.02f), new Vector2(0.56f, 0.19f), Vector2.zero, Vector2.zero);
+            var (cat, catLabel) = Button("Cat", panel, new Vector2(0.58f, 0.04f), new Vector2(0.76f, 0.17f), 36);
+            catLabel.text = DebugTuningPanel.CatLabel(CatAnimatorBuilder.Skins[0]);
             var (reset, _) = Button("Reset", panel, new Vector2(0.78f, 0.04f), new Vector2(0.96f, 0.17f), 40);
 
             var component = host.gameObject.AddComponent<DebugTuningPanel>();
@@ -234,6 +236,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "panelRoot", panel.gameObject);
             PrototypeSceneBuilder.SetReference(component, "readout", readout);
             PrototypeSceneBuilder.SetReference(component, "resetButton", reset);
+            PrototypeSceneBuilder.SetReference(component, "catButton", cat);
+            PrototypeSceneBuilder.SetReference(component, "catLabel", catLabel);
             SetArray(component, "sliders", sliders);
             SetArray(component, "sliderLabels", labels);
             return panel;
