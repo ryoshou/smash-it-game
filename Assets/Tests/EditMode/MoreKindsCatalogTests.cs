@@ -76,7 +76,8 @@ namespace Game.Tests
         {
             foreach (var kind in MoreKinds)
             {
-                Assert.AreEqual(BreakMode.Pop, catalog.Get(kind).breakMode, kind.ToString());
+                var expected = catalog.Get(kind).propMaterial == PropMaterial.SoftFood ? BreakMode.Splash : BreakMode.Pop;
+                Assert.AreEqual(expected, catalog.Get(kind).breakMode, kind.ToString());
                 Assert.Greater(catalog.Get(kind).mass, 0f, kind.ToString());
             }
         }

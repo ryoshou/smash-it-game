@@ -74,7 +74,8 @@ namespace Game.Tests
         {
             foreach (var kind in RoomKinds)
             {
-                var expected = kind == PropKind.WineBottle || kind == PropKind.Lantern ? BreakMode.Shatter : BreakMode.Pop;
+                var expected = kind == PropKind.WineBottle || kind == PropKind.Lantern ? BreakMode.Shatter
+                    : catalog.Get(kind).propMaterial == PropMaterial.SoftFood ? BreakMode.Splash : BreakMode.Pop;
                 Assert.AreEqual(expected, catalog.Get(kind).breakMode, kind.ToString());
                 Assert.Greater(catalog.Get(kind).mass, 0f, kind.ToString());
             }

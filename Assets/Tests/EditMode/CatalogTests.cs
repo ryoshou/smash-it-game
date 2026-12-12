@@ -146,12 +146,12 @@ namespace Game.Tests
         [TestCase(PropKind.KetchupBottle, BreakMode.Pop, PropColliderShape.ConvexMesh)]
         [TestCase(PropKind.DrinkCan, BreakMode.Pop, PropColliderShape.ConvexMesh)]
         [TestCase(PropKind.Apple, BreakMode.Pop, PropColliderShape.ConvexMesh)]
-        [TestCase(PropKind.Tomato, BreakMode.Pop, PropColliderShape.Box)]
+        [TestCase(PropKind.Tomato, BreakMode.Splash, PropColliderShape.Box)]
         [TestCase(PropKind.Cheese, BreakMode.Pop, PropColliderShape.Box)]
-        [TestCase(PropKind.Burger, BreakMode.Pop, PropColliderShape.ConvexMesh)]
-        [TestCase(PropKind.Cupcake, BreakMode.Pop, PropColliderShape.ConvexMesh)]
+        [TestCase(PropKind.Burger, BreakMode.Splash, PropColliderShape.ConvexMesh)]
+        [TestCase(PropKind.Cupcake, BreakMode.Splash, PropColliderShape.ConvexMesh)]
         [TestCase(PropKind.Croissant, BreakMode.Pop, PropColliderShape.ConvexMesh)]
-        [TestCase(PropKind.Sandwich, BreakMode.Pop, PropColliderShape.Box)]
+        [TestCase(PropKind.Sandwich, BreakMode.Splash, PropColliderShape.Box)]
         public void NewKinds_HaveTheirPersonality(PropKind kind, BreakMode mode, PropColliderShape shape)
         {
             var spec = catalog.Get(kind);
@@ -162,16 +162,20 @@ namespace Game.Tests
             Assert.Greater(spec.size.y, 0f);
         }
 
-        /// <summary>The owner (2026-11-12): nothing squashes until a new mechanism is chosen; all food pops whole.</summary>
+        /// <summary>
+        /// Soft food splats and only soft food (honest-stacks spec §3, owner 2026-12-12, replacing the 2026-11-12 pop-whole
+        /// rule); nothing splats on a mere touch.
+        /// </summary>
         [Test]
-        public void NoKind_Squashes()
+        public void OnlySoftFood_Squashes()
         {
             foreach (var spec in catalog.specs)
             {
-                Assert.AreNotEqual(BreakMode.Splash, spec.breakMode, spec.kind.ToString());
+                bool soft = spec.propMaterial == PropMaterial.SoftFood;
+                Assert.AreEqual(soft, spec.breakMode == BreakMode.Splash, spec.kind.ToString());
                 Assert.IsFalse(spec.splashesOnTouch, spec.kind.ToString());
                 foreach (var variant in spec.variants)
-                    Assert.IsNull(variant.prefab.GetComponent<Game.World.Squash>(), $"{spec.kind} can still squash");
+                    Assert.AreEqual(soft, variant.prefab.GetComponent<Game.World.Squash>() != null, $"{spec.kind} squash component");
             }
         }
 
