@@ -48,6 +48,19 @@ namespace Game.Juice
         [Min(1)] public int vfxPerKind = 3;
         [Tooltip("Pooled copies of each splash effect (Kitchen spec §6): its splat lingers, and feasts land many at once.")]
         [Min(1)] public int splashVfxPerKind = 8;
+
+        [Header("Chain combo (honest-stacks spec §4)")]
+        [Tooltip("A break within this many seconds of the last one extends the chain.")]
+        [Min(0.05f)] public float chainWindowSeconds = 0.6f;
+        [Tooltip("Chain length that earns the slow-motion moment and the cat's cheer, once per shot.")]
+        [Min(2)] public int chainSlowMoAt = 4;
+        [Min(0f)] public float slowMoSeconds = 0.4f;
+        [Range(0.1f, 1f)] public float slowMoScale = 0.5f;
+        [Tooltip("Each step of a chain plays its break sound this much higher.")]
+        [Min(0f)] public float chainPitchStep = 0.06f;
+        public float chainPitchMax = 1.4f;
+        [Tooltip("Pooled copies of each material's hit reaction.")]
+        [Min(1)] public int materialFxPerKind = 4;
         [Tooltip("Metres above the contact point a splat lies: clear of the floor and of the rugs on it (RoomKit.RugThickness).")]
         [Min(0f)] public float splatLift = 0.015f;
 
