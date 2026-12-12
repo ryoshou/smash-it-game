@@ -23,7 +23,7 @@ namespace Game.Editor
         public static PropPlacement[] GardenParty() =>
             MuffinPies(2, -0.6f, 0.38f).Concat(MuffinPies(2, 0.6f, 0.38f))
                 .Concat(Waffles(2, 0f, 0.4f)).Append(Treat(PropKind.Muffin, 0f, 0.4f, 2f * WaffleStack))
-                .Concat(Row(PropKind.Croissant, -0.05f, -0.75f, -0.25f, 0.25f, 0.75f))
+                .Concat(Row(PropKind.Croissant, -0.1f, -0.75f, -0.25f, 0.25f, 0.75f)) // clear of the pies' front edge
                 .Concat(Row(PropKind.Cupcake, -0.32f, -0.84f, -0.5f, -0.17f, 0.17f, 0.5f, 0.84f))
                 .Concat(Row(PropKind.Apple, -0.6f, -0.6f, -0.2f, 0.2f, 0.6f)).ToArray();
 
@@ -53,14 +53,14 @@ namespace Game.Editor
                 .Append(Treat(PropKind.Muffin, 0f, -0.55f)).ToArray();
 
         /// <summary>Feast: wine and cheese. Bottles at the back, cheese stacks at the sides (apples on two), wine glasses,
-        /// loaves with muffins and a muffin pie tower in front.</summary>
+        /// waffles with muffins and a muffin pie tower in front.</summary>
         public static PropPlacement[] WineAndCheese() =>
             Row(PropKind.WineBottle, 0.55f, -0.42f, 0f, 0.42f)
                 .Concat(new[] { -0.82f, 0.82f }.SelectMany(x => Enumerable.Range(0, 3).Select(i => Treat(PropKind.Cheese, x, 0.55f, i * Cheese))))
                 .Concat(new[] { -0.82f, 0.82f }.SelectMany(x => Enumerable.Range(0, 2).Select(i => Treat(PropKind.Cheese, x, 0.15f, i * Cheese))
                     .Append(Treat(PropKind.Apple, x, 0.15f, 2f * Cheese))))
                 .Concat(Row(PropKind.WineGlass, 0.15f, -0.25f, 0.25f))
-                .Concat(new[] { -0.6f, 0.6f }.SelectMany(x => new[] { Treat(PropKind.Bread, x, -0.42f), Treat(PropKind.Muffin, x, -0.42f, Bread) }))
+                .Concat(new[] { -0.6f, 0.6f }.SelectMany(x => new[] { Treat(PropKind.WaffleStack, x, -0.42f), Treat(PropKind.Muffin, x, -0.42f, WaffleStack) }))
                 .Concat(MuffinPies(2, 0f, -0.44f)).ToArray();
 
         /// <summary>Waffles with muffins on the back desk; bottles at the main desk's sides outside its span, pies between.</summary>
@@ -98,11 +98,11 @@ namespace Game.Editor
                 .Concat(Row(PropKind.Croissant, -0.6f, -0.75f, -0.25f, 0.25f, 0.75f))
                 .Concat(Row(PropKind.Cupcake, 0.05f, -0.84f, 0f, 0.84f)).ToArray();
 
-        /// <summary>Everything in the garden: a bottle triangle, a basket, a bread bridge and waffles.</summary>
+        /// <summary>Everything in the garden: a bottle triangle, a basket, a pie bridge and waffles.</summary>
         public static PropPlacement[] EverythingGarden() =>
             Pins(-0.5f, 0.0f, 0.3f).Take(3)
                 .Concat(new[] { Treat(PropKind.PicnicBasket, 0.5f, 0.4f), Treat(PropKind.Muffin, 0.5f, 0.4f, PicnicBasket) })
-                .Concat(BreadBridge(0f, -0.35f, PropKind.Muffin, 2))
+                .Concat(PieBridge(0f, -0.35f, PropKind.Muffin, 2))
                 .Concat(Waffles(2, 0.78f, -0.3f))
                 .Concat(Row(PropKind.Cupcake, 0.62f, -0.15f, 0.15f)).ToArray();
 

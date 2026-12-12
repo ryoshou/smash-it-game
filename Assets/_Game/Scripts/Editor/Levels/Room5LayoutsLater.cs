@@ -12,14 +12,14 @@ namespace Game.Editor
     {
         internal static PropPlacement Fizzy(float x, float y, float z) => Prop(PropKind.FizzySoda, x, y, z);
 
-        /// <summary>Controllers carrying cans on both desks.</summary>
+        /// <summary>Cans carrying controllers on both desks: one balanced on the back desk, two bridged by a pair of cans in front.</summary>
         public static PropPlacement[] ControllersTwoDesks() =>
-            new[] { Prop(PropKind.GameController, 0f, 0f, 0.1f, 0), Can(0f, Controller, 0.1f, 0) }.Select(OnBack)
+            new[] { Can(0f, 0f, 0.1f, 0), Prop(PropKind.GameController, 0f, SodaCan, 0.1f, 0) }.Select(OnBack)
                 .Concat(new[] { -0.55f, 0.55f }.SelectMany((x, i) => new[]
                     {
-                        Prop(PropKind.GameController, x, 0f, 0.45f, i + 1),
-                        Can(x - 0.1f, Controller, 0.45f, i),
-                        Can(x + 0.1f, Controller, 0.45f, i + 1),
+                        Can(x - 0.1f, 0f, 0.45f, i),
+                        Can(x + 0.1f, 0f, 0.45f, i + 1),
+                        Prop(PropKind.GameController, x, SodaCan, 0.45f, i + 1),
                     }))
                 .ToArray();
 
@@ -111,11 +111,11 @@ namespace Game.Editor
         public static PropPlacement[] EverythingDen() =>
             new[]
                 {
-                    Prop(PropKind.GameController, -0.6f, 0f, 0.45f, 0),
-                    Can(-0.6f, Controller, 0.45f, 0),
+                    Can(-0.6f, 0f, 0.45f, 0),
+                    Prop(PropKind.GameController, -0.6f, SodaCan, 0.45f, 0),
                     Fizzy(0f, 0f, 0.5f),
-                    Prop(PropKind.GameController, 0.6f, 0f, 0.45f, 2),
-                    Can(0.6f, Controller, 0.45f, 1),
+                    Can(0.6f, 0f, 0.45f, 1),
+                    Prop(PropKind.GameController, 0.6f, SodaCan, 0.45f, 2),
                 }
                 .Concat(CanPyramid(2, 0.3f, 0.05f))
                 .Concat(Wall(3, 2, -0.4f, 0.05f))
@@ -151,8 +151,8 @@ namespace Game.Editor
                     // Under 0.24 tall, so pushed straight back it can't jam under the back desk.
                     Prop(PropKind.Plate, 0f, 0f, 0.35f),
                     Prop(PropKind.Donut, 0f, Plate, 0.35f, 1),
-                    Prop(PropKind.GameController, 0.6f, 0f, 0.45f, 2),
-                    Can(0.6f, Controller, 0.45f, 0),
+                    Can(0.6f, 0f, 0.45f, 0),
+                    Prop(PropKind.GameController, 0.6f, SodaCan, 0.45f, 2),
                     Prop(PropKind.MilkBottle, -0.75f, 0f, -0.25f),
                     Fizzy(0.75f, 0f, -0.25f),
                 }

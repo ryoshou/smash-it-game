@@ -86,20 +86,16 @@ namespace Game.Editor
                 .Concat(new[] { Can(-0.15f, 0f, 0.15f, 0), Can(0.15f, 0f, 0.15f, 1) }.Select(OnBack))
                 .ToArray();
 
-        /// <summary>New: the game controller. Controllers lying on three keycap plinths.</summary>
+        /// <summary>New: the game controller. Controllers balanced on cans on three keycap plinths.</summary>
         public static PropPlacement[] ControllersOnPlinths() =>
             Thirds.SelectMany((x, i) => Plinth(2, x, 0.4f)
-                    .Append(Prop(PropKind.GameController, x, 2f * Keycap, 0.4f, i))
-                    .Append(Can(x, 2f * Keycap + Controller, 0.4f, i)))
+                    .Append(Can(x, 2f * Keycap, 0.4f, i))
+                    .Append(Prop(PropKind.GameController, x, 2f * Keycap + SodaCan, 0.4f, i)))
                 .ToArray();
 
-        /// <summary>Stacked controllers in front shield a row of cans.</summary>
+        /// <summary>A line of controllers in front shields a row of cans (controllers never lie on each other: their tops aren't flat).</summary>
         public static PropPlacement[] ControllerShield() =>
-            new[] { -0.4f, 0.4f }.SelectMany((x, i) => new[]
-                {
-                    Prop(PropKind.GameController, x, 0f, 0.05f, i),
-                    Prop(PropKind.GameController, x, Controller, 0.05f, i + 1),
-                })
+            new[] { -0.615f, -0.205f, 0.205f, 0.615f }.Select((x, i) => Prop(PropKind.GameController, x, 0f, 0.05f, i))
                 .Concat(new[] { -0.6f, -0.2f, 0.2f, 0.6f }.Select((x, i) => Can(x, 0f, 0.5f, i)))
                 .Concat(new[] { -0.2f, 0.6f }.Select((x, i) => Can(x, SodaCan, 0.5f, i)))
                 .ToArray();

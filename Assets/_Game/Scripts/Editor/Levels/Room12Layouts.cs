@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Game.Levels;
 using static Game.Editor.LayoutKit;
@@ -17,6 +18,10 @@ namespace Game.Editor
         private const int PotatoCrate = 1; // the taller crate look, the one others rest on
 
         /// <summary>The potato crate (the taller look), so whatever rests on it sits at y + Crate.</summary>
+        /// <summary>Onions in a pyramid of three, made honest: a front row, the top onion on a crate plinth behind it.</summary>
+        internal static IEnumerable<PropPlacement> OnionPyramid(float x, float z) =>
+            RoundPyramid(PropKind.Onion, OnionPitch, 3, x, z, PropKind.Crate, Crate, PotatoCrate);
+
         private static PropPlacement TallCrate(float x, float z, float y = 0f) => P(PropKind.Crate, x, z, y, PotatoCrate);
 
         /// <summary>New: the crate. Three crates with apples on them, tomatoes and apples in front.</summary>
@@ -34,8 +39,7 @@ namespace Game.Editor
 
         /// <summary>New: the onion. Two onion pyramids, carrots in front.</summary>
         public static PropPlacement[] OnionPyramids() =>
-            Pyramid(PropKind.Onion, Onion, OnionPitch, 3, -0.45f, 0.35f)
-                .Concat(Pyramid(PropKind.Onion, Onion, OnionPitch, 3, 0.45f, 0.35f))
+            OnionPyramid(-0.45f, 0.35f).Concat(OnionPyramid(0.45f, 0.35f))
                 .Concat(Row(PropKind.Carrot, -0.25f, -0.3f, 0.3f)).ToArray();
 
         /// <summary>Onions along the back desk; tomato-topped crates at the main desk's sides, carrots and an apple between.</summary>
@@ -84,7 +88,7 @@ namespace Game.Editor
 
         /// <summary>Hard: the potato pyramid, four rows, lettuce at the ends, carrots in front.</summary>
         public static PropPlacement[] PotatoPyramid() =>
-            Pyramid(PropKind.Potato, Potato, PotatoPitch, 4, 0f, 0.35f)
+            RoundPyramid(PropKind.Potato, PotatoPitch, 4, 0f, 0.35f, PropKind.Crate, Crate, PotatoCrate)
                 .Concat(Row(PropKind.Lettuce, 0.35f, -0.78f, 0.78f))
                 .Concat(Row(PropKind.Carrot, -0.3f, -0.4f, 0.4f)).ToArray();
 

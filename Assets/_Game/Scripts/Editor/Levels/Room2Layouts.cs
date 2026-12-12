@@ -150,9 +150,25 @@ namespace Game.Editor
                 foreach (var item in Stack(food, layers, x + spot.x, z + spot.y, top)) yield return item;
         }
 
-        /// <summary>A bowl with tomatoes stacked on its rim.</summary>
+        /// <summary>
+        /// A bowl of tomatoes, side by side on its rim: one in the middle, two across, three in a triangle. Tomatoes never
+        /// sit on each other (honest-stacks spec §1).
+        /// </summary>
         private static IEnumerable<PropPlacement> InBowl(float x, float z, int tomatoes) =>
-            Stack(PropKind.Bowl, 1, x, z).Concat(Stack(PropKind.Tomato, tomatoes, x, z, Bowl));
+            Stack(PropKind.Bowl, 1, x, z).Concat(BowlSpots[tomatoes].Select(s => Food(PropKind.Tomato, x + s.x, z + s.y, Bowl)));
+
+        // Tomato centres on a bowl, by count: a tomato is 0.25 m across, the bowl 0.5 m.
+        private static readonly Vector2[][] BowlSpots =
+        {
+            new Vector2[0],
+            new[] { Vector2.zero },
+            new[] { new Vector2(-0.126f, 0f), new Vector2(0.126f, 0f) },
+            new[] { new Vector2(-0.126f, -0.073f), new Vector2(0.126f, -0.073f), new Vector2(0f, 0.146f) },
+        };
+
+        /// <summary>A tomato crowning a tower of cheese: what was a tower of count tomatoes, the same count, honest.</summary>
+        internal static IEnumerable<PropPlacement> CheeseTower(float x, float z, int count) =>
+            Stack(PropKind.Cheese, count - 1, x, z).Append(Food(PropKind.Tomato, x, z, (count - 1) * Cheese));
 
         /// <summary>count dishes, plate and bowl in turn from a plate up.</summary>
         private static IEnumerable<PropPlacement> DishTower(float x, float z, int count)

@@ -42,9 +42,9 @@ namespace Game.Editor
                 .Concat(Row(PropKind.Egg, -0.1f, -0.3f, -0.1f, 0.1f, 0.3f))
                 .Concat(Row(PropKind.CinnamonRoll, -0.45f, -0.5f, 0.5f)).ToArray();
 
-        /// <summary>The bread board: muffin-topped loaves, a baguette, a cinnamon roll, eggs and macarons.</summary>
+        /// <summary>The bread board: loaves with muffins beside them, a baguette, a cinnamon roll, eggs and macarons.</summary>
         public static PropPlacement[] BreadBoard() =>
-            new[] { -0.5f, 0.5f }.SelectMany(x => new[] { P(PropKind.Bread, x, 0.3f), P(PropKind.Muffin, x, 0.3f, Bread) })
+            new[] { -0.5f, 0.5f }.SelectMany(x => new[] { P(PropKind.Bread, x, 0.3f), P(PropKind.Muffin, 1.5f * x, -0.2f) })
                 .Append(P(PropKind.CinnamonRoll, 0f, 0.3f))
                 .Append(P(PropKind.Baguette, 0f, -0.2f, yaw: 90f))
                 .Concat(Row(PropKind.Egg, -0.5f, -0.4f, 0.4f))
@@ -80,7 +80,7 @@ namespace Game.Editor
         /// <summary>Everything in the case: a tin tower, a puff pyramid, a roll stack, eggs, donuts and macarons.</summary>
         public static PropPlacement[] EverythingInTheCase() =>
             Stack(PropKind.CookieTin, CookieTin, 2, -0.6f, 0.35f).Append(P(PropKind.Macaron, -0.6f, 0.35f, 2 * CookieTin))
-                .Concat(Pyramid(PropKind.CreamPuff, CreamPuff, PuffPitch, 2, 0f, 0.35f))
+                .Concat(PuffPyramid(2, 0f, 0.35f))
                 .Concat(Stack(PropKind.CinnamonRoll, CinnamonRoll, 3, 0.6f, 0.35f))
                 .Concat(Row(PropKind.Egg, 0f, -0.3f, 0.3f))
                 .Concat(Row(PropKind.Donut, -0.35f, -0.7f, 0.7f))

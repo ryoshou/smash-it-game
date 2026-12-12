@@ -44,6 +44,26 @@ namespace Game.Editor
                     yield return P(kind, x + (i - (count - 1 - row) / 2f) * pitch, z, y0 + row * height, i + row);
         }
 
+        /// <summary>
+        /// What was a pyramid of round things (cream puffs, onions, potatoes), made honest (honest-stacks spec §1): round
+        /// things never rest on each other, so the pyramid's top stands on a plinth of count-1 flat things (`plinth`, each
+        /// `plinthHeight` tall, look `plinthLook`) behind a front row of count(count-1)/2 on the desk. Same round count + plinth
+        /// as the old pyramid's count(count+1)/2 props.
+        /// </summary>
+        public static IEnumerable<PropPlacement> RoundPyramid(PropKind kind, float pitch, int count, float x, float z,
+            PropKind plinth, float plinthHeight, int plinthLook = 0)
+        {
+            int front = count * (count - 1) / 2;
+            float towerZ = System.Math.Min(z + RoundPyramidDepth / 2f, RoundPyramidBackLimit);
+            float frontZ = towerZ - RoundPyramidDepth;
+            for (int i = 0; i < front; i++) yield return P(kind, x + (i - (front - 1) / 2f) * pitch, frontZ, 0f, i);
+            for (int i = 0; i < count - 1; i++) yield return P(plinth, x, towerZ, i * plinthHeight, plinthLook);
+            yield return P(kind, x, towerZ, (count - 1) * plinthHeight, count);
+        }
+
+        private const float RoundPyramidDepth = 0.45f;     // front row to plinth, centre to centre
+        private const float RoundPyramidBackLimit = 0.5f;  // a 0.5 m crate's plinth still stays on the desk
+
         /// <summary>A wall `columns` wide and `rows` high, centred on x.</summary>
         public static IEnumerable<PropPlacement> Wall(PropKind kind, float height, float pitch, int columns, int rows, float x, float z)
         {

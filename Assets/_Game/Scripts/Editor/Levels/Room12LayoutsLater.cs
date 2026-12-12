@@ -85,7 +85,7 @@ namespace Game.Editor
 
         /// <summary>Everything fresh: an onion pyramid, a lettuce-topped crate, carrots, grapes and a potato.</summary>
         public static PropPlacement[] EverythingFresh() =>
-            Pyramid(PropKind.Onion, Onion, OnionPitch, 3, -0.5f, 0.35f)
+            OnionPyramid(-0.5f, 0.35f)
                 .Concat(new[] { TallCrate(0.55f, 0.35f), P(PropKind.Lettuce, 0.55f, 0.35f, Crate) })
                 .Concat(Row(PropKind.Carrot, -0.1f, -0.15f, 0.15f))
                 .Concat(Row(PropKind.Grapes, -0.4f, -0.6f, 0.6f))

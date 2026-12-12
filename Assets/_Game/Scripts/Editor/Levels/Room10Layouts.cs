@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Game.Levels;
 using static Game.Editor.LayoutKit;
@@ -14,6 +15,13 @@ namespace Game.Editor
     {
         private const float MacaronPitch = 0.22f;
         private const float PuffPitch = 0.28f;
+
+        /// <summary>
+        /// Cream puffs in a pyramid, made honest: a front row, the top puff on a plinth of cinnamon rolls (flat, and in the
+        /// room from level 227, before the puff) behind it.
+        /// </summary>
+        internal static IEnumerable<PropPlacement> PuffPyramid(int count, float x, float z) =>
+            RoundPyramid(PropKind.CreamPuff, PuffPitch, count, x, z, PropKind.CinnamonRoll, CinnamonRoll);
         private const float TinPitch = 0.44f;
 
         /// <summary>New: the macaron. Two rows of macarons, cupcakes in front.</summary>
@@ -49,8 +57,7 @@ namespace Game.Editor
 
         /// <summary>New: the cream puff. Two little cream-puff pyramids, macarons in front.</summary>
         public static PropPlacement[] CreamPuffs() =>
-            Pyramid(PropKind.CreamPuff, CreamPuff, PuffPitch, 3, -0.45f, 0.35f)
-                .Concat(Pyramid(PropKind.CreamPuff, CreamPuff, PuffPitch, 3, 0.45f, 0.35f))
+            PuffPyramid(3, -0.45f, 0.35f).Concat(PuffPyramid(3, 0.45f, 0.35f))
                 .Concat(Row(PropKind.Macaron, -0.3f, -0.4f, 0f, 0.4f)).ToArray();
 
         /// <summary>New: the egg. Two rows of eggs, cream puffs at the front corners.</summary>
@@ -75,7 +82,7 @@ namespace Game.Editor
 
         /// <summary>Hard: the croquembouche, a four-row cream-puff pyramid, eggs and macarons guarding it.</summary>
         public static PropPlacement[] Croquembouche() =>
-            Pyramid(PropKind.CreamPuff, CreamPuff, PuffPitch, 4, 0f, 0.3f)
+            PuffPyramid(4, 0f, 0.3f)
                 .Concat(Row(PropKind.Egg, -0.2f, -0.75f, 0.75f))
                 .Concat(Row(PropKind.Macaron, -0.4f, -0.3f, 0.3f)).ToArray();
 

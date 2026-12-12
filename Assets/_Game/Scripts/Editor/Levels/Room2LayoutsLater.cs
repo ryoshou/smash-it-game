@@ -36,10 +36,10 @@ namespace Game.Editor
                 .Concat(Line(PropKind.WineGlass, 0f, -0.75f, -0.25f, 0.25f, 0.75f))
                 .Concat(Line(PropKind.JamJar, -0.48f, -0.75f, -0.25f, 0.25f, 0.75f)).ToArray();
 
-        /// <summary>Feast: the diner, plates of burgers and of stacked cheese, tomato stacks down the lane and round the back.</summary>
+        /// <summary>Feast: the diner, plates of burgers and of stacked cheese, tomatoes crowning cheese towers down the lane and round the back.</summary>
         public static PropPlacement[] Diner() =>
             ThreePlates(PropKind.Burger, ThreeOnPlate, PropKind.Burger, ThreeOnPlate, PropKind.Cheese, FourCheeseOnPlate, backLayers: 2)
-                .Concat(Lane.SelectMany(z => Stack(PropKind.Tomato, 3, 0f, z)))
+                .Concat(Lane.SelectMany(z => CheeseTower(0f, z, 3)))
                 .Concat(CornerStacks.SelectMany(c => Stack(PropKind.Cheese, 2, c.x, c.y).Append(Food(PropKind.Tomato, c.x, c.y, 2 * Cheese))))
                 .Concat(FrontCorners.Select(c => Food(PropKind.Tomato, c.x, c.y))).ToArray();
 
@@ -100,14 +100,12 @@ namespace Game.Editor
                 .Concat(Line(PropKind.WineGlass, -0.48f, -0.72f, 0.72f)).ToArray();
 
         /// <summary>
-        /// The grand feast finale, the room's biggest: tomato and cheese stacks on the back desk; ketchup, glass and
+        /// The grand feast finale, the room's biggest: tomatoes crowning cheese towers on the back desk; ketchup, glass and
         /// cupcakes along the back of the main desk; plates of apples and cupcakes; cupcakes and a can down the lane.
         /// Down the middle only small food, which drops through the gap between the desks rather than lodging in it.
         /// </summary>
         public static PropPlacement[] GrandFeast() =>
-            new[] { -0.45f, -0.15f, 0.15f, 0.45f }.SelectMany((x, i) => i == 1
-                    ? Stack(PropKind.Cheese, 1, x, 0f).Concat(Stack(PropKind.Tomato, 2, x, 0f, Cheese))
-                    : Stack(PropKind.Tomato, 3, x, 0f)).Select(OnBack)
+            new[] { -0.45f, -0.15f, 0.15f, 0.45f }.SelectMany(x => CheeseTower(x, 0f, 3)).Select(OnBack)
                 .Concat(new[] { Food(PropKind.KetchupBottle, -0.86f, 0.5f), Food(PropKind.WineGlass, -0.5f, 0.5f), Food(PropKind.KetchupBottle, 0.86f, 0.5f) })
                 .Concat(new[] { -0.15f, 0.15f }.Select(x => Food(PropKind.Cupcake, x, 0.5f)))
                 .Concat(OnPlates(FrontLeft.x, FrontLeft.y, 1, PropKind.Apple, FiveOnPlate))

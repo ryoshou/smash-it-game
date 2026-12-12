@@ -36,15 +36,13 @@ namespace Game.Editor
             Pies(count, x, z).Concat(On(PropKind.Muffin, x, z, count * Pie, ThreeOnPie.Take(2)))
                 .Append(Treat(PropKind.Cupcake, x + ThreeOnPie[2].x, z + ThreeOnPie[2].y, count * Pie));
 
-        /// <summary>A baguette laid across two loaves standing lengthwise, gap between them; things on the baguette.</summary>
-        internal static IEnumerable<PropPlacement> BreadBridge(float x, float z, PropKind topping, int toppings)
-        {
-            yield return Treat(PropKind.Bread, x - 0.32f, z);
-            yield return Treat(PropKind.Bread, x + 0.32f, z);
-            yield return Treat(PropKind.Baguette, x, z, Bread, 0, 90f);
-            for (int i = 0; i < toppings; i++)
-                yield return Treat(topping, x + (i - (toppings - 1) / 2f) * 0.28f, z, Bread + Baguette, i % 3);
-        }
+        /// <summary>
+        /// A two-waffle tower carrying a pie, things on the pie over the tower. (It was a baguette across two loaves, but
+        /// neither has a flat top to carry anything, honest-stacks spec §1; a pie across two waffle towers wobbled.)
+        /// </summary>
+        internal static IEnumerable<PropPlacement> PieBridge(float x, float z, PropKind topping, int toppings) =>
+            Waffles(2, x, z).Append(Treat(PropKind.Pie, x, z, 2f * WaffleStack))
+                .Concat(On(topping, x, z, 2f * WaffleStack + Pie, ThreeOnPie.Take(toppings)));
 
         internal static IEnumerable<PropPlacement> Row(PropKind kind, float z, params float[] xs) =>
             xs.Select((x, i) => Treat(kind, x, z, 0f, i % 3));
@@ -62,10 +60,11 @@ namespace Game.Editor
                 .Concat(Row(PropKind.Muffin, -0.3f, 0f))
                 .Concat(Row(PropKind.Muffin, 0.55f, -0.48f, 0.48f)).ToArray();
 
-        /// <summary>New: the bread loaf. Four loaves in a row, each with a muffin on top; two pies in front.</summary>
+        /// <summary>New: the bread loaf. Four loaves in a row; two pies in front, each carrying two muffins.</summary>
         public static PropPlacement[] LoafRow() =>
-            new[] { -0.72f, -0.24f, 0.24f, 0.72f }.SelectMany(x => new[] { Treat(PropKind.Bread, x, 0.3f), Treat(PropKind.Muffin, x, 0.3f, Bread) })
-                .Concat(Pies(1, -0.5f, -0.35f)).Concat(Pies(1, 0.5f, -0.35f)).ToArray();
+            new[] { -0.72f, -0.24f, 0.24f, 0.72f }.Select(x => Treat(PropKind.Bread, x, 0.3f))
+                .Concat(new[] { -0.5f, 0.5f }.SelectMany(x => Pies(1, x, -0.35f).Concat(On(PropKind.Muffin, x, -0.35f, Pie, ThreeOnPie.Take(2)))))
+                .ToArray();
 
         /// <summary>Muffins along the back desk; pie towers at the sides of the main desk, two loaves in front.</summary>
         public static PropPlacement[] MuffinsOnTheBackDesk() =>
@@ -80,10 +79,13 @@ namespace Game.Editor
                 .Concat(Row(PropKind.Muffin, -0.05f, -0.1f, 0.1f))
                 .Concat(Row(PropKind.Cupcake, -0.62f, -0.85f, 0.85f)).ToArray();
 
-        /// <summary>New: the baguette. A baguette bridge on two loaves with muffins on it; baguettes lying at the sides with cupcakes.</summary>
+        /// <summary>
+        /// New: the baguette. Baguettes lying at the sides with cupcakes beside them; a three-pie tower with muffins on it at
+        /// the back (waffles don't arrive until the next level, so no pie bridge yet).
+        /// </summary>
         public static PropPlacement[] BaguetteBridge() =>
-            BreadBridge(0f, 0.35f, PropKind.Muffin, 3)
-                .Concat(new[] { -0.82f, 0.82f }.SelectMany(x => new[] { Treat(PropKind.Baguette, x, 0f), Treat(PropKind.Cupcake, x, -0.15f, Baguette) }))
+            Pies(3, 0f, 0.35f).Concat(On(PropKind.Muffin, 0f, 0.35f, 3 * Pie, ThreeOnPie))
+                .Concat(new[] { -0.82f, 0.82f }.SelectMany(x => new[] { Treat(PropKind.Baguette, x, 0f), Treat(PropKind.Cupcake, 0.67f * x, -0.15f) }))
                 .Concat(Row(PropKind.Croissant, -0.4f, -0.3f, 0.3f)).ToArray();
 
         /// <summary>New: the waffles. Three waffle towers with a muffin on each, two short ones in front.</summary>
@@ -99,21 +101,20 @@ namespace Game.Editor
                 .Concat(Row(PropKind.Cupcake, 0.62f, -0.12f, 0.12f))
                 .Concat(Row(PropKind.Cupcake, -0.62f, -0.48f, 0f, 0.48f)).ToArray();
 
-        /// <summary>Waffles and muffins on the back desk; baguettes lying crosswise at the sides with croissants on them.</summary>
+        /// <summary>Waffles and muffins on the back desk; baguettes lying crosswise at the sides with croissants before them.</summary>
         public static PropPlacement[] WafflesOnTheBackDesk() =>
             new[] { -0.4f, 0f, 0.4f }.SelectMany(x => new[] { Treat(PropKind.WaffleStack, x, 0f), Treat(PropKind.Muffin, x, 0f, WaffleStack) })
                 .Select(OnBack)
                 .Concat(new[] { -0.52f, 0.52f }.SelectMany(x => new[]
                 {
                     Treat(PropKind.Baguette, x, 0.3f, 0f, 0, 90f),
-                    Treat(PropKind.Croissant, x - 0.2f, 0.3f, Baguette), Treat(PropKind.Croissant, x + 0.2f, 0.3f, Baguette),
+                    Treat(PropKind.Croissant, x - 0.22f, 0f), Treat(PropKind.Croissant, x + 0.22f, 0f),
                 }))
                 .Concat(Row(PropKind.Muffin, -0.35f, -0.2f, 0.2f)).ToArray();
 
-        /// <summary>Hard: a wall of loaves two high, laid crosswise; muffins hiding behind it, waffles on top.</summary>
+        /// <summary>Hard: a wall of waffle towers, each topped with a loaf laid crosswise; muffins hiding behind it.</summary>
         public static PropPlacement[] BreadWall() =>
-            new[] { -0.4f, 0.4f }.SelectMany(x => new[] { Treat(PropKind.Bread, x, -0.05f, 0f, 0, 90f), Treat(PropKind.Bread, x, -0.05f, Bread, 0, 90f) })
-                .Concat(new[] { -0.4f, 0.4f }.Select(x => Treat(PropKind.WaffleStack, x, -0.05f, 2f * Bread)))
+            new[] { -0.4f, 0.4f }.SelectMany(x => Waffles(2, x, -0.05f).Append(Treat(PropKind.Bread, x, -0.05f, 2f * WaffleStack, 0, 90f)))
                 .Concat(Row(PropKind.Muffin, 0.48f, -0.6f, -0.2f, 0.2f, 0.6f))
                 .Concat(Row(PropKind.Muffin, -0.55f, -0.85f, 0.85f)).ToArray();
 
@@ -122,10 +123,10 @@ namespace Game.Editor
             Row(PropKind.Thermos, 0.45f, -0.66f, 0f, 0.66f)
                 .Concat(MuffinPies(1, -0.5f, -0.3f)).Concat(MuffinPies(1, 0.5f, -0.3f)).ToArray();
 
-        /// <summary>The picnic rows: thermoses at the sides, a baguette bridge, waffles and muffins in front.</summary>
+        /// <summary>The picnic rows: thermoses at the sides, a pie bridge, waffles and muffins in front.</summary>
         public static PropPlacement[] PicnicRows() =>
             Row(PropKind.Thermos, 0.45f, -0.78f, 0.78f)
-                .Concat(BreadBridge(0f, 0.4f, PropKind.Muffin, 2))
+                .Concat(PieBridge(0f, 0.4f, PropKind.Muffin, 2))
                 .Concat(Waffles(2, -0.45f, -0.3f)).Concat(Waffles(2, 0.45f, -0.3f))
                 .Concat(Row(PropKind.Muffin, -0.35f, -0.1f, 0.1f)).ToArray();
     }

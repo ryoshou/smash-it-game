@@ -49,32 +49,32 @@ MonoBehaviour:
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 38
-    basePosition: {x: -0.32, y: 0, z: -0.35}
+  - kind: 34
+    basePosition: {x: 0, y: 0, z: -0.35}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 38
-    basePosition: {x: 0.32, y: 0, z: -0.35}
+  - kind: 34
+    basePosition: {x: 0, y: 0.258, z: -0.35}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 33
-    basePosition: {x: 0, y: 0.429, z: -0.35}
-    yawDegrees: 90
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 39
-    basePosition: {x: -0.14, y: 0.627, z: -0.35}
+  - kind: 32
+    basePosition: {x: 0, y: 0.516, z: -0.35}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.14, y: 0.627, z: -0.35}
+    basePosition: {x: -0.16, y: 0.706, z: -0.45}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 39
+    basePosition: {x: 0.16, y: 0.706, z: -0.45}
     yawDegrees: 0
     isTarget: 1
     variant: 1
