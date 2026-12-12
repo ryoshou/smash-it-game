@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2258183666000463596}
   - component: {fileID: 6362402567738960955}
   - component: {fileID: 2454748916348607722}
+  - component: {fileID: 7853842423732483043}
   m_Layer: 0
   m_Name: Grapes_0
   m_TagString: Untagged
@@ -109,6 +110,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.World.FadeOut
   targets: []
+--- !u!114 &7853842423732483043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 478119671250748532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 627f879dd9d9d457ba82bdd3e719d1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.World.Squash
+  height: 0.29136762
 --- !u!1001 &6969051212590755220
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2861582523905222247}
   - component: {fileID: 4681714683681912258}
   - component: {fileID: 2352240436989933915}
+  - component: {fileID: 8272119864561676489}
   m_Layer: 0
   m_Name: Pie_1
   m_TagString: Untagged
@@ -109,6 +110,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.World.FadeOut
   targets: []
+--- !u!114 &8272119864561676489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3571585095989407523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 627f879dd9d9d457ba82bdd3e719d1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.World.Squash
+  height: 0.1901151
 --- !u!1001 &2464204033634174501
 PrefabInstance:
   m_ObjectHideFlags: 0

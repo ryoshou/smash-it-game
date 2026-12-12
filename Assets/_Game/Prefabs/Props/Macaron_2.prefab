@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3191662398152317562}
   - component: {fileID: 5493549720846286082}
   - component: {fileID: 487154119740647039}
+  - component: {fileID: 961342003625226296}
   m_Layer: 0
   m_Name: Macaron_2
   m_TagString: Untagged
@@ -109,6 +110,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.World.FadeOut
   targets: []
+--- !u!114 &961342003625226296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584985144671044445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 627f879dd9d9d457ba82bdd3e719d1bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.World.Squash
+  height: 0.14400002
 --- !u!1001 &6127053669906526254
 PrefabInstance:
   m_ObjectHideFlags: 0

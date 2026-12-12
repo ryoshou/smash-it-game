@@ -227,7 +227,7 @@ namespace Game.Editor
             var spec = new PropSpec
             {
                 kind = source.kind, mass = source.mass, material = source.physics, collider = source.collider,
-                breakMode = source.breakMode, splashesOnTouch = source.splashesOnTouch, variants = new PropVariant[source.variants.Length],
+                breakMode = BreakModeOf(source), splashesOnTouch = source.splashesOnTouch, variants = new PropVariant[source.variants.Length],
                 propMaterial = PropTraits.Material(source.kind), hasFlatTop = PropTraits.HasFlatTop(source.kind),
             };
             for (int i = 0; i < source.variants.Length; i++)
@@ -263,7 +263,7 @@ namespace Game.Editor
             body.interpolation = RigidbodyInterpolation.Interpolate;
             root.AddComponent<DeskObject>();
             root.AddComponent<FadeOut>();
-            if (source.breakMode == BreakMode.Splash) SetHeight(root.AddComponent<Squash>(), (source.size ?? bounds.size).y);
+            if (BreakModeOf(source) == BreakMode.Splash) SetHeight(root.AddComponent<Squash>(), (source.size ?? bounds.size).y);
             if (source.fizzFuse) root.AddComponent<FizzFuse>();
             return Save(root, name);
         }
@@ -289,6 +289,10 @@ namespace Game.Editor
             root.SetActive(false);
             return Save(root, name);
         }
+
+        /// <summary>Soft food splats (honest-stacks spec §3); every other kind breaks as its source says.</summary>
+        private static BreakMode BreakModeOf(Source source) =>
+            PropTraits.Material(source.kind) == PropMaterial.SoftFood ? BreakMode.Splash : source.breakMode;
 
         private static void SetHeight(Squash squash, float height)
         {

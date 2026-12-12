@@ -17,11 +17,12 @@ namespace Game.Tests
     public sealed class FoodPlayTests
     {
         private const string CatalogPath = "Assets/_Game/Config/PropCatalog.asset";
+        /// <summary>Firm food and food jars keep their shape (honest-stacks spec §3); soft food splats.</summary>
         private static readonly PropKind[] Foods =
         {
-            PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake, PropKind.Apple, PropKind.Cheese, PropKind.Burger,
-            PropKind.Croissant, PropKind.JamJar, PropKind.KetchupBottle, PropKind.Donut,
+            PropKind.Apple, PropKind.Cheese, PropKind.Croissant, PropKind.JamJar, PropKind.KetchupBottle, PropKind.Donut,
         };
+        private static readonly PropKind[] SoftFoods = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake, PropKind.Burger };
         private static readonly PropKind[] OnceSoft = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake };
         private static readonly Vector3 BesideDesk = new Vector3(1.6f, 1f, -1.2f);
 
@@ -77,7 +78,31 @@ namespace Game.Tests
             Assert.Less(mostSquashed, 0.01f, "it should keep its shape as it shrinks");
         }
 
-        /// <summary>The ball no longer squashes the sandwich, tomato or cupcake on the desk: only the floor pops them.</summary>
+        /// <summary>Soft food splats when it lands (honest-stacks spec §3, owner 2026-12-12): it squashes flat, never into pieces.</summary>
+        [UnityTest]
+        public IEnumerator SoftFood_HitsFloor_SquashesFlat([ValueSource(nameof(SoftFoods))] PropKind kind)
+        {
+            var food = Load(kind);
+            var start = food.transform.localScale;
+            Teleport(food, BesideDesk);
+            float mostSquashed = 0f;
+            int peak = 0;
+
+            for (int i = 0; i < Steps(3f); i++)
+            {
+                yield return new WaitForFixedUpdate();
+                peak = Mathf.Max(peak, debris.ActiveSets);
+                var scale = food.transform.localScale;
+                if (food.gameObject.activeSelf && scale.x > 0f)
+                    mostSquashed = Mathf.Max(mostSquashed, start.y / start.x - scale.y / scale.x);
+            }
+
+            Assert.IsTrue(food.IsBroken && food.IsCleared, "it should splat on the floor");
+            Assert.AreEqual(0, peak, "it should not break into pieces");
+            Assert.Greater(mostSquashed, 0.2f, "it should squash flat");
+        }
+
+        /// <summary>A gentle ball (minimum speed) doesn't splat the sandwich, tomato or cupcake on the desk: its hit counts too softly.</summary>
         [UnityTest]
         public IEnumerator OnceSoftFood_HitByTheBall_StaysWholeOnTheDesk([ValueSource(nameof(OnceSoft))] PropKind kind)
         {

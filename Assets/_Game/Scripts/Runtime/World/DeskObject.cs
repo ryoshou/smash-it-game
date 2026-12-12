@@ -7,7 +7,8 @@ namespace Game.World
 {
     /// <summary>
     /// A prop on the desk: caps its speeds, latches "cleared" once it falls off or leaves the play volume, raises
-    /// impact events, and breaks the first time it touches the floor (soft food: the first time it is touched).
+    /// impact events, and breaks on the first hit hard enough for its material (honest-stacks spec §2) or the first time
+    /// it touches the floor.
     /// </summary>
     [RequireComponent(typeof(Rigidbody))]
     public sealed class DeskObject : MonoBehaviour
@@ -31,6 +32,7 @@ namespace Game.World
         public PropKind Kind { get; private set; }
         public int Variant { get; private set; }
         public BreakMode BreakMode { get; private set; }
+        public PropMaterial Material { get; private set; }
         /// <summary>Touched the floor (or furniture that counts as floor) since it spawned.</summary>
         public bool HasTouchedFloor { get; private set; }
         /// <summary>Where it broke: for food, the ground its stain lies on and where it squashes.</summary>
@@ -39,7 +41,7 @@ namespace Game.World
         public Rigidbody Body { get; private set; }
 
         public void Init(bool isTarget, float deskTopY, Bounds playVolume, ShotTuning t, PropKind kind, int variant,
-            BreakMode mode, bool splashOnTouch, GameEvents gameEvents)
+            BreakMode mode, PropMaterial material, bool splashOnTouch, GameEvents gameEvents)
         {
             IsTarget = isTarget;
             IsCleared = false;
@@ -51,6 +53,7 @@ namespace Game.World
             Kind = kind;
             Variant = variant;
             BreakMode = mode;
+            Material = material;
             splashesOnTouch = splashOnTouch;
             events = gameEvents;
         }
@@ -94,11 +97,18 @@ namespace Game.World
             float speed = collision.relativeVelocity.magnitude;
             var contact = collision.GetContact(0);
             if (events != null && speed >= tuning.propImpactMinSpeed)
-                events.RaisePropImpact(Kind, contact.point, speed);
+                events.RaisePropImpact(Kind, Material, contact.point, speed);
             bool byBall = collision.rigidbody != null && collision.rigidbody.TryGetComponent(out YarnBall _);
             if (BreakRule.TouchBreaks(splashesOnTouch, byBall, speed, tuning.propImpactMinSpeed))
             {
                 Break(BreakMode, raiseEvent: true, GroundUnder());
+                return;
+            }
+            float hit = BreakRule.EffectiveSpeed(speed, byBall, tuning.ballHitWeight);
+            if (BreakRule.ImpactBreaks(BreakMode, IsBroken, hit, tuning.BreakSpeed(Material), tuning.propImpactMinSpeed))
+            {
+                // A splat lies where the food was hit; anything else breaks where it stands.
+                Break(BreakMode, raiseEvent: true, BreakMode == BreakMode.Splash ? contact.point : Body.position);
                 return;
             }
             bool touchedFloor = BreakMode != BreakMode.None && collision.collider.TryGetComponent(out FloorSurface _);

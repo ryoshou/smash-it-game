@@ -25,7 +25,7 @@ namespace Game.Core
         public event Action<int> ShotResolved;
 
         /// <summary>A prop hit something: its kind, contact point, relative speed.</summary>
-        public event Action<PropKind, Vector3, float> PropImpact;
+        public event Action<PropKind, PropMaterial, Vector3, float> PropImpact;
 
         /// <summary>A prop broke on the floor: its kind, position, how it broke.</summary>
         public event Action<PropKind, Vector3, BreakMode> Broke;
@@ -36,7 +36,8 @@ namespace Game.Core
         public void RaiseTargetCleared(int remaining) => TargetCleared?.Invoke(remaining);
         public void RaiseRoundEnded(RoundState state) => RoundEnded?.Invoke(state);
         public void RaiseShotResolved(int cleared) => ShotResolved?.Invoke(cleared);
-        public void RaisePropImpact(PropKind kind, Vector3 point, float speed) => PropImpact?.Invoke(kind, point, speed);
+        public void RaisePropImpact(PropKind kind, PropMaterial material, Vector3 point, float speed) =>
+            PropImpact?.Invoke(kind, material, point, speed);
         public void RaiseBroke(PropKind kind, Vector3 position, BreakMode mode) => Broke?.Invoke(kind, position, mode);
     }
 }

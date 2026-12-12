@@ -45,7 +45,7 @@ namespace Game.Juice
             events = null;
         }
 
-        private void OnPropImpact(PropKind kind, Vector3 point, float speed)
+        private void OnPropImpact(PropKind kind, PropMaterial material, Vector3 point, float speed)
         {
             if (!library.TryGet(kind, out var feel) || feel.hit == null || speed < feel.hitMinSpeed) return;
             if (!hitGate.TryPass(Time.unscaledTime, config.impactMinInterval)) return;

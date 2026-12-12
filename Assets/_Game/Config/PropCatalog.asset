@@ -371,7 +371,7 @@ MonoBehaviour:
     mass: 0.1
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
@@ -395,7 +395,7 @@ MonoBehaviour:
     mass: 0.15
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 1
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
@@ -407,7 +407,7 @@ MonoBehaviour:
     mass: 0.06
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 1
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
@@ -431,7 +431,7 @@ MonoBehaviour:
     mass: 0.1
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 1
@@ -445,7 +445,7 @@ MonoBehaviour:
     mass: 0.15
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 1
@@ -529,7 +529,7 @@ MonoBehaviour:
     mass: 0.06
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 1
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
@@ -789,7 +789,7 @@ MonoBehaviour:
     mass: 0.02
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 1
@@ -801,7 +801,7 @@ MonoBehaviour:
     mass: 0.03
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
@@ -815,7 +815,7 @@ MonoBehaviour:
     mass: 0.05
     material: {fileID: 13400000, guid: 59698d5ae6d194e3e9bad24260e577e1, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
@@ -991,7 +991,7 @@ MonoBehaviour:
     mass: 0.06
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
@@ -1003,7 +1003,7 @@ MonoBehaviour:
     mass: 0.05
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 4
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0
