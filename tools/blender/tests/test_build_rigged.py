@@ -14,7 +14,7 @@ HEAD_TURN = 1.0                         # radians the Head bone turns over a tak
 KEYS = 13
 
 
-def _fake_rig():
+def _fake_rig(hips_z=0.4):
     """A Meshy-like rig: armature 'Armature' (Hips up, Head on top) skinning a textured, finely divided box."""
     export.reset()
     bpy.ops.object.armature_add(location=(0, 0, 0))
@@ -23,7 +23,7 @@ def _fake_rig():
     bpy.ops.object.mode_set(mode='EDIT')
     bones = armature.data.edit_bones
     hips = bones[0]
-    hips.name, hips.head, hips.tail = "Hips", (0, 0, 0.4), (0, 0, 0.6)
+    hips.name, hips.head, hips.tail = "Hips", (0, 0, hips_z), (0, 0, 0.6)
     head = bones.new("Head")
     head.head, head.tail, head.parent = (0, 0, 0.6), (0, 0, 1.0), hips
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -75,8 +75,8 @@ def _write(path, armature, mesh):
                               export_force_sampling=False)
 
 
-def fake_meshy_folder(folder, takes=build_rigged.BOUGHT_TAKES):
-    armature, mesh = _fake_rig()
+def fake_meshy_folder(folder, takes=build_rigged.BOUGHT_TAKES, hips_z=0.4):
+    armature, mesh = _fake_rig(hips_z)
     _write(os.path.join(folder, "rigged.glb"), armature, mesh)
     for take in takes:
         armature, mesh = _fake_rig()
@@ -175,3 +175,114 @@ class MissingTakeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SourcesTests(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        for folder in ("2026-12-12", "2026-12-12-calico", "2026-12-12-happy"):
+            os.makedirs(os.path.join(self.root, folder))
+
+    def tearDown(self):
+        shutil.rmtree(self.root)
+
+    def test_orange_uses_its_own_folder(self):
+        rig, takes = build_rigged.sources("Cat", self.root)
+        self.assertEqual(rig, os.path.join(self.root, "2026-12-12"))
+        self.assertEqual(takes, rig)
+
+    def test_variant_reads_takes_from_orange(self):
+        rig, takes = build_rigged.sources("Cat_Calico", self.root)
+        self.assertEqual(rig, os.path.join(self.root, "2026-12-12-calico"))
+        self.assertEqual(takes, os.path.join(self.root, "2026-12-12"))
+
+    def test_missing_folder_names_it(self):
+        shutil.rmtree(os.path.join(self.root, "2026-12-12-happy"))
+        with self.assertRaisesRegex(FileNotFoundError, "2026-12-12-happy"):
+            build_rigged.sources("Cat_Happy", self.root)
+
+    def test_unknown_cat_lists_known_ones(self):
+        with self.assertRaisesRegex(ValueError, "Cat_Calico"):
+            build_rigged.sources("Cat_Tiger", self.root)
+
+
+class RetargetTests(unittest.TestCase):
+    """A cat with shorter legs (Hips lower) playing the takes made for the orange rig."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.takes_dir, cls.rig_dir = tempfile.mkdtemp(), tempfile.mkdtemp()
+        fake_meshy_folder(cls.takes_dir)
+        fake_meshy_folder(cls.rig_dir, takes=(), hips_z=0.25)
+        cls.out = os.path.join(tempfile.mkdtemp(), "Cat_Short.fbx")
+        build_rigged.build(cls.rig_dir, cls.out, takes_dir=cls.takes_dir)
+        cls.armatures, cls.meshes = _import_fbx(cls.out)
+        cls.actions = {a.name.split("|")[-1]: a for a in bpy.data.actions}
+
+    @classmethod
+    def tearDownClass(cls):
+        for folder in (cls.takes_dir, cls.rig_dir, os.path.dirname(cls.out)):
+            shutil.rmtree(folder, ignore_errors=True)
+
+    def _pose(self, action, frame):
+        return BuildRiggedTests._pose(self, action, frame)
+
+    def test_every_take_reaches_the_short_rig(self):
+        self.assertEqual(len(self.armatures), 1)
+        self.assertEqual(sorted(self.actions), sorted(build_rigged.TAKES))
+
+    def test_short_rig_keeps_its_own_hips(self):
+        rest = self.armatures[0].data.bones["Hips"].head_local
+        self.assertAlmostEqual(rest.z, 0.25, delta=0.01)
+
+    def test_head_turns_as_in_the_take(self):
+        armature = self.armatures[0]
+        action = self.actions["Guard"]
+        start, end = (int(f) for f in action.frame_range)
+        self._pose(action, start)
+        first = (armature.matrix_world.to_3x3() @ armature.pose.bones["Head"].matrix.to_3x3()).to_quaternion()
+        self._pose(action, end)
+        last = (armature.matrix_world.to_3x3() @ armature.pose.bones["Head"].matrix.to_3x3()).to_quaternion()
+        self.assertAlmostEqual(first.rotation_difference(last).angle, HEAD_TURN, delta=0.15)
+
+    def test_takes_rest_on_the_floor(self):
+        for name, action in self.actions.items():
+            start, end = (int(f) for f in action.frame_range)
+            for frame in (start, (start + end) // 2, end):
+                _, _, low = self._pose(action, frame)
+                self.assertAlmostEqual(low, 0.0, delta=0.005, msg=f"{name} frame {frame}: lowest point at {low:.3f}")
+
+
+class SmallIslandTests(unittest.TestCase):
+    """A 6×6 grid of quads coloured white, with a big charcoal patch (an eye) and a lone charcoal face (a stripe bit)."""
+
+    WHITE, DARK = palette.CELLS["white"], palette.CELLS["charcoal"]
+
+    def setUp(self):
+        export.reset()
+        bpy.ops.mesh.primitive_grid_add(x_subdivisions=6, y_subdivisions=6, size=6)
+        self.mesh = bpy.context.object
+        self.cells = {p.index: self.WHITE for p in self.mesh.data.polygons}
+        self.eye = [p.index for p in self.mesh.data.polygons if p.center.x < -1 and p.center.y < -1]  # 2×2 corner
+        self.speck = next(p.index for p in self.mesh.data.polygons if 1.4 < p.center.x < 1.6 and 1.4 < p.center.y < 1.6)
+        for face in self.eye + [self.speck]:
+            self.cells[face] = self.DARK
+
+    def test_small_island_takes_the_colour_around_it(self):
+        result = build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
+        self.assertEqual(result[self.speck], self.WHITE)
+
+    def test_big_island_stays(self):
+        result = build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
+        self.assertTrue(all(result[face] == self.DARK for face in self.eye))
+
+    def test_other_colours_untouched(self):
+        cells = dict(self.cells)
+        cells[self.speck] = palette.CELLS["pink"]  # a nose: small, but not a colour we clean up
+        result = build_rigged.merge_small_islands(self.mesh, cells, {self.DARK: 3})
+        self.assertEqual(result[self.speck], palette.CELLS["pink"])
+
+    def test_input_not_changed(self):
+        before = dict(self.cells)
+        build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
+        self.assertEqual(self.cells, before)

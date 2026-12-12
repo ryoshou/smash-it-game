@@ -1,7 +1,10 @@
-"""Builds Generated/Cat.fbx from Meshy's rigged cat and its bought takes (owner's Meshy files: untrusted data).
+"""Builds every cat in CATS (Generated/<name>.fbx) from Meshy's rigged cats and the bought takes (owner's Meshy
+files: untrusted data).
 
 1. import rigged.glb: keep the armature and its skinned mesh (drops Meshy's stray marker meshes and clips)
-2. import each take_<Name>.glb, keep its action on our armature under the take's name, drop its objects
+2. import each take_<Name>.glb, keep its action on our armature under the take's name, drop its objects. A coat
+   variant reuses the orange cat's takes: they were made for the orange skeleton, so each bone copies the take's
+   world rotation and the result is baked onto the variant's own skeleton (its shorter limbs stay short)
 3. every take plays in place: the root bone keeps its first sideways/forward position; and every frame rests on the
    floor (Meshy's sits and lies were made for longer legs and sink into it; no take jumps)
 4. SitDown = StandUp played backwards (Meshy has no sit-down onto the floor)
@@ -10,10 +13,10 @@
 
 Height stays Meshy's (rigged at 1.0 m); Unity sizes the cat with CatAnimatorBuilder.CatScale.
 
-Usage: build.sh cat-rig  (newest download-assets/ai/cat/<date>/ holding rigged.glb)
+Usage: build.sh cat-rig  (every cat; or build_rigged.py --out DIR --cat Cat_Calico)
 """
 import argparse
-import glob
+import math
 import os
 import sys
 
@@ -38,32 +41,54 @@ GLASS_CELLS = ((6, 0), (7, 0))
 RECOLOUR = {palette.CELLS["red"]: palette.CELLS["orange"], palette.CELLS["terracotta"]: palette.CELLS["orange"]}
 
 
-def newest_source():
-    found = sorted(glob.glob(os.path.join(ROOT, "download-assets", "ai", "cat", "*", "rigged.glb")))
-    if not found:
-        raise FileNotFoundError("no download-assets/ai/cat/<date>/rigged.glb yet (Meshy's rigged cat)")
-    return os.path.dirname(found[-1])
+CAT_SOURCES = os.path.join(ROOT, "download-assets", "ai", "cat")
+ORANGE_FOLDER = "2026-12-12"
+# cat name (= FBX and Unity skin name) → folder holding its rigged.glb; takes come from the orange cat's folder
+CATS = {"Cat": ORANGE_FOLDER, "Cat_Calico": "2026-12-12-calico", "Cat_Happy": "2026-12-12-happy"}
 
 
-def build(src_dir: str, out_fbx: str) -> None:
-    _check_sources(src_dir)
+# per-coat clean-up on top of RECOLOUR: the happy coat's thin tabby stripes can't stay crisp at one cell per face,
+# so its stripes become the plain grey of its patches, and dark stripe specks (smaller than an eye) take the colour
+# around them (eye pieces are 39+ faces, specks 1–2)
+COATS = {
+    "Cat_Happy": {"recolour": {palette.CELLS["slate"]: palette.CELLS["gray"]},
+                  "min_island": {palette.CELLS["charcoal"]: 10}},
+}
+
+
+def sources(name: str, root: str = CAT_SOURCES) -> tuple:
+    """(rig folder, takes folder) for a cat; fails naming the missing folder."""
+    if name not in CATS:
+        raise ValueError(f"unknown cat {name!r}; known: {', '.join(CATS)}")
+    rig_dir, takes_dir = os.path.join(root, CATS[name]), os.path.join(root, ORANGE_FOLDER)
+    for folder in (rig_dir, takes_dir):
+        if not os.path.isdir(folder):
+            raise FileNotFoundError(f"{name}: no Meshy folder {folder} (see tools/blender/cat/PROMPT.md)")
+    return rig_dir, takes_dir
+
+
+def build(src_dir: str, out_fbx: str, takes_dir: str = None, coat: dict = None) -> None:
+    takes_dir = takes_dir or src_dir
+    retarget = os.path.realpath(takes_dir) != os.path.realpath(src_dir)
+    _check_sources(src_dir, takes_dir)
     export.reset()
     armature, mesh = _import_rig(os.path.join(src_dir, "rigged.glb"))
     for take in BOUGHT_TAKES:
-        action = _import_take(os.path.join(src_dir, f"take_{take}.glb"), take)
+        glb = os.path.join(takes_dir, f"take_{take}.glb")
+        action = _retarget_take(armature, glb, take) if retarget else _import_take(glb, take)
         _play_in_place(armature, action)
         _ground(armature, mesh, action)
     _reversed(bpy.data.actions["StandUp"], "SitDown")
     armature.animation_data_create().action = None
-    _prepare_mesh(mesh)
+    _prepare_mesh(mesh, coat or {})
     export.fbx([armature], out_fbx, with_animation=True, authored=False)
 
 
-def _check_sources(src_dir):
-    names = ["rigged.glb"] + [f"take_{t}.glb" for t in BOUGHT_TAKES]
-    missing = [n for n in names if not os.path.isfile(os.path.join(src_dir, n))]
+def _check_sources(src_dir, takes_dir):
+    wanted = [(src_dir, "rigged.glb")] + [(takes_dir, f"take_{t}.glb") for t in BOUGHT_TAKES]
+    missing = [os.path.join(d, n) for d, n in wanted if not os.path.isfile(os.path.join(d, n))]
     if missing:
-        raise FileNotFoundError(f"missing in {src_dir}: {', '.join(missing)}")
+        raise FileNotFoundError(f"missing: {', '.join(missing)}")
 
 
 def _import(glb):
@@ -104,6 +129,50 @@ def _import_take(glb, name):
     for o in objects:
         bpy.data.objects.remove(o)
     return action
+
+
+def _retarget_take(armature, glb, name):
+    """Plays a take made for another Meshy skeleton: every bone copies the take's world rotation, baked per frame."""
+    objects, actions = _import(glb)
+    sources = [o for o in objects if o.type == 'ARMATURE']
+    if len(sources) != 1 or not actions:
+        raise ValueError(f"{glb}: expected one animated armature")
+    source = sources[0]
+    action = max(actions, key=lambda a: len(fcurves(a)))
+    animation = source.animation_data_create()
+    animation.action = action
+    if getattr(action, "slots", None):
+        animation.action_slot = action.slots[0]
+    for bone in armature.pose.bones:
+        if bone.name in source.pose.bones:
+            copy = bone.constraints.new('COPY_ROTATION')
+            copy.target, copy.subtarget = source, bone.name
+    start, end = action.frame_range
+    baked = _bake(armature, math.floor(start), math.ceil(end))
+    for o in objects:
+        bpy.data.objects.remove(o)
+    for a in actions:
+        bpy.data.actions.remove(a)
+    baked.name = name
+    baked.use_fake_user = True
+    return baked
+
+
+def _bake(armature, start, end):
+    """Bakes the armature's constrained pose into a new action, one key per frame, and drops the constraints."""
+    bpy.ops.object.select_all(action='DESELECT')
+    armature.select_set(True)
+    bpy.context.view_layer.objects.active = armature
+    bpy.ops.object.mode_set(mode='POSE')
+    bpy.ops.pose.select_all(action='SELECT')
+    animation = armature.animation_data_create()
+    animation.action = None
+    bpy.ops.nla.bake(frame_start=start, frame_end=end, only_selected=False, visual_keying=True,
+                     clear_constraints=True, use_current_action=False, bake_types={'POSE'})
+    bpy.ops.object.mode_set(mode='OBJECT')
+    baked = animation.action
+    animation.action = None
+    return baked
 
 
 def fcurves(action):
@@ -198,10 +267,14 @@ def _reversed(source, name):
     return action
 
 
-def _prepare_mesh(mesh):
+def _prepare_mesh(mesh, coat):
     _weld(mesh)
     _decimate(mesh)
-    cells = smooth_cells(mesh, recolour(_sample_cells(mesh)))
+    cells = recolour(_sample_cells(mesh))
+    extra = coat.get("recolour", {})
+    cells = {face: extra.get(cell, cell) for face, cell in cells.items()}
+    cells = smooth_cells(mesh, cells)
+    cells = merge_small_islands(mesh, cells, coat.get("min_island", {}))
     _repaint(mesh, cells)
     mesh.data.materials.clear()
     for poly in mesh.data.polygons:
@@ -277,14 +350,48 @@ def recolour(cells):
     return {face: RECOLOUR.get(cell, cell) for face, cell in cells.items()}
 
 
-def smooth_cells(mesh, cells, passes=SMOOTH_PASSES):
-    """Returns a copy of cells where a face takes the cell held by more than half of its edge neighbours."""
+def _neighbours(mesh):
     faces_by_edge = {}
     for poly in mesh.data.polygons:
         for key in poly.edge_keys:
             faces_by_edge.setdefault(key, []).append(poly.index)
-    neighbours = {poly.index: [f for key in poly.edge_keys for f in faces_by_edge[key] if f != poly.index]
-                  for poly in mesh.data.polygons}
+    return {poly.index: [f for key in poly.edge_keys for f in faces_by_edge[key] if f != poly.index]
+            for poly in mesh.data.polygons}
+
+
+def merge_small_islands(mesh, cells, min_faces):
+    """Returns a copy of cells where each edge-connected island of a cell in min_faces smaller than its minimum
+    takes the cell most common around its border."""
+    result = dict(cells)
+    if not min_faces:
+        return result
+    neighbours = _neighbours(mesh)
+    seen = set()
+    for start, cell in cells.items():
+        if cell not in min_faces or start in seen:
+            continue
+        island, stack = [], [start]
+        seen.add(start)
+        while stack:
+            face = stack.pop()
+            island.append(face)
+            for f in neighbours[face]:
+                if f not in seen and cells[f] == cell:
+                    seen.add(f)
+                    stack.append(f)
+        if len(island) >= min_faces[cell]:
+            continue
+        border = [cells[f] for face in island for f in neighbours[face] if cells[f] != cell]
+        if border:
+            best = max(set(border), key=border.count)
+            for face in island:
+                result[face] = best
+    return result
+
+
+def smooth_cells(mesh, cells, passes=SMOOTH_PASSES):
+    """Returns a copy of cells where a face takes the cell held by more than half of its edge neighbours."""
+    neighbours = _neighbours(mesh)
     result = dict(cells)
     for _ in range(passes):
         current = dict(result)
@@ -309,9 +416,11 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
-    parser.add_argument("--src")
+    parser.add_argument("--cat", action="append", choices=list(CATS), help="build only these cats (default: all)")
     args = parser.parse_args(argv)
-    build(args.src or newest_source(), os.path.join(args.out, "Cat.fbx"))
+    for name in args.cat or CATS:
+        rig_dir, takes_dir = sources(name)
+        build(rig_dir, os.path.join(args.out, f"{name}.fbx"), takes_dir, COATS.get(name))
 
 
 if __name__ == "__main__":

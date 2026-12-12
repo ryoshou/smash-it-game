@@ -1,8 +1,8 @@
 #!/bin/bash
 # Usage: build.sh [--tests] [name ...]
 #   --tests   run the Python tests in tools/blender/tests inside Blender
-#   name      build only these generators (props/<name>.py, "fracture", or "cat-rig" for the Meshy cat); default builds
-#             every prop and the fracture sets (the cat needs the owner's Meshy files: build it by name)
+#   name      build only these generators (props/<name>.py, "fracture", or "cat-rig" for the Meshy cats); default builds
+#             every prop and the fracture sets (the cats need the owner's Meshy files: build them by name)
 # Generated files land in Assets/_Game/Art/Generated/. Blender runs headless with factory settings.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
