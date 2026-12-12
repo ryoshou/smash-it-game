@@ -22,6 +22,8 @@ namespace Game.UI
         [SerializeField] private Text[] sliderLabels;
         [SerializeField] private Text readout;
         [SerializeField] private Button resetButton;
+        [SerializeField] private Button catButton;
+        [SerializeField] private Text catLabel;
 
         private const int FpsWindowFrames = 30;
         private const float StatsRefreshSeconds = 0.5f;
@@ -96,6 +98,7 @@ namespace Game.UI
             }
             toggleTarget.onClick.AddListener(OnToggleTapped);
             resetButton.onClick.AddListener(ResetToAsset);
+            catButton.onClick.AddListener(OnCatTapped);
             panelRoot.SetActive(false);
             ApplyBuildGate(Debug.isDebugBuild);
         }
@@ -123,6 +126,16 @@ namespace Game.UI
             knobs[index].Set(bootstrap.Tuning, value);
             RefreshTexts();
         }
+
+        /// <summary>Shows the next cat, to compare them in play (spec 2026-12-12-cat-variants; not saved).</summary>
+        private void OnCatTapped() => catLabel.text = CatLabel(bootstrap.NextCat());
+
+        /// <summary>"Cat" → "Orange", "Cat_Calico" → "Calico": the button's caption (debug only, not in UiStrings).</summary>
+        public static string CatLabel(string skin) =>
+            skin.StartsWith(SkinPrefix) ? skin.Substring(SkinPrefix.Length) : DefaultCatLabel;
+
+        private const string SkinPrefix = "Cat_";
+        private const string DefaultCatLabel = "Orange";
 
         private void ResetToAsset()
         {

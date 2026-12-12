@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Linq;
 using Game.Core;
+using Game.Juice;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -102,6 +104,59 @@ namespace Game.Tests
 
             yield return WaitForState("Guard", PullToGuardSeconds);
         }
+
+        [UnityTest]
+        public IEnumerator Scene_HoldsEveryCat_ShowsOrange()
+        {
+            var roster = Object.FindAnyObjectByType<CatRoster>();
+            yield return null;
+
+            Assert.IsNotNull(roster, "scene has no cat roster");
+            Assert.AreEqual(3, roster.Count);
+            Assert.AreEqual("Cat", roster.CurrentName);
+            Assert.AreEqual(new[] { "Cat" }, ActiveCats(roster));
+        }
+
+        [UnityTest]
+        public IEnumerator NextCat_ShowsOnlyTheNextCat()
+        {
+            var roster = Object.FindAnyObjectByType<CatRoster>();
+
+            string shown = bootstrap.NextCat();
+            yield return null;
+
+            Assert.AreEqual("Cat_Calico", shown);
+            Assert.AreEqual(new[] { "Cat_Calico" }, ActiveCats(roster));
+        }
+
+        [UnityTest]
+        public IEnumerator NextCat_NewCatReachesGuardOnPull()
+        {
+            bootstrap.NextCat();
+            cat = Object.FindAnyObjectByType<CatRoster>().CurrentAnimator;
+
+            bootstrap.Events.RaisePullChanged(0.6f);
+
+            yield return WaitForState("Guard", StandUpSeconds + 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator NextCat_WhileCheering_NewCatSits()
+        {
+            bootstrap.Events.RaiseFired(Vector3.forward);
+            yield return WaitForState("Cheer", StandUpSeconds + 1f);
+
+            bootstrap.NextCat();
+            cat = Object.FindAnyObjectByType<CatRoster>().CurrentAnimator;
+
+            yield return WaitForState("Sit", ReactSeconds);
+            yield return new WaitForSeconds(bootstrap.Juice.catSitDelaySeconds + 0.5f);
+            Assert.IsTrue(cat.GetCurrentAnimatorStateInfo(0).IsName("Sit"), "the new cat should stay sitting");
+        }
+
+        private static string[] ActiveCats(CatRoster roster) =>
+            roster.GetComponentsInChildren<Animator>(true).Where(a => a.gameObject.activeInHierarchy)
+                .Select(a => a.transform.parent.name).ToArray();
 
         private IEnumerator WaitForState(string state, float seconds)
         {

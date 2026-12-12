@@ -40,7 +40,7 @@ namespace Game
         [SerializeField] private Transform confettiAnchor;
         [SerializeField] private RoomPresenter roomPresenter;
         [SerializeField] private CatReactions catReactions;
-        [SerializeField] private Animator catAnimator;
+        [SerializeField] private CatRoster catRoster;
 
         private ShotTally tally;
         private RoundJudge judge;
@@ -121,6 +121,14 @@ namespace Game
 
         public void Retry() => LoadLevel(levelIndex);
 
+        /// <summary>Debug switch: shows the next cat (it starts sitting) and returns its skin name.</summary>
+        public string NextCat()
+        {
+            int next = CatChoice.Next(catRoster.Current, catRoster.Count);
+            catReactions.UseAnimator(catRoster.Show(next));
+            return catRoster.CurrentName;
+        }
+
         public void Continue()
         {
             if (State != RoundState.Lost || !Budget.TryContinue(Tuning.continueShots)) return;
@@ -151,7 +159,7 @@ namespace Game
             impactFeedback.Bind(Events, juice, sfx, shake);
             propFeedback.Bind(Events, juice, propFeel, sfx, vfx);
             winFeedback.Bind(Events, vfx, confetti, confettiAnchor);
-            catReactions.Bind(Events, catAnimator, juice);
+            catReactions.Bind(Events, catRoster.Show(catRoster.Current), juice);
         }
 
         private void OnDestroy()

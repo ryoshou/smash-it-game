@@ -24,17 +24,26 @@ namespace Game.Juice
         private GameEvents events;
         private Animator animator;
         private CatIdleClock posture;
+        private JuiceConfig config;
 
         public void Bind(GameEvents gameEvents, Animator catAnimator, JuiceConfig juice)
         {
             Unbind();
             events = gameEvents;
-            animator = catAnimator;
-            posture = new CatIdleClock(juice.catSitDelaySeconds, juice.catDozeSeconds);
+            config = juice;
+            UseAnimator(catAnimator);
             events.PullChanged += OnPullChanged;
             events.Fired += OnFired;
             events.ShotResolved += OnShotResolved;
             events.RoundEnded += OnRoundEnded;
+        }
+
+        /// <summary>Another cat is shown (debug switch): it starts sitting, whatever the previous cat was doing.</summary>
+        public void UseAnimator(Animator catAnimator)
+        {
+            animator = catAnimator;
+            posture = new CatIdleClock(config.catSitDelaySeconds, config.catDozeSeconds);
+            ResetRound();
         }
 
         /// <summary>A level (re)loaded: any shot or pull in play is gone, so the cat stops cheering and may sit again.</summary>

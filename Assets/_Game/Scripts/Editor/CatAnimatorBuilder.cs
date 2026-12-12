@@ -9,14 +9,15 @@ namespace Game.Editor
     /// <summary>
     /// The standing Meshy cat's Animator (spec 2026-12-12-meshy-standing-cat-design): it rests in Sit (↔ Doze), gets
     /// up through StandUp to Idle while not Sitting, boxes in Guard while Aiming, cheers in Cheer while the ball flies,
-    /// plays Celebrate / Dance / Annoyed on their triggers, and sits back down through SitDown. Also writes the Cat
-    /// prefab, scaled by <see cref="CatScale"/>. Safe to re-run.
+    /// plays Celebrate / Dance / Annoyed on their triggers, and sits back down through SitDown. One controller and
+    /// prefab per cat in <see cref="Skins"/> (all share the takes, spec 2026-12-12-cat-variants-design), each scaled by
+    /// <see cref="CatScale"/>. Safe to re-run.
     /// </summary>
     public static class CatAnimatorBuilder
     {
-        public const string ModelPath = "Assets/_Game/Art/Generated/Cat.fbx";
-        public const string ControllerPath = "Assets/_Game/Animation/Cat.controller";
-        public const string PrefabPath = "Assets/_Game/Prefabs/Cat.prefab";
+        /// <summary>Every cat, orange (the default) first; each is Generated/&lt;skin&gt;.fbx from build.sh cat-rig.</summary>
+        public static readonly string[] Skins = { "Cat", "Cat_Calico", "Cat_Happy" };
+        public static readonly string ModelPath = ModelPathOf(Skins[0]);
         /// <summary>The 1.0 m Meshy rig shown 0.66 m tall standing (owner 2026-12-11/12).</summary>
         public const float CatScale = 0.66f;
         private const float BlendSeconds = 0.12f;
@@ -27,18 +28,25 @@ namespace Game.Editor
         private static readonly string[] LoopingTakes = { "Sit", "Doze", "Guard", "Cheer", "Idle" };
         private static readonly string[] Reactions = { "Celebrate", "Dance", "Annoyed" };
 
+        public static string ModelPathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}.fbx";
+        private static string ControllerPathOf(string skin) => $"Assets/_Game/Animation/{skin}.controller";
+        private static string PrefabPathOf(string skin) => $"Assets/_Game/Prefabs/{skin}.prefab";
+
         [MenuItem("Smash/Build Cat Animator")]
-        public static GameObject BuildAll()
+        public static GameObject[] BuildAll() => Skins.Select(Build).ToArray();
+
+        private static GameObject Build(string skin)
         {
-            NameAndLoopClips();
-            var controller = BuildController();
-            return BuildPrefab(controller);
+            NameAndLoopClips(skin);
+            var controller = BuildController(skin);
+            return BuildPrefab(skin, controller);
         }
 
         /// <summary>Always from the FBX's own takes, so takes added in Blender reach Unity.</summary>
-        private static void NameAndLoopClips()
+        private static void NameAndLoopClips(string skin)
         {
-            var importer = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
+            var importer = AssetImporter.GetAtPath(ModelPathOf(skin)) as ModelImporter
+                ?? throw new FileNotFoundException($"{ModelPathOf(skin)} missing (run tools/blender/build.sh cat-rig)");
             var clips = importer.defaultClipAnimations;
             foreach (var clip in clips)
             {
@@ -52,11 +60,12 @@ namespace Game.Editor
         /// <summary>FBX takes are named "Armature|…|Action"; the clip keeps the action name.</summary>
         private static string TakeName(string take) => take.Contains("|") ? take.Substring(take.LastIndexOf('|') + 1) : take;
 
-        private static AnimatorController BuildController()
+        private static AnimatorController BuildController(string skin)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(ControllerPath));
-            AssetDatabase.DeleteAsset(ControllerPath);
-            var controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            string path = ControllerPathOf(skin);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            AssetDatabase.DeleteAsset(path);
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
             controller.AddParameter(new AnimatorControllerParameter
                 { name = "Sitting", type = AnimatorControllerParameterType.Bool, defaultBool = true });
             foreach (var flag in new[] { "Dozing", "Aiming", "Cheering" })
@@ -65,15 +74,15 @@ namespace Game.Editor
                 controller.AddParameter(trigger, AnimatorControllerParameterType.Trigger);
 
             var machine = controller.layers[0].stateMachine;
-            var sit = State(machine, "Sit");
+            var sit = State(machine, skin, "Sit");
             machine.defaultState = sit;
-            var doze = State(machine, "Doze");
-            var standUp = State(machine, "StandUp");
+            var doze = State(machine, skin, "Doze");
+            var standUp = State(machine, skin, "StandUp");
             standUp.speed = StandUpSpeed;
-            var idle = State(machine, "Idle");
-            var guard = State(machine, "Guard");
-            var cheer = State(machine, "Cheer");
-            var sitDown = State(machine, "SitDown");
+            var idle = State(machine, skin, "Idle");
+            var guard = State(machine, skin, "Guard");
+            var cheer = State(machine, skin, "Cheer");
+            var sitDown = State(machine, skin, "SitDown");
 
             When(sit.AddTransition(doze), "Dozing", true, DozeBlendSeconds);
             When(doze.AddTransition(sit), "Dozing", false, PostureBlendSeconds);
@@ -88,23 +97,23 @@ namespace Game.Editor
             When(idle.AddTransition(sitDown), "Sitting", true, PostureBlendSeconds);
             When(sitDown.AddTransition(standUp), "Sitting", false, PostureBlendSeconds); // a pull landing mid-blend
             AtEnd(sitDown, sit);
-            foreach (var name in Reactions) AddReaction(machine, name, idle, guard, cheer);
+            foreach (var name in Reactions) AddReaction(machine, skin, name, idle, guard, cheer);
             AssetDatabase.SaveAssets();
             return controller;
         }
 
-        private static AnimatorState State(AnimatorStateMachine machine, string take)
+        private static AnimatorState State(AnimatorStateMachine machine, string skin, string take)
         {
             var state = machine.AddState(take);
-            state.motion = Clip(take);
+            state.motion = Clip(skin, take);
             return state;
         }
 
         /// <summary>A trigger from any state; back to Idle when the take ends, or cut short by a new pull or shot.</summary>
-        private static void AddReaction(AnimatorStateMachine machine, string name, AnimatorState idle,
+        private static void AddReaction(AnimatorStateMachine machine, string skin, string name, AnimatorState idle,
             AnimatorState guard, AnimatorState cheer)
         {
-            var state = State(machine, name);
+            var state = State(machine, skin, name);
             var enter = machine.AddAnyStateTransition(state);
             enter.AddCondition(AnimatorConditionMode.If, 0f, name);
             enter.duration = BlendSeconds;
@@ -130,17 +139,18 @@ namespace Game.Editor
             transition.duration = blend;
         }
 
-        private static AnimationClip Clip(string name)
+        /// <summary>A take of that cat's FBX (Snapshot poses the cat with it too).</summary>
+        public static AnimationClip Clip(string skin, string name)
         {
-            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(ModelPath))
+            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(ModelPathOf(skin)))
                 if (asset is AnimationClip clip && clip.name == name && !clip.name.StartsWith("__preview")) return clip;
-            throw new FileNotFoundException($"Cat take '{name}' missing in {ModelPath} (run tools/blender/build.sh cat-rig)");
+            throw new FileNotFoundException($"Cat take '{name}' missing in {ModelPathOf(skin)} (run tools/blender/build.sh cat-rig)");
         }
 
-        private static GameObject BuildPrefab(AnimatorController controller)
+        private static GameObject BuildPrefab(string skin, AnimatorController controller)
         {
-            var root = new GameObject("Cat");
-            var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath), root.transform);
+            var root = new GameObject(skin);
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPathOf(skin)), root.transform);
             model.name = "Model";
             model.transform.localScale = Vector3.one * CatScale;
             var material = AtlasMaterialBuilder.Load("TinyTreats");
@@ -149,7 +159,7 @@ namespace Game.Editor
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPathOf(skin));
             Object.DestroyImmediate(root);
             return prefab;
         }
