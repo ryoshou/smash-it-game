@@ -15,7 +15,7 @@ namespace Game.Tests
     public sealed class ComboPlayTests
     {
         private const string CatalogPath = "Assets/_Game/Config/PropCatalog.asset";
-        private const float DropFrom = 1.65f; // 0.65 m over the desk top: lands at ~3.6 m/s, over glass's break speed
+        private const float DropFrom = 1.9f; // the glass base falls ~0.6 m: lands at ~3.5 m/s, over glass's break speed
 
         private GameBootstrap bootstrap;
         private LevelSpawner spawner;

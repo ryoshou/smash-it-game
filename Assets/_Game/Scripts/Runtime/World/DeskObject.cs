@@ -108,7 +108,7 @@ namespace Game.World
                 Break(BreakMode, raiseEvent: true, GroundUnder());
                 return;
             }
-            float hit = BreakRule.EffectiveSpeed(speed, byBall, tuning.ballHitWeight);
+            float hit = BreakRule.EffectiveSpeed(speed, HitBy(collision.rigidbody, byBall), tuning.ballHitWeight);
             if (BreakRule.ImpactBreaks(BreakMode, IsBroken, hit, tuning.BreakSpeed(Material), tuning.propImpactMinSpeed))
             {
                 // A splat lies where the food was hit; anything else breaks where it stands.
@@ -120,6 +120,14 @@ namespace Game.World
             if (!BreakRule.ShouldBreak(BreakMode, IsBroken, touchedFloor && BreakRule.Lands(BreakMode, contact.normal.y))) return;
             // A splash leaves its splat where the food landed, which may be a counter top rather than the floor.
             Break(BreakMode, raiseEvent: true, BreakMode == BreakMode.Splash ? contact.point : Body.position);
+        }
+
+        /// <summary>A moving body that is neither the ball nor a prop is a debris shard; no body is the desk or floor.</summary>
+        private static Hitter HitBy(Rigidbody other, bool byBall)
+        {
+            if (byBall) return Hitter.Ball;
+            if (other == null || other.TryGetComponent(out DeskObject _)) return Hitter.Prop;
+            return Hitter.Debris;
         }
 
         private void Break(BreakMode mode, bool raiseEvent) => Break(mode, raiseEvent, Body.position);

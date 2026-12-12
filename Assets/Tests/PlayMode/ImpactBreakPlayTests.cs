@@ -118,6 +118,26 @@ namespace Game.Tests
                 Assert.IsFalse(prop.IsBroken, $"{prop.Kind} broke with nothing touching it");
         }
 
+        [UnityTest]
+        public IEnumerator WineGlass_HitByAFlyingShard_StaysWhole()
+        {
+            Load(At(PropKind.WineGlass, 0f, 0f, -0.3f));
+            var glass = spawner.Spawned[0];
+            var shard = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            shard.transform.localScale = Vector3.one * 0.04f;
+            var target = glass.Body.worldCenterOfMass;
+            shard.transform.position = new Vector3(target.x, target.y, target.z - 0.3f);
+            var body = shard.AddComponent<Rigidbody>();
+            body.mass = 0.02f;
+            body.useGravity = false;
+            body.linearVelocity = Vector3.forward * 8f;
+
+            yield return WaitSeconds(0.1f);
+            Object.Destroy(shard);
+
+            Assert.IsFalse(glass.IsBroken, "a shard is too light to break a glass, however fast it flies");
+        }
+
         /// <summary>A full-power ball straight at the prop from 0.3 m, then 0.1 s: long enough to hit, too short to reach a desk edge.</summary>
         private IEnumerator FireAt(DeskObject prop)
         {

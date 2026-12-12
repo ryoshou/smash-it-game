@@ -37,8 +37,12 @@ namespace Game.Core
             (mode == BreakMode.Pop || mode == BreakMode.Shatter || mode == BreakMode.Splash) && !isBroken
             && relativeSpeed >= minSpeed && relativeSpeed >= breakSpeed;
 
-        /// <summary>How hard a hit counts: the soft yarn ball's at ballHitWeight of its speed, props' in full.</summary>
-        public static float EffectiveSpeed(float relativeSpeed, bool byBall, float ballHitWeight) =>
-            byBall ? relativeSpeed * ballHitWeight : relativeSpeed;
+        /// <summary>How hard a hit counts: the soft yarn ball's at ballHitWeight of its speed, props' in full, shards' not at all.</summary>
+        public static float EffectiveSpeed(float relativeSpeed, Hitter by, float ballHitWeight) => by switch
+        {
+            Hitter.Ball => relativeSpeed * ballHitWeight,
+            Hitter.Debris => 0f,
+            _ => relativeSpeed
+        };
     }
 }
