@@ -28,5 +28,17 @@ namespace Game.Core
 
         /// <summary>Whether the prop swaps to its pre-cut pieces (a debris set) when it breaks: glass and china only, food squashes whole.</summary>
         public static bool HasPieces(BreakMode mode) => mode == BreakMode.Shatter;
+
+        /// <summary>
+        /// Whether a hit breaks a prop where it is (honest-stacks spec §2): breakable modes only, never on a nudge below
+        /// minSpeed, and only at the material's break speed or faster.
+        /// </summary>
+        public static bool ImpactBreaks(BreakMode mode, bool isBroken, float relativeSpeed, float breakSpeed, float minSpeed) =>
+            (mode == BreakMode.Pop || mode == BreakMode.Shatter || mode == BreakMode.Splash) && !isBroken
+            && relativeSpeed >= minSpeed && relativeSpeed >= breakSpeed;
+
+        /// <summary>How hard a hit counts: the soft yarn ball's at ballHitWeight of its speed, props' in full.</summary>
+        public static float EffectiveSpeed(float relativeSpeed, bool byBall, float ballHitWeight) =>
+            byBall ? relativeSpeed * ballHitWeight : relativeSpeed;
     }
 }

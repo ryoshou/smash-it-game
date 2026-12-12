@@ -67,6 +67,18 @@ namespace Game.Core
         [Tooltip("Relative speed (m/s) below which prop collisions raise no impact event.")]
         public float propImpactMinSpeed = 0.4f;
 
+        [Header("Impact breaking (honest-stacks spec §2): relative hit speed that breaks each material")]
+        [Tooltip("Glass breaks on a hit at least this fast (m/s).")]
+        [Min(0f)] public float glassBreakSpeed = 3f;
+        [Tooltip("Plates, mugs and other china.")]
+        [Min(0f)] public float ceramicBreakSpeed = 4.5f;
+        [Tooltip("Tomatoes, cupcakes, cream puffs: splat.")]
+        [Min(0f)] public float softFoodBreakSpeed = 2.5f;
+        [Tooltip("Bread, cheese, apples, pumpkins: burst into crumbs and chunks.")]
+        [Min(0f)] public float firmFoodBreakSpeed = 4.5f;
+        [Tooltip("The yarn ball is soft: its hits count at this share of their speed (props hitting props count in full).")]
+        [Range(0f, 1f)] public float ballHitWeight = 0.35f;
+
         [Header("Continue")]
         public int continueShots = 3;
 
@@ -81,5 +93,18 @@ namespace Game.Core
         public static ShotTuning CreateDefault() => CreateInstance<ShotTuning>();
 
         public ShotTuning Clone() => Instantiate(this);
+
+        /// <summary>The hit speed that breaks a material; paper, toys, wood and metal never break on a hit, only on the floor.</summary>
+        public float BreakSpeed(PropMaterial material)
+        {
+            switch (material)
+            {
+                case PropMaterial.Glass: return glassBreakSpeed;
+                case PropMaterial.Ceramic: return ceramicBreakSpeed;
+                case PropMaterial.SoftFood: return softFoodBreakSpeed;
+                case PropMaterial.FirmFood: return firmFoodBreakSpeed;
+                default: return float.PositiveInfinity;
+            }
+        }
     }
 }
