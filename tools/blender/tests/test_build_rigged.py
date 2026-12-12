@@ -214,6 +214,11 @@ class RetargetTests(unittest.TestCase):
         cls.takes_dir, cls.rig_dir = tempfile.mkdtemp(), tempfile.mkdtemp()
         fake_meshy_folder(cls.takes_dir)
         fake_meshy_folder(cls.rig_dir, takes=(), hips_z=0.25)
+        orange = os.path.join(tempfile.mkdtemp(), "Cat.fbx")
+        build_rigged.build(cls.takes_dir, orange)
+        _import_fbx(orange)
+        cls.orange_ranges = {a.name.split("|")[-1]: tuple(a.frame_range) for a in bpy.data.actions}
+        shutil.rmtree(os.path.dirname(orange))
         cls.out = os.path.join(tempfile.mkdtemp(), "Cat_Short.fbx")
         build_rigged.build(cls.rig_dir, cls.out, takes_dir=cls.takes_dir)
         cls.armatures, cls.meshes = _import_fbx(cls.out)
@@ -230,6 +235,11 @@ class RetargetTests(unittest.TestCase):
     def test_every_take_reaches_the_short_rig(self):
         self.assertEqual(len(self.armatures), 1)
         self.assertEqual(sorted(self.actions), sorted(build_rigged.TAKES))
+
+    def test_takes_last_as_long_as_the_orange_cats(self):
+        """A longer baked take would hold its last pose at every loop seam (a hitch the orange cat doesn't have)."""
+        for name, action in self.actions.items():
+            self.assertEqual(tuple(action.frame_range), self.orange_ranges[name], msg=name)
 
     def test_short_rig_keeps_its_own_hips(self):
         rest = self.armatures[0].data.bones["Hips"].head_local

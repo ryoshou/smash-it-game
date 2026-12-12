@@ -16,7 +16,6 @@ Height stays Meshy's (rigged at 1.0 m); Unity sizes the cat with CatAnimatorBuil
 Usage: build.sh cat-rig  (every cat; or build_rigged.py --out DIR --cat Cat_Calico)
 """
 import argparse
-import math
 import os
 import sys
 
@@ -148,7 +147,9 @@ def _retarget_take(armature, glb, name):
             copy = bone.constraints.new('COPY_ROTATION')
             copy.target, copy.subtarget = source, bone.name
     start, end = action.frame_range
-    baked = _bake(armature, math.floor(start), math.ceil(end))
+    # whole frames inside the take, as the FBX export rounds the orange cat's own takes: a longer bake would hold
+    # its last pose at every loop seam
+    baked = _bake(armature, round(start), round(end))
     for o in objects:
         bpy.data.objects.remove(o)
     for a in actions:

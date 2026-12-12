@@ -36,7 +36,7 @@ ModelImporter:
       takeName: Armature|Annoyed
       internalID: 4740594890049614381
       firstFrame: 0
-      lastFrame: 193
+      lastFrame: 192
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -65,7 +65,7 @@ ModelImporter:
       takeName: Armature|Celebrate
       internalID: -2163422553085321073
       firstFrame: 0
-      lastFrame: 225
+      lastFrame: 224
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -94,7 +94,7 @@ ModelImporter:
       takeName: Armature|Cheer
       internalID: 1010934096438218682
       firstFrame: 0
-      lastFrame: 72
+      lastFrame: 70
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -123,7 +123,7 @@ ModelImporter:
       takeName: Armature|Dance
       internalID: 5567560465902106206
       firstFrame: 0
-      lastFrame: 392
+      lastFrame: 390
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -152,7 +152,7 @@ ModelImporter:
       takeName: Armature|Doze
       internalID: 3838822371611326005
       firstFrame: 0
-      lastFrame: 42
+      lastFrame: 41
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -181,7 +181,7 @@ ModelImporter:
       takeName: Armature|Guard
       internalID: 4580188249020991133
       firstFrame: 0
-      lastFrame: 165
+      lastFrame: 164
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -210,7 +210,7 @@ ModelImporter:
       takeName: Armature|Idle
       internalID: -8945691123924629249
       firstFrame: 0
-      lastFrame: 46
+      lastFrame: 45
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -239,7 +239,7 @@ ModelImporter:
       takeName: Armature|Sit
       internalID: 4724887770959480615
       firstFrame: 0
-      lastFrame: 61
+      lastFrame: 60
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -268,7 +268,7 @@ ModelImporter:
       takeName: Armature|SitDown
       internalID: -5721854316050176438
       firstFrame: 0
-      lastFrame: 60
+      lastFrame: 58
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -297,7 +297,7 @@ ModelImporter:
       takeName: Armature|StandUp
       internalID: 1339765689143217642
       firstFrame: 0
-      lastFrame: 60
+      lastFrame: 58
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
