@@ -98,6 +98,14 @@ namespace Game.Juice
             animator.ResetTrigger(Box);
         }
 
+        /// <summary>A long chain (honest-stacks spec §4): the cat celebrates on the spot.</summary>
+        public void Cheer()
+        {
+            if (animator == null) return;
+            WakeUp();
+            animator.SetTrigger(Celebrate);
+        }
+
         private void React(CatReaction reaction)
         {
             if (reaction == CatReaction.Celebrate) animator.SetTrigger(Celebrate);

@@ -41,6 +41,8 @@ namespace Game
         [SerializeField] private RoomPresenter roomPresenter;
         [SerializeField] private CatReactions catReactions;
         [SerializeField] private Animator catAnimator;
+        [SerializeField] private ComboFeedback comboFeedback;
+        [SerializeField] private SlowMo slowMo;
 
         private ShotTally tally;
         private RoundJudge judge;
@@ -147,7 +149,8 @@ namespace Game
             spawner.TargetCleared += OnTargetCleared;
             shotFeedback.Bind(Events, juice, sfx);
             impactFeedback.Bind(Events, juice, sfx, shake);
-            propFeedback.Bind(Events, juice, propFeel, sfx, vfx);
+            comboFeedback.Bind(Events, juice, slowMo, catReactions);
+            propFeedback.Bind(Events, juice, propFeel, sfx, vfx, comboFeedback);
             winFeedback.Bind(Events, vfx, confetti, confettiAnchor);
             catReactions.Bind(Events, catAnimator, juice);
         }

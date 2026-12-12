@@ -22,8 +22,10 @@ namespace Game.Juice
         private PropFeelLibrary library;
         private SfxPlayer sfx;
         private VfxPool vfx;
+        private ComboFeedback combo;
 
-        public void Bind(GameEvents events, JuiceConfig config, PropFeelLibrary library, SfxPlayer sfx, VfxPool vfx)
+        public void Bind(GameEvents events, JuiceConfig config, PropFeelLibrary library, SfxPlayer sfx, VfxPool vfx,
+            ComboFeedback combo)
         {
             Unbind();
             this.events = events;
@@ -31,6 +33,7 @@ namespace Game.Juice
             this.library = library;
             this.sfx = sfx;
             this.vfx = vfx;
+            this.combo = combo;
             foreach (var feel in library.feels) vfx.Prewarm(feel.breakVfx, Copies(feel.breakVfx));
             foreach (var feel in library.materials) vfx.Prewarm(feel.hitVfx, config.materialFxPerKind);
             events.PropImpact += OnPropImpact;
@@ -59,6 +62,7 @@ namespace Game.Juice
 
         private void OnBroke(PropKind kind, Vector3 position, BreakMode mode)
         {
+            int chain = combo != null ? combo.CountBreak(position) : 0;
             if (!library.TryGet(kind, out var feel)) return;
             if (mode == BreakMode.Splash) position += Vector3.up * config.splatLift;
             vfx.Play(feel.breakVfx, position);
@@ -66,7 +70,7 @@ namespace Game.Juice
             if (feel.breakSound == null || !breakGate.TryPass(Time.unscaledTime, config.impactMinInterval)) return;
             float loudest = feel.breakSound.hardSpeed;
             sfx.PlayClip(feel.breakSound.Next(), VoiceKey(kind, 1), feel.breakSound.Volume(loudest),
-                feel.breakSound.Pitch(loudest), config.maxHitCopies);
+                feel.breakSound.Pitch(loudest) * (combo != null ? combo.Pitch(chain) : 1f), config.maxHitCopies);
         }
 
         private int Copies(ParticleSystem effect) =>
