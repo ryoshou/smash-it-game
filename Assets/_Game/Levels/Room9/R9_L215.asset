@@ -91,4 +91,10 @@ MonoBehaviour:
     isTarget: 1
     variant: 0
     desk: 0
+  - kind: 51
+    basePosition: {x: 0, y: 0, z: -0.55}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
   room: {fileID: 11400000, guid: e35a1c46d911e4618a707c04f14c700e, type: 2}

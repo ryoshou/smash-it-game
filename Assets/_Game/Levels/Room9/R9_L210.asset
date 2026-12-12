@@ -55,7 +55,7 @@ MonoBehaviour:
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 23
+  - kind: 51
     basePosition: {x: -0.66, y: 0, z: 0.35}
     yawDegrees: 0
     isTarget: 1
@@ -67,7 +67,7 @@ MonoBehaviour:
     isTarget: 1
     variant: 0
     desk: 0
-  - kind: 23
+  - kind: 51
     basePosition: {x: 0.22, y: 0, z: 0.35}
     yawDegrees: 0
     isTarget: 1
@@ -80,27 +80,39 @@ MonoBehaviour:
     variant: 0
     desk: 0
   - kind: 52
-    basePosition: {x: -0.85, y: 0, z: -0.45}
+    basePosition: {x: -0.5, y: 0, z: -0.45}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 52
-    basePosition: {x: -0.5, y: 0, z: -0.45}
+    basePosition: {x: 0.5, y: 0, z: -0.45}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
-  - kind: 52
-    basePosition: {x: 0.5, y: 0, z: -0.45}
+  - kind: 51
+    basePosition: {x: -0.85, y: 0, z: -0.45}
     yawDegrees: 0
     isTarget: 1
-    variant: 2
+    variant: 0
     desk: 0
-  - kind: 52
+  - kind: 51
+    basePosition: {x: -0.17, y: 0, z: -0.45}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 51
+    basePosition: {x: 0.17, y: 0, z: -0.45}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 51
     basePosition: {x: 0.85, y: 0, z: -0.45}
     yawDegrees: 0
     isTarget: 1
-    variant: 3
+    variant: 0
     desk: 0
   room: {fileID: 11400000, guid: e35a1c46d911e4618a707c04f14c700e, type: 2}

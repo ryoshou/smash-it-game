@@ -68,7 +68,7 @@ namespace Game.Editor
 
         /// <summary>Hard: jam-jar towers at the back, ketchup bottles in front, a row of wine glasses between.</summary>
         public static PropPlacement[] CondimentTowers() =>
-            new[] { -0.6f, 0f, 0.6f }.SelectMany(x => Stack(PropKind.JamJar, x == 0f ? 3 : 2, x, 0.45f))
+            new[] { -0.6f, 0f, 0.6f }.SelectMany(x => Stack(PropKind.JamJar, 3, x, 0.45f))
                 .Concat(Line(PropKind.KetchupBottle, 0.45f, -0.88f, 0.88f))
                 .Concat(Line(PropKind.WineGlass, 0f, -0.75f, -0.25f, 0.25f, 0.75f))
                 .Concat(Line(PropKind.KetchupBottle, -0.45f, -0.6f, 0f, 0.6f)).ToArray();

@@ -39,7 +39,7 @@ namespace Game.Editor
                 Write("R1_L13", room, 6, N, Room1Layouts.CupBridges()),
                 Write("R1_L14", room, 5, N, Room1Layouts.BackDeskBooks(), backDesk: true),
                 Write("R1_L15", room, 5, H, Room1Layouts.TowerBehindCactus()),
-                Write("R1_L16", room, 5, N, Room1Layouts.Cafe()),
+                Write("R1_L16", room, 4, N, Room1Layouts.Cafe()), // owner 2026-12-12: 4 shots keeps it under 0.95 with impact breaking
                 Write("R1_L17", room, 6, N, Room1Layouts.BookBridge()),
                 Write("R1_L18", room, 8, N, Room1Layouts.BackWallFrontCups(), backDesk: true),
                 Write("R1_L19", room, 6, N, Room1Layouts.Fortress()),

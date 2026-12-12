@@ -101,3 +101,10 @@ because they are big enough to show it **(call)**. Effects listen to `GameEvents
 
 Exact break speeds, effect counts and colours, the stack-overlap tolerance, and how each flagged level is re-laid
 out, within the goals above.
+
+**As built (2026-12-12):** break speeds glass 3, ceramic 6.5, soft food 2.5, firm food 6.5 m/s; the ball's hits count
+at 0.35 of their speed (a full-power ball, ~3.85, breaks glass and soft food only); a shard never breaks anything (a
+20 g sliver was flying into neighbours at up to 26 m/s and clearing whole rows of glass in one shot). Re-balance:
+out-of-band levels fixed by shot count within each room's 5–10 rule, and where that could not reach, by fewer book
+plinths (Room 8) or extra mustard/jam-jar/pie targets (Rooms 2, 6, 9). Room 1 L16 read 1.00 against the 0.95
+ceiling (0.93 on main); the owner cut it to 4 shots (layout untouched), now 0.63 — the one level under Room 1's 5-shot floor.

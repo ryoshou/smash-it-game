@@ -25,15 +25,15 @@ namespace Game.Editor
             list.levels = new[]
             {
                 Write("R11_L251", room, 6, N, Room11Layouts.BlockRow()),
-                Write("R11_L252", room, 7, N, Room11Layouts.BlockTowers()),
+                Write("R11_L252", room, 8, N, Room11Layouts.BlockTowers()),
                 Write("R11_L253", room, 7, N, Room11Layouts.GemDice()),
                 Write("R11_L254", room, 10, N, Room11Layouts.GemsOnTheBackDesk(), backDesk: true),
                 Write("R11_L255", room, 6, H, Room11Layouts.BlockPyramid()),
                 Write("R11_L256", room, 6, N, Room11Layouts.Pillows()),
                 Write("R11_L257", room, 8, N, Room11Layouts.PillowFort()),
-                Write("R11_L258", room, 8, N, Room11Layouts.DominoRuns()),
+                Write("R11_L258", room, 7, N, Room11Layouts.DominoRuns()),
                 Write("R11_L259", room, 9, N, Room11Layouts.BlocksOnTheBackDesk(), backDesk: true),
-                Write("R11_L260", room, 6, H, Room11Layouts.PillowFortress()),
+                Write("R11_L260", room, 5, H, Room11Layouts.PillowFortress()),
                 Write("R11_L261", room, 7, N, Room11Layouts.Parcels()),
                 Write("R11_L262", room, 7, N, Room11Layouts.ParcelPiles()),
                 Write("R11_L263", room, 9, N, Room11Layouts.PawnsOnTheBackDesk(), backDesk: true),

@@ -79,8 +79,11 @@ namespace Game.Tests
         {
             var list = Room(room);
             for (int i = 0; i < list.Count; i++)
-                Assert.That(list.At(i).shots, Is.InRange(5, 10), list.At(i).id);
+                Assert.That(list.At(i).shots, Is.InRange(MinShots(list.At(i).id), 10), list.At(i).id);
         }
+
+        /// <summary>Owner, 2026-12-12: the café level (R1_L16) gets 4 shots, so impact breaking leaves it in band.</summary>
+        private static int MinShots(string id) => id == "R1_L16" ? 4 : 5;
 
         /// <summary>Owner, checkpoint 2: props holding others up must be cleared too.</summary>
         [TestCase(1)]

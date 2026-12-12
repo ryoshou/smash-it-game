@@ -32,6 +32,12 @@ MonoBehaviour:
     variant: 0
     desk: 0
   - kind: 22
+    basePosition: {x: -0.6, y: 0.7, z: 0.45}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 22
     basePosition: {x: 0, y: 0, z: 0.45}
     yawDegrees: 0
     isTarget: 1
@@ -57,6 +63,12 @@ MonoBehaviour:
     desk: 0
   - kind: 22
     basePosition: {x: 0.6, y: 0.35, z: 0.45}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 22
+    basePosition: {x: 0.6, y: 0.7, z: 0.45}
     yawDegrees: 0
     isTarget: 1
     variant: 0

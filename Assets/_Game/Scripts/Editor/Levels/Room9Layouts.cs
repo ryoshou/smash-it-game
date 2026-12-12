@@ -76,9 +76,9 @@ namespace Game.Editor
         /// <summary>Hard: the order window, a wall of menus guarding the condiments behind it.</summary>
         public static PropPlacement[] OrderWindow() =>
             Row(PropKind.MenuCard, -0.1f, -0.8f, -0.48f, -0.16f, 0.16f, 0.48f, 0.8f)
-                .Concat(new[] { P(PropKind.KetchupBottle, -0.66f, 0.35f), P(PropKind.Mustard, -0.22f, 0.35f), P(PropKind.KetchupBottle, 0.22f, 0.35f),
+                .Concat(new[] { P(PropKind.Mustard, -0.66f, 0.35f), P(PropKind.Mustard, -0.22f, 0.35f), P(PropKind.Mustard, 0.22f, 0.35f),
                     P(PropKind.Mustard, 0.66f, 0.35f) })
-                .Concat(Row(PropKind.SpiceJar, -0.45f, -0.85f, -0.5f, 0.5f, 0.85f)).ToArray();
+                .Concat(Row(PropKind.SpiceJar, -0.45f, -0.5f, 0.5f)).Concat(Row(PropKind.Mustard, -0.45f, -0.85f, -0.17f, 0.17f, 0.85f)).ToArray();
 
         /// <summary>New: the stock pot. Two pots with spice jars on their lids, mugs in front.</summary>
         public static PropPlacement[] StockPots() =>

@@ -15,14 +15,14 @@ namespace Game.Editor
             Row(PropKind.DinerMeal, 0.3f, -0.62f, 0f, 0.62f)
                 .Concat(Row(PropKind.MenuCard, -0.15f, -0.6f, 0f, 0.6f))
                 .Concat(Row(PropKind.SpiceJar, -0.45f, -0.3f, 0.3f))
-                .Concat(Row(PropKind.Mustard, -0.45f, -0.85f, 0.85f)).ToArray();
+                .Concat(Row(PropKind.Mustard, -0.45f, -0.85f, 0.85f)).Append(P(PropKind.Mustard, 0f, -0.65f)).ToArray();
 
         /// <summary>Hard: meals on plates at the sides, a spice-jar stack between, a menu line and mustard in front.</summary>
         public static PropPlacement[] BluePlatePyramid() =>
             new[] { -0.64f, 0.64f }.SelectMany(x => new[] { P(PropKind.DinnerPlate, x, 0.35f), P(PropKind.DinerMeal, x, 0.35f, DinnerPlate) })
                 .Concat(Stack(PropKind.SpiceJar, SpiceJar, 2, 0f, 0.4f))
                 .Concat(Row(PropKind.MenuCard, -0.2f, -0.48f, -0.16f, 0.16f, 0.48f))
-                .Concat(Row(PropKind.Mustard, -0.45f, -0.85f, 0.85f)).ToArray();
+                .Concat(Row(PropKind.Mustard, -0.45f, -0.85f, 0.85f)).Append(P(PropKind.Mustard, 0f, -0.55f)).ToArray();
 
         /// <summary>The soup kitchen: two pots each with a soup bowl, more bowls and mustard in front.</summary>
         public static PropPlacement[] SoupKitchen() =>
@@ -51,7 +51,7 @@ namespace Game.Editor
         public static PropPlacement[] BigOrder() =>
             new[] { -0.62f, 0.62f }.SelectMany(x => Stack(PropKind.StockPot, StockPot, 2, x, 0.3f).Append(P(PropKind.SoupBowl, x, 0.3f, 2 * StockPot)))
                 .Concat(Pyramid(PropKind.SpiceJar, SpiceJar, JarPitch, 2, 0f, -0.1f))
-                .Concat(Row(PropKind.MenuCard, -0.5f, -0.6f, -0.2f, 0.2f, 0.6f)).ToArray();
+                .Concat(Row(PropKind.MenuCard, -0.5f, -0.6f, -0.2f, 0.2f, 0.6f)).Concat(Row(PropKind.Mustard, -0.5f, -0.9f, 0.9f)).ToArray();
 
         /// <summary>The milkshake bar: paper cups along the back, mugs in the middle, mustard and a soup bowl in front.</summary>
         public static PropPlacement[] MilkshakeBar() =>

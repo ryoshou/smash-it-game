@@ -35,7 +35,7 @@ namespace Game.Editor
                 Write("R7_L160", room, 5, H, Room7Layouts.MeepleFortress()),
                 Write("R7_L161", room, 6, N, Room7Layouts.PawnRanks()),
                 Write("R7_L162", room, 8, N, Room7Layouts.PawnPedestals()),
-                Write("R7_L163", room, 9, N, Room7Layouts.PawnsOnTheBackDesk(), backDesk: true),
+                Write("R7_L163", room, 10, N, Room7Layouts.PawnsOnTheBackDesk(), backDesk: true),
                 Write("R7_L164", room, 5, N, Room7Layouts.DominoCurves()),
                 Write("R7_L165", room, 6, H, Room7Layouts.PawnGuard()),
                 Write("R7_L166", room, 6, N, Room7Layouts.Village()),

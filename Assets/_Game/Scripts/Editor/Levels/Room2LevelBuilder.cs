@@ -37,7 +37,7 @@ namespace Game.Editor
                 Write("R2_L35", room, 8, H, Room2Layouts.WideSpread()),
                 Write("R2_L36", room, 6, N, Room2Layouts.CupcakesAndJam()),
                 Write("R2_L37", room, 13, F, Room2Layouts.BakeSale()),
-                Write("R2_L38", room, 10, N, Room2Layouts.BurgersAndGlasses(), backDesk: true),
+                Write("R2_L38", room, 6, N, Room2Layouts.BurgersAndGlasses(), backDesk: true),
                 Write("R2_L39", room, 8, N, Room2Layouts.BurgerPlinths()),
                 Write("R2_L40", room, 5, H, Room2Layouts.GlassGuard()),
                 Write("R2_L41", room, 14, F, Room2Layouts.Diner()),

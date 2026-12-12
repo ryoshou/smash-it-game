@@ -71,11 +71,11 @@ namespace Game.Core
         [Tooltip("Glass breaks on a hit at least this fast (m/s).")]
         [Min(0f)] public float glassBreakSpeed = 3f;
         [Tooltip("Plates, mugs and other china.")]
-        [Min(0f)] public float ceramicBreakSpeed = 4.5f;
+        [Min(0f)] public float ceramicBreakSpeed = 6.5f;
         [Tooltip("Tomatoes, cupcakes, cream puffs: splat.")]
         [Min(0f)] public float softFoodBreakSpeed = 2.5f;
         [Tooltip("Bread, cheese, apples, pumpkins: burst into crumbs and chunks.")]
-        [Min(0f)] public float firmFoodBreakSpeed = 4.5f;
+        [Min(0f)] public float firmFoodBreakSpeed = 6.5f;
         [Tooltip("The yarn ball is soft: its hits count at this share of their speed (props hitting props count in full).")]
         [Range(0f, 1f)] public float ballHitWeight = 0.35f;
 

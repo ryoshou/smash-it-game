@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: R8_L192
   m_EditorClassIdentifier: Game.Runtime::Game.Levels.LevelDef
   id: R8_L192
-  shots: 8
+  shots: 10
   difficulty: 0
   deskSize: {x: 2, y: 1.5}
   hasBackDesk: 0
@@ -68,19 +68,7 @@ MonoBehaviour:
     variant: 1
     desk: 0
   - kind: 45
-    basePosition: {x: 0, y: 0, z: -0.375}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 5
-    basePosition: {x: 0, y: 0, z: 0.07499999}
-    yawDegrees: 90
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 45
-    basePosition: {x: 0, y: 0.26, z: 0.07499999}
+    basePosition: {x: 0, y: 0, z: 0}
     yawDegrees: 0
     isTarget: 1
     variant: 0

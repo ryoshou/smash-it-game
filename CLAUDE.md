@@ -14,7 +14,9 @@ nothing may stay stuck there). Player settings are code (`ReleaseSettings`), app
 ## Layout
 - `Assets/_Game/Scripts/Runtime/` → `Game.Runtime.asmdef`
   - `Core/` pure rules: ShotTuning, SlingshotMath, SlingshotGesture, TrajectoryMath, ImpactMath, SettleMath,
-    ClearRule, BallLife, ShotBudget, RoundJudge, GameEvents, FizzRule
+    ClearRule, BallLife, ShotBudget, RoundJudge, GameEvents, FizzRule, StackRule (nothing rests on a prop without a flat
+    top), BreakRule + Hitter (props break on impact per material: ShotTuning break speeds, the ball's hits at
+    `ballHitWeight`, shards never), ChainCounter (breaks close together make a chain: rising pitch, ×N, slow-mo at ×4)
   - `Meta/` pure app rules: SaveData/SaveCodec/Profile (save), AppFlow (screens), AdPacing, AppConfig, UiStrings (all
     player-visible text), AnalyticsEvents + AnalyticsGate (Firebase play events, sent only after consent allows ads) · `Monetization/` IAdService/IPurchaseService + simulated implementations (editor); AdMobAdService (device: UMP consent → init → AdMob Preloading API for one interstitial + one rewarded unit, ready checked only on level end / lose, never per frame; development builds use Google test units, release builds the live ids in AppConfig); FirebaseAnalyticsService (device) / LogAnalyticsService (editor) behind IAnalytics; dev builds send nothing to Firebase unless the tuning panel's Firebase switch is on
   - `Levels/` LevelDef, LevelList, PropCatalog, PrototypeLevels, RoomTheme (backdrop, music, `accent` colour; the UI no longer reads it), RoomProgress (room map, which room a level is in) · `World/` DeskObject, FizzFuse, YarnBall, BallPool, LevelSpawner

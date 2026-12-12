@@ -13,47 +13,35 @@ MonoBehaviour:
   m_Name: R8_L196
   m_EditorClassIdentifier: Game.Runtime::Game.Levels.LevelDef
   id: R8_L196
-  shots: 5
+  shots: 7
   difficulty: 0
   deskSize: {x: 2, y: 1.5}
   hasBackDesk: 0
   backDeskSize: {x: 1.2, y: 0.5}
   props:
   - kind: 45
-    basePosition: {x: -0.5, y: 0, z: -0.425}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 5
-    basePosition: {x: -0.5, y: 0, z: 0.024999991}
-    yawDegrees: 90
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 45
-    basePosition: {x: -0.5, y: 0.26, z: 0.024999991}
+    basePosition: {x: -0.72, y: 0, z: -0.2}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 45
-    basePosition: {x: 0.5, y: 0, z: -0.425}
+    basePosition: {x: -0.3, y: 0, z: -0.2}
     yawDegrees: 0
     isTarget: 1
-    variant: 0
+    variant: 1
     desk: 0
-  - kind: 5
-    basePosition: {x: 0.5, y: 0, z: 0.024999991}
-    yawDegrees: 90
+  - kind: 45
+    basePosition: {x: 0.3, y: 0, z: -0.2}
+    yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 45
-    basePosition: {x: 0.5, y: 0.26, z: 0.024999991}
+    basePosition: {x: 0.72, y: 0, z: -0.2}
     yawDegrees: 0
     isTarget: 1
-    variant: 0
+    variant: 1
     desk: 0
   - kind: 5
     basePosition: {x: -0.62, y: 0, z: 0.4}

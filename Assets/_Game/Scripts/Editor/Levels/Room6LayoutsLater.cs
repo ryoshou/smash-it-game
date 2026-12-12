@@ -73,8 +73,8 @@ namespace Game.Editor
         /// <summary>Hard: a line of bottles shields a waffle tower and two muffin pies at the back.</summary>
         public static PropPlacement[] BottleWall() =>
             Row(PropKind.WineBottle, -0.2f, -0.8f, -0.4f, 0f, 0.4f, 0.8f)
-                .Concat(Waffles(3, 0f, 0.5f)).Append(Treat(PropKind.Muffin, 0f, 0.5f, 3f * WaffleStack))
-                .Concat(MuffinPies(1, -0.6f, 0.38f)).Concat(MuffinPies(1, 0.6f, 0.38f)).ToArray();
+                .Concat(Waffles(2, 0f, 0.5f)).Append(Treat(PropKind.Muffin, 0f, 0.5f, 2f * WaffleStack))
+                .Concat(MuffinPies(2, -0.6f, 0.38f)).Concat(MuffinPies(2, 0.6f, 0.38f)).ToArray();
 
         /// <summary>New: the picnic basket. Two baskets as platforms, a pie of muffins on each; waffles in front.</summary>
         public static PropPlacement[] PicnicBaskets() =>

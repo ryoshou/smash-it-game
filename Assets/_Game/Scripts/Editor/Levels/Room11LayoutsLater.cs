@@ -40,7 +40,7 @@ namespace Game.Editor
         public static PropPlacement[] ParcelsBesideTheBackDesk() =>
             Row(PropKind.GemDie, 0f, -0.45f, -0.15f, 0.15f, 0.45f).Select(OnBack)
                 .Concat(new[] { -0.74f, 0.74f }.SelectMany(x => Stack(PropKind.Parcel, Parcel, 2, x, 0.3f)))
-                .Concat(Row(PropKind.ToyBlock, -0.2f, -0.3f, 0f, 0.3f))
+                .Concat(Row(PropKind.ToyBlock, -0.2f, -0.2f, 0.2f))
                 .Concat(Row(PropKind.Meeple, -0.5f, -0.6f, 0.6f)).ToArray();
 
         /// <summary>Game night in the toy room: board houses at the back, two dice towers, pawns in front.</summary>

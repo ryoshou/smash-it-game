@@ -81,7 +81,7 @@ namespace Game.Editor
         /// <summary>Candles along the back desk; pumpkin towers at the main desk's sides, skulls between.</summary>
         public static PropPlacement[] CandlesOnTheBackDesk() =>
             Row(PropKind.Candle, 0f, -0.5f, -0.25f, 0f, 0.25f, 0.5f).Select(OnBack)
-                .Concat(Tower(PropKind.Pumpkin, 3, -0.8f, 0.3f)).Concat(Tower(PropKind.Pumpkin, 3, 0.8f, 0.3f))
+                .Concat(Tower(PropKind.Pumpkin, 2, -0.8f, 0.3f)).Concat(Tower(PropKind.Pumpkin, 2, 0.8f, 0.3f))
                 .Concat(Row(PropKind.Skull, -0.1f, -0.28f, 0.28f)).ToArray();
 
         /// <summary>Hard: a skull pyramid behind a row of pumpkins, candles at the corners.</summary>
@@ -106,11 +106,11 @@ namespace Game.Editor
                 .Concat(Row(PropKind.CandleTrio, 0.4f, -0.75f, -0.45f, 0.45f, 0.75f))
                 .Concat(Row(PropKind.Pumpkin, -0.2f, -0.6f, -0.2f, 0.2f, 0.6f)).ToArray();
 
-        /// <summary>Candles on the back desk; candle trios at the main desk's sides, a pumpkin pyramid between.</summary>
+        /// <summary>Candles on the back desk; candle trios at the main desk's sides, three pumpkins between.</summary>
         public static PropPlacement[] SkullsOnTheBackDesk() =>
             Row(PropKind.Candle, 0f, -0.58f, -0.34f, 0.34f, 0.58f).Select(OnBack)
                 .Concat(Row(PropKind.CandleTrio, 0.3f, -0.82f, 0.82f))
-                .Concat(Pumpkins(2, 0f, 0.25f)).ToArray();
+                .Concat(Row(PropKind.Pumpkin, 0.25f, -0.3f, 0.3f)).ToArray(); // a row, not a plinth: a book pushed onto the back desk was out of reach
 
         /// <summary>Hard: a pumpkin wall two high across the desk, candle trios hiding behind it.</summary>
         public static PropPlacement[] PumpkinWall() =>
@@ -124,7 +124,7 @@ namespace Game.Editor
 
         /// <summary>Jack-o'-lantern totems (a jack-o'-lantern on two books), candle trios and pumpkins in front.</summary>
         public static PropPlacement[] JackTotems() =>
-            new[] { -0.5f, 0.5f }.SelectMany(x => OnBooks(PropKind.JackOLantern, 2, x, 0.38f))
+            new[] { -0.5f, 0.5f }.SelectMany(x => CrownedJack(x, 0.38f))
                 .Concat(Row(PropKind.CandleTrio, -0.25f, -0.6f, 0f, 0.6f))
                 .Concat(Row(PropKind.Pumpkin, -0.6f, -0.45f, 0.45f)).ToArray();
     }

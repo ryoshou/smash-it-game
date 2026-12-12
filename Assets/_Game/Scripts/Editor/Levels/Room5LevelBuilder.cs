@@ -33,9 +33,9 @@ namespace Game.Editor
                 Write("R5_L108", room, 8, N, Room5Layouts.BackWallFrontCans(), backDesk: true),
                 Write("R5_L109", room, 7, N, Room5Layouts.CanBridges()),
                 Write("R5_L110", room, 7, H, Room5Layouts.TowersOnBooks(), backDesk: true),
-                Write("R5_L111", room, 5, N, Room5Layouts.ControllersOnPlinths()),
-                Write("R5_L112", room, 5, N, Room5Layouts.ControllerShield()),
-                Write("R5_L113", room, 8, N, Room5Layouts.ControllersTwoDesks(), backDesk: true),
+                Write("R5_L111", room, 8, N, Room5Layouts.ControllersOnPlinths()),
+                Write("R5_L112", room, 8, N, Room5Layouts.ControllerShield()),
+                Write("R5_L113", room, 5, N, Room5Layouts.ControllersTwoDesks(), backDesk: true),
                 Write("R5_L114", room, 5, N, Room5Layouts.ControllersOnPlatesAndBooks()),
                 Write("R5_L115", room, 7, H, Room5Layouts.WideDenSpread()),
                 Write("R5_L116", room, 5, N, Room5Layouts.FizzyInPyramid()),
@@ -47,7 +47,7 @@ namespace Game.Editor
                 Write("R5_L122", room, 6, N, Room5Layouts.EverythingDen()),
                 Write("R5_L123", room, 8, N, Room5Layouts.FizzyChainTwoDesks(), backDesk: true),
                 Write("R5_L124", room, 7, N, Room5Layouts.GreatestHits()),
-                Write("R5_L125", room, 10, H, Room5Layouts.GrandFinale(), backDesk: true),
+                Write("R5_L125", room, 9, H, Room5Layouts.GrandFinale(), backDesk: true),
             };
             EditorUtility.SetDirty(list);
             AssetDatabase.SaveAssets();

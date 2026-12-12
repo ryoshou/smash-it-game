@@ -26,13 +26,13 @@ namespace Game.Editor
             {
                 Write("R6_L126", room, 5, N, Room6Layouts.MuffinPies()),
                 Write("R6_L127", room, 14, F, Room6Layouts.BakeSale()),
-                Write("R6_L128", room, 7, N, Room6Layouts.LoafRow()),
+                Write("R6_L128", room, 5, N, Room6Layouts.LoafRow()),
                 Write("R6_L129", room, 10, N, Room6Layouts.MuffinsOnTheBackDesk(), backDesk: true),
                 Write("R6_L130", room, 6, H, Room6Layouts.PieFortress()),
                 Write("R6_L131", room, 6, N, Room6Layouts.BaguetteBridge()),
                 Write("R6_L132", room, 6, N, Room6Layouts.WaffleTowers()),
                 Write("R6_L133", room, 14, F, Room6Layouts.Brunch()),
-                Write("R6_L134", room, 7, N, Room6Layouts.WafflesOnTheBackDesk(), backDesk: true),
+                Write("R6_L134", room, 9, N, Room6Layouts.WafflesOnTheBackDesk(), backDesk: true),
                 Write("R6_L135", room, 5, H, Room6Layouts.BreadWall()),
                 Write("R6_L136", room, 7, N, Room6Layouts.Thermoses()),
                 Write("R6_L137", room, 5, N, Room6Layouts.PicnicRows()),
@@ -48,7 +48,7 @@ namespace Game.Editor
                 Write("R6_L147", room, 9, N, Room6Layouts.BasketsBesideTheBackDesk(), backDesk: true),
                 Write("R6_L148", room, 16, F, Room6Layouts.GrandPicnic()),
                 Write("R6_L149", room, 5, N, Room6Layouts.EverythingGarden()),
-                Write("R6_L150", room, 8, H, Room6Layouts.GardenFinale(), backDesk: true),
+                Write("R6_L150", room, 6, H, Room6Layouts.GardenFinale(), backDesk: true),
             };
             EditorUtility.SetDirty(list);
             AssetDatabase.SaveAssets();
