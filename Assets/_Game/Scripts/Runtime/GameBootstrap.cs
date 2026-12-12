@@ -98,6 +98,7 @@ namespace Game
             lastFireTime = float.NegativeInfinity;
             hud.SetLevel(index + 1, level.difficulty);
             hud.SetShots(Budget.Remaining);
+            catReactions.ResetRound();
             LevelLoaded?.Invoke();
         }
 

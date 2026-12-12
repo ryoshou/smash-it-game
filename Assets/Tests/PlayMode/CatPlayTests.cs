@@ -11,6 +11,7 @@ namespace Game.Tests
     {
         private const float ReactSeconds = 0.5f;
         private const float StandUpSeconds = 2.5f; // the StandUp take's length at normal speed, with room to spare
+        private const float PullToGuardSeconds = 2.5f; // a pull mid sit-down must not wait for the sit to finish
 
         private GameBootstrap bootstrap;
         private Animator cat;
@@ -76,6 +77,30 @@ namespace Game.Tests
             bootstrap.Events.RaisePullChanged(0f);
 
             yield return WaitForState("Sit", bootstrap.Juice.catSitDelaySeconds + StandUpSeconds + 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator RetryWhileTheBallFlies_CatSitsAgain()
+        {
+            bootstrap.Events.RaiseFired(Vector3.forward);
+            yield return WaitForState("Cheer", StandUpSeconds + 1f);
+
+            bootstrap.Retry();
+
+            yield return WaitForState("Sit", bootstrap.Juice.catSitDelaySeconds + StandUpSeconds + 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator PullDuringSitDown_ReachesGuardQuickly()
+        {
+            bootstrap.Events.RaisePullChanged(0.6f);
+            yield return WaitForState("Guard", StandUpSeconds + 1f);
+            bootstrap.Events.RaisePullChanged(0f);
+            yield return WaitForState("SitDown", bootstrap.Juice.catSitDelaySeconds + 1f);
+
+            bootstrap.Events.RaisePullChanged(0.6f);
+
+            yield return WaitForState("Guard", PullToGuardSeconds);
         }
 
         private IEnumerator WaitForState(string state, float seconds)

@@ -86,6 +86,7 @@ namespace Game.Editor
             When(guard.AddTransition(idle), "Aiming", false, BlendSeconds);
             When(cheer.AddTransition(idle), "Cheering", false, BlendSeconds);
             When(idle.AddTransition(sitDown), "Sitting", true, PostureBlendSeconds);
+            When(sitDown.AddTransition(standUp), "Sitting", false, PostureBlendSeconds); // a pull landing mid-blend
             AtEnd(sitDown, sit);
             foreach (var name in Reactions) AddReaction(machine, name, idle, guard, cheer);
             AssetDatabase.SaveAssets();

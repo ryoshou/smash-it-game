@@ -17,6 +17,9 @@ namespace Game.Juice
         private static readonly int Celebrate = Animator.StringToHash("Celebrate");
         private static readonly int Dance = Animator.StringToHash("Dance");
         private static readonly int Annoyed = Animator.StringToHash("Annoyed");
+        private static readonly int SitDownState = Animator.StringToHash("SitDown");
+        private static readonly int StandUpState = Animator.StringToHash("StandUp");
+        private const float InterruptBlendSeconds = 0.15f;
 
         private GameEvents events;
         private Animator animator;
@@ -32,6 +35,18 @@ namespace Game.Juice
             events.Fired += OnFired;
             events.ShotResolved += OnShotResolved;
             events.RoundEnded += OnRoundEnded;
+        }
+
+        /// <summary>A level (re)loaded: any shot or pull in play is gone, so the cat stops cheering and may sit again.</summary>
+        public void ResetRound()
+        {
+            if (posture == null) return;
+            posture.SetBusy(false);
+            animator.SetBool(Aiming, false);
+            animator.SetBool(Cheering, false);
+            animator.ResetTrigger(Celebrate);
+            animator.ResetTrigger(Dance);
+            animator.ResetTrigger(Annoyed);
         }
 
         private void Update()
@@ -76,9 +91,19 @@ namespace Game.Juice
 
         private void Stand()
         {
+            InterruptSitDown();
             posture.Stand();
             animator.SetBool(Sitting, false);
             animator.SetBool(Dozing, false);
+        }
+
+        /// <summary>SitDown is StandUp reversed: a pull mid sit-down gets up from the same pose instead of finishing the sit.</summary>
+        private void InterruptSitDown()
+        {
+            var state = animator.GetCurrentAnimatorStateInfo(0);
+            if (state.shortNameHash != SitDownState || animator.IsInTransition(0)) return;
+            float progress = Mathf.Clamp01(state.normalizedTime);
+            animator.CrossFade(StandUpState, InterruptBlendSeconds, 0, 1f - progress);
         }
 
         private void EndShot(CatReaction reaction)
