@@ -6,5 +6,6 @@ namespace Game.Core
         None,
         Annoyed,
         Celebrate,
+        Dance,
     }
 }

@@ -17,8 +17,6 @@ namespace Game.Juice
         private static readonly int Annoyed = Animator.StringToHash("Annoyed");
         private static readonly int Cheering = Animator.StringToHash("Cheering");
         private static readonly int Dozing = Animator.StringToHash("Dozing");
-        private static readonly int Lick = Animator.StringToHash("Lick");
-        private static readonly int Box = Animator.StringToHash("Box");
 
         private GameEvents events;
         private Animator animator;
@@ -29,7 +27,7 @@ namespace Game.Juice
             Unbind();
             events = gameEvents;
             animator = catAnimator;
-            idle = new CatIdleClock(juice.catFidgetSeconds, juice.catDozeSeconds);
+            idle = new CatIdleClock(juice.catSitDelaySeconds, juice.catDozeSeconds);
             events.PullChanged += OnPullChanged;
             events.Fired += OnFired;
             events.ShotResolved += OnShotResolved;
@@ -40,9 +38,7 @@ namespace Game.Juice
         {
             if (idle == null) return;
             var action = idle.Tick(Time.deltaTime);
-            if (action == CatIdleAction.Lick) animator.SetTrigger(Lick);
-            else if (action == CatIdleAction.Box) animator.SetTrigger(Box);
-            else if (action == CatIdleAction.Doze) animator.SetBool(Dozing, true);
+            if (action == CatIdleAction.Doze) animator.SetBool(Dozing, true);
         }
 
         private void OnDestroy() => Unbind();
@@ -92,10 +88,8 @@ namespace Game.Juice
 
         private void WakeUp()
         {
-            idle.Wake();
+            idle.Stand();
             animator.SetBool(Dozing, false);
-            animator.ResetTrigger(Lick);
-            animator.ResetTrigger(Box);
         }
 
         private void React(CatReaction reaction)

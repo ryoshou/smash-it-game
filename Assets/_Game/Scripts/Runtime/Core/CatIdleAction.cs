@@ -1,11 +1,10 @@
 namespace Game.Core
 {
-    /// <summary>What the idle cat does next: a one-off fidget, or falling asleep.</summary>
+    /// <summary>What the cat does when left alone: sit back down, or fall asleep where it sits.</summary>
     public enum CatIdleAction
     {
         None,
-        Lick,
-        Box,
+        SitDown,
         Doze,
     }
 }

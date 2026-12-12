@@ -6,88 +6,95 @@ namespace Game.Tests
 {
     public sealed class CatIdleClockTests
     {
-        private const float Fidget = 6f;
-        private const float Doze = 20f;
+        private const float SitDelay = 3f;
+        private const float Doze = 25f;
 
-        private static CatIdleClock NewClock() => new CatIdleClock(Fidget, Doze);
+        private static CatIdleClock NewClock() => new CatIdleClock(SitDelay, Doze);
 
         [Test]
-        public void Tick_BeforeFidgetTime_DoesNothing()
+        public void NewClock_IsSitting()
         {
             var clock = NewClock();
 
-            Assert.AreEqual(CatIdleAction.None, clock.Tick(Fidget - 0.1f));
-        }
-
-        [Test]
-        public void Tick_FidgetTimes_AlternateLickThenBox()
-        {
-            var clock = NewClock();
-
-            var first = clock.Tick(Fidget);
-            var second = clock.Tick(Fidget);
-            var third = clock.Tick(Fidget);
-
-            Assert.AreEqual(CatIdleAction.Lick, first);
-            Assert.AreEqual(CatIdleAction.Box, second);
-            Assert.AreEqual(CatIdleAction.Lick, third);
-        }
-
-        [Test]
-        public void Tick_DozeTime_DozesOnceAndStaysAsleep()
-        {
-            var clock = NewClock();
-            clock.Tick(Doze - 0.1f);
-
-            var doze = clock.Tick(0.2f);
-            var after = clock.Tick(Doze);
-
-            Assert.AreEqual(CatIdleAction.Doze, doze);
-            Assert.IsTrue(clock.IsDozing);
-            Assert.AreEqual(CatIdleAction.None, after);
-        }
-
-        [Test]
-        public void Wake_WhileDozing_WakesAndRestartsTheWait()
-        {
-            var clock = NewClock();
-            clock.Tick(Doze);
-
-            clock.Wake();
-
-            Assert.IsFalse(clock.IsDozing);
-            Assert.AreEqual(CatIdleAction.None, clock.Tick(Fidget - 0.1f));
-            Assert.AreEqual(CatIdleAction.Lick, clock.Tick(0.2f));
-        }
-
-        [Test]
-        public void Tick_WhileBusy_DoesNothing()
-        {
-            var clock = NewClock();
-            clock.SetBusy(true);
-
-            Assert.AreEqual(CatIdleAction.None, clock.Tick(Doze * 2f));
+            Assert.IsTrue(clock.IsSitting);
             Assert.IsFalse(clock.IsDozing);
         }
 
         [Test]
-        public void SetBusy_False_StartsTheWaitFromZero()
+        public void Tick_WhileStandingAndIdle_SitsDownAfterDelay()
         {
             var clock = NewClock();
-            clock.Tick(Fidget - 1f);
+            clock.Stand();
+
+            Assert.AreEqual(CatIdleAction.None, clock.Tick(SitDelay - 0.1f));
+            Assert.AreEqual(CatIdleAction.SitDown, clock.Tick(0.2f));
+            Assert.IsTrue(clock.IsSitting);
+        }
+
+        [Test]
+        public void Tick_WhileBusy_NeverSits()
+        {
+            var clock = NewClock();
+            clock.Stand();
             clock.SetBusy(true);
 
+            Assert.AreEqual(CatIdleAction.None, clock.Tick(100f));
+            Assert.IsFalse(clock.IsSitting);
+        }
+
+        [Test]
+        public void Tick_PullReleasedWithoutShot_SitsAfterDelay()
+        {
+            var clock = NewClock();
+            clock.Stand();
+            clock.SetBusy(true);
+            clock.Tick(10f);
             clock.SetBusy(false);
 
-            Assert.AreEqual(CatIdleAction.None, clock.Tick(Fidget - 0.1f));
+            Assert.AreEqual(CatIdleAction.None, clock.Tick(SitDelay - 0.1f));
+            Assert.AreEqual(CatIdleAction.SitDown, clock.Tick(0.2f));
         }
 
         [Test]
-        public void Constructor_DozeNotAfterFidget_Throws() =>
-            Assert.Throws<ArgumentException>(() => new CatIdleClock(Fidget, Fidget));
+        public void Tick_SittingLongEnough_DozesOnce()
+        {
+            var clock = NewClock();
+
+            Assert.AreEqual(CatIdleAction.None, clock.Tick(Doze - 0.1f));
+            Assert.AreEqual(CatIdleAction.Doze, clock.Tick(0.2f));
+            Assert.AreEqual(CatIdleAction.None, clock.Tick(100f));
+            Assert.IsTrue(clock.IsDozing);
+        }
 
         [Test]
-        public void Constructor_NonPositiveFidget_Throws() =>
+        public void Tick_DozeCountsFromSittingDown()
+        {
+            var clock = NewClock();
+            clock.Stand();
+            clock.Tick(SitDelay + 0.1f);
+
+            Assert.AreEqual(CatIdleAction.None, clock.Tick(Doze - 0.2f));
+            Assert.AreEqual(CatIdleAction.Doze, clock.Tick(0.2f));
+        }
+
+        [Test]
+        public void Tick_AfterStandWhileDozing_RestartsFromStanding()
+        {
+            var clock = NewClock();
+            clock.Tick(Doze + 0.1f);
+            clock.Stand();
+
+            Assert.IsFalse(clock.IsSitting);
+            Assert.IsFalse(clock.IsDozing);
+            Assert.AreEqual(CatIdleAction.SitDown, clock.Tick(SitDelay + 0.1f));
+        }
+
+        [Test]
+        public void Constructor_RejectsSitDelayNotBelowDoze() =>
+            Assert.Throws<ArgumentException>(() => new CatIdleClock(Doze, Doze));
+
+        [Test]
+        public void Constructor_RejectsNonPositiveSitDelay() =>
             Assert.Throws<ArgumentException>(() => new CatIdleClock(0f, Doze));
     }
 }
