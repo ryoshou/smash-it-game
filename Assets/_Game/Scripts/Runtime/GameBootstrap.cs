@@ -52,6 +52,7 @@ namespace Game
 
         /// <summary>The runtime clone of the tuning asset; the debug panel edits this, never the asset.</summary>
         public ShotTuning Tuning { get; private set; }
+        public JuiceConfig Juice => juice;
         public GameEvents Events { get; private set; }
         public ShotBudget Budget { get; private set; }
         public RoundState State { get; private set; }
