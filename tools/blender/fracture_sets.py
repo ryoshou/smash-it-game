@@ -6,7 +6,8 @@ Plate_broken / MilkBottle_broken / Hourglass_broken: the plate / bottle / glass 
 whole (8 pieces).
 Kitchen kinds (Kitchen spec §5-6): dishes and glass cut into 8 shards (the teapot 7 plus its lid, handle and spout joined whole:
 8), jars and bottles into 6 chunks. Food has no pieces: it squashes whole.
-Rooms 6-8: the wine bottle and the Haunted Hall lantern into 6 chunks.
+Rooms 6-8: the wine bottle and the Haunted Hall lantern into 6 chunks; pumpkins and jack-o'-lanterns (each colour) into
+7 chunks, so they split when they break (honest-stacks spec §3).
 Pieces keep the intact model's coordinates, so a set spawned at the prop's pose lines up with it.
 """
 import os
@@ -78,6 +79,10 @@ def build(out):
 ROOMS_6_8_CHUNKS = {
     "WineBottle_broken": ("TinyTreats/wine_bottle.fbx", "Atlas_TinyTreats", 6),
     "Lantern_broken": ("KayKitHalloween/lantern_standing.fbx", "Atlas_KayKitHalloween", 6),
+    "Pumpkin_orange_broken": ("KayKitHalloween/pumpkin_orange_small.fbx", "Atlas_KayKitHalloween", 7),
+    "Pumpkin_yellow_broken": ("KayKitHalloween/pumpkin_yellow_small.fbx", "Atlas_KayKitHalloween", 7),
+    "JackOLantern_orange_broken": ("KayKitHalloween/pumpkin_orange_jackolantern.fbx", "Atlas_KayKitHalloween", 7),
+    "JackOLantern_yellow_broken": ("KayKitHalloween/pumpkin_yellow_jackolantern.fbx", "Atlas_KayKitHalloween", 7),
 }
 
 

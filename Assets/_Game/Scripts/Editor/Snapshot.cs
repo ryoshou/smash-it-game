@@ -119,16 +119,26 @@ namespace Game.Editor
         private static readonly Vector3 WinConfettiAt = new Vector3(0f, LevelSpawner.DeskTopY + 0.2f, 0f);
         private const float WinConfettiSeconds = 0.9f;
 
+        /// <summary>
+        /// The honest-stacks reactions mid-burst: mug shards (china), a tomato splat with its stain (soft food), a pumpkin
+        /// split into chunks (firm food), and a toy's chips from a hard hit.
+        /// </summary>
         private static void StageBreak(PropCatalog catalog)
         {
             var at = new Vector3(0.5f, 0.2f, -1.5f);
             Spread(catalog.Get(PropKind.Mug).Variant(0).brokenPrefab, at);
-            Burst(AssetDatabase.LoadAssetAtPath<GameObject>(VfxBuilder.VfxFolder + "/ShardSparkle.prefab"), at, 0.12f);
+            Burst(Vfx("ShardSparkle"), at, 0.12f);
             var splashAt = new Vector3(0.3f, 0.015f, -0.95f);
-            Spread(catalog.Get(PropKind.Donut).Variant(1).brokenPrefab, splashAt + Vector3.up * 0.1f);
-            Burst(AssetDatabase.LoadAssetAtPath<GameObject>(VfxBuilder.VfxFolder + "/DonutSplash.prefab"), splashAt, 0.15f);
-            Burst(AssetDatabase.LoadAssetAtPath<GameObject>(VfxBuilder.VfxFolder + "/DustPuff.prefab"), at + new Vector3(-1.1f, 0f, 0f), 0.15f);
+            Burst(Vfx("TomatoSplat"), splashAt, 0.15f);
+            var pumpkinAt = new Vector3(-0.6f, 0.25f, -1.2f);
+            Spread(catalog.Get(PropKind.Pumpkin).Variant(0).brokenPrefab, pumpkinAt);
+            Burst(Vfx("PumpkinCrumbs"), pumpkinAt, 0.15f);
+            Burst(Vfx("ToyChips"), at + new Vector3(-1.1f, 0.6f, 0.5f), 0.1f);
         }
+
+        private static GameObject Vfx(string name) =>
+            AssetDatabase.LoadAssetAtPath<GameObject>($"{VfxBuilder.VfxFolder}/{name}.prefab")
+            ?? throw new InvalidOperationException($"no effect {name} in {VfxBuilder.VfxFolder}");
 
         private static void Spread(GameObject brokenPrefab, Vector3 at)
         {

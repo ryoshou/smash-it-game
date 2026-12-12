@@ -1,3 +1,4 @@
+using Game.Core;
 using Game.Levels;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ namespace Game.Juice
     public sealed class PropFeelLibrary : ScriptableObject
     {
         public PropFeel[] feels = new PropFeel[0];
+        public MaterialFeel[] materials = new MaterialFeel[0];
 
         public bool TryGet(PropKind kind, out PropFeel feel)
         {
@@ -16,6 +18,19 @@ namespace Game.Juice
                     if (feels[i].kind == kind)
                     {
                         feel = feels[i];
+                        return true;
+                    }
+            feel = default;
+            return false;
+        }
+
+        public bool TryGetMaterial(PropMaterial material, out MaterialFeel feel)
+        {
+            if (materials != null)
+                for (int i = 0; i < materials.Length; i++)
+                    if (materials[i].material == material)
+                    {
+                        feel = materials[i];
                         return true;
                     }
             feel = default;

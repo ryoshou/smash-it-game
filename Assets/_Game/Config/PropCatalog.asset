@@ -626,28 +626,28 @@ MonoBehaviour:
   - kind: 45
     variants:
     - prefab: {fileID: 2378382981106971842, guid: 8f5cbe4ac790b4f8580c7267d789c8ff, type: 3}
-      brokenPrefab: {fileID: 0}
+      brokenPrefab: {fileID: 6609068843457241072, guid: d2b36a3c6ce1a45f6a575fedfef2a598, type: 3}
     - prefab: {fileID: 4166012444514568024, guid: b5cb00a77fe1f4855a9f3ebfe36df04f, type: 3}
-      brokenPrefab: {fileID: 0}
+      brokenPrefab: {fileID: 9153102172817248262, guid: c3d54546bc99a4093b8815b664758f84, type: 3}
     size: {x: 0.4002001, y: 0.36685002, z: 0.40019998}
     mass: 0.12
     material: {fileID: 13400000, guid: 54b3e7c53f82240ef97272b21b432eb1, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 2
     splashesOnTouch: 0
     propMaterial: 3
     hasFlatTop: 0
   - kind: 46
     variants:
     - prefab: {fileID: 1374959944390388816, guid: c734f08caddda410a9b6f37e7a234487, type: 3}
-      brokenPrefab: {fileID: 0}
+      brokenPrefab: {fileID: 8218507567051776640, guid: 98573024def21426896373f123b35e71, type: 3}
     - prefab: {fileID: 5151457719345726277, guid: b7647138f9eed4823a64027b6405255c, type: 3}
-      brokenPrefab: {fileID: 0}
+      brokenPrefab: {fileID: 9002339730988021801, guid: 4a2b195468d2a4c45a5c65fa8bb847fe, type: 3}
     size: {x: 0.7005001, y: 0.60709995, z: 0.6538}
     mass: 0.3
     material: {fileID: 13400000, guid: 54b3e7c53f82240ef97272b21b432eb1, type: 2}
     collider: 0
-    breakMode: 1
+    breakMode: 2
     splashesOnTouch: 0
     propMaterial: 3
     hasFlatTop: 0

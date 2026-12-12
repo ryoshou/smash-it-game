@@ -16,6 +16,7 @@ namespace Game.Juice
 
         private readonly RateGate hitGate = new RateGate();
         private readonly RateGate breakGate = new RateGate();
+        private readonly RateGate materialGate = new RateGate();
         private GameEvents events;
         private JuiceConfig config;
         private PropFeelLibrary library;
@@ -31,6 +32,7 @@ namespace Game.Juice
             this.sfx = sfx;
             this.vfx = vfx;
             foreach (var feel in library.feels) vfx.Prewarm(feel.breakVfx, Copies(feel.breakVfx));
+            foreach (var feel in library.materials) vfx.Prewarm(feel.hitVfx, config.materialFxPerKind);
             events.PropImpact += OnPropImpact;
             events.Broke += OnBroke;
         }
@@ -47,6 +49,9 @@ namespace Game.Juice
 
         private void OnPropImpact(PropKind kind, PropMaterial material, Vector3 point, float speed)
         {
+            if (library.TryGetMaterial(material, out var reaction) && speed >= reaction.minSpeed
+                && materialGate.TryPass(Time.unscaledTime, config.impactMinInterval))
+                vfx.Play(reaction.hitVfx, point);
             if (!library.TryGet(kind, out var feel) || feel.hit == null || speed < feel.hitMinSpeed) return;
             if (!hitGate.TryPass(Time.unscaledTime, config.impactMinInterval)) return;
             sfx.PlayClip(feel.hit.Next(), VoiceKey(kind, 0), feel.hit.Volume(speed), feel.hit.Pitch(speed), config.maxHitCopies);

@@ -68,13 +68,14 @@ namespace Game.Tests
             Assert.Greater(size.x, size.z, "wider than deep");
         }
 
-        /// <summary>Only the glass shatters; everything else pops whole.</summary>
+        /// <summary>The glass and the pumpkins (honest-stacks spec §3) shatter; soft food splats; everything else pops whole.</summary>
         [Test]
         public void OnlyTheGlassShatters()
         {
             foreach (var kind in RoomKinds)
             {
-                var expected = kind == PropKind.WineBottle || kind == PropKind.Lantern ? BreakMode.Shatter
+                var expected = kind == PropKind.WineBottle || kind == PropKind.Lantern
+                    || kind == PropKind.Pumpkin || kind == PropKind.JackOLantern ? BreakMode.Shatter
                     : catalog.Get(kind).propMaterial == PropMaterial.SoftFood ? BreakMode.Splash : BreakMode.Pop;
                 Assert.AreEqual(expected, catalog.Get(kind).breakMode, kind.ToString());
                 Assert.Greater(catalog.Get(kind).mass, 0f, kind.ToString());

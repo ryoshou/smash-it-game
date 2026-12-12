@@ -73,10 +73,12 @@ namespace Game.Editor
             yield return domino;
             yield return Pops(PropKind.BoardHouse, BoardGame, Coloured("building_{0}"), 0.05f, wood, PieceScale, PropColliderShape.Box);
 
-            yield return Pops(PropKind.Pumpkin, Halloween, Models(Halloween, "pumpkin_orange_small", "pumpkin_yellow_small"), 0.12f, gourd,
-                PumpkinScale, PropColliderShape.Box);
-            yield return Facing(Pops(PropKind.JackOLantern, Halloween,
-                Models(Halloween, "pumpkin_orange_jackolantern", "pumpkin_yellow_jackolantern"), 0.3f, gourd, JackScale, PropColliderShape.Box));
+            // Honest-stacks spec §3: pumpkins are big enough to split into real chunks when they break.
+            yield return Splits(Pops(PropKind.Pumpkin, Halloween, Models(Halloween, "pumpkin_orange_small", "pumpkin_yellow_small"), 0.12f, gourd,
+                PumpkinScale, PropColliderShape.Box), "Pumpkin");
+            yield return Facing(Splits(Pops(PropKind.JackOLantern, Halloween,
+                Models(Halloween, "pumpkin_orange_jackolantern", "pumpkin_yellow_jackolantern"), 0.3f, gourd, JackScale, PropColliderShape.Box),
+                "JackOLantern"));
             yield return Facing(Pops(PropKind.Skull, Halloween, Models(Halloween, "skull"), 0.12f, gourd, SkullScale, PropColliderShape.Box));
             yield return Facing(Pops(PropKind.SkullCandle, Halloween, Models(Halloween, "skull_candle"), 0.12f, wax, SkullCandleScale));
             yield return Pops(PropKind.CandleTrio, Halloween, Models(Halloween, "candle_triple"), 0.12f, wax, CandleTrioScale);
@@ -101,6 +103,14 @@ namespace Game.Editor
             kind = kind, atlas = atlas, collider = collider, mass = mass, physics = physics, breakMode = BreakMode.Pop,
             variants = models, visualScale = scale,
         };
+
+        /// <summary>Breaks into its pre-cut chunks, one set per colour (Generated/{name}_{orange|yellow}_broken.fbx).</summary>
+        private static PropPrefabBuilder.Source Splits(PropPrefabBuilder.Source source, string name)
+        {
+            source.breakMode = BreakMode.Shatter;
+            source.broken = new[] { Art + $"Generated/{name}_orange_broken.fbx", Art + $"Generated/{name}_yellow_broken.fbx" };
+            return source;
+        }
 
         private static PropPrefabBuilder.Source Glass(PropKind kind, string atlas, string model, float mass, PhysicsMaterial physics,
             float scale) => new PropPrefabBuilder.Source

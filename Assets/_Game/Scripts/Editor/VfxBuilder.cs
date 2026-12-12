@@ -19,6 +19,10 @@ namespace Game.Editor
         public const string LibraryPath = PrototypeAssetBuilder.ConfigFolder + "/PropFeelLibrary.asset";
         private const string ParticleShader = "Universal Render Pipeline/Particles/Unlit";
         private const float DefaultHitMinSpeed = 0.5f;
+        /// <summary>The child of a firm food's break burst that throws its chunks.</summary>
+        public const string ChunksName = "Chunks";
+        /// <summary>A hit at least this hard (m/s) makes a material's chips, glint or dust.</summary>
+        private const float MaterialHitMinSpeed = 1.5f;
         private const float SplatSeconds = 4f;      // the owner's lingering stain (2–5 s)
         private const float SplatHoldUntil = 0.75f; // of its life, full size (3 s); then it shrinks to nothing
         private const float DefaultSplatSize = 0.35f;
@@ -68,7 +72,9 @@ namespace Game.Editor
             AddKitchen(kindBursts, material);
             AddRooms(kindBursts, material);
             AddMore(kindBursts, material);
+            ReactByMaterial(kindBursts);
             FillLibrary(puff, sparkle, paperPuff, sparks, kindBursts);
+            FillMaterials(material);
             AssetDatabase.SaveAssets();
         }
 
@@ -189,6 +195,58 @@ namespace Game.Editor
             library.feels = feels;
             EditorUtility.SetDirty(library);
         }
+
+        /// <summary>
+        /// Honest-stacks spec §3: soft food splats (droplets and a stain in its colour); firm food adds a few heavy chunks to
+        /// its crumbs. Colours come from each kind's own burst.
+        /// </summary>
+        private static void ReactByMaterial(Dictionary<PropKind, ParticleSystem> bursts)
+        {
+            foreach (PropKind kind in System.Enum.GetValues(typeof(PropKind)))
+            {
+                if (!bursts.TryGetValue(kind, out var own)) continue;
+                var colour = own.main.startColor.colorMin;
+                var material = PropTraits.Material(kind);
+                if (material == PropMaterial.SoftFood) bursts[kind] = Save(Splash($"{kind}Splat", colour));
+                else if (material == PropMaterial.FirmFood) bursts[kind] = WithChunks(own, colour);
+            }
+        }
+
+        /// <summary>Adds a child burst of 3–6 big, heavy chunks in the food's colour to its saved crumbs.</summary>
+        private static ParticleSystem WithChunks(ParticleSystem saved, Color colour)
+        {
+            string path = AssetDatabase.GetAssetPath(saved.gameObject);
+            var root = PrefabUtility.LoadPrefabContents(path);
+            var old = root.transform.Find(ChunksName);
+            if (old != null) Object.DestroyImmediate(old.gameObject);
+            var chunks = Burst(ChunksName, ParticleMaterial(), 6, 0.7f, new Vector2(0.06f, 0.11f), new Vector2(0.8f, 1.8f), 1.3f,
+                colour, Color.Lerp(colour, Color.black, 0.15f));
+            var emission = chunks.emission;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 3, 6) });
+            chunks.transform.SetParent(root.transform, false);
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            PrefabUtility.UnloadPrefabContents(root);
+            return AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<ParticleSystem>();
+        }
+
+        /// <summary>Hard hits that don't break: china ticks, glass glints, paper scraps, toy and wood chips, a dent's dust.</summary>
+        private static void FillMaterials(Material material)
+        {
+            var library = LoadOrCreateLibrary();
+            library.materials = new[]
+            {
+                Hit(PropMaterial.Ceramic, Save(Burst("ChinaTick", material, 6, 0.3f, new Vector2(0.015f, 0.03f), new Vector2(0.8f, 1.6f), 0.9f, Color.white, Cream))),
+                Hit(PropMaterial.Glass, Save(Burst("GlassGlint", material, 6, 0.3f, new Vector2(0.01f, 0.025f), new Vector2(0.9f, 1.8f), 0.7f, Color.white, Sky))),
+                Hit(PropMaterial.Paper, Save(Burst("PaperScraps", material, 8, 0.6f, new Vector2(0.02f, 0.045f), new Vector2(0.5f, 1.1f), 0.3f, Color.white, Cream))),
+                Hit(PropMaterial.Toy, Save(Burst("ToyChips", material, 8, 0.35f, new Vector2(0.015f, 0.035f), new Vector2(0.9f, 1.8f), 0.9f, Pink, Sky))),
+                Hit(PropMaterial.Wood, Save(Burst("WoodSplinters", material, 8, 0.4f, new Vector2(0.015f, 0.04f), new Vector2(0.9f, 1.9f), 0.9f, Wood, Sand))),
+                Hit(PropMaterial.Metal, Save(Burst("DentDust", material, 10, 0.4f, new Vector2(0.02f, 0.05f), new Vector2(0.4f, 1.1f), 0.2f, Silver, Smoke))),
+            };
+            EditorUtility.SetDirty(library);
+        }
+
+        private static MaterialFeel Hit(PropMaterial material, ParticleSystem vfx) =>
+            new MaterialFeel { material = material, hitVfx = vfx, minSpeed = MaterialHitMinSpeed };
 
         private static ParticleSystem Burst(string name, Material material, int count, float lifetime, Vector2 size,
             Vector2 speed, float gravity, Color colorA, Color colorB)
