@@ -31,14 +31,14 @@ namespace Game.Editor
             {
                 Write("BB_L01", room, 6, N, BirthdayBashLayouts.Presents()),
                 Write("BB_L02", room, 6, N, BirthdayBashLayouts.Cakes()),
-                Write("BB_L03", room, 7, N, BirthdayBashLayouts.GiftTowers()),
+                Write("BB_L03", room, 5, N, BirthdayBashLayouts.GiftTowers()),
                 Write("BB_L04", room, 7, N, BirthdayBashLayouts.Pinatas()),
-                Write("BB_L05", room, 8, N, BirthdayBashLayouts.PartyTable()),
+                Write("BB_L05", room, 7, N, BirthdayBashLayouts.PartyTable()),
                 Write("BB_L06", room, 8, N, BirthdayBashLayouts.TallGifts()),
-                Write("BB_L07", room, 8, N, BirthdayBashLayouts.GiftWall()),
-                Write("BB_L08", room, 7, H, BirthdayBashLayouts.GiftPyramid()),
-                Write("BB_L09", room, 7, H, BirthdayBashLayouts.CakeTowers()),
-                Write("BB_L10", room, 9, H, BirthdayBashLayouts.BirthdayTower()),
+                Write("BB_L07", room, 6, N, BirthdayBashLayouts.GiftWall()),
+                Write("BB_L08", room, 5, H, BirthdayBashLayouts.GiftPyramid()),
+                Write("BB_L09", room, 5, H, BirthdayBashLayouts.CakeTowers()),
+                Write("BB_L10", room, 7, H, BirthdayBashLayouts.BirthdayTower()),
             };
             EditorUtility.SetDirty(set);
             AssetDatabase.SaveAssets();

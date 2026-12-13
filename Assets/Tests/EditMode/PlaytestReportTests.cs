@@ -49,5 +49,33 @@ namespace Game.Tests
 
             Assert.IsEmpty(problems, string.Join("\n", problems));
         }
+
+        /// <summary>
+        /// Bonus sets spec: each set level has a fresh bot result inside its band. Set levels are never teaching levels, so
+        /// the band is read as if past the teaching levels.
+        /// </summary>
+        [TestCase(Game.Editor.BirthdayBashLevelBuilder.SetId, Game.Editor.BirthdayBashLevelBuilder.SetPath)]
+        public void SetReports_FreshAndInBand(string id, string setPath)
+        {
+            string path = Path.Combine(Application.dataPath, "..", PlaytestReport.PathForSet(id));
+            Assert.IsTrue(File.Exists(path), $"no playtest report at {PlaytestReport.PathForSet(id)}: run SMASH_BOT_SETS={id} tools/unity/playtest-bot.sh");
+            var rows = new Dictionary<string, PlaytestReport.Row>();
+            foreach (var row in JsonUtility.FromJson<PlaytestReport>(File.ReadAllText(path)).rows) rows[row.id] = row;
+            var set = AssetDatabase.LoadAssetAtPath<BonusSet>(setPath);
+            var problems = new List<string>();
+
+            foreach (var level in set.levels)
+            {
+                var band = ClearRateBand.For(level.difficulty, SetBandNumber);
+                if (!rows.TryGetValue(level.id, out var found)) problems.Add($"{level.id}: not in the report");
+                else if (found.fingerprint != LevelFingerprint.Of(level)) problems.Add($"{level.id}: layout changed since the bot ran");
+                else if (!band.Accepts(found.clearRate))
+                    problems.Add($"{level.id}: clear rate {found.clearRate:0.00} outside {band.Name} band {band.Min:0.00}–{band.Max:0.00}");
+            }
+
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+        }
+
+        private const int SetBandNumber = ClearRateBand.LastTeachingLevel + 1; // set levels are never teaching levels
     }
 }

@@ -80,12 +80,42 @@ namespace Game.Tests
                 rows[level.id] = Row(level, index + 1, shotsOnWin);
                 Debug.Log($"[Bot] {level.id}: {shotsOnWin.Count}/{Attempts}");
             }
-            Write(room, path, list, offset, rows);
+            Write($"Room {room}", path, list, offset, rows);
         }
 
-        private IEnumerator PlayOnce(int index, LevelDef level, Random rng, List<int> shotsOnWin)
+        /// <summary>Bonus sets spec: plays a set's levels through LoadSetLevel; set levels band as past the teaching levels.</summary>
+        [UnityTest, Timeout(3600000)]
+        public IEnumerator PlaySet([Values("birthday")] string id)
         {
-            bootstrap.LoadLevel(index);
+            var set = bootstrap.BonusSets != null ? bootstrap.BonusSets.sets.FirstOrDefault(s => s.id == id) : null;
+            if (set == null) Assert.Ignore($"no bonus set {id} in the scene");
+            string path = PlaytestReport.PathForSet(id);
+            var rows = ReadExistingRows(path);
+            for (int i = 0; i < set.Count; i++)
+            {
+                var level = set.At(i);
+                int inSet = i;
+                var shotsOnWin = new List<int>();
+                var rng = new Random(5000 + i);
+                for (int attempt = 0; attempt < Attempts; attempt++)
+                    yield return PlayOnce(() => bootstrap.LoadSetLevel(set, inSet), level, rng, shotsOnWin);
+                rows[level.id] = Row(level, SetBandNumber, shotsOnWin);
+                Debug.Log($"[Bot] {level.id}: {shotsOnWin.Count}/{Attempts}");
+            }
+            var list = ScriptableObject.CreateInstance<LevelList>();
+            list.levels = set.levels;
+            Write($"Bonus set {id}", path, list, SetBandNumber - 1, rows, sameBand: true);
+            Object.Destroy(list);
+        }
+
+        private const int SetBandNumber = ClearRateBand.LastTeachingLevel + 1; // set levels are never teaching levels
+
+        private IEnumerator PlayOnce(int index, LevelDef level, Random rng, List<int> shotsOnWin) =>
+            PlayOnce(() => bootstrap.LoadLevel(index), level, rng, shotsOnWin);
+
+        private IEnumerator PlayOnce(Action load, LevelDef level, Random rng, List<int> shotsOnWin)
+        {
+            load();
             yield return new WaitForFixedUpdate();
             while (bootstrap.State == RoundState.Playing && bootstrap.Budget.Remaining > 0)
             {
@@ -186,10 +216,11 @@ namespace Game.Tests
         }
 
         /// <summary>Rows in list order; ids no longer in the list are dropped.</summary>
-        private static void Write(int room, string path, LevelList list, int offset, Dictionary<string, PlaytestReport.Row> rows)
+        private static void Write(string title, string path, LevelList list, int offset, Dictionary<string, PlaytestReport.Row> rows,
+            bool sameBand = false)
         {
             var ordered = new List<PlaytestReport.Row>();
-            var md = new StringBuilder($"# Room {room} playtest bot report\n\n");
+            var md = new StringBuilder($"# {title} playtest bot report\n\n");
             md.Append($"{Attempts} attempts per level; seeded policy: random remaining target, aim and preview-arc power with ")
               .Append($"noise (σ {AimNoiseDeg}° aim, σ {PowerNoise} power), ")
               .Append("no continues. Bands: teaching 0.60–1.00, normal 0.35–0.95, hard 0.15–0.65 (spec §6.3), feast 0.60–1.00 (Kitchen spec §4).\n\n")
@@ -200,7 +231,7 @@ namespace Game.Tests
                 if (!rows.TryGetValue(level.id, out var row)) continue;
                 ordered.Add(row);
                 bool fresh = row.fingerprint == LevelFingerprint.Of(level);
-                bool ok = ClearRateBand.For(level.difficulty, offset + i + 1).Accepts(row.clearRate);
+                bool ok = ClearRateBand.For(level.difficulty, sameBand ? offset + 1 : offset + i + 1).Accepts(row.clearRate);
                 md.Append($"| {level.id} | {row.band} | {level.shots} | {row.clearRate:0.00} | {row.medianShotsOnWin:0.#} | ")
                   .Append(!fresh ? "stale" : ok ? "yes" : "**no**").Append(" |\n");
             }

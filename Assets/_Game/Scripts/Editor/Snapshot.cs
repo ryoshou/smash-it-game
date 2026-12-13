@@ -39,9 +39,16 @@ namespace Game.Editor
             string theme = Arg(args, "-snapshotTheme") ?? (room > 0 ? GameLevelListBuilder.ThemePath(room) : null);
             (Width, Height) = ParseSize(Arg(args, "-snapshotSize"));
             string sheet = Arg(args, "-snapshotSheet");
+            var set = FindSet(Arg(args, "-snapshotSet"));
             if (sheet != null)
             {
-                CaptureSheet(output, Array.ConvertAll(sheet.Split(','), int.Parse));
+                CaptureSheet(output, Array.ConvertAll(sheet.Split(','), int.Parse), set);
+                return;
+            }
+            if (set != null)
+            {
+                // The level argument is the number inside the set (1-based).
+                Capture(output, 0, set.At(level - 1), stageBreak, Arg(args, "-snapshotCatPose"), null);
                 return;
             }
             Capture(output, level, null, stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"), theme, stageWin,
@@ -293,7 +300,16 @@ namespace Game.Editor
         private const int SheetCellHeight = 844;
 
         /// <summary>Several levels in one image, left to right then down, to check a room's layouts at a glance.</summary>
-        private static void CaptureSheet(string output, int[] levels)
+        /// <summary>A bonus set by id (bonus sets spec), or null when none is asked for.</summary>
+        private static BonusSet FindSet(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            var list = AssetDatabase.LoadAssetAtPath<BonusSetList>(BonusSetListBuilder.ListPath);
+            var set = list != null ? Array.Find(list.sets, s => s != null && s.id == id) : null;
+            return set != null ? set : throw new ArgumentException($"no bonus set '{id}' in {BonusSetListBuilder.ListPath}");
+        }
+
+        private static void CaptureSheet(string output, int[] levels, BonusSet set = null)
         {
             (Width, Height) = (SheetCellWidth, SheetCellHeight);
             int rows = (levels.Length + SheetColumns - 1) / SheetColumns;
@@ -303,7 +319,8 @@ namespace Game.Editor
             string cell = Path.Combine(Path.GetDirectoryName(output), "sheet_cell.png");
             for (int i = 0; i < levels.Length; i++)
             {
-                Capture(cell, levels[i], false);
+                if (set != null) Capture(cell, set.At(levels[i] - 1));
+                else Capture(cell, levels[i], false);
                 var image = new Texture2D(2, 2);
                 image.LoadImage(File.ReadAllBytes(cell));
                 var cellPixels = image.GetPixels32();

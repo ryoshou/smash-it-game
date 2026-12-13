@@ -305,6 +305,14 @@ namespace Game
             ReportLevelStart();
         }
 
+        /// <summary>Debug panel: plays the first bonus set, if the scene has one.</summary>
+        public void PlayFirstSet()
+        {
+            var sets = bootstrap.BonusSets;
+            if (sets == null || sets.sets.Length == 0) return;
+            PlaySet(sets.sets[0]);
+        }
+
         /// <summary>Pause or result panel → Home: a fresh desk at the saved level, so home shows where Play continues.</summary>
         private void GoHomeTapped()
         {

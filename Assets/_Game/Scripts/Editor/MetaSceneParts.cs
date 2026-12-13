@@ -99,6 +99,8 @@ namespace Game.Editor
             var (firebase, firebaseLabel) = UiSceneParts.Button("Firebase", debugPanel, new Vector2(0.52f, -0.30f),
                 new Vector2(1f, -0.17f), 40);
             var (crash, _) = UiSceneParts.Button("Test crash", debugPanel, new Vector2(0f, -0.44f), new Vector2(0.48f, -0.31f), 40);
+            var (unlockSets, _) = UiSceneParts.Button("Unlock sets", debugPanel, new Vector2(0.52f, -0.44f), new Vector2(1f, -0.31f), 40);
+            var (playSet, _) = UiSceneParts.Button("Play set", debugPanel, new Vector2(0f, -0.58f), new Vector2(0.48f, -0.45f), 40);
             var component = debugPanel.gameObject.AddComponent<DebugMetaButtons>();
             PrototypeSceneBuilder.SetReference(component, "app", app);
             PrototypeSceneBuilder.SetReference(component, "ads", ads);
@@ -109,6 +111,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "firebaseButton", firebase);
             PrototypeSceneBuilder.SetReference(component, "firebaseLabel", firebaseLabel);
             PrototypeSceneBuilder.SetReference(component, "testCrashButton", crash);
+            PrototypeSceneBuilder.SetReference(component, "unlockSetsButton", unlockSets);
+            PrototypeSceneBuilder.SetReference(component, "playSetButton", playSet);
         }
 
         /// <summary>The flash-in cover: full screen, the splash's cream, no raycast, off until AppController flashes it.</summary>

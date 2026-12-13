@@ -19,6 +19,8 @@ namespace Game.UI
         [SerializeField] private Button firebaseButton;
         [SerializeField] private Text firebaseLabel;
         [SerializeField] private Button testCrashButton;
+        [SerializeField] private Button unlockSetsButton;
+        [SerializeField] private Button playSetButton;
 
         private void Awake()
         {
@@ -27,6 +29,8 @@ namespace Game.UI
             nextRoomButton.onClick.AddListener(app.JumpToNextRoom);
             firebaseButton.onClick.AddListener(ToggleFirebase);
             testCrashButton.onClick.AddListener(app.TestCrash);
+            unlockSetsButton.onClick.AddListener(app.UnlockBonusSets);
+            playSetButton.onClick.AddListener(app.PlayFirstSet);
             RefreshLabel();
         }
 
