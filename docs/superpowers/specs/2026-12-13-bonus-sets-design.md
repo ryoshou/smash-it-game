@@ -72,7 +72,8 @@ single main-path level or the approved feel.
   per frame; nothing rests on a prop without a flat top (`StackRule`).
 - Save stays `JsonUtility` plain fields. `SaveCodec.Version` goes 1 → 2, and a v1 save loads as v2 with no bonus
   progress.
-- iOS builds keep working. The soft launch ships v1.0.0 without sets; sets go in a later update (v1.1).
+- iOS builds keep working. Owner, 2026-12-13: v1.0.0 isn't released yet, so it ships with Birthday Bash; the `.aab`
+  is rebuilt after this lands (version code moves on).
 - Meshy costs credits. Prompts and task ids are recorded in `tools/blender/meshy/PROMPT.md`. Source GLBs live
   git-ignored in `download-assets/ai/bonus/<set>/`, like the cat's.
 - Meshy's Pro plan allows commercial use (licence row: "Meshy-generated, owner's Pro plan, commercial use").
@@ -175,8 +176,7 @@ others use the existing per-material effects.
 - **Analytics**: one new event (`set_complete`) and a `set` parameter on level events.
 - **Credit budget**: about 12–16 Meshy generations for Birthday Bash (8 props, 3 decor pieces, retries), at the
   preview price where it's good enough. I'll report credits used.
-- **Ship timing**: this lands on main when done but is not in the v1.0.0 soft-launch build already made; it goes out as
-  v1.1.
+- **Ship timing** (owner, 2026-12-13): in v1.0.0; the release `.aab` is rebuilt after merge.
 
 ## Left to the builder
 
