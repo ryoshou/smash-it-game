@@ -22,6 +22,13 @@ namespace Game.Meta
             Flush();
         }
 
+        /// <summary>A bonus-set win: never touches the main levelIndex.</summary>
+        public void RecordSetWin(string setId, int levelInSet)
+        {
+            BonusProgress.RecordWin(Data, setId, levelInSet);
+            Flush();
+        }
+
         /// <summary>Debug jump: sets the saved level outright, even backwards.</summary>
         public void JumpTo(int levelIndex)
         {

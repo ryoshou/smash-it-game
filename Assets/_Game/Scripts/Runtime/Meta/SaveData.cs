@@ -16,5 +16,8 @@ namespace Game.Meta
         public bool firstRunDone;
         /// <summary>The first-play guide has been seen through to a first shot (FirstPlayCoach).</summary>
         public bool coachDone;
+        /// <summary>Bonus sets played (BonusProgress): set ids, and beside each, how many of its levels are beaten.</summary>
+        public string[] bonusIds = new string[0];
+        public int[] bonusCleared = new int[0];
     }
 }
