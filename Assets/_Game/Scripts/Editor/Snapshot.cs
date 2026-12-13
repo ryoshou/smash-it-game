@@ -206,7 +206,9 @@ namespace Game.Editor
                 case "rooms":
                     hud.gameObject.SetActive(false);
                     var map = UnityEngine.Object.FindAnyObjectByType<RoomMapPanel>(FindObjectsInactive.Include);
-                    map.Show(RoomProgress.Rooms(levels, levelIndex), strings, _ => { }, () => { });
+                    var bonusSets = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>()?.BonusSets;
+                    map.Show(BonusMap.Entries(levels, bonusSets, new SaveData { levelIndex = levelIndex }), strings, _ => { },
+                        _ => { }, () => { });
                     break;
                 case "lose":
                     var result = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);

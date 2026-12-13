@@ -51,6 +51,14 @@ namespace Game.Editor
         private const float NoAdsHeight = 96f;
         private const float TitleTilt = 4f;
         private const int RoomCards = 12;
+        // Bonus sets spec, goal 3: slots for bonus cards after the room cards ("Bonus 1"…); RoomMapPanel puts each
+        // right below the room it follows. Three covers Birthday Bash and job 2's two sets.
+        private const int BonusCards = 3;
+        private const int MapCards = RoomCards + BonusCards;
+        private const float BonusRibbonWidth = 220f;
+        private const float BonusRibbonHeight = 64f;
+        private const float BonusRibbonOverlap = 22f;  // the ribbon sits over the card's top edge
+        private const int BonusRibbonTextSize = 30;
 
         public static AppController Build(UiSceneParts.Parts ui, MonetizationSceneParts.Parts money, GameBootstrap bootstrap,
             SfxPlayer sfx, MusicPlayer music, AppConfig config, UiStrings strings)
@@ -262,18 +270,21 @@ namespace Game.Editor
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
             var (scroll, list) = RoomList(panel);
-            var cards = new Button[RoomCards];
-            var cardFaces = new Image[RoomCards];
-            var names = new Text[RoomCards];
-            var details = new Text[RoomCards];
-            var statuses = new Text[RoomCards];
-            var statusFaces = new Image[RoomCards];
-            var locks = new GameObject[RoomCards];
-            var fills = new RectTransform[RoomCards];
-            var groups = new CanvasGroup[RoomCards];
-            for (int i = 0; i < RoomCards; i++)
+            var cards = new Button[MapCards];
+            var cardFaces = new Image[MapCards];
+            var names = new Text[MapCards];
+            var details = new Text[MapCards];
+            var statuses = new Text[MapCards];
+            var statusFaces = new Image[MapCards];
+            var locks = new GameObject[MapCards];
+            var fills = new RectTransform[MapCards];
+            var groups = new CanvasGroup[MapCards];
+            var ribbons = new GameObject[MapCards];
+            var ribbonTexts = new Text[MapCards];
+            for (int i = 0; i < MapCards; i++)
             {
-                var card = UiSceneParts.Row($"Room {i + 1}", list, 0f, RoomCardHeight, 0f);
+                string cardName = i < RoomCards ? $"Room {i + 1}" : $"Bonus {i - RoomCards + 1}";
+                var card = UiSceneParts.Row(cardName, list, 0f, RoomCardHeight, 0f);
                 card.gameObject.AddComponent<LayoutElement>().preferredHeight = RoomCardHeight;
                 var face = cardFaces[i] = UiStyle.Card(card);
                 groups[i] = card.gameObject.AddComponent<CanvasGroup>();
@@ -294,6 +305,7 @@ namespace Game.Editor
                 statuses[i] = UiStyle.Badge(status, CandyLook.Green, 38);
                 statusFaces[i] = statuses[i].transform.parent.GetComponent<Image>();
                 locks[i] = UiStyle.BadgeIcon(statuses[i], UiSprites.IconLock).gameObject;
+                (ribbons[i], ribbonTexts[i]) = BonusRibbon(card);
             }
             var backRect = UiSceneParts.Rect("Back", panel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(-RoomBackWidth / 2f, -(backTop + RoomBackHeight)), new Vector2(RoomBackWidth / 2f, -backTop));
@@ -313,6 +325,8 @@ namespace Game.Editor
             UiSceneParts.SetArray(component, "locks", locks);
             UiSceneParts.SetArray(component, "fills", fills);
             UiSceneParts.SetArray(component, "cardGroups", groups);
+            UiSceneParts.SetArray(component, "ribbons", ribbons);
+            UiSceneParts.SetArray(component, "ribbonTexts", ribbonTexts);
             PrototypeSceneBuilder.SetReference(component, "cardSprite", UiSprites.CardCream);
             PrototypeSceneBuilder.SetReference(component, "currentCardSprite", UiSprites.CardCurrent);
             PrototypeSceneBuilder.SetReference(component, "playSprite", UiSprites.ButtonFace(CandyLook.Green.Pack));
@@ -320,6 +334,17 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "lockedSprite", UiSprites.ButtonFace(CandyLook.Black.Pack));
             dim.gameObject.SetActive(false);
             return component;
+        }
+
+        /// <summary>The yellow pack ribbon over a bonus card's top-right corner ("Bonus"); hidden on room cards.</summary>
+        private static (GameObject, Text) BonusRibbon(RectTransform card)
+        {
+            var corner = new Vector2(0.97f, 1f);
+            var rect = UiSceneParts.Rect("Ribbon", card, corner, corner,
+                new Vector2(-BonusRibbonWidth, BonusRibbonOverlap - BonusRibbonHeight), new Vector2(0f, BonusRibbonOverlap));
+            var label = UiStyle.Tab(rect, UiSprites.Ribbon, BonusRibbonHeight, BonusRibbonTextSize);
+            rect.gameObject.SetActive(false);
+            return (rect.gameObject, label);
         }
 
         /// <summary>The cards' scroll view: a masked viewport under the title, its content stacking the active cards

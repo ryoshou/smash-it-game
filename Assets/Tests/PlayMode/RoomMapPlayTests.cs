@@ -196,5 +196,68 @@ namespace Game.Tests
 
             Assert.IsFalse(ButtonNamed<PausePanel>("Home").gameObject.activeSelf);
         }
+
+        // Bonus sets spec, goal 3: a bonus card right below the room it follows.
+        private static IEnumerator LaunchWithSet(int savedLevel)
+        {
+            yield return Launch(savedLevel);
+            var bootstrap = Bootstrap;
+            var set = UnityEngine.ScriptableObject.CreateInstance<Game.Levels.BonusSet>();
+            set.id = "birthday";
+            set.afterRoom = 2;
+            set.levels = new[] { bootstrap.Levels.At(0), bootstrap.Levels.At(1), bootstrap.Levels.At(2) };
+            set.theme = set.levels[0].room;
+            var list = UnityEngine.ScriptableObject.CreateInstance<Game.Levels.BonusSetList>();
+            list.sets = new[] { set };
+            bootstrap.SetBonusSetsForTest(list);
+            Tap<HomeScreen>("Rooms");
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RoomMap_ShowsBonusCardAfterKitchen()
+        {
+            yield return LaunchWithSet(60);
+
+            var bonus = ButtonNamed<RoomMapPanel>("Bonus 1");
+            Assert.IsTrue(bonus.gameObject.activeInHierarchy);
+            Assert.AreEqual(ButtonNamed<RoomMapPanel>("Room 2").transform.GetSiblingIndex() + 1, bonus.transform.GetSiblingIndex());
+            Assert.IsTrue(ShowsText<RoomMapPanel>("Birthday Bash"));
+            Assert.IsTrue(ShowsText<RoomMapPanel>("Bonus"));
+            Assert.IsTrue(bonus.interactable);
+        }
+
+        [UnityTest]
+        public IEnumerator RoomMap_LockedBonus_SaysFinishKitchen()
+        {
+            yield return LaunchWithSet(SavedInKitchen);
+
+            Assert.IsTrue(ShowsText<RoomMapPanel>("Finish Kitchen"));
+            Assert.IsFalse(ButtonNamed<RoomMapPanel>("Bonus 1").interactable);
+        }
+
+        [UnityTest]
+        public IEnumerator RoomMap_TapOpenBonus_PlaysSet()
+        {
+            yield return LaunchWithSet(60);
+
+            Tap<RoomMapPanel>("Bonus 1");
+            yield return null;
+
+            Assert.AreEqual(AppScreen.Playing, App.Screen);
+            Assert.AreEqual("birthday", Bootstrap.CurrentSet.id);
+            Assert.IsFalse(IsShown<RoomMapPanel>());
+        }
+
+        [UnityTest]
+        public IEnumerator RoomMap_NoSets_HidesBonusCards()
+        {
+            yield return Launch(60);
+            Bootstrap.SetBonusSetsForTest(null);
+            Tap<HomeScreen>("Rooms");
+            yield return null;
+
+            Assert.IsFalse(ButtonNamed<RoomMapPanel>("Bonus 1").gameObject.activeSelf);
+        }
     }
 }

@@ -45,6 +45,7 @@ namespace Game
         private int shotsThisAttempt;
         private Profile profile;
         private SetPlay setPlay;
+        private bool unlockAllSets;
         private AppFlow flow;
         private AdPacing pacing;
         private float splashEndsAt;
@@ -280,8 +281,11 @@ namespace Game
         }
 
         private void ShowRoomMap() =>
-            roomMap.Show(RoomProgress.Rooms(bootstrap.Levels, profile.Data.levelIndex), strings,
-                room => PlayLevel(RoomProgress.PlayIndex(room, profile.Data.levelIndex)), roomMap.Hide);
+            roomMap.Show(BonusMap.Entries(bootstrap.Levels, bootstrap.BonusSets, profile.Data, unlockAllSets), strings,
+                room => PlayLevel(RoomProgress.PlayIndex(room, profile.Data.levelIndex)), PlaySet, roomMap.Hide);
+
+        /// <summary>Debug panel: every bonus set opens on the map for this session (nothing is saved).</summary>
+        public void UnlockBonusSets() => unlockAllSets = true;
 
         /// <summary>From home: the level on the desk is usually the saved one; a room picked on the map loads its own.</summary>
         private void PlayLevel(int levelIndex)

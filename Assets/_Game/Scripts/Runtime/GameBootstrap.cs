@@ -124,6 +124,9 @@ namespace Game
         }
 
         /// <summary>Same path as a real release.</summary>
+        /// <summary>Tests: a bonus-set list without building the real one.</summary>
+        public void SetBonusSetsForTest(BonusSetList sets) => bonusSets = sets;
+
         public void FireForTest(Vector2 pull) => OnReleased(SlingshotMath.Compute(pull, Tuning));
 
         /// <summary>A finger grabs the pouch and holds this pull (screen-height units), as SlingshotInput would.</summary>
