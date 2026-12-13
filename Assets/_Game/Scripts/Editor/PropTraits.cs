@@ -63,6 +63,12 @@ namespace Game.Editor
                 { PropKind.Onion, (PropMaterial.FirmFood, false) }, { PropKind.Potato, (PropMaterial.FirmFood, false) },
                 { PropKind.Lettuce, (PropMaterial.SoftFood, false) }, { PropKind.Grapes, (PropMaterial.SoftFood, false) },
                 { PropKind.Cooler, (PropMaterial.Toy, true) },
+                // Birthday Bash: the gift boxes' bows are trimmed off (tools/blender/meshy), cakes have flat frosted tops;
+                // the plastic cup counts as a toy (there is no plastic material).
+                { PropKind.GiftBoxSmall, (PropMaterial.Paper, true) }, { PropKind.GiftBoxTall, (PropMaterial.Paper, true) },
+                { PropKind.CakeBig, (PropMaterial.SoftFood, true) }, { PropKind.CakeSmall, (PropMaterial.SoftFood, true) },
+                { PropKind.PartyCup, (PropMaterial.Toy, false) }, { PropKind.PartyHat, (PropMaterial.Paper, false) },
+                { PropKind.Pinata, (PropMaterial.Paper, false) },
             };
 
         public static PropMaterial Material(PropKind kind) => Get(kind).material;

@@ -66,11 +66,25 @@ class MeshyPropTests(unittest.TestCase):
         prop = build_props.prepare([obj], height=0.3, budget=500)
         self.assertEqual(0, len([m for m in prop.data.materials if m and m.name == "Meshy"]))
 
+    def test_trim_cuts_the_bow_off_flat(self):
+        box = shapes.rounded_box("Box", (1.0, 1.0, 1.0))
+        bow = shapes.uv_sphere("Bow", 0.3)
+        bow.location.z = 1.1
+        obj = textured(shapes.join("Gift", [box, bow]), (0.2, 0.4, 0.9))
+        prop = build_props.prepare([obj], height=0.3, budget=1500, keep=0.75)
+        top = max(v.co.z for v in prop.data.vertices)
+        self.assertAlmostEqual(0.3, top, places=3)
+        flat = [p for p in prop.data.polygons if p.normal.z > 0.99 and abs(p.center.z - top) < 1e-4]
+        self.assertTrue(flat, "the cut leaves a flat cap")
+        xs = [v.co.x for v in prop.data.vertices]
+        self.assertGreater(max(xs) - min(xs), 0.3 * 0.9, "the cut kept the box's full width")
+
     def test_rows_are_complete(self):
         for name, row in build_props.PROPS.items():
             self.assertGreater(row.height, 0, name)
             self.assertGreater(row.budget, 0, name)
             self.assertGreaterEqual(row.pieces, 0, name)
+            self.assertTrue(0 < row.keep <= 1, name)
 
 
 if __name__ == "__main__":

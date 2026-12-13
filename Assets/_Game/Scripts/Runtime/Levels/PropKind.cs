@@ -89,5 +89,13 @@ namespace Game.Levels
         Lettuce,
         Grapes,
         Cooler,
+        // Bonus set Birthday Bash (bonus sets spec): Meshy-made, Generated/Bonus/
+        GiftBoxSmall,
+        GiftBoxTall,
+        CakeBig,
+        CakeSmall,
+        PartyCup,
+        PartyHat,
+        Pinata,
     }
 }

@@ -132,6 +132,7 @@ namespace Game.Editor
             foreach (var source in KitchenPropSources.All()) yield return source;
             foreach (var source in RoomPropSources.All()) yield return source;
             foreach (var source in MorePropSources.All()) yield return source;
+            foreach (var source in BonusPropSources.All()) yield return source;
         }
 
         /// <summary>Café (Room 3) new kinds (spec §6.1): a thin plate that shatters, a featherweight ring, a top-heavy bottle.</summary>

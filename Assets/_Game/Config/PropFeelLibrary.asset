@@ -388,6 +388,41 @@ MonoBehaviour:
     breakSound: {fileID: 11400000, guid: 1a09a3c71142a47669be4670743c09dd, type: 2}
     breakVfx: {fileID: 3488747268795758568, guid: 4542ff96dc5a14a74b7c3dfaa1002953, type: 3}
     hitMinSpeed: 0.5
+  - kind: 75
+    hit: {fileID: 11400000, guid: 0435f6efdd21740f683dda0777fbc0b9, type: 2}
+    breakSound: {fileID: 11400000, guid: 0d76d55618f00460ab6b6eea249088b7, type: 2}
+    breakVfx: {fileID: 6469004839223063428, guid: 04252c242d1064d4b98cf627e7ea8890, type: 3}
+    hitMinSpeed: 0.5
+  - kind: 76
+    hit: {fileID: 11400000, guid: 0435f6efdd21740f683dda0777fbc0b9, type: 2}
+    breakSound: {fileID: 11400000, guid: 0d76d55618f00460ab6b6eea249088b7, type: 2}
+    breakVfx: {fileID: 6469004839223063428, guid: 04252c242d1064d4b98cf627e7ea8890, type: 3}
+    hitMinSpeed: 0.5
+  - kind: 77
+    hit: {fileID: 11400000, guid: 0435f6efdd21740f683dda0777fbc0b9, type: 2}
+    breakSound: {fileID: 11400000, guid: 0d76d55618f00460ab6b6eea249088b7, type: 2}
+    breakVfx: {fileID: 6469004839223063428, guid: 04252c242d1064d4b98cf627e7ea8890, type: 3}
+    hitMinSpeed: 0.5
+  - kind: 78
+    hit: {fileID: 11400000, guid: 0435f6efdd21740f683dda0777fbc0b9, type: 2}
+    breakSound: {fileID: 11400000, guid: 0d76d55618f00460ab6b6eea249088b7, type: 2}
+    breakVfx: {fileID: 6469004839223063428, guid: 04252c242d1064d4b98cf627e7ea8890, type: 3}
+    hitMinSpeed: 0.5
+  - kind: 79
+    hit: {fileID: 11400000, guid: 0435f6efdd21740f683dda0777fbc0b9, type: 2}
+    breakSound: {fileID: 11400000, guid: 0d76d55618f00460ab6b6eea249088b7, type: 2}
+    breakVfx: {fileID: 6469004839223063428, guid: 04252c242d1064d4b98cf627e7ea8890, type: 3}
+    hitMinSpeed: 0.5
+  - kind: 80
+    hit: {fileID: 11400000, guid: 0435f6efdd21740f683dda0777fbc0b9, type: 2}
+    breakSound: {fileID: 11400000, guid: 0d76d55618f00460ab6b6eea249088b7, type: 2}
+    breakVfx: {fileID: 6469004839223063428, guid: 04252c242d1064d4b98cf627e7ea8890, type: 3}
+    hitMinSpeed: 0.5
+  - kind: 81
+    hit: {fileID: 11400000, guid: 0435f6efdd21740f683dda0777fbc0b9, type: 2}
+    breakSound: {fileID: 11400000, guid: 0d76d55618f00460ab6b6eea249088b7, type: 2}
+    breakVfx: {fileID: 6887379971679164562, guid: 370e0fc6256b74b40be43ff4f8182781, type: 3}
+    hitMinSpeed: 0.5
   materials:
   - material: 0
     hitVfx: {fileID: 4513805095463117147, guid: 596e525f5a0964cdc8eae1ff8ad6cb84, type: 3}

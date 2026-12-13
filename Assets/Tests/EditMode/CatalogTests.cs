@@ -37,10 +37,26 @@ namespace Game.Tests
         }
 
         [Test]
-        public void EveryKind_IsInTheCatalog_75Kinds()
+        public void EveryKind_IsInTheCatalog_82Kinds()
         {
-            Assert.AreEqual(75, Enum.GetValues(typeof(PropKind)).Length);
-            Assert.AreEqual(75, catalog.specs.Length);
+            Assert.AreEqual(82, Enum.GetValues(typeof(PropKind)).Length);
+            Assert.AreEqual(82, catalog.specs.Length);
+        }
+
+        /// <summary>Bonus sets spec, Birthday Bash props: material and flat top per kind; Meshy-made, on the atlas.</summary>
+        [TestCase(PropKind.GiftBoxSmall, PropMaterial.Paper, true)]
+        [TestCase(PropKind.GiftBoxTall, PropMaterial.Paper, true)]
+        [TestCase(PropKind.CakeBig, PropMaterial.SoftFood, true)]
+        [TestCase(PropKind.CakeSmall, PropMaterial.SoftFood, true)]
+        [TestCase(PropKind.PartyCup, PropMaterial.Toy, false)]
+        [TestCase(PropKind.PartyHat, PropMaterial.Paper, false)]
+        [TestCase(PropKind.Pinata, PropMaterial.Paper, false)]
+        public void Catalog_HasBirthdayKinds(PropKind kind, PropMaterial material, bool flatTop)
+        {
+            var spec = catalog.Get(kind);
+            Assert.AreEqual(material, spec.propMaterial, $"{kind} material");
+            Assert.AreEqual(flatTop, spec.hasFlatTop, $"{kind} flat top");
+            StringAssert.Contains("Generated/Bonus/", UnityEditor.AssetDatabase.GetAssetPath(spec.Variant(0).prefab.GetComponentInChildren<MeshFilter>().sharedMesh));
         }
 
         /// <summary>
