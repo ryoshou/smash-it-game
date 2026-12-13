@@ -89,4 +89,4 @@ Credits used: 168 (14 pictures) + 30 (models) + 10 (rigs) = **208**.
 
 Credits for own takes: 42 (14 takes, the calico's Cheer included).
 
-Then `tools/blender/build.sh cat-rig` builds every cat (`Cat.fbx`, `Cat_Calico.fbx`, `Cat_Happy.fbx`), each with `<name>.png` and `<name>_Blink.png` (eyes painted shut by `blink.py`). The build also gives the arms' share of every head point to the Head bone (`keep_head_rigid`): Meshy's skinning let raised arms squash the face.
+Then `tools/blender/build.sh cat-rig` builds every cat (`Cat.fbx`, `Cat_Calico.fbx`, `Cat_Happy.fbx`), each with `<name>.png` and `<name>_Blink.png` (eyes painted shut by `blink.py`). The build also gives the arms' share of every head point to the Head bone (`keep_head_rigid`): Meshy's skinning let raised arms squash the face. In Cheer each upper arm swings outward, key by key, just enough that the paw stays beside the eyes (`paws.py`, `PAWS_CLEAR_TAKES`): Meshy's Cheer holds the paws on the cheeks, over our big-headed cats' eyes.

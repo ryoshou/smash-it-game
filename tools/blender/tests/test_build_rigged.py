@@ -50,6 +50,11 @@ def _fake_rig(hips_z=0.4, cuts=30):
     hips.name, hips.head, hips.tail = "Hips", (0, 0, hips_z), (0, 0, 0.6)
     head = bones.new("Head")
     head.head, head.tail, head.parent = (0, 0, 0.6), (0, 0, 1.0), hips
+    for side, s in (("Left", 1), ("Right", -1)):  # arms low behind the back (under the neck): their paws never cover the face
+        arm = bones.new(f"{side}Arm")
+        arm.head, arm.tail, arm.parent = (0.2 * s, 0.3, 0.15), (0.35 * s, 0.3, 0.15), hips
+        hand = bones.new(f"{side}Hand")
+        hand.head, hand.tail, hand.parent = (0.35 * s, 0.3, 0.15), (0.45 * s, 0.3, 0.15), arm
     bpy.ops.object.mode_set(mode='OBJECT')
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.5))
     mesh = bpy.context.object
@@ -71,6 +76,12 @@ def _fake_rig(hips_z=0.4, cuts=30):
     armature.select_set(True)
     bpy.context.view_layer.objects.active = armature
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    for side, s in (("Left", 1), ("Right", -1)):  # a paw on the back of the box, around each Hand bone
+        paw = [v.index for v in mesh.data.vertices
+               if v.co.y > 0.45 and v.co.x * s > 0.3 and 0.05 < v.co.z < 0.22]
+        for group in mesh.vertex_groups:  # the paw follows its hand alone, as Meshy skins a paw
+            group.remove(paw)
+        mesh.vertex_groups[f"{side}Hand"].add(paw, 1.0, 'REPLACE')
     return armature, mesh
 
 

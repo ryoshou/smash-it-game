@@ -241,6 +241,13 @@ def front_view(mesh, pixels: np.ndarray, bottom_z: float, res: float = FRONT_RES
     return FrontView(colors, depth, x0, top_z, res)
 
 
+def bounds(front: FrontView, mask: np.ndarray) -> tuple:
+    """World (x_lo, x_hi, z_lo, z_hi) of the front-view pixels set in mask."""
+    rows, cols = np.nonzero(mask)
+    return (front.x0 + cols.min() * front.res, front.x0 + (cols.max() + 1) * front.res,
+            front.top_z - (rows.max() + 1) * front.res, front.top_z - rows.min() * front.res)
+
+
 def closed_texture(mesh, pixels: np.ndarray, bottom_z: float) -> np.ndarray:
     """A copy of pixels (rows bottom-up, RGBA) with the eyes the front view finds above bottom_z painted shut."""
     front = front_view(mesh, pixels, bottom_z)
@@ -249,9 +256,7 @@ def closed_texture(mesh, pixels: np.ndarray, bottom_z: float) -> np.ndarray:
     lids = grow(eyes[0] | eyes[1], RIM_PIXELS)
     out = pixels.copy()
     tex_h, tex_w = pixels.shape[:2]
-    rows, cols = np.nonzero(lids)
-    x_lo, x_hi = front.x0 + cols.min() * front.res, front.x0 + (cols.max() + 1) * front.res
-    z_lo, z_hi = front.top_z - (rows.max() + 1) * front.res, front.top_z - rows.min() * front.res
+    x_lo, x_hi, z_lo, z_hi = bounds(front, lids)
     positions, uvs = _triangles(mesh)
     for p, t in zip(positions, uvs):
         if p[:, 0].max() < x_lo or p[:, 0].min() > x_hi or p[:, 2].max() < z_lo or p[:, 2].min() > z_hi:

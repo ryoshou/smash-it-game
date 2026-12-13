@@ -6,9 +6,10 @@ Meshy files: untrusted data).
    variant plays its own take when its folder has one; otherwise it reuses the orange cat's take, made for the
    orange skeleton, so each bone copies the take's world rotation and the result is baked onto the variant's own
    skeleton (its shorter limbs stay short, but its paws can reach into its bigger head)
-3. every take plays in place: the root bone keeps its first sideways/forward position; and every frame rests on the
+3. Cheer swings each upper arm out just enough that the paw stays beside the eyes (cat/paws.py)
+4. every take plays in place: the root bone keeps its first sideways/forward position; and every frame rests on the
    floor (Meshy's lie-down sinks into it; no take jumps)
-4. Meshy's mesh stays whole (no weld, no decimation: both broke its shading) under the cat triangle budget, and its
+5. Meshy's mesh stays whole (no weld, no decimation: both broke its shading) under the cat triangle budget, and its
    painted texture (eyes, eye shine, mouth, coat patches) is saved beside the FBX at TEXTURE_SIZE; Unity gives each
    cat its own material from it (spec 2026-12-13-cat-looks-design)
 
@@ -27,11 +28,13 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-from cat import blink  # noqa: E402
+from cat import blink, paws  # noqa: E402
 from lib import export, shapes  # noqa: E402
+from lib.actions import fcurves  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
 TAKES = ("Guard", "Cheer", "Celebrate", "Dance", "Annoyed", "Idle", "Doze")
+PAWS_CLEAR_TAKES = ("Cheer",)  # Meshy's Cheer holds the paws on the cheeks, over our cats' eyes: cat/paws.py
 TRIANGLE_BUDGET = 12000  # AssetBudget.CatTriangles; Meshy's cats are about 10,400
 TEXTURE_SIZE = 1024      # Meshy paints 2048 px; the cat is a few hundred pixels tall on a phone
 
@@ -62,14 +65,19 @@ def build(src_dir: str, out_fbx: str, takes_dir: str = None) -> None:
     if tris > TRIANGLE_BUDGET:
         raise ValueError(f"{src_dir}: {tris} triangles, over the cat budget of {TRIANGLE_BUDGET}")
     keep_head_rigid(armature, mesh)
+    texture, pixels = _scaled_texture(_texture(mesh))
+    head_z = (armature.matrix_world @ armature.data.bones["Head"].head_local).z
+    face = paws.face_zone(mesh, pixels, head_z)
     for take, glb in paths.items():
         own = os.path.dirname(glb) == os.path.normpath(src_dir)
         action = _import_take(glb, take) if own else _retarget_take(armature, glb, take)
+        if take in PAWS_CLEAR_TAKES:
+            paws.keep_paws_clear(armature, mesh, action, face)
         _play_in_place(armature, action)
         _ground(armature, mesh, action)
     armature.animation_data_create().action = None
     name = os.path.splitext(os.path.basename(out_fbx))[0]
-    _save_textures(_texture(mesh), armature, mesh, os.path.join(os.path.dirname(out_fbx), name))
+    _save_textures(texture, pixels, mesh, head_z, os.path.join(os.path.dirname(out_fbx), name))
     for poly in mesh.data.polygons:
         poly.use_smooth = True
     export.fbx([armature], out_fbx, with_animation=True, material=name, authored=False)
@@ -213,13 +221,6 @@ def _bake(armature, start, end):
     return baked
 
 
-def fcurves(action):
-    """An action's F-curves: Blender 5 keeps them in layers → strips → channel bags."""
-    if hasattr(action, "fcurves"):
-        return list(action.fcurves)
-    return [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
-
-
 def _root_bone(armature):
     roots = [b for b in armature.data.bones if not b.parent]
     if len(roots) != 1:
@@ -304,15 +305,18 @@ def _texture(mesh):
     raise ValueError("the rigged mesh has no base-colour texture to sample")
 
 
-def _save_textures(image, armature, mesh, path_stem):
-    """Writes TEXTURE_SIZE copies of the base-colour image: <stem>.png, and <stem>_Blink.png with the eyes shut.
+def _scaled_texture(image):
+    """A TEXTURE_SIZE copy of the base-colour image and its pixels (rows bottom-up, RGBA)."""
+    copy = image.copy()
+    copy.scale(TEXTURE_SIZE, TEXTURE_SIZE)
+    return copy, np.array(copy.pixels[:], dtype=np.float32).reshape(TEXTURE_SIZE, TEXTURE_SIZE, 4)
+
+
+def _save_textures(copy, pixels, mesh, head_z, path_stem):
+    """Writes the scaled texture as <stem>.png, and <stem>_Blink.png with the eyes shut.
 
     Rest pose, before any take plays: the eyes are found in the front view above the Head joint.
     """
-    copy = image.copy()
-    copy.scale(TEXTURE_SIZE, TEXTURE_SIZE)
-    pixels = np.array(copy.pixels[:], dtype=np.float32).reshape(TEXTURE_SIZE, TEXTURE_SIZE, 4)
-    head_z = (armature.matrix_world @ armature.data.bones["Head"].head_local).z
     _write_png(copy, f"{path_stem}.png")
     copy.pixels = blink.closed_texture(mesh, pixels, head_z).ravel()
     _write_png(copy, f"{path_stem}_Blink.png")
