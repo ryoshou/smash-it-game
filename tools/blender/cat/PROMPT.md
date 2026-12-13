@@ -44,6 +44,11 @@ backwards (made in Blender), Doze lies on the floor.
 
 Credits used: 27 (concepts) + 15 (model) + 5 (rig) + 27 (takes) = **74**.
 
+Since 2026-12-13 the build no longer uses Sit and StandUp (the cat rests standing; SitDown is gone), and it keeps
+Meshy's mesh and texture as they are (`docs/superpowers/specs/2026-12-13-cat-looks-design.md`). A coat variant
+plays a `take_<Name>.glb` in its own folder when there is one: the calico's own Cheer (action 303) is task
+`01a26d7a-fb34-7778-bebb-52f2f389c3b7`, 3 credits, saved as `2026-12-12-calico/take_Cheer.glb`.
+
 ## 5. Then
 `tools/blender/build.sh cat-rig` joins the takes onto the rig, keeps them in place, recolours to the atlas and writes
 `Assets/_Game/Art/Generated/Cat.fbx`; then `tools/unity/run-method.sh Game.Editor.PrototypeSceneBuilder.Rebuild`.

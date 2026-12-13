@@ -15,7 +15,9 @@ for a two-legged skeleton. So the new cat is a **standing, two-legged cartoon ca
 
 - A new cat made in Meshy, rigged by Meshy, with every take from Meshy's animation library: no hand-keyed takes.
 - The behaviour below, agreed with the owner 2026-12-12.
-- Same art rules as every model: ≤ 8,000 triangles, one atlas material, flat atlas colours (`ArtCheck`).
+- ~~Same art rules as every model: ≤ 8,000 triangles, one atlas material, flat atlas colours (`ArtCheck`).~~
+  Superseded 2026-12-13 (`2026-12-13-cat-looks-design.md`): Meshy's own texture on a material per cat, ≤ 12,000
+  triangles, standing at rest (no Sit / StandUp / SitDown).
 - About as big on screen as today (shown ~0.66 m), and never covering the slingshot, the pouch or the aim dots.
 
 ## Non-goals

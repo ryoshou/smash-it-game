@@ -80,9 +80,15 @@ namespace Game.Tests
         }
 
         [Test]
-        public void For_CatPath_Uses8000()
+        public void For_CatPath_Uses12000()
         {
-            Assert.AreEqual(8000, AssetBudget.For("Assets/_Game/Art/Generated/Cat.fbx").maxTriangles);
+            Assert.AreEqual(12000, AssetBudget.For("Assets/_Game/Art/Generated/Cat_Calico.fbx").maxTriangles);
+        }
+
+        [Test]
+        public void For_CatPath_KeepsItsOwnTexture()
+        {
+            Assert.IsFalse(AssetBudget.For("Assets/_Game/Art/Generated/Cat.fbx").requireAtlasCells);
         }
 
         [Test]

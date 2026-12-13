@@ -4,22 +4,18 @@ using UnityEngine;
 namespace Game.Juice
 {
     /// <summary>
-    /// Drives the standing cat's Animator from gameplay events (owner 2026-12-12): it rests sitting on the floor, gets
-    /// up into a boxing guard while the player pulls, cheers with both paws while the ball flies, then cheers, dances
-    /// or stomps at the result. <see cref="CatIdleClock"/> sits it back down and later lets it doze.
+    /// Drives the standing cat's Animator from gameplay events (owner 2026-12-12/13): it rests standing in Idle, boxes
+    /// in a guard while the player pulls, cheers with both paws while the ball flies, then cheers, dances or stomps at
+    /// the result. <see cref="CatIdleClock"/> times its rest: once it has settled, it later lies down to doze.
     /// </summary>
     public sealed class CatReactions : MonoBehaviour
     {
-        private static readonly int Sitting = Animator.StringToHash("Sitting");
         private static readonly int Dozing = Animator.StringToHash("Dozing");
         private static readonly int Aiming = Animator.StringToHash("Aiming");
         private static readonly int Cheering = Animator.StringToHash("Cheering");
         private static readonly int Celebrate = Animator.StringToHash("Celebrate");
         private static readonly int Dance = Animator.StringToHash("Dance");
         private static readonly int Annoyed = Animator.StringToHash("Annoyed");
-        private static readonly int SitDownState = Animator.StringToHash("SitDown");
-        private static readonly int StandUpState = Animator.StringToHash("StandUp");
-        private const float InterruptBlendSeconds = 0.15f;
 
         private GameEvents events;
         private Animator animator;
@@ -38,7 +34,7 @@ namespace Game.Juice
             events.RoundEnded += OnRoundEnded;
         }
 
-        /// <summary>Another cat is shown (debug switch): it starts sitting, whatever the previous cat was doing.</summary>
+        /// <summary>Another cat is shown (debug switch): it starts at rest, whatever the previous cat was doing.</summary>
         public void UseAnimator(Animator catAnimator)
         {
             animator = catAnimator;
@@ -46,7 +42,7 @@ namespace Game.Juice
             ResetRound();
         }
 
-        /// <summary>A level (re)loaded: any shot or pull in play is gone, so the cat stops cheering and may sit again.</summary>
+        /// <summary>A level (re)loaded: any shot or pull in play is gone, so the cat stops cheering and may rest again.</summary>
         public void ResetRound()
         {
             if (posture == null) return;
@@ -62,8 +58,8 @@ namespace Game.Juice
         {
             if (posture == null) return;
             var action = posture.Tick(Time.deltaTime);
-            if (action == CatIdleAction.SitDown) animator.SetBool(Sitting, true);
-            else if (action == CatIdleAction.Doze) animator.SetBool(Dozing, true);
+            // SitDown only settles the clock now: the cat rests standing, so there is nothing to play.
+            if (action == CatIdleAction.Doze) animator.SetBool(Dozing, true);
         }
 
         private void OnDestroy() => Unbind();
@@ -100,19 +96,8 @@ namespace Game.Juice
 
         private void Stand()
         {
-            InterruptSitDown();
             posture.Stand();
-            animator.SetBool(Sitting, false);
             animator.SetBool(Dozing, false);
-        }
-
-        /// <summary>SitDown is StandUp reversed: a pull mid sit-down gets up from the same pose instead of finishing the sit.</summary>
-        private void InterruptSitDown()
-        {
-            var state = animator.GetCurrentAnimatorStateInfo(0);
-            if (state.shortNameHash != SitDownState || animator.IsInTransition(0)) return;
-            float progress = Mathf.Clamp01(state.normalizedTime);
-            animator.CrossFade(StandUpState, InterruptBlendSeconds, 0, 1f - progress);
         }
 
         /// <summary>A long chain (honest-stacks spec §4): the cat celebrates on the spot.</summary>

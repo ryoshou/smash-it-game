@@ -7,14 +7,14 @@ import bpy
 from mathutils import Vector
 
 from cat import build_rigged
-from lib import export, palette
+from lib import export, palette  # noqa: F401
 
 ROOT_DRIFT = Vector((0.3, 0.3, -0.6))  # a take's Hips travel: sideways + forward (dropped), down into the floor
 HEAD_TURN = 1.0                         # radians the Head bone turns over a take: tells start from end
 KEYS = 13
 
 
-def _fake_rig(hips_z=0.4):
+def _fake_rig(hips_z=0.4, cuts=30):
     """A Meshy-like rig: armature 'Armature' (Hips up, Head on top) skinning a textured, finely divided box."""
     export.reset()
     bpy.ops.object.armature_add(location=(0, 0, 0))
@@ -32,7 +32,7 @@ def _fake_rig(hips_z=0.4):
     mesh.name = "char1"
     bpy.ops.object.transform_apply(location=True, scale=True)
     bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.subdivide(number_cuts=40)
+    bpy.ops.mesh.subdivide(number_cuts=cuts)  # 30 cuts: 11,532 triangles, like a Meshy cat under the budget
     bpy.ops.object.mode_set(mode='OBJECT')
     material = bpy.data.materials.new("Tex")
     tex = material.node_tree.nodes.new("ShaderNodeTexImage")
@@ -47,7 +47,7 @@ def _fake_rig(hips_z=0.4):
     return armature, mesh
 
 
-def _key_hips(armature, name):
+def _key_hips(armature, name, head_turn=HEAD_TURN):
     action = bpy.data.actions.new(name)
     armature.animation_data_create().action = action
     hips = armature.pose.bones["Hips"]
@@ -58,7 +58,7 @@ def _key_hips(armature, name):
         frame = 0.8 * (step + 1)
         hips.location = armature.data.bones["Hips"].matrix_local.inverted().to_3x3() @ (ROOT_DRIFT * t)
         hips.keyframe_insert("location", frame=frame)
-        head.rotation_euler = (HEAD_TURN * t, 0, 0)
+        head.rotation_euler = (head_turn * t, 0, 0)
         head.keyframe_insert("rotation_euler", frame=frame)
     for curve in build_rigged.fcurves(action):
         for point in curve.keyframe_points:
@@ -75,12 +75,12 @@ def _write(path, armature, mesh):
                               export_force_sampling=False)
 
 
-def fake_meshy_folder(folder, takes=build_rigged.BOUGHT_TAKES, hips_z=0.4):
-    armature, mesh = _fake_rig(hips_z)
+def fake_meshy_folder(folder, takes=build_rigged.TAKES, hips_z=0.4, head_turn=HEAD_TURN, cuts=30):
+    armature, mesh = _fake_rig(hips_z, cuts)
     _write(os.path.join(folder, "rigged.glb"), armature, mesh)
     for take in takes:
-        armature, mesh = _fake_rig()
-        _key_hips(armature, take)
+        armature, mesh = _fake_rig(hips_z, cuts=2)
+        _key_hips(armature, take, head_turn)
         _write(os.path.join(folder, f"take_{take}.glb"), armature, mesh)
 
 
@@ -106,16 +106,15 @@ class BuildRiggedTests(unittest.TestCase):
         self.assertEqual(len(self.armatures), 1)
         self.assertEqual(sorted(self.actions), sorted(build_rigged.TAKES))
 
-    def test_one_mesh_within_triangle_budget(self):
+    def test_meshy_mesh_kept_whole(self):
+        """No weld and no decimation: every Meshy triangle (and its shading) reaches Unity."""
         self.assertEqual(len(self.meshes), 1)
         tris = sum(len(p.vertices) - 2 for p in self.meshes[0].data.polygons)
-        self.assertLessEqual(tris, build_rigged.TRIANGLE_BUDGET)
+        self.assertEqual(tris, 11532)
 
-    def test_uvs_in_atlas_cells(self):
-        uv = self.meshes[0].data.uv_layers.active.data
-        for poly in self.meshes[0].data.polygons:
-            cells = {(int(uv[li].uv.x * 8), int(uv[li].uv.y * 4)) for li in poly.loop_indices}
-            self.assertEqual(len(cells), 1, f"face {poly.index} spans {cells}")
+    def test_texture_written_beside_the_fbx(self):
+        image = bpy.data.images.load(os.path.splitext(self.out)[0] + ".png")
+        self.assertEqual(tuple(image.size), (build_rigged.TEXTURE_SIZE, build_rigged.TEXTURE_SIZE))
 
     def _pose(self, action, frame):
         armature = self.armatures[0]
@@ -146,19 +145,6 @@ class BuildRiggedTests(unittest.TestCase):
                 _, _, low = self._pose(action, frame)
                 self.assertAlmostEqual(low, 0.0, delta=0.005, msg=f"{name} frame {frame}: lowest point at {low:.3f}")
 
-    def test_sit_down_is_stand_up_backwards(self):
-        def ends(name):
-            action = self.actions[name]
-            start, end = (int(f) for f in action.frame_range)
-            return self._pose(action, start)[1], self._pose(action, end)[1]
-        up_start, up_end = ends("StandUp")
-        down_start, down_end = ends("SitDown")
-        motion = (up_start - up_end).length
-        self.assertGreater(motion, 0.05, "the fake StandUp must move the head")
-        tolerance = 0.25 * motion  # FBX bakes whole frames and Meshy keys between them (~8%); not reversed = 100%
-        self.assertLess((down_start - up_end).length, tolerance, "SitDown must start where StandUp ends")
-        self.assertLess((down_end - up_start).length, tolerance, "SitDown must end where StandUp starts")
-
     def test_rest_height_kept_from_meshy(self):
         zs = [(self.meshes[0].matrix_world @ v.co).z for v in self.meshes[0].data.vertices]
         self.assertAlmostEqual(max(zs) - min(zs), 1.0, delta=0.02)
@@ -167,8 +153,15 @@ class BuildRiggedTests(unittest.TestCase):
 class MissingTakeTests(unittest.TestCase):
     def test_missing_take_fails_clearly(self):
         src = tempfile.mkdtemp()
-        fake_meshy_folder(src, takes=[t for t in build_rigged.BOUGHT_TAKES if t != "Dance"])
+        fake_meshy_folder(src, takes=[t for t in build_rigged.TAKES if t != "Dance"])
         with self.assertRaisesRegex(FileNotFoundError, "Dance"):
+            build_rigged.build(src, os.path.join(tempfile.mkdtemp(), "Cat.fbx"))
+        shutil.rmtree(src)
+
+    def test_mesh_over_budget_fails_clearly(self):
+        src = tempfile.mkdtemp()
+        fake_meshy_folder(src, cuts=40)  # 20,172 triangles
+        with self.assertRaisesRegex(ValueError, "budget"):
             build_rigged.build(src, os.path.join(tempfile.mkdtemp(), "Cat.fbx"))
         shutil.rmtree(src)
 
@@ -263,36 +256,41 @@ class RetargetTests(unittest.TestCase):
                 self.assertAlmostEqual(low, 0.0, delta=0.005, msg=f"{name} frame {frame}: lowest point at {low:.3f}")
 
 
-class SmallIslandTests(unittest.TestCase):
-    """A 6×6 grid of quads coloured white, with a big charcoal patch (an eye) and a lone charcoal face (a stripe bit)."""
+class OwnTakeTests(unittest.TestCase):
+    """A coat whose folder holds its own Meshy take plays that one; the rest still come from the orange cat."""
 
-    WHITE, DARK = palette.CELLS["white"], palette.CELLS["charcoal"]
+    OWN_TURN = 0.5
 
-    def setUp(self):
-        export.reset()
-        bpy.ops.mesh.primitive_grid_add(x_subdivisions=6, y_subdivisions=6, size=6)
-        self.mesh = bpy.context.object
-        self.cells = {p.index: self.WHITE for p in self.mesh.data.polygons}
-        self.eye = [p.index for p in self.mesh.data.polygons if p.center.x < -1 and p.center.y < -1]  # 2×2 corner
-        self.speck = next(p.index for p in self.mesh.data.polygons if 1.4 < p.center.x < 1.6 and 1.4 < p.center.y < 1.6)
-        for face in self.eye + [self.speck]:
-            self.cells[face] = self.DARK
+    @classmethod
+    def setUpClass(cls):
+        cls.takes_dir, cls.rig_dir = tempfile.mkdtemp(), tempfile.mkdtemp()
+        fake_meshy_folder(cls.takes_dir)
+        fake_meshy_folder(cls.rig_dir, takes=(), hips_z=0.25)
+        armature, mesh = _fake_rig(0.25, cuts=2)
+        _key_hips(armature, "Cheer", cls.OWN_TURN)
+        _write(os.path.join(cls.rig_dir, "take_Cheer.glb"), armature, mesh)
+        cls.out = os.path.join(tempfile.mkdtemp(), "Cat_Own.fbx")
+        build_rigged.build(cls.rig_dir, cls.out, takes_dir=cls.takes_dir)
+        cls.armatures, cls.meshes = _import_fbx(cls.out)
+        cls.actions = {a.name.split("|")[-1]: a for a in bpy.data.actions}
 
-    def test_small_island_takes_the_colour_around_it(self):
-        result = build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
-        self.assertEqual(result[self.speck], self.WHITE)
+    @classmethod
+    def tearDownClass(cls):
+        for folder in (cls.takes_dir, cls.rig_dir, os.path.dirname(cls.out)):
+            shutil.rmtree(folder, ignore_errors=True)
 
-    def test_big_island_stays(self):
-        result = build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
-        self.assertTrue(all(result[face] == self.DARK for face in self.eye))
+    def _head_turn(self, take):
+        armature = self.armatures[0]
+        action = self.actions[take]
+        start, end = (int(f) for f in action.frame_range)
+        BuildRiggedTests._pose(self, action, start)
+        first = (armature.matrix_world.to_3x3() @ armature.pose.bones["Head"].matrix.to_3x3()).to_quaternion()
+        BuildRiggedTests._pose(self, action, end)
+        last = (armature.matrix_world.to_3x3() @ armature.pose.bones["Head"].matrix.to_3x3()).to_quaternion()
+        return first.rotation_difference(last).angle
 
-    def test_other_colours_untouched(self):
-        cells = dict(self.cells)
-        cells[self.speck] = palette.CELLS["pink"]  # a nose: small, but not a colour we clean up
-        result = build_rigged.merge_small_islands(self.mesh, cells, {self.DARK: 3})
-        self.assertEqual(result[self.speck], palette.CELLS["pink"])
+    def test_own_take_played(self):
+        self.assertAlmostEqual(self._head_turn("Cheer"), self.OWN_TURN, delta=0.1)
 
-    def test_input_not_changed(self):
-        before = dict(self.cells)
-        build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
-        self.assertEqual(self.cells, before)
+    def test_missing_own_takes_come_from_orange(self):
+        self.assertAlmostEqual(self._head_turn("Guard"), HEAD_TURN, delta=0.15)

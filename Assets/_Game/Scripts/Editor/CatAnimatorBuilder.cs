@@ -7,11 +7,11 @@ using UnityEngine;
 namespace Game.Editor
 {
     /// <summary>
-    /// The standing Meshy cat's Animator (spec 2026-12-12-meshy-standing-cat-design): it rests in Sit (↔ Doze), gets
-    /// up through StandUp to Idle while not Sitting, boxes in Guard while Aiming, cheers in Cheer while the ball flies,
-    /// plays Celebrate / Dance / Annoyed on their triggers, and sits back down through SitDown. One controller and
-    /// prefab per cat in <see cref="Skins"/> (all share the takes, spec 2026-12-12-cat-variants-design), each scaled by
-    /// <see cref="CatScale"/>. Safe to re-run.
+    /// The standing Meshy cat's Animator (specs 2026-12-12-meshy-standing-cat-design, 2026-12-13-cat-looks-design): it
+    /// rests standing in Idle (↔ Doze, lying down), boxes in Guard while Aiming, cheers in Cheer while the ball flies,
+    /// and plays Celebrate / Dance / Annoyed on their triggers. One controller, material (Meshy's own painted texture,
+    /// Generated/&lt;skin&gt;.png) and prefab per cat in <see cref="Skins"/>, each scaled by <see cref="CatScale"/>.
+    /// Safe to re-run.
     /// </summary>
     public static class CatAnimatorBuilder
     {
@@ -23,14 +23,17 @@ namespace Game.Editor
         private const float BlendSeconds = 0.12f;
         private const float PostureBlendSeconds = 0.3f;
         private const float DozeBlendSeconds = 0.5f;
-        /// <summary>Getting up when the player pulls: Meshy's 2.5 s stand-up played faster so the guard comes in time.</summary>
-        private const float StandUpSpeed = 1.6f;
-        private static readonly string[] LoopingTakes = { "Sit", "Doze", "Guard", "Cheer", "Idle" };
+        /// <summary>Waking from the lie-down: slower than a pose change, as getting up from the floor takes a moment.</summary>
+        private const float WakeBlendSeconds = 0.4f;
+        private const float Smoothness = 0.3f; // Meshy's soft toy finish: a little sheen, no plastic shine
+        private static readonly string[] LoopingTakes = { "Doze", "Guard", "Cheer", "Idle" };
         private static readonly string[] Reactions = { "Celebrate", "Dance", "Annoyed" };
 
         public static string ModelPathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}.fbx";
         private static string ControllerPathOf(string skin) => $"Assets/_Game/Animation/{skin}.controller";
         private static string PrefabPathOf(string skin) => $"Assets/_Game/Prefabs/{skin}.prefab";
+        private static string TexturePathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}.png";
+        private static string MaterialPathOf(string skin) => $"Assets/_Game/Art/Materials/{skin}.mat";
 
         [MenuItem("Smash/Build Cat Animator")]
         public static GameObject[] BuildAll() => Skins.Select(Build).ToArray();
@@ -66,37 +69,25 @@ namespace Game.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             AssetDatabase.DeleteAsset(path);
             var controller = AnimatorController.CreateAnimatorControllerAtPath(path);
-            controller.AddParameter(new AnimatorControllerParameter
-                { name = "Sitting", type = AnimatorControllerParameterType.Bool, defaultBool = true });
             foreach (var flag in new[] { "Dozing", "Aiming", "Cheering" })
                 controller.AddParameter(flag, AnimatorControllerParameterType.Bool);
             foreach (var trigger in Reactions)
                 controller.AddParameter(trigger, AnimatorControllerParameterType.Trigger);
 
             var machine = controller.layers[0].stateMachine;
-            var sit = State(machine, skin, "Sit");
-            machine.defaultState = sit;
-            var doze = State(machine, skin, "Doze");
-            var standUp = State(machine, skin, "StandUp");
-            standUp.speed = StandUpSpeed;
             var idle = State(machine, skin, "Idle");
+            machine.defaultState = idle;
+            var doze = State(machine, skin, "Doze");
             var guard = State(machine, skin, "Guard");
             var cheer = State(machine, skin, "Cheer");
-            var sitDown = State(machine, skin, "SitDown");
 
-            When(sit.AddTransition(doze), "Dozing", true, DozeBlendSeconds);
-            When(doze.AddTransition(sit), "Dozing", false, PostureBlendSeconds);
-            When(sit.AddTransition(standUp), "Sitting", false, PostureBlendSeconds);
-            When(doze.AddTransition(standUp), "Sitting", false, PostureBlendSeconds);
-            AtEnd(standUp, idle);
+            When(idle.AddTransition(doze), "Dozing", true, DozeBlendSeconds);
+            When(doze.AddTransition(idle), "Dozing", false, WakeBlendSeconds);
             When(idle.AddTransition(guard), "Aiming", true, BlendSeconds);
             When(idle.AddTransition(cheer), "Cheering", true, BlendSeconds);
             When(guard.AddTransition(cheer), "Cheering", true, BlendSeconds);
             When(guard.AddTransition(idle), "Aiming", false, BlendSeconds);
             When(cheer.AddTransition(idle), "Cheering", false, BlendSeconds);
-            When(idle.AddTransition(sitDown), "Sitting", true, PostureBlendSeconds);
-            When(sitDown.AddTransition(standUp), "Sitting", false, PostureBlendSeconds); // a pull landing mid-blend
-            AtEnd(sitDown, sit);
             foreach (var name in Reactions) AddReaction(machine, skin, name, idle, guard, cheer);
             AssetDatabase.SaveAssets();
             return controller;
@@ -153,7 +144,7 @@ namespace Game.Editor
             var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPathOf(skin)), root.transform);
             model.name = "Model";
             model.transform.localScale = Vector3.one * CatScale;
-            var material = AtlasMaterialBuilder.Load("TinyTreats");
+            var material = BuildMaterial(skin);
             foreach (var renderer in model.GetComponentsInChildren<Renderer>()) renderer.sharedMaterial = material;
             if (!model.TryGetComponent(out Animator animator)) animator = model.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
@@ -162,6 +153,26 @@ namespace Game.Editor
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPathOf(skin));
             Object.DestroyImmediate(root);
             return prefab;
+        }
+
+        /// <summary>URP Lit with Meshy's painted texture: the cat is the one model off the shared atlas.</summary>
+        private static Material BuildMaterial(string skin)
+        {
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePathOf(skin))
+                ?? throw new FileNotFoundException($"{TexturePathOf(skin)} missing (run tools/blender/build.sh cat-rig)");
+            string path = MaterialPathOf(skin);
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(material, path);
+            }
+            material.SetTexture("_BaseMap", texture);
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_Metallic", 0f);
+            material.SetFloat("_Smoothness", Smoothness);
+            EditorUtility.SetDirty(material);
+            return material;
         }
     }
 }
