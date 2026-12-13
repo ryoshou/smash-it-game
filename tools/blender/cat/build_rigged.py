@@ -27,6 +27,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
+from cat import blink  # noqa: E402
 from lib import export, shapes  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
@@ -60,6 +61,7 @@ def build(src_dir: str, out_fbx: str, takes_dir: str = None) -> None:
     tris = shapes.triangles(mesh)
     if tris > TRIANGLE_BUDGET:
         raise ValueError(f"{src_dir}: {tris} triangles, over the cat budget of {TRIANGLE_BUDGET}")
+    keep_head_rigid(armature, mesh)
     for take, glb in paths.items():
         own = os.path.dirname(glb) == os.path.normpath(src_dir)
         action = _import_take(glb, take) if own else _retarget_take(armature, glb, take)
@@ -67,10 +69,44 @@ def build(src_dir: str, out_fbx: str, takes_dir: str = None) -> None:
         _ground(armature, mesh, action)
     armature.animation_data_create().action = None
     name = os.path.splitext(os.path.basename(out_fbx))[0]
-    _save_texture(_texture(mesh), os.path.join(os.path.dirname(out_fbx), f"{name}.png"))
+    _save_textures(_texture(mesh), armature, mesh, os.path.join(os.path.dirname(out_fbx), name))
     for poly in mesh.data.polygons:
         poly.use_smooth = True
     export.fbx([armature], out_fbx, with_animation=True, material=name, authored=False)
+
+
+ARM_BONES = ("Shoulder", "Arm", "Hand")  # LeftShoulder, LeftArm, LeftForeArm, LeftHand and the right side
+
+
+def keep_head_rigid(armature, mesh):
+    """Gives the arms' share of every head point to the Head bone.
+
+    Meshy's skinning lets the shoulders pull on a big head's cheeks, so raised arms squash the face.
+    Above the Head joint only the head moves the mesh; from the neck joint up to it the arms' share
+    fades out, so the join does not crease.
+    """
+    bones = armature.data.bones
+    low = (armature.matrix_world @ bones["Head"].parent.head_local).z  # the neck joint
+    high = (armature.matrix_world @ bones["Head"].head_local).z
+    groups = {g.index: g for g in mesh.vertex_groups}
+    arms = {i for i, g in groups.items() if any(part in g.name for part in ARM_BONES)}
+    head = mesh.vertex_groups["Head"]
+    for v in mesh.data.vertices:
+        z = (mesh.matrix_world @ v.co).z
+        if z <= low:
+            continue
+        share = min(1.0, (z - low) / (high - low))
+        moved = 0.0
+        for g in v.groups:
+            if g.group in arms and g.weight > 0:
+                taken = g.weight * share
+                groups[g.group].add([v.index], g.weight - taken, 'REPLACE')
+                moved += taken
+        if moved:
+            head.add([v.index], moved, 'ADD')
+        for g in list(v.groups):
+            if g.group in arms and g.weight <= 1e-6:
+                groups[g.group].remove([v.index])
 
 
 def _take_paths(src_dir, takes_dir):
@@ -268,15 +304,26 @@ def _texture(mesh):
     raise ValueError("the rigged mesh has no base-colour texture to sample")
 
 
-def _save_texture(image, path):
-    """Writes a TEXTURE_SIZE copy of the base-colour image to path as PNG; the source image stays as it is."""
+def _save_textures(image, armature, mesh, path_stem):
+    """Writes TEXTURE_SIZE copies of the base-colour image: <stem>.png, and <stem>_Blink.png with the eyes shut.
+
+    Rest pose, before any take plays: the eyes are found in the front view above the Head joint.
+    """
     copy = image.copy()
     copy.scale(TEXTURE_SIZE, TEXTURE_SIZE)
-    copy.filepath_raw = path
-    copy.file_format = 'PNG'
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    copy.save()
+    pixels = np.array(copy.pixels[:], dtype=np.float32).reshape(TEXTURE_SIZE, TEXTURE_SIZE, 4)
+    head_z = (armature.matrix_world @ armature.data.bones["Head"].head_local).z
+    _write_png(copy, f"{path_stem}.png")
+    copy.pixels = blink.closed_texture(mesh, pixels, head_z).ravel()
+    _write_png(copy, f"{path_stem}_Blink.png")
     bpy.data.images.remove(copy)
+
+
+def _write_png(image, path):
+    image.filepath_raw = path
+    image.file_format = 'PNG'
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    image.save()
 
 
 def main():

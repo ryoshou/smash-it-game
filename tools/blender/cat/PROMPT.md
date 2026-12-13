@@ -74,4 +74,19 @@ Same pipeline, the same 9 takes reused from the orange cat (same 24-bone Meshy s
 
 Credits used: 168 (14 pictures) + 30 (models) + 10 (rigs) = **208**.
 
-Then `tools/blender/build.sh cat-rig` builds every cat (`Cat.fbx`, `Cat_Calico.fbx`, `Cat_Happy.fbx`).
+
+4. **Own takes** (2026-12-13) — the orange cat's moves, bought again on each new rig (`animate create --rig-task-id <rig> --action-id <id>`, 3 credits each, 21 credits a cat), because moves made for the orange cat's longer limbs push the chibi cats' paws into their faces. Saved as `take_<Name>.glb` in each cat's folder; the build plays a cat's own take whenever its folder has one.
+
+| Take (action) | Calico task | Happy task |
+|---|---|---|
+| Guard (87) | 01a26e65-8eec-7207-94f7-79cd5a74e32d | 01a26e65-a355-77db-8835-44cceebcf7bc |
+| Cheer (303) | 01a26d7a-fb34-7778-bebb-52f2f389c3b7 | 01a26e65-a7d0-7774-9f01-12979b22ae7b |
+| Celebrate (59) | 01a26e65-929a-71eb-bd16-18cb0d501b32 | 01a26e65-ab4a-73e7-8d0e-5a6ac349d788 |
+| Dance (82) | 01a26e65-95e8-70c0-811e-9527ffc34c20 | 01a26e65-ae93-73b9-b904-4bafb1e65784 |
+| Annoyed (26) | 01a26e65-9926-724b-b948-204e03eb56f8 | 01a26e65-b1fb-7033-baca-64867bdb8fa3 |
+| Idle (11) | 01a26e65-9c85-7590-af7d-26b1f907ddb0 | 01a26e65-b76e-7776-975d-119b2d7bf912 |
+| Doze (267) | 01a26e65-9ff2-7357-987b-142d97dd1bb8 | 01a26e65-bb2f-77fe-8747-caca1e029708 |
+
+Credits for own takes: 42 (14 takes, the calico's Cheer included).
+
+Then `tools/blender/build.sh cat-rig` builds every cat (`Cat.fbx`, `Cat_Calico.fbx`, `Cat_Happy.fbx`), each with `<name>.png` and `<name>_Blink.png` (eyes painted shut by `blink.py`). The build also gives the arms' share of every head point to the Head bone (`keep_head_rigid`): Meshy's skinning let raised arms squash the face.

@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 from cat import build_rigged
@@ -12,6 +13,29 @@ from lib import export, palette  # noqa: F401
 ROOT_DRIFT = Vector((0.3, 0.3, -0.6))  # a take's Hips travel: sideways + forward (dropped), down into the floor
 HEAD_TURN = 1.0                         # radians the Head bone turns over a take: tells start from end
 KEYS = 13
+
+
+EYE_UVS = ((0.32, 0.8), (0.68, 0.8))  # above the Head joint at z 0.6
+FUR = (1.0, 0.5, 0.05)
+
+
+def _eye_texture(size=256):
+    """Orange fur with two dark eyes, each with a white shine spot, like Meshy's painted eyes."""
+    rows, cols = np.mgrid[0:size, 0:size] + 0.5
+    pixels = np.ones((size, size, 4), dtype=np.float32)
+    pixels[..., :3] = FUR
+    for u, v in EYE_UVS:
+        pixels[(cols - u * size) ** 2 + (rows - v * size) ** 2 <= 15 ** 2, :3] = (0.05, 0.03, 0.03)
+        pixels[(cols - u * size + 4) ** 2 + (rows - v * size - 4) ** 2 <= 4 ** 2, :3] = 1.0
+    image = bpy.data.images.new("FakeMeshy", size, size)
+    image.pixels = pixels.ravel()
+    return image
+
+
+def _texel(image, u, v):
+    w, h = image.size
+    pixels = np.array(image.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    return pixels[int(v * h), int(u * w), :3]
 
 
 def _fake_rig(hips_z=0.4, cuts=30):
@@ -34,9 +58,12 @@ def _fake_rig(hips_z=0.4, cuts=30):
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.subdivide(number_cuts=cuts)  # 30 cuts: 11,532 triangles, like a Meshy cat under the budget
     bpy.ops.object.mode_set(mode='OBJECT')
+    for loop in mesh.data.loops:  # front projection: the eye texture shows on the -Y face
+        co = mesh.data.vertices[loop.vertex_index].co
+        mesh.data.uv_layers.active.data[loop.index].uv = (co.x + 0.5, co.z)
     material = bpy.data.materials.new("Tex")
     tex = material.node_tree.nodes.new("ShaderNodeTexImage")
-    tex.image = bpy.data.images.load(palette.ATLAS_PATH)
+    tex.image = _eye_texture()
     material.node_tree.links.new(tex.outputs["Color"], material.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
     mesh.data.materials.append(material)
     bpy.ops.object.select_all(action='DESELECT')
@@ -111,6 +138,15 @@ class BuildRiggedTests(unittest.TestCase):
         self.assertEqual(len(self.meshes), 1)
         tris = sum(len(p.vertices) - 2 for p in self.meshes[0].data.polygons)
         self.assertEqual(tris, 11532)
+
+    def test_blink_texture_has_the_eyes_shut(self):
+        image = bpy.data.images.load(os.path.splitext(self.out)[0] + ".png")
+        blink = bpy.data.images.load(os.path.splitext(self.out)[0] + "_Blink.png")
+        self.assertEqual(tuple(blink.size), tuple(image.size))
+        for u, v in EYE_UVS:
+            self.assertLess(_texel(image, u, v + 0.03).sum(), 0.5)            # open: dark eye
+            self.assertTrue(np.allclose(_texel(blink, u, v + 0.03), FUR, atol=0.08))  # shut: fur lid
+        self.assertTrue(np.allclose(_texel(blink, 0.5, 0.3), _texel(image, 0.5, 0.3)))
 
     def test_texture_written_beside_the_fbx(self):
         image = bpy.data.images.load(os.path.splitext(self.out)[0] + ".png")
@@ -294,3 +330,74 @@ class OwnTakeTests(unittest.TestCase):
 
     def test_missing_own_takes_come_from_orange(self):
         self.assertAlmostEqual(self._head_turn("Guard"), HEAD_TURN, delta=0.15)
+
+
+def _rig_with_shoulder():
+    """Meshy's skinning on a big head: shoulder weight reaches up into the cheeks."""
+    export.reset()
+    bpy.ops.object.armature_add(location=(0, 0, 0))
+    armature = bpy.context.object
+    bpy.ops.object.mode_set(mode='EDIT')
+    bones = armature.data.edit_bones
+    spine = bones[0]
+    spine.name, spine.head, spine.tail = "Spine", (0, 0, 0), (0, 0, 0.4)
+    for name, head, tail, parent in (("neck", (0, 0, 0.4), (0, 0, 0.5), "Spine"),
+                                     ("Head", (0, 0, 0.5), (0, 0, 1.0), "neck"),
+                                     ("LeftShoulder", (0, 0, 0.38), (0.3, 0, 0.38), "Spine")):
+        bone = bones.new(name)
+        bone.head, bone.tail, bone.parent = head, tail, bones[parent]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.5))
+    mesh = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, scale=True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.subdivide(number_cuts=10)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    head = mesh.vertex_groups.new(name="Head")
+    shoulder = mesh.vertex_groups.new(name="LeftShoulder")
+    spine_group = mesh.vertex_groups.new(name="Spine")
+    for v in mesh.data.vertices:
+        if v.co.z >= 0.4:
+            head.add([v.index], 0.8, 'REPLACE')
+            shoulder.add([v.index], 0.2, 'REPLACE')
+        else:
+            spine_group.add([v.index], 0.6, 'REPLACE')
+            shoulder.add([v.index], 0.4, 'REPLACE')
+    mesh.parent = armature
+    mesh.modifiers.new("Armature", 'ARMATURE').object = armature
+    return armature, mesh
+
+
+def _weights(mesh, v):
+    names = {g.index: g.name for g in mesh.vertex_groups}
+    return {names[g.group]: g.weight for g in v.groups if g.weight > 0}
+
+
+class HeadWeightTests(unittest.TestCase):
+    """Raised arms must not drag the face: above the neck only the head bones move the mesh."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.armature, cls.mesh = _rig_with_shoulder()
+        build_rigged.keep_head_rigid(cls.armature, cls.mesh)
+
+    def test_head_points_take_no_arm_weight(self):
+        for v in self.mesh.data.vertices:
+            if v.co.z >= 0.5:
+                weights = _weights(self.mesh, v)
+                self.assertNotIn("LeftShoulder", weights, f"vertex at z={v.co.z:.2f}")
+                self.assertAlmostEqual(weights["Head"], 1.0, places=4)
+
+    def test_body_points_keep_their_weights(self):
+        for v in self.mesh.data.vertices:
+            if v.co.z < 0.4:
+                self.assertAlmostEqual(_weights(self.mesh, v)["LeftShoulder"], 0.4, places=4)
+
+    def test_neck_blends_between(self):
+        """Between the neck joint and the head joint the arm weight fades out, so the join doesn't crease."""
+        mid = [v for v in self.mesh.data.vertices if 0.42 < v.co.z < 0.48]
+        self.assertTrue(mid)
+        for v in mid:
+            shoulder = _weights(self.mesh, v).get("LeftShoulder", 0.0)
+            self.assertGreater(shoulder, 0.0)
+            self.assertLess(shoulder, 0.2)

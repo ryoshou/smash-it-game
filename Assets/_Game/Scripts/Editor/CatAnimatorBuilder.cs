@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using Game.Juice;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -33,6 +34,7 @@ namespace Game.Editor
         private static string ControllerPathOf(string skin) => $"Assets/_Game/Animation/{skin}.controller";
         private static string PrefabPathOf(string skin) => $"Assets/_Game/Prefabs/{skin}.prefab";
         private static string TexturePathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}.png";
+        private static string BlinkTexturePathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}_Blink.png";
         private static string MaterialPathOf(string skin) => $"Assets/_Game/Art/Materials/{skin}.mat";
 
         [MenuItem("Smash/Build Cat Animator")]
@@ -150,9 +152,24 @@ namespace Game.Editor
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            AddBlink(model, skin);
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPathOf(skin));
             Object.DestroyImmediate(root);
             return prefab;
+        }
+
+        /// <summary>The blink: the cat's "eyes shut" texture, shown on its mesh by CatBlink.</summary>
+        private static void AddBlink(GameObject model, string skin)
+        {
+            var closedEyes = AssetDatabase.LoadAssetAtPath<Texture2D>(BlinkTexturePathOf(skin))
+                ?? throw new FileNotFoundException($"{BlinkTexturePathOf(skin)} missing (run tools/blender/build.sh cat-rig)");
+            var face = model.GetComponentInChildren<SkinnedMeshRenderer>()
+                ?? throw new InvalidDataException($"{ModelPathOf(skin)} has no skinned mesh to blink");
+            var blink = model.AddComponent<CatBlink>();
+            var serialized = new SerializedObject(blink);
+            serialized.FindProperty("face").objectReferenceValue = face;
+            serialized.FindProperty("closedEyes").objectReferenceValue = closedEyes;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>URP Lit with Meshy's painted texture: the cat is the one model off the shared atlas.</summary>

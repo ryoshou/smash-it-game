@@ -20,6 +20,7 @@ namespace Game.Juice
         private GameEvents events;
         private Animator animator;
         private CatIdleClock posture;
+        private CatBlink blink;
         private JuiceConfig config;
 
         public void Bind(GameEvents gameEvents, Animator catAnimator, JuiceConfig juice)
@@ -39,6 +40,9 @@ namespace Game.Juice
         {
             animator = catAnimator;
             posture = new CatIdleClock(config.catSitDelaySeconds, config.catDozeSeconds);
+            if (catAnimator.TryGetComponent(out blink))
+                blink.Begin(new BlinkClock(config.catBlinkMinGapSeconds, config.catBlinkMaxGapSeconds,
+                    config.catBlinkSeconds, Random.Range(0, int.MaxValue)));
             ResetRound();
         }
 
@@ -59,7 +63,9 @@ namespace Game.Juice
             if (posture == null) return;
             var action = posture.Tick(Time.deltaTime);
             // SitDown only settles the clock now: the cat rests standing, so there is nothing to play.
-            if (action == CatIdleAction.Doze) animator.SetBool(Dozing, true);
+            if (action != CatIdleAction.Doze) return;
+            animator.SetBool(Dozing, true);
+            if (blink != null) blink.HoldClosed = true;
         }
 
         private void OnDestroy() => Unbind();
@@ -98,6 +104,7 @@ namespace Game.Juice
         {
             posture.Stand();
             animator.SetBool(Dozing, false);
+            if (blink != null) blink.HoldClosed = false;
         }
 
         /// <summary>A long chain (honest-stacks spec §4): the cat celebrates on the spot.</summary>

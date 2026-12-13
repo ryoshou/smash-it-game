@@ -73,6 +73,12 @@ namespace Game.Juice
         [Min(0.5f)] public float catSitDelaySeconds = 3f;
         [Tooltip("Seconds the cat sits before it lies down asleep; any pull or shot wakes it. Must exceed the sit delay.")]
         [Min(1f)] public float catDozeSeconds = 25f;
+        [Tooltip("Shortest wait between two blinks, seconds.")]
+        [Min(0.5f)] public float catBlinkMinGapSeconds = 2.5f;
+        [Tooltip("Longest wait between two blinks, seconds; at least the shortest.")]
+        [Min(0.5f)] public float catBlinkMaxGapSeconds = 5.5f;
+        [Tooltip("Seconds the eyes stay shut in one blink; shorter than the shortest wait.")]
+        [Min(0.02f)] public float catBlinkSeconds = 0.12f;
 
         public HapticPulse FiredHaptic => new HapticPulse(firedHapticMilliseconds, firedHapticAmount);
         public HapticPulse FirstContactHaptic => new HapticPulse(firstContactHapticMilliseconds, firstContactHapticAmount);
