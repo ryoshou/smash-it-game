@@ -14,7 +14,7 @@
 
 - Frozen: ball collider radius/mass, pouch position, `BandAnchorL/R` at x = ±0.13, y = 0.192, z = 0; camera; ShotTuning defaults.
 - Ball model diameter 0.18 m, origin at centre. Slingshot origin = slingshot root (butt of the handle below).
-- Meshy models: ≤ 4,000 triangles each, one material, Meshy's texture scaled to 1024 px.
+- Meshy models: ≤ 4,000 triangles each (ball ~2,000, slingshot ~3,600: the Kitchen scene budget), one material, Meshy's texture scaled to 1024 px.
 - Every new file gets a row in `docs/asset-licenses.md`; prompts and task ids in `tools/blender/meshy/PROMPT.md`.
 - Meshy CLI calls: `npm exec --yes --package=meshy-cli@0.4.0 -- meshy … --output-schema v1 --format json --no-update-check`.
 
@@ -48,11 +48,11 @@
 
 ### Task 3: Blender fit script
 
-**Files:** Create `tools/blender/props/meshy_fit.py` (CLI `--out`, reads `download-assets/ai/props/2026-12-13/`); delete nothing (old `yarn_ball.py`/`slingshot.py` stay, but `build.sh` with no names must not overwrite the Meshy output: rename them to `tools/blender/props/legacy/` and note it).
+**Files:** Create `tools/blender/meshy/fit.py` (built by `build.sh meshy`, reads `download-assets/ai/props/2026-12-13/`), test `tools/blender/tests/test_meshy_fit.py`; delete `tools/blender/props/yarn_ball.py` and `slingshot.py` (git keeps them) so a full `build.sh` never overwrites the Meshy output.
 
 - `fit_ball(glb, out)`: centre bounds at origin, uniform scale to 0.18 m, write `YarnBall.fbx` + `YarnBall.png`.
 - `fit_slingshot(glb, out)`: stand upright (+Z up, fork spread along X), find the two highest vertex clusters left/right of x = 0 = fork tips, uniform-scale and move so their midpoint height = 0.192 and spacing = 0.26, origin at x = 0, z = 0; add empties `BandAnchorL/R` at (∓0.13, 0, 0.192) Blender-space; write `Slingshot.fbx` + `Slingshot.png`.
-- [ ] `tools/blender/build.sh meshy_fit` writes 4 files; `ArtAssetsTests` (`GeneratedSlingshot_AnchorsAtM1ForkTips`, `AllModels_PassArtCheck`) PASS; commit with licence rows.
+- [ ] `tools/blender/build.sh meshy` writes 4 files; `ArtAssetsTests` (`GeneratedSlingshot_AnchorsAtM1ForkTips`, `AllModels_PassArtCheck`) PASS; commit with licence rows.
 
 ### Task 4: Scene uses the Meshy models, rounder bands, pouch cup
 

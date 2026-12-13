@@ -7,18 +7,24 @@ using UnityEngine;
 
 namespace Game.Editor
 {
-    /// <summary>The slingshot: the generated wooden fork, two rubber bands, the loaded yarn ball in the pouch, preview dots.</summary>
+    /// <summary>The slingshot: Meshy's wooden fork, two rubber bands, the loaded yarn ball in a leather pouch, preview dots.</summary>
     internal static class SlingshotSceneParts
     {
         private const string JuiceConfigPath = PrototypeAssetBuilder.ConfigFolder + "/JuiceConfig.asset";
         private const float ForkHeight = 0.16f;
-        private const float BandWidth = 0.02f;
+        private const float BandWidth = 0.032f;
+        /// <summary>Rounded band ends, so they read as soft rubber rather than flat strips.</summary>
+        private const int BandCapVertices = 4;
         private const float PouchSize = 0.12f;
-        /// <summary>The yarn model's diameter (tools/blender/props/yarn_ball.py).</summary>
+        /// <summary>The yarn model's diameter (tools/blender/meshy/fit.py).</summary>
         private const float YarnModelDiameter = 0.18f;
         /// <summary>The bands hold the ball this far out from its centre (share of the pouch's size): at its sides.</summary>
         private const float BandGripShare = 0.42f;
-        private static readonly Color Rubber = new Color(0.86f, 0.33f, 0.28f);
+        private static readonly Color Rubber = new Color(0.92f, 0.24f, 0.22f);
+        private static readonly Color Leather = new Color(0.62f, 0.40f, 0.24f);
+        /// <summary>The leather pouch: a flattened cradle under the loaded ball, a little toward the player.</summary>
+        private static readonly Vector3 PouchCupSize = new Vector3(0.11f, 0.035f, 0.07f);
+        private static readonly Vector3 PouchCupOffset = new Vector3(0f, -0.05f, -0.005f);
         private const float DotSize = 0.035f;
         /// <summary>The last dot's size, as a share of the first: the line thins toward where the ball is going.</summary>
         private const float DotTipScale = 0.5f;
@@ -30,7 +36,8 @@ namespace Game.Editor
             root.position = pouch.position + new Vector3(0f, -ForkHeight, 0.06f);
 
             // The generated Y frame: its origin is this root and its band anchors sit at the fork tips.
-            var frame = PrototypeSceneBuilder.ArtVisual(root, "Generated/Slingshot.fbx", "TinyTreats", Vector3.zero, 1f);
+            var frame = PrototypeSceneBuilder.ArtVisual(root, "Generated/Slingshot.fbx",
+                TexturedMaterials.Load("Slingshot", "tools/blender/build.sh meshy"), Vector3.zero, 1f);
             var left = frame.Find("BandAnchorL");
             var right = frame.Find("BandAnchorR");
 
@@ -38,7 +45,9 @@ namespace Game.Editor
             var pouchVisual = new GameObject("Pouch Visual").transform;
             pouchVisual.SetParent(root, false);
             pouchVisual.position = pouch.position;
-            PrototypeSceneBuilder.ArtVisual(pouchVisual, "Generated/YarnBall.fbx", "TinyTreats", Vector3.zero, PouchSize / YarnModelDiameter);
+            PrototypeSceneBuilder.ArtVisual(pouchVisual, "Generated/YarnBall.fbx", PrototypeSceneBuilder.YarnMaterial(), Vector3.zero,
+                PouchSize / YarnModelDiameter);
+            PouchCup(pouchVisual, material("SlingshotPouch", Leather));
 
             var view = root.gameObject.AddComponent<SlingshotView>();
             PrototypeSceneBuilder.SetReference(view, "juice", LoadOrCreateJuice());
@@ -63,8 +72,17 @@ namespace Game.Editor
             band.useWorldSpace = true;
             band.widthMultiplier = BandWidth;
             band.sharedMaterial = rubber;
+            band.numCapVertices = BandCapVertices;
             band.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             return band;
+        }
+
+        private static void PouchCup(Transform pouchVisual, Material leather)
+        {
+            var cup = PrototypeSceneBuilder.Visual(PrimitiveType.Sphere, pouchVisual, "Pouch Cup", leather);
+            cup.localPosition = PouchCupOffset;
+            cup.localScale = PouchCupSize;
+            cup.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
         private static void SetDots(SlingshotView view, Transform root, float previewSeconds, Material dotMaterial)

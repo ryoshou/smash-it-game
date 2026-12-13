@@ -9,7 +9,7 @@ namespace Game.Editor
         public const int PropTriangles = 1500;
         public const int KeyboardTriangles = 2500;
         public const int CatTriangles = 12000; // Meshy's cats kept whole, about 10,400 (owner 2026-12-13)
-        public const int MeshyPropTriangles = 4000; // the Meshy yarn ball and slingshot (spec 2026-12-13)
+        public const int MeshyPropTriangles = 4000; // the Meshy yarn ball (~2,000) and slingshot (~3,600), spec 2026-12-13
         public const float RoomMaxSize = 8.5f; // an 8 m room plus wall thickness
         public const float SceneryMaxSize = 5f; // park- and hall-scale backdrop pieces, scaled down when placed
         // Rooms 6–8 backdrop pieces built bigger than 3 m in their packs (a tree, a lamp post, a stone pillar, a couch).
