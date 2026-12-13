@@ -72,6 +72,7 @@ namespace Game.Editor
             AddKitchen(kindBursts, material);
             AddRooms(kindBursts, material);
             AddMore(kindBursts, material);
+            AddBonus(kindBursts, material);
             ReactByMaterial(kindBursts);
             FillLibrary(puff, sparkle, paperPuff, sparks, kindBursts);
             FillMaterials(material);
@@ -149,6 +150,19 @@ namespace Game.Editor
             bursts[PropKind.Lettuce] = Save(Crumbs("LettuceBits", material, new Color(0.45f, 0.82f, 0.3f)));
             bursts[PropKind.Grapes] = Save(Crumbs("GrapeDrops", material, new Color(0.55f, 0.25f, 0.65f)));
             bursts[PropKind.Cooler] = Save(Burst("CoolerIce", material, 24, 0.5f, new Vector2(0.03f, 0.07f), new Vector2(1f, 2.2f), 0.8f, Sky, Color.white));
+        }
+
+        /// <summary>Bonus set Birthday Bash kinds: wrapping paper and hats pop confetti, cakes splat in their frosting (soft
+        /// food, so ReactByMaterial turns the colour into a splash with a stain), the piñata bursts into candy.</summary>
+        private static void AddBonus(Dictionary<PropKind, ParticleSystem> bursts, Material material)
+        {
+            bursts[PropKind.GiftBoxSmall] = Save(Confetti("GiftConfetti", material, Pink, Butter));
+            bursts[PropKind.GiftBoxTall] = Save(Confetti("TallGiftConfetti", material, Pink, Sky));
+            bursts[PropKind.CakeBig] = Save(Crumbs("CakeBigCrumbs", material, Pink));
+            bursts[PropKind.CakeSmall] = Save(Crumbs("CakeSmallCrumbs", material, new Color(0.55f, 0.32f, 0.2f)));
+            bursts[PropKind.PartyCup] = Save(Confetti("CupConfetti", material, new Color(0.9f, 0.2f, 0.25f), Color.white));
+            bursts[PropKind.PartyHat] = Save(Confetti("HatConfetti", material, Butter, Sky));
+            bursts[PropKind.Pinata] = Save(Burst("PinataCandy", material, 30, 0.6f, new Vector2(0.03f, 0.06f), new Vector2(1.2f, 2.6f), 0.9f, Pink, Butter));
         }
 
         /// <summary>Game pieces: a quick pop of square-ish bits in two colours.</summary>

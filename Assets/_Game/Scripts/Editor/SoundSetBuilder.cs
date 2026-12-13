@@ -59,6 +59,7 @@ namespace Game.Editor
             var kitchen = KitchenSets();
             foreach (var pair in RoomSets()) kitchen.Add(pair.Key, pair.Value);
             foreach (var pair in MoreSets()) kitchen.Add(pair.Key, pair.Value);
+            foreach (var pair in BonusSets()) kitchen.Add(pair.Key, pair.Value);
             var library = VfxBuilder.LoadOrCreateLibrary();
             var feels = library.feels;
             for (int i = 0; i < feels.Length; i++)
@@ -227,6 +228,26 @@ namespace Game.Editor
                 Set("Break_Grapes", 0.7f, Splats + "squishsplat_impact.mp3", Splats + "impactsplat01.wav", Pops + "pop3.ogg")),
             [PropKind.Cooler] = (Set("Hit_Cooler", 0.75f, Breaking + "hit_10.ogg", Breaking + "metal_hit_05.ogg", Kenney + "bong_001.ogg"),
                 Set("Break_Cooler", 0.85f, Breaking + "breaking_01.ogg", Breaking + "metal_falling_04.ogg", Kenney + "open_002.ogg")),
+        };
+
+        /// <summary>Bonus set Birthday Bash kinds: paper rustles and pops, cakes squish, the cup clacks, the piñata thuds and
+        /// bursts. Mixed from clips already in the game.</summary>
+        private static Dictionary<PropKind, (SoundSet hit, SoundSet breakSound)> BonusSets() => new Dictionary<PropKind, (SoundSet, SoundSet)>
+        {
+            [PropKind.GiftBoxSmall] = (Set("Hit_GiftBox", 0.55f, Kenney + "close_002.ogg", Kenney + "scratch_003.ogg", Kenney + "drop_001.ogg"),
+                Set("Break_GiftBox", 0.65f, Kenney + "open_001.ogg", Pops + "pop1.ogg", Kenney + "scroll_004.ogg")),
+            [PropKind.GiftBoxTall] = (Set("Hit_GiftBoxTall", 0.55f, Kenney + "close_001.ogg", Kenney + "scratch_002.ogg", Kenney + "drop_003.ogg"),
+                Set("Break_GiftBoxTall", 0.65f, Kenney + "open_002.ogg", Pops + "pop2.ogg", Kenney + "scroll_003.ogg")),
+            [PropKind.CakeBig] = (Set("Hit_CakeBig", 0.55f, Kenney + "back_002.ogg", Kenney + "drop_002.ogg", Kenney + "select_005.ogg"),
+                Set("Break_CakeBig", 0.75f, Splats + "impactsplat02.wav", Splats + "squish_01.mp3", Splats + "squishsplat_impact.mp3")),
+            [PropKind.CakeSmall] = (Set("Hit_CakeSmall", 0.5f, Kenney + "back_001.ogg", Kenney + "select_004.ogg", Kenney + "drop_004.ogg"),
+                Set("Break_CakeSmall", 0.7f, Splats + "squish_03.mp3", Splats + "squishpop.mp3", Splats + "impactsplat05.wav")),
+            [PropKind.PartyCup] = (Set("Hit_PartyCup", 0.5f, Kenney + "click_004.ogg", Kenney + "tick_004.ogg", Kenney + "switch_002.ogg"),
+                Set("Break_PartyCup", 0.6f, Pops + "pop3.ogg", Kenney + "minimize_001.ogg", Kenney + "pluck_001.ogg")),
+            [PropKind.PartyHat] = (Set("Hit_PartyHat", 0.5f, Kenney + "scratch_002.ogg", Kenney + "tick_002.ogg", Kenney + "switch_002.ogg"),
+                Set("Break_PartyHat", 0.6f, Pops + "pop2.ogg", Kenney + "maximize_001.ogg", Kenney + "scroll_001.ogg")),
+            [PropKind.Pinata] = (Set("Hit_Pinata", 0.65f, Breaking + "falling_04.ogg", Kenney + "back_003.ogg", Kenney + "drop_004.ogg"),
+                Set("Break_Pinata", 0.8f, Breaking + "misc_03.ogg", Pops + "pop1.ogg", Kenney + "maximize_002.ogg")),
         };
 
         private static SoundSet Set(string name, float volume, params string[] clipPaths)
