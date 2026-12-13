@@ -52,6 +52,13 @@ namespace Game.Levels
             return rooms;
         }
 
+        /// <summary>The last level index of 1-based room `room` (the last room's if `room` is past the end).</summary>
+        public static int LastIndexOfRoom(LevelList list, int room)
+        {
+            var rooms = Rooms(list, 0);
+            return rooms[System.Math.Clamp(room, 1, rooms.Count) - 1].LastIndex;
+        }
+
         /// <summary>The level a tap on the room plays: the saved level in the current room, else the room's first.</summary>
         public static int PlayIndex(RoomEntry room, int savedIndex) =>
             room.State == RoomState.Current ? savedIndex : room.FirstIndex;
