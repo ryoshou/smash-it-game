@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86612c5ad859b43709f1df3bc27f1255, type: 3}
+  m_Name: BirthdayBash
+  m_EditorClassIdentifier: Game.Runtime::Game.Levels.BonusSet
+  id: birthday
+  afterRoom: 2
+  theme: {fileID: 11400000, guid: 091d130e8db184c65945eccba72c4964, type: 2}
+  levels:
+  - {fileID: 11400000, guid: 2b5d75d085f014d03af65085a070c4e1, type: 2}
+  - {fileID: 11400000, guid: 322623c60d9634f76999d81e53112769, type: 2}
+  - {fileID: 11400000, guid: fb583ae09380841c783191745a495f02, type: 2}
+  - {fileID: 11400000, guid: d911918569d274d0db5be288ce119cc9, type: 2}
+  - {fileID: 11400000, guid: aa0104f387dc940d5ab11b7a8bdaf8a9, type: 2}
+  - {fileID: 11400000, guid: 3c89878fc20a44201a55b19382730cb0, type: 2}
+  - {fileID: 11400000, guid: 03be76bc240ce457f96616290e6ca946, type: 2}
+  - {fileID: 11400000, guid: 64b9c833589f947ceabbf63151eb3178, type: 2}
+  - {fileID: 11400000, guid: 6ddbe6032e9ba454a88e253d63bef631, type: 2}
+  - {fileID: 11400000, guid: df4a1da69cc0a44c6a6b909f2f00df95, type: 2}

@@ -15,6 +15,7 @@ namespace Game.Tests
     {
         private const string LevelListPath = "Assets/_Game/Levels/PrototypeLevelList.asset";
         private const string GameListPath = "Assets/_Game/Levels/GameLevelList.asset";
+        private const string BonusListPath = "Assets/_Game/Levels/Bonus/BonusSetList.asset";
         private const string CatalogPath = "Assets/_Game/Config/PropCatalog.asset";
         private const string TuningPath = "Assets/_Game/Config/ShotTuning.asset";
 
@@ -61,6 +62,19 @@ namespace Game.Tests
             Assert.IsNotNull(levels, "game level list is missing");
             Assert.GreaterOrEqual(levels.Count, 25);
             yield return AssertStable(levels);
+        }
+
+        [UnityTest]
+        [Timeout(600000)]
+        public IEnumerator BonusSetLevels_AreStableAtSpawn()
+        {
+            var sets = AssetDatabase.LoadAssetAtPath<BonusSetList>(BonusListPath);
+            Assert.IsNotNull(sets, "bonus set list is missing");
+            var levels = ScriptableObject.CreateInstance<LevelList>();
+            levels.levels = sets.sets.SelectMany(set => set.levels).ToArray();
+            Assert.Greater(levels.Count, 0);
+            yield return AssertStable(levels);
+            Object.Destroy(levels);
         }
 
         /// <summary>Spawns every level in turn; collects every unstable one so a single run names them all.</summary>
