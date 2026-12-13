@@ -182,3 +182,18 @@ others use the existing per-material effects.
 
 Exact masses and sizes per prop, triangle budgets within `ArtCheck`, card art details within the existing UiStyle,
 level layouts (bot-balanced into the Difficulty bands), and the debug-panel wording.
+
+## As built (2026-12-13)
+
+- Save v2 (`bonusIds` / `bonusCleared`), `BonusProgress`, `BonusSet` / `BonusSetList` / `BonusMap`, `SetPlay` in the app;
+  the room map shows a "Bonus" card under the Kitchen (locked: "Finish Kitchen"; open: progress; done: replay).
+- Birthday Bash: 7 Meshy-made prop kinds (two gift boxes, two cakes, party cup, party hat, star piñata) and two decor
+  pieces (bunting, balloons). 290 Meshy credits (10 previews, 9 refines); the soda bottle was dropped (its shape came back
+  too close to a famous soft-drink bottle), so the finale is crowned with cakes instead. Gift boxes have their bows cut
+  off so their tops are honestly flat.
+- Party look: a red-and-white check tablecloth desk (same top height), a pink room with bunting, balloons and a gift pile.
+- Ten levels, balanced by the bot as normal/hard (never teaching): 6, 6, 5, 7, 7, 8, 6 shots normal; 5, 5, 7 hard.
+- Tools: `SMASH_BOT_SETS=birthday tools/unity/playtest-bot.sh`, `snapshot.sh --set birthday`, debug "Unlock sets" / "Play set".
+- Known: the atlas recolour turns most party colours into pinks and reds (the palette has few bright blues/greens near
+  Meshy's colours); props use the default hit/break sounds.
+

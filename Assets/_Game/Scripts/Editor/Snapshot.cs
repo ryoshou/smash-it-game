@@ -48,7 +48,7 @@ namespace Game.Editor
             if (set != null)
             {
                 // The level argument is the number inside the set (1-based).
-                Capture(output, 0, set.At(level - 1), stageBreak, Arg(args, "-snapshotCatPose"), null);
+                Capture(output, 0, set.At(level - 1), stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"));
                 return;
             }
             Capture(output, level, null, stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"), theme, stageWin,
@@ -229,13 +229,19 @@ namespace Game.Editor
                     win.ShowWin("Home Office cleared!", "Enter the Kitchen", new Reveal(true, PropKind.Mug, 0.6f),
                         strings.PropName(PropKind.Mug), () => { }, () => { }, () => { });
                     break;
+                case "set-win":
+                    // The last level of a bonus set: "Set complete!" with a way back to the room map.
+                    var setWin = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
+                    setWin.Bind(strings);
+                    setWin.ShowWin(strings.setCompleteTitle, strings.backToMap, Reveal.None, "", () => { }, () => { }, () => { });
+                    break;
                 case "coach":
                 case "coach-flight":
                     // The first-play guide, frozen at full pull or with the ghost ball mid-flight.
                     var coach = UnityEngine.Object.FindAnyObjectByType<CoachOverlay>(FindObjectsInactive.Include);
                     coach.Show(strings.coachTitle, strings.coachHint);
                     break;
-                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win|coach|coach-flight)");
+                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win|set-win|coach|coach-flight)");
             }
             foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>())
             {
