@@ -105,7 +105,10 @@ namespace Game.Tests
         [Test]
         public void UiStrings_FormatsHaveTheirPlaceholders()
         {
-            var twoValues = new[] { nameof(UiStrings.roomLevelsFormat), nameof(UiStrings.roomProgressFormat) };
+            var twoValues = new[]
+            {
+                nameof(UiStrings.roomLevelsFormat), nameof(UiStrings.roomProgressFormat), nameof(UiStrings.setLevelFormat),
+            };
             var strings = Strings();
             int formats = 0;
             foreach (var field in typeof(UiStrings).GetFields(BindingFlags.Public | BindingFlags.Instance))
@@ -122,7 +125,8 @@ namespace Game.Tests
                 StringAssert.Contains("{1}", format, field.Name);
                 Assert.DoesNotThrow(() => string.Format(format, "x", "y"), field.Name);
             }
-            Assert.AreEqual(10, formats, "shots, level ×3, reveal, test purchase, room levels/progress, room cleared, enter room");
+            Assert.AreEqual(12, formats,
+                "shots, level ×3, reveal, test purchase, room levels/progress, room cleared, enter room, set level, bonus locked");
         }
 
         [Test]

@@ -2,7 +2,8 @@ namespace Game.Meta
 {
     /// <summary>
     /// The play funnel sent to Firebase (Play soft-launch spec §5.4): where players start, win, fail and quit, and which
-    /// ads they see. Level numbers are global (1–200); rooms are 1–8.
+    /// ads they see. Level numbers are global (1–300) on the main path and 1–10 within a bonus set; rooms are 1–12 (a
+    /// set reports the room it follows). `set` is "main" or the bonus set's id.
     /// </summary>
     public static class AnalyticsEvents
     {
@@ -11,15 +12,19 @@ namespace Game.Meta
         private const string ShotsUsed = "shots_used";
         private const string ShotsAllowed = "shots_allowed";
         private const string Format = "format";
+        private const string Set = "set";
+        public const string Main = "main";
 
-        public static AnalyticsEvent LevelStart(int levelNumber, int room) =>
-            new AnalyticsEvent("level_start", new (string, long)[] { (Level, levelNumber), (Room, room) });
+        public static AnalyticsEvent LevelStart(int levelNumber, int room, string set = Main) =>
+            new AnalyticsEvent("level_start", new (string, long)[] { (Level, levelNumber), (Room, room) }, SetParam(set));
 
-        public static AnalyticsEvent LevelWin(int levelNumber, int room, int shotsUsed, int shotsAllowed) =>
-            LevelEnd("level_win", levelNumber, room, shotsUsed, shotsAllowed);
+        public static AnalyticsEvent LevelWin(int levelNumber, int room, int shotsUsed, int shotsAllowed, string set = Main) =>
+            LevelEnd("level_win", levelNumber, room, shotsUsed, shotsAllowed, set);
 
-        public static AnalyticsEvent LevelFail(int levelNumber, int room, int shotsUsed, int shotsAllowed) =>
-            LevelEnd("level_fail", levelNumber, room, shotsUsed, shotsAllowed);
+        public static AnalyticsEvent LevelFail(int levelNumber, int room, int shotsUsed, int shotsAllowed, string set = Main) =>
+            LevelEnd("level_fail", levelNumber, room, shotsUsed, shotsAllowed, set);
+
+        public static AnalyticsEvent SetComplete(string setId) => new AnalyticsEvent("set_complete", null, SetParam(setId));
 
         public static AnalyticsEvent ContinueUsed(int levelNumber) =>
             new AnalyticsEvent("continue_used", new (string, long)[] { (Level, levelNumber) });
@@ -30,10 +35,13 @@ namespace Game.Meta
 
         public static AnalyticsEvent TutorialComplete() => new AnalyticsEvent("tutorial_complete");
 
-        private static AnalyticsEvent LevelEnd(string name, int levelNumber, int room, int shotsUsed, int shotsAllowed) =>
+        private static AnalyticsEvent LevelEnd(string name, int levelNumber, int room, int shotsUsed, int shotsAllowed,
+            string set) =>
             new AnalyticsEvent(name, new (string, long)[]
             {
                 (Level, levelNumber), (Room, room), (ShotsUsed, shotsUsed), (ShotsAllowed, shotsAllowed),
-            });
+            }, SetParam(set));
+
+        private static (string, string)[] SetParam(string set) => new[] { (Set, string.IsNullOrEmpty(set) ? Main : set) };
     }
 }

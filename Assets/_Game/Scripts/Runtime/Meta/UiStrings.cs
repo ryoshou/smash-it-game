@@ -69,6 +69,17 @@ namespace Game.Meta
                 "Diner", "Bakery", "Toy Room", "Farmers' Market",
             };
 
+        // Bonus sets (bonus sets spec)
+        public string setLevelFormat = "{0} {1}";
+        public string setCompleteTitle = "Set complete!";
+        public string backToMap = "Back to map";
+        public string bonusRibbon = "Bonus";
+        public string bonusLockedFormat = "Finish {0}";
+
+        [Tooltip("Bonus set ids, each beside its name in setNames.")]
+        public string[] setIds = { "birthday" };
+        public string[] setNames = { "Birthday Bash" };
+
         [Tooltip("Indexed by (int)PropKind.")]
         public string[] propNames = new string[0];
 
@@ -77,6 +88,13 @@ namespace Game.Meta
             roomNames != null && number >= 1 && number <= roomNames.Length && !string.IsNullOrEmpty(roomNames[number - 1])
                 ? roomNames[number - 1]
                 : $"Room {number}";
+
+        /// <summary>The set's display name; the id itself when no name is listed.</summary>
+        public string SetName(string setId)
+        {
+            int i = setIds == null ? -1 : System.Array.IndexOf(setIds, setId);
+            return i >= 0 && setNames != null && i < setNames.Length && !string.IsNullOrEmpty(setNames[i]) ? setNames[i] : setId;
+        }
 
         public string PropName(PropKind kind)
         {
