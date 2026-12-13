@@ -44,6 +44,7 @@ namespace Game
         private IAnalytics analytics;
         private int shotsThisAttempt;
         private Profile profile;
+        private SetPlay setPlay;
         private AppFlow flow;
         private AdPacing pacing;
         private float splashEndsAt;
@@ -91,6 +92,7 @@ namespace Game
             if (ads != null) ads.ConsentResolved += OnConsentResolved;
 
             profile = new Profile(new PlayerPrefsSaveStore());
+            setPlay = new SetPlay(bootstrap, profile);
             flow = new AppFlow(!profile.Data.firstRunDone);
             pacing = new AdPacing(config, clock());
             flow.Changed += OnScreenChanged;
@@ -139,15 +141,16 @@ namespace Game
 
         private void Report(AnalyticsEvent analyticsEvent) => analytics?.Log(analyticsEvent);
 
-        private int LevelNumber => bootstrap.Levels.NumberOf(bootstrap.LevelIndex);
+        private int LevelNumber => setPlay.IsActive ? setPlay.LevelNumber : bootstrap.Levels.NumberOf(bootstrap.LevelIndex);
 
-        private int RoomNumber => RoomProgress.RoomNumberOf(bootstrap.Levels, bootstrap.LevelIndex);
+        private int RoomNumber =>
+            setPlay.IsActive ? setPlay.RoomNumber : RoomProgress.RoomNumberOf(bootstrap.Levels, bootstrap.LevelIndex);
 
         /// <summary>An attempt starts: from home, or by Next, Retry or Restart while playing.</summary>
         private void ReportLevelStart()
         {
             shotsThisAttempt = 0;
-            Report(AnalyticsEvents.LevelStart(LevelNumber, RoomNumber));
+            Report(AnalyticsEvents.LevelStart(LevelNumber, RoomNumber, setPlay.AnalyticsSet));
         }
 
         private void Start()
@@ -188,7 +191,7 @@ namespace Game
         /// <summary>The first-play guide shows while a brand-new player is on level 1 and hasn't fired yet (FirstPlayCoach).</summary>
         private void UpdateCoach()
         {
-            if (flow.Screen == AppScreen.Playing && FirstPlayCoach.IsDue(profile.Data, bootstrap.LevelIndex))
+            if (flow.Screen == AppScreen.Playing && !setPlay.IsActive && FirstPlayCoach.IsDue(profile.Data, bootstrap.LevelIndex))
                 coach.Show(strings.coachTitle, strings.coachHint);
             else
                 coach.Hide();
@@ -284,7 +287,16 @@ namespace Game
         private void PlayLevel(int levelIndex)
         {
             roomMap.Hide();
-            if (bootstrap.LevelIndex != levelIndex) bootstrap.LoadLevel(levelIndex);
+            if (setPlay.IsActive || bootstrap.LevelIndex != levelIndex) bootstrap.LoadLevel(levelIndex);
+            flow.Play();
+            ReportLevelStart();
+        }
+
+        /// <summary>A bonus set from the room map (or the debug panel): its first unbeaten level.</summary>
+        public void PlaySet(BonusSet set)
+        {
+            roomMap.Hide();
+            setPlay.Play(set);
             flow.Play();
             ReportLevelStart();
         }
@@ -319,11 +331,11 @@ namespace Game
         {
             int shotsAllowed = shotsThisAttempt + bootstrap.Budget.Remaining;
             Report(state == RoundState.Won
-                ? AnalyticsEvents.LevelWin(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed)
-                : AnalyticsEvents.LevelFail(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed));
+                ? AnalyticsEvents.LevelWin(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed, setPlay.AnalyticsSet)
+                : AnalyticsEvents.LevelFail(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed, setPlay.AnalyticsSet));
             if (state == RoundState.Won)
             {
-                profile.RecordWin(bootstrap.LevelIndex);
+                RecordWin();
                 pacing.LevelWon();
                 isWinPanelDue = true;
                 winPanelAt = Time.unscaledTime + config.winPanelDelaySeconds;
@@ -336,9 +348,26 @@ namespace Game
         /// A room's last level is a room-cleared moment: the title names the room and Next invites the player into the
         /// next one. After the last room there is none, so Next stays Next (and wraps to level 1, as before).
         /// </summary>
+        /// <summary>A set win never touches the main levelIndex; a set's last level completes it.</summary>
+        private void RecordWin()
+        {
+            if (!setPlay.IsActive)
+            {
+                profile.RecordWin(bootstrap.LevelIndex);
+                return;
+            }
+            setPlay.RecordWin();
+            if (setPlay.IsLastLevel) Report(AnalyticsEvents.SetComplete(setPlay.Current.id));
+        }
+
         private void ShowWin()
         {
             isWinPanelDue = false;
+            if (setPlay.IsActive)
+            {
+                ShowSetWin();
+                return;
+            }
             int index = bootstrap.LevelIndex;
             var levels = bootstrap.Levels;
             var reveal = UnlockReveal.After(levels, index);
@@ -348,6 +377,22 @@ namespace Game
             string title = lastInRoom ? string.Format(strings.roomClearedFormat, strings.RoomName(room)) : strings.winTitle;
             string next = lastInRoom && hasNextRoom ? string.Format(strings.enterRoomFormat, strings.RoomName(room + 1)) : strings.next;
             resultPanel.ShowWin(title, next, reveal, strings.PropName(reveal.Next), OnNextTapped, Restart, GoHomeTapped);
+        }
+
+        /// <summary>No reveal bar in a set; its last level is the Set complete moment, back to the room map.</summary>
+        private void ShowSetWin()
+        {
+            if (setPlay.IsLastLevel)
+                resultPanel.ShowWin(strings.setCompleteTitle, strings.backToMap, Reveal.None, "", BackToMapTapped, Restart,
+                    GoHomeTapped);
+            else
+                resultPanel.ShowWin(strings.winTitle, strings.next, Reveal.None, "", OnNextTapped, Restart, GoHomeTapped);
+        }
+
+        private void BackToMapTapped()
+        {
+            GoHomeTapped();
+            ShowRoomMap();
         }
 
         private void ShowLose() =>
@@ -361,7 +406,8 @@ namespace Game
         private void OnNextTapped()
         {
             resultPanel.Hide();
-            int wonLevelNumber = bootstrap.LevelIndex + 1;
+            // A set paces ads by the player's main level, so a new player can't meet ads early through a set.
+            int wonLevelNumber = setPlay.IsActive ? profile.Data.levelIndex + 1 : bootstrap.LevelIndex + 1;
             if (ads == null || !ads.InterstitialReady
                 || !pacing.ShouldShowInterstitial(wonLevelNumber, clock(), profile.Data.removeAds))
             {

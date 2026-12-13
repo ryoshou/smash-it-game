@@ -32,6 +32,12 @@ namespace Game.UI
         public void SetLevel(int levelNumber, Difficulty difficulty) =>
             levelText.text = string.Format(LevelFormat(difficulty), levelNumber);
 
+        /// <summary>In a bonus set: "Birthday Bash 3" (the set's name and the level's number within it).</summary>
+        public void SetSetLevel(string setId, int number) =>
+            levelText.text = strings != null
+                ? string.Format(strings.setLevelFormat, strings.SetName(setId), number)
+                : $"{setId} {number}";
+
         private string LevelFormat(Difficulty difficulty)
         {
             if (difficulty == Difficulty.Hard) return strings.levelHardFormat;
