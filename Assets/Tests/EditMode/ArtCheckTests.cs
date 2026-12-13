@@ -91,6 +91,25 @@ namespace Game.Tests
             Assert.IsFalse(AssetBudget.For("Assets/_Game/Art/Generated/Cat.fbx").requireAtlasCells);
         }
 
+        [TestCase("Assets/_Game/Art/Generated/YarnBall.fbx")]
+        [TestCase("Assets/_Game/Art/Generated/Slingshot.fbx")]
+        public void For_MeshyPropPath_KeepsItsOwnTextureWith4000(string path)
+        {
+            var budget = AssetBudget.For(path);
+
+            Assert.IsFalse(budget.requireAtlasCells);
+            Assert.AreEqual(4000, budget.maxTriangles);
+        }
+
+        [Test]
+        public void For_OtherGeneratedProp_StillNeedsAtlasAnd1500()
+        {
+            var budget = AssetBudget.For("Assets/_Game/Art/Generated/FizzySoda.fbx");
+
+            Assert.IsTrue(budget.requireAtlasCells);
+            Assert.AreEqual(1500, budget.maxTriangles);
+        }
+
         [Test]
         public void For_GeneratedPath_RequiresTinyTreatsCells()
         {
