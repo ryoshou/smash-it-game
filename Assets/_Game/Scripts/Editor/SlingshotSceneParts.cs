@@ -12,15 +12,17 @@ namespace Game.Editor
     {
         private const string JuiceConfigPath = PrototypeAssetBuilder.ConfigFolder + "/JuiceConfig.asset";
         private const float ForkHeight = 0.16f;
-        private const float BandWidth = 0.032f;
-        /// <summary>Rounded band ends, so they read as soft rubber rather than flat strips.</summary>
-        private const int BandCapVertices = 4;
+        /// <summary>The bands' thickness: a round cord about as thick as the red tie it comes out of.</summary>
+        private const float BandThickness = 0.028f;
+        /// <summary>Unity's cylinder is 2 units tall; half that makes it unit length.</summary>
+        private const float CylinderHalfHeight = 0.5f;
         private const float PouchSize = 0.12f;
         /// <summary>The yarn model's diameter (tools/blender/meshy/fit.py).</summary>
         private const float YarnModelDiameter = 0.18f;
         /// <summary>The bands hold the ball this far out from its centre (share of the pouch's size): at its sides.</summary>
         private const float BandGripShare = 0.42f;
-        private static readonly Color Rubber = new Color(0.92f, 0.24f, 0.22f);
+        /// <summary>The red of the slingshot's cord ties (median of Slingshot.png's tie texels), so bands and ties are one cord.</summary>
+        private static readonly Color Rubber = new Color(0.76f, 0.07f, 0.09f);
         private static readonly Color Leather = new Color(0.62f, 0.40f, 0.24f);
         /// <summary>The leather pouch: a flattened cradle under the loaded ball, a little toward the player.</summary>
         private static readonly Vector3 PouchCupSize = new Vector3(0.11f, 0.035f, 0.07f);
@@ -59,21 +61,22 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(view, "bandRight", Band(root, "Band Right", rubber));
             var settings = new SerializedObject(view);
             settings.FindProperty("bandGrip").floatValue = PouchSize * BandGripShare;
+            settings.FindProperty("bandThickness").floatValue = BandThickness;
             settings.ApplyModifiedPropertiesWithoutUndo();
             SetDots(view, root, previewSeconds, material("PreviewDot", Color.white));
             return view;
         }
 
-        private static LineRenderer Band(Transform root, string name, Material rubber)
+        /// <summary>A round rubber cord: a cylinder turned to lie along the band's +Z, unit length and thickness;
+        /// SlingshotView stretches the band from its fork tie to the pouch each frame.</summary>
+        private static Transform Band(Transform root, string name, Material rubber)
         {
-            var band = new GameObject(name).AddComponent<LineRenderer>();
-            band.transform.SetParent(root, false);
-            band.positionCount = 2;
-            band.useWorldSpace = true;
-            band.widthMultiplier = BandWidth;
-            band.sharedMaterial = rubber;
-            band.numCapVertices = BandCapVertices;
-            band.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            var band = new GameObject(name).transform;
+            band.SetParent(root, false);
+            var cord = PrototypeSceneBuilder.Visual(PrimitiveType.Cylinder, band, "Cord", rubber);
+            cord.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            cord.localScale = new Vector3(1f, CylinderHalfHeight, 1f);
+            cord.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             return band;
         }
 

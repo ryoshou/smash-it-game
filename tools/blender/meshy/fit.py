@@ -1,8 +1,9 @@
 """Fits the Meshy yarn ball and slingshot (owner's Meshy Pro plan, 2026-12-13) to the game and writes
 Generated/YarnBall.fbx + .png and Generated/Slingshot.fbx + .png. Prompts and task ids: tools/blender/meshy/PROMPT.md.
 
-- Ball: centred on its origin, 0.18 m across (2 x ShotTuning.ballRadius).
-- Slingshot: the red cord tie on each arm lands on the band anchors the game has always used (x = +/-0.13,
+- Ball: centred on its origin, 0.18 m across (2 x ShotTuning.ballRadius). Meshy's strands are separate pieces with
+  hairline gaps; a solid core in a shaded yarn pink fills the inside so the floor never shows through them.
+- Slingshot: the red cord tie on each arm lands just under the band anchors the game has always used (x = +/-0.13,
   0.192 up, z 0), so bands and pouch stay where they are; empties BandAnchorL/R mark them.
 Each keeps Meshy's own painted texture (scaled to TEXTURE_SIZE) on a material named after the model.
 """
@@ -18,11 +19,17 @@ SOURCES = os.path.join("download-assets", "ai", "props", "2026-12-13")
 BALL_DIAMETER = 0.18
 ANCHOR_HALF_WIDTH = 0.13
 ANCHOR_HEIGHT = 0.192
+# The ties sit this far under the anchors: from the camera above, a cord leaving an arm at its tie's centre shows below
+# the tie, so lowering the frame makes the cords come out of the ties.
+TIE_DROP = 0.015
 TEXTURE_SIZE = 1024
 MIN_TIE_POINTS = 2
 # Trimmed so the scene stays inside the Kitchen's 60,000-triangle room budget (SceneBudgetTests).
 BALL_TRIANGLES = 2000
 SLINGSHOT_TRIANGLES = 3600
+CORE_PERCENTILE = 10  # the core reaches the innermost tenth of the strands' surface
+CORE_SUBDIVISIONS = 3  # bmesh counts the icosahedron as 1: 3 is a 320-triangle sphere
+CORE_SHADE = 0.2  # the core's colour: a yarn texel this far up from the darkest (shadow between strands)
 
 
 def is_tie_red(colours: np.ndarray) -> np.ndarray:
@@ -43,16 +50,30 @@ def tie_centres(points: np.ndarray, colours: np.ndarray) -> tuple:
 
 
 def slingshot_fit(left: np.ndarray, right: np.ndarray) -> tuple:
-    """Uniform scale and offset (new = scale * p + offset) putting the tie centres on the band anchors."""
+    """Uniform scale and offset (new = scale * p + offset) putting the tie centres TIE_DROP under the band anchors."""
     scale = 2 * ANCHOR_HALF_WIDTH / float(np.linalg.norm(right - left))
     mid = (left + right) / 2
-    return scale, np.array([0.0, 0.0, ANCHOR_HEIGHT]) - scale * mid
+    return scale, np.array([0.0, 0.0, ANCHOR_HEIGHT - TIE_DROP]) - scale * mid
 
 
 def ball_fit(lo: np.ndarray, hi: np.ndarray) -> tuple:
     """Uniform scale and offset centring the bounds on the origin, widest side BALL_DIAMETER."""
     scale = BALL_DIAMETER / float(np.max(hi - lo))
     return scale, -scale * (lo + hi) / 2
+
+
+def core_radius(points: np.ndarray) -> float:
+    """Radius of the solid core inside a ball centred on the origin: just under the innermost strands."""
+    return float(np.percentile(np.linalg.norm(points, axis=1), CORE_PERCENTILE))
+
+
+def shaded_texel_uv(pixels: np.ndarray, quantile: float = CORE_SHADE) -> tuple:
+    """UV of the texel (rows bottom-up, RGBA) whose brightness sits at `quantile` of the texture's: a shaded yarn pink."""
+    h, w = pixels.shape[:2]
+    brightness = pixels[..., :3] @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
+    target = np.quantile(brightness, quantile)
+    y, x = np.unravel_index(int(np.argmin(np.abs(brightness - target))), brightness.shape)
+    return (x + 0.5) / w, (y + 0.5) / h
 
 
 # ---- Blender side -------------------------------------------------------------------------------------------------
@@ -131,6 +152,29 @@ def _trim(mesh, target: int) -> None:
     print(f"wrote {mesh.name}: {count} -> {_triangles(mesh)} triangles")
 
 
+def _add_core(mesh, radius: float, image) -> None:
+    """Joins a solid icosphere of `radius` into `mesh`, every corner mapped to one shaded yarn texel."""
+    import bmesh
+    import bpy
+    w, h = image.size
+    u, v = shaded_texel_uv(np.array(image.pixels[:], dtype=np.float32).reshape(h, w, 4))
+    data = bpy.data.meshes.new("YarnCore")
+    shape = bmesh.new()
+    bmesh.ops.create_icosphere(shape, subdivisions=CORE_SUBDIVISIONS, radius=radius)
+    shape.to_mesh(data)
+    shape.free()
+    uv_layer = data.uv_layers.new(name=mesh.data.uv_layers.active.name)
+    uv_layer.data.foreach_set("uv", np.tile([u, v], len(uv_layer.data)).astype(np.float32))
+    core = bpy.data.objects.new("YarnCore", data)
+    bpy.context.scene.collection.objects.link(core)
+    bpy.ops.object.select_all(action='DESELECT')
+    core.select_set(True)
+    mesh.select_set(True)
+    bpy.context.view_layer.objects.active = mesh
+    bpy.ops.object.join()
+    print(f"wrote YarnBall core: radius {radius:.4f}, now {_triangles(mesh)} triangles")
+
+
 def _write_texture(image, path: str) -> None:
     import bpy
     copy = image.copy()
@@ -151,6 +195,7 @@ def build_ball(src: str, out: str) -> None:
     mesh.name = "YarnBall"
     _write_texture(_base_colour(mesh), os.path.join(out, "YarnBall.png"))
     _trim(mesh, BALL_TRIANGLES)
+    _add_core(mesh, core_radius(_vertices(mesh)), _base_colour(mesh))
     export.fbx([mesh], os.path.join(out, "YarnBall.fbx"), material="YarnBall")
 
 

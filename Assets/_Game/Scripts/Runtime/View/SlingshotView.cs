@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Game.View
 {
-    /// <summary>Draws the bands, moves the pouch with the pull and places the aim-preview dots.</summary>
+    /// <summary>Stretches the bands, moves the pouch with the pull and places the aim-preview dots.</summary>
     public sealed class SlingshotView : MonoBehaviour
     {
         [SerializeField] private JuiceConfig juice;
@@ -12,8 +12,10 @@ namespace Game.View
         [SerializeField] private Transform pouchVisual;
         [SerializeField] private Transform forkLeftTip;
         [SerializeField] private Transform forkRightTip;
-        [SerializeField] private LineRenderer bandLeft;
-        [SerializeField] private LineRenderer bandRight;
+        [Tooltip("Round rubber cords: each is stretched along its local +Z from a fork tie to the pouch, scaled x/y to its thickness.")]
+        [SerializeField] private Transform bandLeft;
+        [SerializeField] private Transform bandRight;
+        [SerializeField] private float bandThickness;
         [SerializeField] private Transform[] dots;
         [Tooltip("The bands meet the loaded ball this far either side of its centre, so they hold it rather than pierce it.")]
         [SerializeField] private float bandGrip;
@@ -39,12 +41,19 @@ namespace Game.View
         {
             Vector2 pull = gesture != null && gesture.IsHolding ? gesture.Pull : Vector2.zero;
             pouchVisual.position = pouchRest.position + new Vector3(pull.x, pull.y * 0.5f, pull.y) * juice.pouchTravel;
-            bandLeft.SetPosition(0, forkLeftTip.position);
             var side = transform.right * bandGrip;
-            bandLeft.SetPosition(1, pouchVisual.position - side);
-            bandRight.SetPosition(0, forkRightTip.position);
-            bandRight.SetPosition(1, pouchVisual.position + side);
+            Stretch(bandLeft, forkLeftTip.position, pouchVisual.position - side);
+            Stretch(bandRight, forkRightTip.position, pouchVisual.position + side);
             UpdateDots(pull);
+        }
+
+        private void Stretch(Transform band, Vector3 from, Vector3 to)
+        {
+            var along = to - from;
+            float length = along.magnitude;
+            if (length < Mathf.Epsilon) return;
+            band.SetPositionAndRotation((from + to) * 0.5f, Quaternion.LookRotation(along / length, transform.up));
+            band.localScale = new Vector3(bandThickness, bandThickness, length);
         }
 
         private void UpdateDots(Vector2 pull)

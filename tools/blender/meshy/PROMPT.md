@@ -39,6 +39,6 @@ Slingshot (`--aspect-ratio 3:4`):
 Saved as `model.glb` in each folder. Credits used: 54 (concepts) + 30 (models) = **84**.
 
 ## 3. Then
-`tools/blender/build.sh meshy` (`tools/blender/meshy/fit.py`) centres and sizes the ball, puts the slingshot's red ties
-on the band anchors, trims both to fit the Kitchen's scene budget, and writes `Generated/YarnBall.fbx/.png` and
+`tools/blender/build.sh meshy` (`tools/blender/meshy/fit.py`) centres and sizes the ball and fills it with a solid core (so the floor never shows between strands), puts the slingshot's red ties
+just under the band anchors, trims both to fit the Kitchen's scene budget, and writes `Generated/YarnBall.fbx/.png` and
 `Generated/Slingshot.fbx/.png`; then `tools/unity/run-method.sh Game.Editor.PrototypeSceneBuilder.Rebuild`.
