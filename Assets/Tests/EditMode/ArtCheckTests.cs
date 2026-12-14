@@ -80,9 +80,34 @@ namespace Game.Tests
         }
 
         [Test]
-        public void For_CatPath_Uses8000()
+        public void For_CatPath_Uses12000()
         {
-            Assert.AreEqual(8000, AssetBudget.For("Assets/_Game/Art/Generated/Cat.fbx").maxTriangles);
+            Assert.AreEqual(12000, AssetBudget.For("Assets/_Game/Art/Generated/Cat_Calico.fbx").maxTriangles);
+        }
+
+        [Test]
+        public void For_CatPath_KeepsItsOwnTexture()
+        {
+            Assert.IsFalse(AssetBudget.For("Assets/_Game/Art/Generated/Cat.fbx").requireAtlasCells);
+        }
+
+        [TestCase("Assets/_Game/Art/Generated/YarnBall.fbx")]
+        [TestCase("Assets/_Game/Art/Generated/Slingshot.fbx")]
+        public void For_MeshyPropPath_KeepsItsOwnTextureWith4000(string path)
+        {
+            var budget = AssetBudget.For(path);
+
+            Assert.IsFalse(budget.requireAtlasCells);
+            Assert.AreEqual(4000, budget.maxTriangles);
+        }
+
+        [Test]
+        public void For_OtherGeneratedProp_StillNeedsAtlasAnd1500()
+        {
+            var budget = AssetBudget.For("Assets/_Game/Art/Generated/FizzySoda.fbx");
+
+            Assert.IsTrue(budget.requireAtlasCells);
+            Assert.AreEqual(1500, budget.maxTriangles);
         }
 
         [Test]

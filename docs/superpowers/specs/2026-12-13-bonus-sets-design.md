@@ -74,7 +74,7 @@ single main-path level or the approved feel.
   progress.
 - iOS builds keep working. Owner, 2026-12-13: v1.0.0 isn't released yet, so it ships with Birthday Bash; the `.aab`
   is rebuilt after this lands (version code moves on).
-- Meshy costs credits. Prompts and task ids are recorded in `tools/blender/meshy/PROMPT.md`. Source GLBs live
+- Meshy costs credits. Prompts and task ids are recorded in `tools/blender/meshy/BONUS.md`. Source GLBs live
   git-ignored in `download-assets/ai/bonus/<set>/`, like the cat's.
 - Meshy's Pro plan allows commercial use (licence row: "Meshy-generated, owner's Pro plan, commercial use").
 
@@ -139,7 +139,7 @@ others use the existing per-material effects.
 
 1. `meshy text-to-3d` with a low-poly prompt (flat colours, simple shapes, the prop's real proportions), preview only
    unless the preview's shape is wrong. Record the prompt, task id and credits in `PROMPT.md`.
-2. `build.sh meshy <name>`: import the GLB → decimate to the prop's triangle budget → centre on its base, scale to the
+2. `build.sh meshy-props <name>`: import the GLB → decimate to the prop's triangle budget → centre on its base, scale to the
    size in its source → for each face, take the average texture colour and snap it to the nearest atlas swatch, then
    set UVs to that swatch's cell → drop the Meshy texture and material → export FBX to `Art/Generated/Bonus/`.
 3. Breakables: `fracture_sets.py` cuts 6–8 pieces from the same FBX.

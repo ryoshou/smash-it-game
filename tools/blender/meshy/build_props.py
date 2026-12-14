@@ -6,8 +6,8 @@
 4. centre on its footprint, base on the floor, scale to the row's height (metres; mug = 0.35)
 5. export Generated/Bonus/<Name>.fbx; when the row has pieces, also <Name>_broken.fbx cut by lib.fracture
 
-Usage: build.sh meshy (every row; or build_props.py --out DIR --prop GiftBoxSmall)
-Sources: download-assets/ai/bonus/<set>/<file>.glb, prompts and task ids in tools/blender/meshy/PROMPT.md.
+Usage: build.sh meshy-props (every row; or build_props.py --out DIR --prop GiftBoxSmall)
+Sources: download-assets/ai/bonus/<set>/<file>.glb, prompts and task ids in tools/blender/meshy/BONUS.md.
 """
 import argparse
 import os
@@ -99,7 +99,7 @@ def _fit(mesh, height):
 
 def _import(path):
     if not os.path.isfile(path):
-        raise FileNotFoundError(f"missing Meshy file {path} (see tools/blender/meshy/PROMPT.md)")
+        raise FileNotFoundError(f"missing Meshy file {path} (see tools/blender/meshy/BONUS.md)")
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=path)
     return [o for o in bpy.data.objects if o not in before]

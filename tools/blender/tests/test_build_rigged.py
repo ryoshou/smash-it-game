@@ -4,17 +4,41 @@ import tempfile
 import unittest
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 from cat import build_rigged
-from lib import export, palette
+from lib import export, palette  # noqa: F401
 
 ROOT_DRIFT = Vector((0.3, 0.3, -0.6))  # a take's Hips travel: sideways + forward (dropped), down into the floor
 HEAD_TURN = 1.0                         # radians the Head bone turns over a take: tells start from end
 KEYS = 13
 
 
-def _fake_rig(hips_z=0.4):
+EYE_UVS = ((0.32, 0.8), (0.68, 0.8))  # above the Head joint at z 0.6
+FUR = (1.0, 0.5, 0.05)
+
+
+def _eye_texture(size=256):
+    """Orange fur with two dark eyes, each with a white shine spot, like Meshy's painted eyes."""
+    rows, cols = np.mgrid[0:size, 0:size] + 0.5
+    pixels = np.ones((size, size, 4), dtype=np.float32)
+    pixels[..., :3] = FUR
+    for u, v in EYE_UVS:
+        pixels[(cols - u * size) ** 2 + (rows - v * size) ** 2 <= 15 ** 2, :3] = (0.05, 0.03, 0.03)
+        pixels[(cols - u * size + 4) ** 2 + (rows - v * size - 4) ** 2 <= 4 ** 2, :3] = 1.0
+    image = bpy.data.images.new("FakeMeshy", size, size)
+    image.pixels = pixels.ravel()
+    return image
+
+
+def _texel(image, u, v):
+    w, h = image.size
+    pixels = np.array(image.pixels[:], dtype=np.float32).reshape(h, w, 4)
+    return pixels[int(v * h), int(u * w), :3]
+
+
+def _fake_rig(hips_z=0.4, cuts=30):
     """A Meshy-like rig: armature 'Armature' (Hips up, Head on top) skinning a textured, finely divided box."""
     export.reset()
     bpy.ops.object.armature_add(location=(0, 0, 0))
@@ -26,17 +50,27 @@ def _fake_rig(hips_z=0.4):
     hips.name, hips.head, hips.tail = "Hips", (0, 0, hips_z), (0, 0, 0.6)
     head = bones.new("Head")
     head.head, head.tail, head.parent = (0, 0, 0.6), (0, 0, 1.0), hips
+    for side, s in (("Left", 1), ("Right", -1)):  # arms low behind the back (under the neck): their paws never cover the face
+        shoulder = bones.new(f"{side}Shoulder")
+        shoulder.head, shoulder.tail, shoulder.parent = (0.1 * s, 0.3, 0.15), (0.2 * s, 0.3, 0.15), hips
+        arm = bones.new(f"{side}Arm")
+        arm.head, arm.tail, arm.parent = (0.2 * s, 0.3, 0.15), (0.35 * s, 0.3, 0.15), shoulder
+        hand = bones.new(f"{side}Hand")
+        hand.head, hand.tail, hand.parent = (0.35 * s, 0.3, 0.15), (0.45 * s, 0.3, 0.15), arm
     bpy.ops.object.mode_set(mode='OBJECT')
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.5))
     mesh = bpy.context.object
     mesh.name = "char1"
     bpy.ops.object.transform_apply(location=True, scale=True)
     bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.subdivide(number_cuts=40)
+    bpy.ops.mesh.subdivide(number_cuts=cuts)  # 30 cuts: 11,532 triangles, like a Meshy cat under the budget
     bpy.ops.object.mode_set(mode='OBJECT')
+    for loop in mesh.data.loops:  # front projection: the eye texture shows on the -Y face
+        co = mesh.data.vertices[loop.vertex_index].co
+        mesh.data.uv_layers.active.data[loop.index].uv = (co.x + 0.5, co.z)
     material = bpy.data.materials.new("Tex")
     tex = material.node_tree.nodes.new("ShaderNodeTexImage")
-    tex.image = bpy.data.images.load(palette.ATLAS_PATH)
+    tex.image = _eye_texture()
     material.node_tree.links.new(tex.outputs["Color"], material.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
     mesh.data.materials.append(material)
     bpy.ops.object.select_all(action='DESELECT')
@@ -44,10 +78,16 @@ def _fake_rig(hips_z=0.4):
     armature.select_set(True)
     bpy.context.view_layer.objects.active = armature
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    for side, s in (("Left", 1), ("Right", -1)):  # a paw on the back of the box, around each Hand bone
+        paw = [v.index for v in mesh.data.vertices
+               if v.co.y > 0.45 and v.co.x * s > 0.3 and 0.05 < v.co.z < 0.22]
+        for group in mesh.vertex_groups:  # the paw follows its hand alone, as Meshy skins a paw
+            group.remove(paw)
+        mesh.vertex_groups[f"{side}Hand"].add(paw, 1.0, 'REPLACE')
     return armature, mesh
 
 
-def _key_hips(armature, name):
+def _key_hips(armature, name, head_turn=HEAD_TURN):
     action = bpy.data.actions.new(name)
     armature.animation_data_create().action = action
     hips = armature.pose.bones["Hips"]
@@ -58,7 +98,7 @@ def _key_hips(armature, name):
         frame = 0.8 * (step + 1)
         hips.location = armature.data.bones["Hips"].matrix_local.inverted().to_3x3() @ (ROOT_DRIFT * t)
         hips.keyframe_insert("location", frame=frame)
-        head.rotation_euler = (HEAD_TURN * t, 0, 0)
+        head.rotation_euler = (head_turn * t, 0, 0)
         head.keyframe_insert("rotation_euler", frame=frame)
     for curve in build_rigged.fcurves(action):
         for point in curve.keyframe_points:
@@ -75,12 +115,12 @@ def _write(path, armature, mesh):
                               export_force_sampling=False)
 
 
-def fake_meshy_folder(folder, takes=build_rigged.BOUGHT_TAKES, hips_z=0.4):
-    armature, mesh = _fake_rig(hips_z)
+def fake_meshy_folder(folder, takes=build_rigged.TAKES, hips_z=0.4, head_turn=HEAD_TURN, cuts=30):
+    armature, mesh = _fake_rig(hips_z, cuts)
     _write(os.path.join(folder, "rigged.glb"), armature, mesh)
     for take in takes:
-        armature, mesh = _fake_rig()
-        _key_hips(armature, take)
+        armature, mesh = _fake_rig(hips_z, cuts=2)
+        _key_hips(armature, take, head_turn)
         _write(os.path.join(folder, f"take_{take}.glb"), armature, mesh)
 
 
@@ -106,16 +146,24 @@ class BuildRiggedTests(unittest.TestCase):
         self.assertEqual(len(self.armatures), 1)
         self.assertEqual(sorted(self.actions), sorted(build_rigged.TAKES))
 
-    def test_one_mesh_within_triangle_budget(self):
+    def test_meshy_mesh_kept_whole(self):
+        """No weld and no decimation: every Meshy triangle (and its shading) reaches Unity."""
         self.assertEqual(len(self.meshes), 1)
         tris = sum(len(p.vertices) - 2 for p in self.meshes[0].data.polygons)
-        self.assertLessEqual(tris, build_rigged.TRIANGLE_BUDGET)
+        self.assertEqual(tris, 11532)
 
-    def test_uvs_in_atlas_cells(self):
-        uv = self.meshes[0].data.uv_layers.active.data
-        for poly in self.meshes[0].data.polygons:
-            cells = {(int(uv[li].uv.x * 8), int(uv[li].uv.y * 4)) for li in poly.loop_indices}
-            self.assertEqual(len(cells), 1, f"face {poly.index} spans {cells}")
+    def test_blink_texture_has_the_eyes_shut(self):
+        image = bpy.data.images.load(os.path.splitext(self.out)[0] + ".png")
+        blink = bpy.data.images.load(os.path.splitext(self.out)[0] + "_Blink.png")
+        self.assertEqual(tuple(blink.size), tuple(image.size))
+        for u, v in EYE_UVS:
+            self.assertLess(_texel(image, u, v + 0.03).sum(), 0.5)            # open: dark eye
+            self.assertTrue(np.allclose(_texel(blink, u, v + 0.03), FUR, atol=0.08))  # shut: fur lid
+        self.assertTrue(np.allclose(_texel(blink, 0.5, 0.3), _texel(image, 0.5, 0.3)))
+
+    def test_texture_written_beside_the_fbx(self):
+        image = bpy.data.images.load(os.path.splitext(self.out)[0] + ".png")
+        self.assertEqual(tuple(image.size), (build_rigged.TEXTURE_SIZE, build_rigged.TEXTURE_SIZE))
 
     def _pose(self, action, frame):
         armature = self.armatures[0]
@@ -146,19 +194,6 @@ class BuildRiggedTests(unittest.TestCase):
                 _, _, low = self._pose(action, frame)
                 self.assertAlmostEqual(low, 0.0, delta=0.005, msg=f"{name} frame {frame}: lowest point at {low:.3f}")
 
-    def test_sit_down_is_stand_up_backwards(self):
-        def ends(name):
-            action = self.actions[name]
-            start, end = (int(f) for f in action.frame_range)
-            return self._pose(action, start)[1], self._pose(action, end)[1]
-        up_start, up_end = ends("StandUp")
-        down_start, down_end = ends("SitDown")
-        motion = (up_start - up_end).length
-        self.assertGreater(motion, 0.05, "the fake StandUp must move the head")
-        tolerance = 0.25 * motion  # FBX bakes whole frames and Meshy keys between them (~8%); not reversed = 100%
-        self.assertLess((down_start - up_end).length, tolerance, "SitDown must start where StandUp ends")
-        self.assertLess((down_end - up_start).length, tolerance, "SitDown must end where StandUp starts")
-
     def test_rest_height_kept_from_meshy(self):
         zs = [(self.meshes[0].matrix_world @ v.co).z for v in self.meshes[0].data.vertices]
         self.assertAlmostEqual(max(zs) - min(zs), 1.0, delta=0.02)
@@ -167,8 +202,15 @@ class BuildRiggedTests(unittest.TestCase):
 class MissingTakeTests(unittest.TestCase):
     def test_missing_take_fails_clearly(self):
         src = tempfile.mkdtemp()
-        fake_meshy_folder(src, takes=[t for t in build_rigged.BOUGHT_TAKES if t != "Dance"])
+        fake_meshy_folder(src, takes=[t for t in build_rigged.TAKES if t != "Dance"])
         with self.assertRaisesRegex(FileNotFoundError, "Dance"):
+            build_rigged.build(src, os.path.join(tempfile.mkdtemp(), "Cat.fbx"))
+        shutil.rmtree(src)
+
+    def test_mesh_over_budget_fails_clearly(self):
+        src = tempfile.mkdtemp()
+        fake_meshy_folder(src, cuts=40)  # 20,172 triangles
+        with self.assertRaisesRegex(ValueError, "budget"):
             build_rigged.build(src, os.path.join(tempfile.mkdtemp(), "Cat.fbx"))
         shutil.rmtree(src)
 
@@ -263,36 +305,112 @@ class RetargetTests(unittest.TestCase):
                 self.assertAlmostEqual(low, 0.0, delta=0.005, msg=f"{name} frame {frame}: lowest point at {low:.3f}")
 
 
-class SmallIslandTests(unittest.TestCase):
-    """A 6×6 grid of quads coloured white, with a big charcoal patch (an eye) and a lone charcoal face (a stripe bit)."""
+class OwnTakeTests(unittest.TestCase):
+    """A coat whose folder holds its own Meshy take plays that one; the rest still come from the orange cat."""
 
-    WHITE, DARK = palette.CELLS["white"], palette.CELLS["charcoal"]
+    OWN_TURN = 0.5
 
-    def setUp(self):
-        export.reset()
-        bpy.ops.mesh.primitive_grid_add(x_subdivisions=6, y_subdivisions=6, size=6)
-        self.mesh = bpy.context.object
-        self.cells = {p.index: self.WHITE for p in self.mesh.data.polygons}
-        self.eye = [p.index for p in self.mesh.data.polygons if p.center.x < -1 and p.center.y < -1]  # 2×2 corner
-        self.speck = next(p.index for p in self.mesh.data.polygons if 1.4 < p.center.x < 1.6 and 1.4 < p.center.y < 1.6)
-        for face in self.eye + [self.speck]:
-            self.cells[face] = self.DARK
+    @classmethod
+    def setUpClass(cls):
+        cls.takes_dir, cls.rig_dir = tempfile.mkdtemp(), tempfile.mkdtemp()
+        fake_meshy_folder(cls.takes_dir)
+        fake_meshy_folder(cls.rig_dir, takes=(), hips_z=0.25)
+        armature, mesh = _fake_rig(0.25, cuts=2)
+        _key_hips(armature, "Cheer", cls.OWN_TURN)
+        _write(os.path.join(cls.rig_dir, "take_Cheer.glb"), armature, mesh)
+        cls.out = os.path.join(tempfile.mkdtemp(), "Cat_Own.fbx")
+        build_rigged.build(cls.rig_dir, cls.out, takes_dir=cls.takes_dir)
+        cls.armatures, cls.meshes = _import_fbx(cls.out)
+        cls.actions = {a.name.split("|")[-1]: a for a in bpy.data.actions}
 
-    def test_small_island_takes_the_colour_around_it(self):
-        result = build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
-        self.assertEqual(result[self.speck], self.WHITE)
+    @classmethod
+    def tearDownClass(cls):
+        for folder in (cls.takes_dir, cls.rig_dir, os.path.dirname(cls.out)):
+            shutil.rmtree(folder, ignore_errors=True)
 
-    def test_big_island_stays(self):
-        result = build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
-        self.assertTrue(all(result[face] == self.DARK for face in self.eye))
+    def _head_turn(self, take):
+        armature = self.armatures[0]
+        action = self.actions[take]
+        start, end = (int(f) for f in action.frame_range)
+        BuildRiggedTests._pose(self, action, start)
+        first = (armature.matrix_world.to_3x3() @ armature.pose.bones["Head"].matrix.to_3x3()).to_quaternion()
+        BuildRiggedTests._pose(self, action, end)
+        last = (armature.matrix_world.to_3x3() @ armature.pose.bones["Head"].matrix.to_3x3()).to_quaternion()
+        return first.rotation_difference(last).angle
 
-    def test_other_colours_untouched(self):
-        cells = dict(self.cells)
-        cells[self.speck] = palette.CELLS["pink"]  # a nose: small, but not a colour we clean up
-        result = build_rigged.merge_small_islands(self.mesh, cells, {self.DARK: 3})
-        self.assertEqual(result[self.speck], palette.CELLS["pink"])
+    def test_own_take_played(self):
+        self.assertAlmostEqual(self._head_turn("Cheer"), self.OWN_TURN, delta=0.1)
 
-    def test_input_not_changed(self):
-        before = dict(self.cells)
-        build_rigged.merge_small_islands(self.mesh, self.cells, {self.DARK: 3})
-        self.assertEqual(self.cells, before)
+    def test_missing_own_takes_come_from_orange(self):
+        self.assertAlmostEqual(self._head_turn("Guard"), HEAD_TURN, delta=0.15)
+
+
+def _rig_with_shoulder():
+    """Meshy's skinning on a big head: shoulder weight reaches up into the cheeks."""
+    export.reset()
+    bpy.ops.object.armature_add(location=(0, 0, 0))
+    armature = bpy.context.object
+    bpy.ops.object.mode_set(mode='EDIT')
+    bones = armature.data.edit_bones
+    spine = bones[0]
+    spine.name, spine.head, spine.tail = "Spine", (0, 0, 0), (0, 0, 0.4)
+    for name, head, tail, parent in (("neck", (0, 0, 0.4), (0, 0, 0.5), "Spine"),
+                                     ("Head", (0, 0, 0.5), (0, 0, 1.0), "neck"),
+                                     ("LeftShoulder", (0, 0, 0.38), (0.3, 0, 0.38), "Spine")):
+        bone = bones.new(name)
+        bone.head, bone.tail, bone.parent = head, tail, bones[parent]
+    bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.5))
+    mesh = bpy.context.object
+    bpy.ops.object.transform_apply(location=True, scale=True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    bpy.ops.mesh.subdivide(number_cuts=10)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    head = mesh.vertex_groups.new(name="Head")
+    shoulder = mesh.vertex_groups.new(name="LeftShoulder")
+    spine_group = mesh.vertex_groups.new(name="Spine")
+    for v in mesh.data.vertices:
+        if v.co.z >= 0.4:
+            head.add([v.index], 0.8, 'REPLACE')
+            shoulder.add([v.index], 0.2, 'REPLACE')
+        else:
+            spine_group.add([v.index], 0.6, 'REPLACE')
+            shoulder.add([v.index], 0.4, 'REPLACE')
+    mesh.parent = armature
+    mesh.modifiers.new("Armature", 'ARMATURE').object = armature
+    return armature, mesh
+
+
+def _weights(mesh, v):
+    names = {g.index: g.name for g in mesh.vertex_groups}
+    return {names[g.group]: g.weight for g in v.groups if g.weight > 0}
+
+
+class HeadWeightTests(unittest.TestCase):
+    """Raised arms must not drag the face: above the neck only the head bones move the mesh."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.armature, cls.mesh = _rig_with_shoulder()
+        build_rigged.keep_head_rigid(cls.armature, cls.mesh)
+
+    def test_head_points_take_no_arm_weight(self):
+        for v in self.mesh.data.vertices:
+            if v.co.z >= 0.5:
+                weights = _weights(self.mesh, v)
+                self.assertNotIn("LeftShoulder", weights, f"vertex at z={v.co.z:.2f}")
+                self.assertAlmostEqual(weights["Head"], 1.0, places=4)
+
+    def test_body_points_keep_their_weights(self):
+        for v in self.mesh.data.vertices:
+            if v.co.z < 0.4:
+                self.assertAlmostEqual(_weights(self.mesh, v)["LeftShoulder"], 0.4, places=4)
+
+    def test_neck_blends_between(self):
+        """Between the neck joint and the head joint the arm weight fades out, so the join doesn't crease."""
+        mid = [v for v in self.mesh.data.vertices if 0.42 < v.co.z < 0.48]
+        self.assertTrue(mid)
+        for v in mid:
+            shoulder = _weights(self.mesh, v).get("LeftShoulder", 0.0)
+            self.assertGreater(shoulder, 0.0)
+            self.assertLess(shoulder, 0.2)

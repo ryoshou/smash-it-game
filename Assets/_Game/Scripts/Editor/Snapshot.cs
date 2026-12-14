@@ -26,7 +26,7 @@ namespace Game.Editor
 
         /// <summary>Command line: -snapshotOut path.png [-snapshotLevel n] [-snapshotBreak] [-snapshotCatPose Take:seconds]
         /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own)
-        /// [-snapshotSize WxH] (another device's pixels, e.g. 1536x2048 for an iPad) [-snapshotSkin Cat_Calico] (show that cat)
+        /// [-snapshotSize WxH] (another device's pixels, e.g. 1536x2048 for an iPad) [-snapshotSkin Cat_Calico] (show that cat) [-snapshotEyesShut] (its blink)
         /// [-snapshotSheet a,b,c] (those levels side by side in one image, SheetColumns wide, each SheetCell pixels).</summary>
         public static void FromCommandLine()
         {
@@ -52,7 +52,7 @@ namespace Game.Editor
                 return;
             }
             Capture(output, level, null, stageBreak, Arg(args, "-snapshotCatPose"), Arg(args, "-snapshotScreen"), theme, stageWin,
-                Arg(args, "-snapshotSkin"));
+                Arg(args, "-snapshotSkin"), Array.IndexOf(args, "-snapshotEyesShut") >= 0);
         }
 
         public static void Capture(string output, int levelIndex, bool stageBreak, string catPose = null, string screen = null) =>
@@ -62,7 +62,7 @@ namespace Game.Editor
         public static void Capture(string output, LevelDef layout) => Capture(output, 0, layout, false, null, null);
 
         private static void Capture(string output, int levelIndex, LevelDef layout, bool stageBreak, string catPose, string screen,
-            string themeOverride = null, bool stageWin = false, string skin = null)
+            string themeOverride = null, bool stageWin = false, string skin = null, bool eyesShut = false)
         {
             // Opening the scene destroys an unsaved level, so carry it across as JSON.
             string layoutJson = layout != null ? JsonUtility.ToJson(layout) : null;
@@ -83,6 +83,7 @@ namespace Game.Editor
             if (stageWin) Burst(VfxBuilder.LoadConfetti().gameObject, WinConfettiAt, WinConfettiSeconds);
             var cat = ShowCat(skin);
             if (catPose != null) PoseCat(cat, catPose);
+            if (eyesShut) cat.CurrentAnimator.GetComponent<Game.Juice.CatBlink>().Show(true);
             if (screen != null) ShowScreen(screen, levelIndex, levels);
             DrawBands();
             Render(Camera.main, output);

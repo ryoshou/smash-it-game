@@ -118,7 +118,10 @@ namespace Game.Editor
             box.size = size;
         }
 
-        internal static Transform ArtVisual(Transform parent, string model, string atlas, Vector3 localPosition, float scale)
+        internal static Transform ArtVisual(Transform parent, string model, string atlas, Vector3 localPosition, float scale) =>
+            ArtVisual(parent, model, AtlasMaterialBuilder.Load(atlas), localPosition, scale);
+
+        internal static Transform ArtVisual(Transform parent, string model, Material material, Vector3 localPosition, float scale)
         {
             var asset = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Art/" + model)
                         ?? throw new FileNotFoundException($"Model missing: {model}");
@@ -126,7 +129,6 @@ namespace Game.Editor
             visual.name = "Visual";
             visual.localPosition = localPosition;
             visual.localScale = Vector3.one * scale;
-            var material = AtlasMaterialBuilder.Load(atlas);
             foreach (var renderer in visual.GetComponentsInChildren<Renderer>()) renderer.sharedMaterial = material;
             return visual;
         }
@@ -141,9 +143,12 @@ namespace Game.Editor
             body.linearDamping = 0f;
             body.angularDamping = 0f;
             ball.AddComponent<YarnBall>();
-            ArtVisual(ball.transform, "Generated/YarnBall.fbx", "TinyTreats", Vector3.zero, 1f / YarnModelDiameter);
+            ArtVisual(ball.transform, "Generated/YarnBall.fbx", YarnMaterial(), Vector3.zero, 1f / YarnModelDiameter);
             return SavePrefab(ball, "YarnBall");
         }
+
+        /// <summary>The Meshy yarn ball keeps its own painted texture (tools/blender/meshy/fit.py).</summary>
+        internal static Material YarnMaterial() => TexturedMaterials.Load("YarnBall", "tools/blender/build.sh meshy");
 
         private static void BuildScene(GameObject deskPrefab, GameObject backDeskPrefab, GameObject ballPrefab)
         {

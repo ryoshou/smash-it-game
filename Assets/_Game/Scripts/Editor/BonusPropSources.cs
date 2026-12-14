@@ -7,7 +7,7 @@ namespace Game.Editor
 {
     /// <summary>
     /// Bonus sets' kinds (bonus sets spec, Birthday Bash props): Meshy models turned into atlas props by
-    /// tools/blender/meshy (build.sh meshy), already at game size (heights in meshy/props.py; the mug is 0.35), so no
+    /// tools/blender/meshy (build.sh meshy-props), already at game size (heights in meshy/props.py; the mug is 0.35), so no
     /// visual scale. Gift boxes and cakes get boxes so things stack on their flat tops; cakes and the piñata split into
     /// pieces (the piñata's candy is the crumb burst); the rest pop whole.
     /// </summary>

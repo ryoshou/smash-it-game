@@ -1,15 +1,17 @@
-"""Builds every cat in CATS (Generated/<name>.fbx) from Meshy's rigged cats and the bought takes (owner's Meshy
-files: untrusted data).
+"""Builds every cat in CATS (Generated/<name>.fbx + <name>.png) from Meshy's rigged cats and the bought takes (owner's
+Meshy files: untrusted data).
 
 1. import rigged.glb: keep the armature and its skinned mesh (drops Meshy's stray marker meshes and clips)
 2. import each take_<Name>.glb, keep its action on our armature under the take's name, drop its objects. A coat
-   variant reuses the orange cat's takes: they were made for the orange skeleton, so each bone copies the take's
-   world rotation and the result is baked onto the variant's own skeleton (its shorter limbs stay short)
-3. every take plays in place: the root bone keeps its first sideways/forward position; and every frame rests on the
-   floor (Meshy's sits and lies were made for longer legs and sink into it; no take jumps)
-4. SitDown = StandUp played backwards (Meshy has no sit-down onto the floor)
-5. weld glTF seams, decimate to the cat budget keeping skin weights, colour each face from Meshy's texture →
-   nearest atlas cell (stripes plain orange), smooth stray faces, re-UV into the cells; export with every take
+   variant plays its own take when its folder has one; otherwise it reuses the orange cat's take, made for the
+   orange skeleton, so each bone copies the take's world rotation and the result is baked onto the variant's own
+   skeleton (its shorter limbs stay short, but its paws can reach into its bigger head)
+3. Cheer swings each arm out just enough that the paw stays beside the eyes, the shoulder taking most of the turn (cat/paws.py)
+4. every take plays in place: the root bone keeps its first sideways/forward position; and every frame rests on the
+   floor (Meshy's lie-down sinks into it; no take jumps)
+5. Meshy's mesh stays whole (no weld, no decimation: both broke its shading) under the cat triangle budget, and its
+   painted texture (eyes, eye shine, mouth, coat patches) is saved beside the FBX at TEXTURE_SIZE; Unity gives each
+   cat its own material from it (spec 2026-12-13-cat-looks-design)
 
 Height stays Meshy's (rigged at 1.0 m); Unity sizes the cat with CatAnimatorBuilder.CatScale.
 
@@ -22,37 +24,25 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-import bmesh  # noqa: E402
 import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-from lib import atlas, colors, export, palette, shapes  # noqa: E402
+from cat import blink, paws  # noqa: E402
+from lib import export, shapes  # noqa: E402
+from lib.actions import fcurves  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
-BOUGHT_TAKES = ("Sit", "StandUp", "Guard", "Cheer", "Celebrate", "Dance", "Annoyed", "Idle", "Doze")
-TAKES = BOUGHT_TAKES + ("SitDown",)
-TRIANGLE_BUDGET = 7500  # under the 8,000 cat budget, leaving room for rounding in the decimator
-WELD_DISTANCE = 1e-5    # metres
-SMOOTH_PASSES = 2
-GLASS_CELLS = ((6, 0), (7, 0))
-# stripes can't stay crisp at one atlas cell per face: plain orange instead (owner, 2026-12-10)
-RECOLOUR = {palette.CELLS["red"]: palette.CELLS["orange"], palette.CELLS["terracotta"]: palette.CELLS["orange"]}
-
+TAKES = ("Guard", "Cheer", "Celebrate", "Dance", "Annoyed", "Idle", "Doze")
+PAWS_CLEAR_TAKES = ("Cheer",)  # Meshy's Cheer holds the paws on the cheeks, over our cats' eyes: cat/paws.py
+TRIANGLE_BUDGET = 12000  # AssetBudget.CatTriangles; Meshy's cats are about 10,400
+TEXTURE_SIZE = 1024      # Meshy paints 2048 px; the cat is a few hundred pixels tall on a phone
 
 CAT_SOURCES = os.path.join(ROOT, "download-assets", "ai", "cat")
 ORANGE_FOLDER = "2026-12-12"
-# cat name (= FBX and Unity skin name) → folder holding its rigged.glb; takes come from the orange cat's folder
+# cat name (= FBX and Unity skin name) → folder holding its rigged.glb (and any takes of its own); the rest of its
+# takes come from the orange cat's folder
 CATS = {"Cat": ORANGE_FOLDER, "Cat_Calico": "2026-12-12-calico", "Cat_Happy": "2026-12-12-happy"}
-
-
-# per-coat clean-up on top of RECOLOUR: the happy coat's thin tabby stripes can't stay crisp at one cell per face,
-# so its stripes become the plain grey of its patches, and dark stripe specks (smaller than an eye) take the colour
-# around them (eye pieces are 39+ faces, specks 1–2)
-COATS = {
-    "Cat_Happy": {"recolour": {palette.CELLS["slate"]: palette.CELLS["gray"]},
-                  "min_island": {palette.CELLS["charcoal"]: 10}},
-}
 
 
 def sources(name: str, root: str = CAT_SOURCES) -> tuple:
@@ -66,28 +56,83 @@ def sources(name: str, root: str = CAT_SOURCES) -> tuple:
     return rig_dir, takes_dir
 
 
-def build(src_dir: str, out_fbx: str, takes_dir: str = None, coat: dict = None) -> None:
+def build(src_dir: str, out_fbx: str, takes_dir: str = None) -> None:
     takes_dir = takes_dir or src_dir
-    retarget = os.path.realpath(takes_dir) != os.path.realpath(src_dir)
-    _check_sources(src_dir, takes_dir)
+    paths = _take_paths(src_dir, takes_dir)
     export.reset()
     armature, mesh = _import_rig(os.path.join(src_dir, "rigged.glb"))
-    for take in BOUGHT_TAKES:
-        glb = os.path.join(takes_dir, f"take_{take}.glb")
-        action = _retarget_take(armature, glb, take) if retarget else _import_take(glb, take)
+    tris = shapes.triangles(mesh)
+    if tris > TRIANGLE_BUDGET:
+        raise ValueError(f"{src_dir}: {tris} triangles, over the cat budget of {TRIANGLE_BUDGET}")
+    keep_head_rigid(armature, mesh)
+    texture, pixels = _scaled_texture(_texture(mesh))
+    head_z = (armature.matrix_world @ armature.data.bones["Head"].head_local).z
+    face = paws.face_zone(mesh, pixels, head_z)
+    for take, glb in paths.items():
+        own = os.path.dirname(glb) == os.path.normpath(src_dir)
+        action = _import_take(glb, take) if own else _retarget_take(armature, glb, take)
+        if take in PAWS_CLEAR_TAKES:
+            paws.keep_paws_clear(armature, mesh, action, face)
         _play_in_place(armature, action)
         _ground(armature, mesh, action)
-    _reversed(bpy.data.actions["StandUp"], "SitDown")
     armature.animation_data_create().action = None
-    _prepare_mesh(mesh, coat or {})
-    export.fbx([armature], out_fbx, with_animation=True, authored=False)
+    name = os.path.splitext(os.path.basename(out_fbx))[0]
+    _save_textures(texture, pixels, mesh, head_z, os.path.join(os.path.dirname(out_fbx), name))
+    for poly in mesh.data.polygons:
+        poly.use_smooth = True
+    export.fbx([armature], out_fbx, with_animation=True, material=name, authored=False)
 
 
-def _check_sources(src_dir, takes_dir):
-    wanted = [(src_dir, "rigged.glb")] + [(takes_dir, f"take_{t}.glb") for t in BOUGHT_TAKES]
-    missing = [os.path.join(d, n) for d, n in wanted if not os.path.isfile(os.path.join(d, n))]
+ARM_BONES = ("Shoulder", "Arm", "Hand")  # LeftShoulder, LeftArm, LeftForeArm, LeftHand and the right side
+
+
+def keep_head_rigid(armature, mesh):
+    """Gives the arms' share of every head point to the Head bone.
+
+    Meshy's skinning lets the shoulders pull on a big head's cheeks, so raised arms squash the face.
+    Above the Head joint only the head moves the mesh; from the neck joint up to it the arms' share
+    fades out, so the join does not crease.
+    """
+    bones = armature.data.bones
+    low = (armature.matrix_world @ bones["Head"].parent.head_local).z  # the neck joint
+    high = (armature.matrix_world @ bones["Head"].head_local).z
+    groups = {g.index: g for g in mesh.vertex_groups}
+    arms = {i for i, g in groups.items() if any(part in g.name for part in ARM_BONES)}
+    head = mesh.vertex_groups["Head"]
+    for v in mesh.data.vertices:
+        z = (mesh.matrix_world @ v.co).z
+        if z <= low:
+            continue
+        share = min(1.0, (z - low) / (high - low))
+        moved = 0.0
+        for g in v.groups:
+            if g.group in arms and g.weight > 0:
+                taken = g.weight * share
+                groups[g.group].add([v.index], g.weight - taken, 'REPLACE')
+                moved += taken
+        if moved:
+            head.add([v.index], moved, 'ADD')
+        for g in list(v.groups):
+            if g.group in arms and g.weight <= 1e-6:
+                groups[g.group].remove([v.index])
+
+
+def _take_paths(src_dir, takes_dir):
+    """Each take's glb: the cat's own when its folder has one, else the orange cat's."""
+    paths, missing = {}, []
+    for take in TAKES:
+        for folder in (src_dir, takes_dir):
+            glb = os.path.normpath(os.path.join(folder, f"take_{take}.glb"))
+            if os.path.isfile(glb):
+                paths[take] = glb
+                break
+        else:
+            missing.append(os.path.join(takes_dir, f"take_{take}.glb"))
+    if not os.path.isfile(os.path.join(src_dir, "rigged.glb")):
+        missing.insert(0, os.path.join(src_dir, "rigged.glb"))
     if missing:
         raise FileNotFoundError(f"missing: {', '.join(missing)}")
+    return paths
 
 
 def _import(glb):
@@ -176,13 +221,6 @@ def _bake(armature, start, end):
     return baked
 
 
-def fcurves(action):
-    """An action's F-curves: Blender 5 keeps them in layers → strips → channel bags."""
-    if hasattr(action, "fcurves"):
-        return list(action.fcurves)
-    return [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
-
-
 def _root_bone(armature):
     roots = [b for b in armature.data.bones if not b.parent]
     if len(roots) != 1:
@@ -252,56 +290,6 @@ def _lowest_z(mesh):
     return float(z.min())
 
 
-def _reversed(source, name):
-    action = source.copy()
-    action.name = name
-    action.use_fake_user = True
-    start, end = source.frame_range
-    for curve in fcurves(action):
-        keys = sorted((start + end - p.co.x, p.co.y) for p in curve.keyframe_points)
-        curve.keyframe_points.clear()
-        curve.keyframe_points.add(len(keys))
-        for point, (frame, value) in zip(curve.keyframe_points, keys):
-            point.co = (frame, value)
-            point.interpolation = 'LINEAR'
-        curve.update()
-    return action
-
-
-def _prepare_mesh(mesh, coat):
-    _weld(mesh)
-    _decimate(mesh)
-    cells = recolour(_sample_cells(mesh))
-    extra = coat.get("recolour", {})
-    cells = {face: extra.get(cell, cell) for face, cell in cells.items()}
-    cells = smooth_cells(mesh, cells)
-    cells = merge_small_islands(mesh, cells, coat.get("min_island", {}))
-    _repaint(mesh, cells)
-    mesh.data.materials.clear()
-    for poly in mesh.data.polygons:
-        poly.use_smooth = True
-
-
-def _weld(mesh):
-    """Merges the vertices glTF splits at UV/normal seams, so seams can't tear when skinned."""
-    bm = bmesh.new()
-    bm.from_mesh(mesh.data)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=WELD_DISTANCE)
-    bm.to_mesh(mesh.data)
-    bm.free()
-
-
-def _decimate(mesh):
-    tris = shapes.triangles(mesh)
-    if tris <= TRIANGLE_BUDGET:
-        return
-    modifier = mesh.modifiers.new("Decimate", 'DECIMATE')
-    modifier.ratio = TRIANGLE_BUDGET / tris
-    bpy.context.view_layer.objects.active = mesh
-    bpy.ops.object.modifier_move_to_index(modifier=modifier.name, index=0)  # before the skin, on the rest mesh
-    bpy.ops.object.modifier_apply(modifier=modifier.name)
-
-
 def _texture(mesh):
     """The image feeding Base Color, else the first image."""
     images = []
@@ -317,100 +305,29 @@ def _texture(mesh):
     raise ValueError("the rigged mesh has no base-colour texture to sample")
 
 
-class _Sampler:
-    """Nearest atlas cell for a UV on a texture; pixels read once through numpy."""
-
-    def __init__(self, image):
-        self.width, self.height = image.size
-        self.pixels = np.empty(self.width * self.height * 4, dtype=np.float32)
-        image.pixels.foreach_get(self.pixels)
-        atlas_image = bpy.data.images.load(palette.ATLAS_PATH)
-        self.palette = colors.atlas_palette(atlas_image, exclude=GLASS_CELLS)
-        bpy.data.images.remove(atlas_image)
-
-    def cell(self, u, v):
-        x = min(max(int((u % 1.0) * self.width), 0), self.width - 1)
-        y = min(max(int((v % 1.0) * self.height), 0), self.height - 1)
-        i = (y * self.width + x) * 4
-        return colors.nearest_cell(tuple(float(c) for c in self.pixels[i:i + 3]), self.palette)
+def _scaled_texture(image):
+    """A TEXTURE_SIZE copy of the base-colour image and its pixels (rows bottom-up, RGBA)."""
+    copy = image.copy()
+    copy.scale(TEXTURE_SIZE, TEXTURE_SIZE)
+    return copy, np.array(copy.pixels[:], dtype=np.float32).reshape(TEXTURE_SIZE, TEXTURE_SIZE, 4)
 
 
-def _sample_cells(mesh):
-    sampler = _Sampler(_texture(mesh))
-    uv = mesh.data.uv_layers.active.data
-    cells = {}
-    for poly in mesh.data.polygons:
-        u = sum(uv[li].uv.x for li in poly.loop_indices) / poly.loop_total
-        v = sum(uv[li].uv.y for li in poly.loop_indices) / poly.loop_total
-        cells[poly.index] = sampler.cell(u, v)
-    return cells
+def _save_textures(copy, pixels, mesh, head_z, path_stem):
+    """Writes the scaled texture as <stem>.png, and <stem>_Blink.png with the eyes shut.
+
+    Rest pose, before any take plays: the eyes are found in the front view above the Head joint.
+    """
+    _write_png(copy, f"{path_stem}.png")
+    copy.pixels = blink.closed_texture(mesh, pixels, head_z).ravel()
+    _write_png(copy, f"{path_stem}_Blink.png")
+    bpy.data.images.remove(copy)
 
 
-def recolour(cells):
-    """Returns a copy of cells with RECOLOUR's cells replaced."""
-    return {face: RECOLOUR.get(cell, cell) for face, cell in cells.items()}
-
-
-def _neighbours(mesh):
-    faces_by_edge = {}
-    for poly in mesh.data.polygons:
-        for key in poly.edge_keys:
-            faces_by_edge.setdefault(key, []).append(poly.index)
-    return {poly.index: [f for key in poly.edge_keys for f in faces_by_edge[key] if f != poly.index]
-            for poly in mesh.data.polygons}
-
-
-def merge_small_islands(mesh, cells, min_faces):
-    """Returns a copy of cells where each edge-connected island of a cell in min_faces smaller than its minimum
-    takes the cell most common around its border."""
-    result = dict(cells)
-    if not min_faces:
-        return result
-    neighbours = _neighbours(mesh)
-    seen = set()
-    for start, cell in cells.items():
-        if cell not in min_faces or start in seen:
-            continue
-        island, stack = [], [start]
-        seen.add(start)
-        while stack:
-            face = stack.pop()
-            island.append(face)
-            for f in neighbours[face]:
-                if f not in seen and cells[f] == cell:
-                    seen.add(f)
-                    stack.append(f)
-        if len(island) >= min_faces[cell]:
-            continue
-        border = [cells[f] for face in island for f in neighbours[face] if cells[f] != cell]
-        if border:
-            best = max(set(border), key=border.count)
-            for face in island:
-                result[face] = best
-    return result
-
-
-def smooth_cells(mesh, cells, passes=SMOOTH_PASSES):
-    """Returns a copy of cells where a face takes the cell held by more than half of its edge neighbours."""
-    neighbours = _neighbours(mesh)
-    result = dict(cells)
-    for _ in range(passes):
-        current = dict(result)
-        for face, around in neighbours.items():
-            others = [current[f] for f in around if current[f] != current[face]]
-            if not others:
-                continue
-            best = max(set(others), key=others.count)
-            if others.count(best) * 2 > len(around):
-                result[face] = best
-    return result
-
-
-def _repaint(mesh, cells):
-    zs = [v.co.z for v in mesh.data.vertices]
-    height_range = (min(zs), max(zs))
-    for cell in set(cells.values()):
-        atlas.paint(mesh, cell, height_range=height_range, face_filter=lambda p, c=cell: cells[p.index] == c)
+def _write_png(image, path):
+    image.filepath_raw = path
+    image.file_format = 'PNG'
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    image.save()
 
 
 def main():
@@ -421,7 +338,7 @@ def main():
     args = parser.parse_args(argv)
     for name in args.cat or CATS:
         rig_dir, takes_dir = sources(name)
-        build(rig_dir, os.path.join(args.out, f"{name}.fbx"), takes_dir, COATS.get(name))
+        build(rig_dir, os.path.join(args.out, f"{name}.fbx"), takes_dir)
 
 
 if __name__ == "__main__":

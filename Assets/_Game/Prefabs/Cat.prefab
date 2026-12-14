@@ -99,7 +99,7 @@ PrefabInstance:
     - target: {fileID: 8111781155169087978, guid: e7522bddc560241a0be49cc22ba9605e, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 420d86409990d416d93f0dcce9d7d4a1, type: 2}
+      objectReference: {fileID: 2100000, guid: a1ad0c201bd0f41d5841923e31be2c25, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -107,6 +107,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e7522bddc560241a0be49cc22ba9605e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 944767609577863578}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e7522bddc560241a0be49cc22ba9605e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6577892704615122751}
   m_SourcePrefab: {fileID: 100100000, guid: e7522bddc560241a0be49cc22ba9605e, type: 3}
 --- !u!4 &1217284496660516635 stripped
 Transform:
@@ -140,3 +143,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6577892704615122751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994946614325286305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e8a27188627144219b3a8f8df0ce04f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Game.Juice.CatBlink
+  face: {fileID: 7493080802347489562}
+  closedEyes: {fileID: 2800000, guid: 163372c787db6495aa10d087d7bfdb76, type: 3}
+--- !u!137 &7493080802347489562 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8111781155169087978, guid: e7522bddc560241a0be49cc22ba9605e, type: 3}
+  m_PrefabInstance: {fileID: 1688305265402128624}
+  m_PrefabAsset: {fileID: 0}

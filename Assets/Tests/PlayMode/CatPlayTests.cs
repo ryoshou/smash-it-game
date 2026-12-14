@@ -12,8 +12,7 @@ namespace Game.Tests
     public sealed class CatPlayTests
     {
         private const float ReactSeconds = 0.5f;
-        private const float StandUpSeconds = 2.5f; // the StandUp take's length at normal speed, with room to spare
-        private const float PullToGuardSeconds = 2.5f; // a pull mid sit-down must not wait for the sit to finish
+        private const float BlendSeconds = 1f; // any blend between standing takes, with room to spare
 
         private GameBootstrap bootstrap;
         private Animator cat;
@@ -29,32 +28,32 @@ namespace Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator NewRound_CatSits()
+        public IEnumerator NewRound_CatStandsIdle()
         {
-            yield return WaitForState("Sit", ReactSeconds);
+            yield return WaitForState("Idle", ReactSeconds);
         }
 
         [UnityTest]
-        public IEnumerator PullWhileSitting_ReachesGuard()
+        public IEnumerator PullAtRest_ReachesGuard()
         {
             bootstrap.Events.RaisePullChanged(0.6f);
 
-            yield return WaitForState("Guard", StandUpSeconds + 1f);
+            yield return WaitForState("Guard", BlendSeconds);
         }
 
         [UnityTest]
-        public IEnumerator Fired_FromSitting_CatCheers()
+        public IEnumerator Fired_AtRest_CatCheers()
         {
             bootstrap.Events.RaiseFired(Vector3.forward);
 
-            yield return WaitForState("Cheer", StandUpSeconds + 1f);
+            yield return WaitForState("Cheer", BlendSeconds);
         }
 
         [UnityTest]
         public IEnumerator RoundWon_WhileCheering_CatDances()
         {
             bootstrap.Events.RaiseFired(Vector3.forward);
-            yield return WaitForState("Cheer", StandUpSeconds + 1f);
+            yield return WaitForState("Cheer", BlendSeconds);
 
             bootstrap.Events.RaiseRoundEnded(RoundState.Won);
 
@@ -71,38 +70,35 @@ namespace Game.Tests
         }
 
         [UnityTest]
-        public IEnumerator PullReleasedWithoutShot_CatSitsBackDown()
+        public IEnumerator PullReleasedWithoutShot_CatBackToIdle()
         {
             bootstrap.Events.RaisePullChanged(0.6f);
-            yield return WaitForState("Guard", StandUpSeconds + 1f);
+            yield return WaitForState("Guard", BlendSeconds);
 
             bootstrap.Events.RaisePullChanged(0f);
 
-            yield return WaitForState("Sit", bootstrap.Juice.catSitDelaySeconds + StandUpSeconds + 1f);
+            yield return WaitForState("Idle", BlendSeconds);
         }
 
         [UnityTest]
-        public IEnumerator RetryWhileTheBallFlies_CatSitsAgain()
+        public IEnumerator LeftAlone_CatDozes_PullWakesItIntoGuard()
+        {
+            yield return WaitForState("Doze", bootstrap.Juice.catSitDelaySeconds + bootstrap.Juice.catDozeSeconds + BlendSeconds);
+
+            bootstrap.Events.RaisePullChanged(0.6f);
+
+            yield return WaitForState("Guard", BlendSeconds + 1f);
+        }
+
+        [UnityTest]
+        public IEnumerator RetryWhileTheBallFlies_CatBackToIdle()
         {
             bootstrap.Events.RaiseFired(Vector3.forward);
-            yield return WaitForState("Cheer", StandUpSeconds + 1f);
+            yield return WaitForState("Cheer", BlendSeconds);
 
             bootstrap.Retry();
 
-            yield return WaitForState("Sit", bootstrap.Juice.catSitDelaySeconds + StandUpSeconds + 1f);
-        }
-
-        [UnityTest]
-        public IEnumerator PullDuringSitDown_ReachesGuardQuickly()
-        {
-            bootstrap.Events.RaisePullChanged(0.6f);
-            yield return WaitForState("Guard", StandUpSeconds + 1f);
-            bootstrap.Events.RaisePullChanged(0f);
-            yield return WaitForState("SitDown", bootstrap.Juice.catSitDelaySeconds + 1f);
-
-            bootstrap.Events.RaisePullChanged(0.6f);
-
-            yield return WaitForState("Guard", PullToGuardSeconds);
+            yield return WaitForState("Idle", BlendSeconds);
         }
 
         [UnityTest]
@@ -137,21 +133,21 @@ namespace Game.Tests
 
             bootstrap.Events.RaisePullChanged(0.6f);
 
-            yield return WaitForState("Guard", StandUpSeconds + 1f);
+            yield return WaitForState("Guard", BlendSeconds);
         }
 
         [UnityTest]
-        public IEnumerator NextCat_WhileCheering_NewCatSits()
+        public IEnumerator NextCat_WhileCheering_NewCatRests()
         {
             bootstrap.Events.RaiseFired(Vector3.forward);
-            yield return WaitForState("Cheer", StandUpSeconds + 1f);
+            yield return WaitForState("Cheer", BlendSeconds);
 
             bootstrap.NextCat();
             cat = Object.FindAnyObjectByType<CatRoster>().CurrentAnimator;
 
-            yield return WaitForState("Sit", ReactSeconds);
+            yield return WaitForState("Idle", ReactSeconds);
             yield return new WaitForSeconds(bootstrap.Juice.catSitDelaySeconds + 0.5f);
-            Assert.IsTrue(cat.GetCurrentAnimatorStateInfo(0).IsName("Sit"), "the new cat should stay sitting");
+            Assert.IsTrue(cat.GetCurrentAnimatorStateInfo(0).IsName("Idle"), "the new cat should stay at rest");
         }
 
         private static string[] ActiveCats(CatRoster roster) =>
