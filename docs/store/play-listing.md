@@ -38,4 +38,4 @@ Privacy policy: https://ryoshou.github.io/smash-it-game/privacy/
 ## Graphics
 - App icon 512×512: `docs/store/play-icon-512.png`
 - Feature graphic 1024×500: `docs/store/feature-graphic.png`
-- Phone screenshots (1080×1920): `docs/store/screenshots/` — 01 Home Office, 02 Kitchen, 03 Café, 04 Haunted Hall, 05 room cleared, 06 room map
+- Phone screenshots (1080×1920): `docs/store/screenshots/` — 01 Home Office (mid-smash), 02 Kitchen, 03 Café, 04 Diner, 05 Haunted Hall, 06 Toy Room, 07 room cleared, 08 room map
