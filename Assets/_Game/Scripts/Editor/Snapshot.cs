@@ -194,7 +194,7 @@ namespace Game.Editor
                     hud.gameObject.SetActive(false);
                     var home = UnityEngine.Object.FindAnyObjectByType<HomeScreen>(FindObjectsInactive.Include);
                     home.Bind(strings);
-                    home.Show(levelIndex + 1, strings.RoomName(RoomProgress.RoomNumberOf(levels, levelIndex)), true,
+                    home.Show(levelIndex + 1, true,
                         () => { }, () => { }, () => { }, () => { });
                     break;
                 case "pause":

@@ -41,7 +41,7 @@ namespace Game.Editor
         private const float PauseMessageBottom = 20f;
         private const float PauseMessageHeight = 50f;
         private const float HomeGap = 24f;
-        // The room's ribbon over Play's top edge (owner, 2026-12-10): it dips RibbonOverlap into the button.
+        // The level's ribbon over Play's top edge (owner, 2026-12-10; level instead of the room's name 2026-12-14): it dips RibbonOverlap into the button.
         private const float PlayTop = 0.51f;
         private const float RibbonWidth = 560f;
         private const float RibbonHeight = 110f;
@@ -138,7 +138,7 @@ namespace Game.Editor
         }
 
         /// <summary>
-        /// No backdrop: the desk and the cat show through. The owner's layout (2026-11-12, level moved onto Play 2026-12-10): the
+        /// No backdrop: the desk and the cat show through. The owner's layout (2026-11-12, level on a ribbon over Play 2026-12-14): the
         /// settings gear top right with No Ads under it, the title, Play and Rooms (centred under it) on the floor
         /// between the desk and the slingshot, where the thumb is, so the cat and the slingshot stay in view.
         /// </summary>
@@ -170,15 +170,15 @@ namespace Game.Editor
                 CandyLook.Blue);
             // Built after Play, so it draws over the button's top edge.
             var playTop = new Vector2(0.5f, PlayTop);
-            var ribbon = UiSceneParts.Rect("Room Ribbon", root, playTop, playTop,
+            var ribbon = UiSceneParts.Rect("Level Ribbon", root, playTop, playTop,
                 new Vector2(-RibbonWidth / 2f, -RibbonOverlap), new Vector2(RibbonWidth / 2f, RibbonHeight - RibbonOverlap));
-            var room = UiStyle.Tab(ribbon, UiSprites.Ribbon, RibbonHeight, RibbonTextSize);
+            var level = UiStyle.Tab(ribbon, UiSprites.Ribbon, RibbonHeight, RibbonTextSize);
 
             var component = root.gameObject.AddComponent<HomeScreen>();
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             PrototypeSceneBuilder.SetReference(component, "subtitleText", subtitle);
-            PrototypeSceneBuilder.SetReference(component, "levelText", playLabel);  // Play reads "Level N"
-            PrototypeSceneBuilder.SetReference(component, "roomText", room);
+            PrototypeSceneBuilder.SetReference(component, "levelText", level);
+            PrototypeSceneBuilder.SetReference(component, "playLabel", playLabel);
             PrototypeSceneBuilder.SetReference(component, "playButton", play);
             PrototypeSceneBuilder.SetReference(component, "removeAdsButton", removeAds);
             PrototypeSceneBuilder.SetReference(component, "removeAdsLabel", removeAdsLabel);

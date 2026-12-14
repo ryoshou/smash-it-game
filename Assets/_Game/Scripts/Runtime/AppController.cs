@@ -271,8 +271,7 @@ namespace Game
         private void ShowHome()
         {
             int saved = profile.Data.levelIndex;
-            home.Show(saved + 1, strings.RoomName(RoomProgress.RoomNumberOf(bootstrap.Levels, saved)),
-                StoreUi.ShowNoAds(config.purchasesEnabled, profile.Data.removeAds),
+            home.Show(saved + 1, StoreUi.ShowNoAds(config.purchasesEnabled, profile.Data.removeAds),
                 () => PlayLevel(saved), BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
         }
 
