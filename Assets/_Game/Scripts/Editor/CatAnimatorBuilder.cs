@@ -26,16 +26,13 @@ namespace Game.Editor
         private const float DozeBlendSeconds = 0.5f;
         /// <summary>Waking from the lie-down: slower than a pose change, as getting up from the floor takes a moment.</summary>
         private const float WakeBlendSeconds = 0.4f;
-        private const float Smoothness = 0.3f; // Meshy's soft toy finish: a little sheen, no plastic shine
         private static readonly string[] LoopingTakes = { "Doze", "Guard", "Cheer", "Idle" };
         private static readonly string[] Reactions = { "Celebrate", "Dance", "Annoyed" };
 
         public static string ModelPathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}.fbx";
         private static string ControllerPathOf(string skin) => $"Assets/_Game/Animation/{skin}.controller";
         private static string PrefabPathOf(string skin) => $"Assets/_Game/Prefabs/{skin}.prefab";
-        private static string TexturePathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}.png";
         private static string BlinkTexturePathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}_Blink.png";
-        private static string MaterialPathOf(string skin) => $"Assets/_Game/Art/Materials/{skin}.mat";
 
         [MenuItem("Smash/Build Cat Animator")]
         public static GameObject[] BuildAll() => Skins.Select(Build).ToArray();
@@ -146,7 +143,7 @@ namespace Game.Editor
             var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPathOf(skin)), root.transform);
             model.name = "Model";
             model.transform.localScale = Vector3.one * CatScale;
-            var material = BuildMaterial(skin);
+            var material = TexturedMaterials.Load(skin, "tools/blender/build.sh cat-rig"); // the cats are off the shared atlas
             foreach (var renderer in model.GetComponentsInChildren<Renderer>()) renderer.sharedMaterial = material;
             if (!model.TryGetComponent(out Animator animator)) animator = model.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller;
@@ -170,26 +167,6 @@ namespace Game.Editor
             serialized.FindProperty("face").objectReferenceValue = face;
             serialized.FindProperty("closedEyes").objectReferenceValue = closedEyes;
             serialized.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        /// <summary>URP Lit with Meshy's painted texture: the cat is the one model off the shared atlas.</summary>
-        private static Material BuildMaterial(string skin)
-        {
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePathOf(skin))
-                ?? throw new FileNotFoundException($"{TexturePathOf(skin)} missing (run tools/blender/build.sh cat-rig)");
-            string path = MaterialPathOf(skin);
-            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
-            if (material == null)
-            {
-                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
-                AssetDatabase.CreateAsset(material, path);
-            }
-            material.SetTexture("_BaseMap", texture);
-            material.SetColor("_BaseColor", Color.white);
-            material.SetFloat("_Metallic", 0f);
-            material.SetFloat("_Smoothness", Smoothness);
-            EditorUtility.SetDirty(material);
-            return material;
         }
     }
 }
