@@ -1,8 +1,7 @@
 """Fits the Meshy yarn ball and slingshot (owner's Meshy Pro plan, 2026-12-13) to the game and writes
 Generated/YarnBall.fbx + .png and Generated/Slingshot.fbx + .png. Prompts and task ids: tools/blender/meshy/PROMPT.md.
 
-- Ball: centred on its origin, 0.18 m across (2 x ShotTuning.ballRadius). Meshy's strands are separate pieces with
-  hairline gaps; a solid core in a shaded yarn pink fills the inside so the floor never shows through them.
+- Ball: centred on its origin, 0.18 m across (2 x ShotTuning.ballRadius).
 - Slingshot: the red cord tie on each arm lands just under the band anchors the game has always used (x = +/-0.13,
   0.192 up, z 0), so bands and pouch stay where they are; empties BandAnchorL/R mark them.
 Each keeps Meshy's own painted texture (scaled to TEXTURE_SIZE) on a material named after the model.
@@ -27,9 +26,7 @@ MIN_TIE_POINTS = 2
 # Trimmed so the scene stays inside the Kitchen's 60,000-triangle room budget (SceneBudgetTests).
 BALL_TRIANGLES = 2000
 SLINGSHOT_TRIANGLES = 3600
-CORE_PERCENTILE = 10  # the core reaches the innermost tenth of the strands' surface
-CORE_SUBDIVISIONS = 3  # bmesh counts the icosahedron as 1: 3 is a 320-triangle sphere
-CORE_SHADE = 0.2  # the core's colour: a yarn texel this far up from the darkest (shadow between strands)
+WELD_DISTANCE = 1e-6  # glTF seam copies sit exactly on top of each other
 
 
 def is_tie_red(colours: np.ndarray) -> np.ndarray:
@@ -60,20 +57,6 @@ def ball_fit(lo: np.ndarray, hi: np.ndarray) -> tuple:
     """Uniform scale and offset centring the bounds on the origin, widest side BALL_DIAMETER."""
     scale = BALL_DIAMETER / float(np.max(hi - lo))
     return scale, -scale * (lo + hi) / 2
-
-
-def core_radius(points: np.ndarray) -> float:
-    """Radius of the solid core inside a ball centred on the origin: just under the innermost strands."""
-    return float(np.percentile(np.linalg.norm(points, axis=1), CORE_PERCENTILE))
-
-
-def shaded_texel_uv(pixels: np.ndarray, quantile: float = CORE_SHADE) -> tuple:
-    """UV of the texel (rows bottom-up, RGBA) whose brightness sits at `quantile` of the texture's: a shaded yarn pink."""
-    h, w = pixels.shape[:2]
-    brightness = pixels[..., :3] @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
-    target = np.quantile(brightness, quantile)
-    y, x = np.unravel_index(int(np.argmin(np.abs(brightness - target))), brightness.shape)
-    return (x + 0.5) / w, (y + 0.5) / h
 
 
 # ---- Blender side -------------------------------------------------------------------------------------------------
@@ -136,43 +119,37 @@ def _place(mesh, scale: float, offset: np.ndarray) -> None:
     mesh.data.transform(Matrix.Translation(Vector(offset)) @ Matrix.Scale(scale, 4))
 
 
-def _triangles(mesh) -> int:
+def triangles(mesh) -> int:
     return sum(len(p.vertices) - 2 for p in mesh.data.polygons)
 
 
-def _trim(mesh, target: int) -> None:
-    """Collapse-decimates to about `target` triangles (UVs kept); prints the count."""
+def open_edges(mesh) -> int:
+    """Edges with one face: holes, or vertices split along a texture seam."""
+    import bmesh
+    shape = bmesh.new()
+    shape.from_mesh(mesh.data)
+    count = sum(1 for e in shape.edges if e.is_boundary)
+    shape.free()
+    return count
+
+
+def trim(mesh, target: int) -> None:
+    """Welds the vertices glTF split along texture seams (UVs live on face corners, so they survive), then
+    collapse-decimates to about `target` triangles. Unwelded seams tear open when decimated, leaving holes."""
+    import bmesh
     import bpy
-    count = _triangles(mesh)
+    shape = bmesh.new()
+    shape.from_mesh(mesh.data)
+    bmesh.ops.remove_doubles(shape, verts=shape.verts, dist=WELD_DISTANCE)
+    shape.to_mesh(mesh.data)
+    shape.free()
+    count = triangles(mesh)
     if count > target:
         modifier = mesh.modifiers.new("Trim", 'DECIMATE')
         modifier.ratio = target / count
         bpy.context.view_layer.objects.active = mesh
         bpy.ops.object.modifier_apply(modifier=modifier.name)
-    print(f"wrote {mesh.name}: {count} -> {_triangles(mesh)} triangles")
-
-
-def _add_core(mesh, radius: float, image) -> None:
-    """Joins a solid icosphere of `radius` into `mesh`, every corner mapped to one shaded yarn texel."""
-    import bmesh
-    import bpy
-    w, h = image.size
-    u, v = shaded_texel_uv(np.array(image.pixels[:], dtype=np.float32).reshape(h, w, 4))
-    data = bpy.data.meshes.new("YarnCore")
-    shape = bmesh.new()
-    bmesh.ops.create_icosphere(shape, subdivisions=CORE_SUBDIVISIONS, radius=radius)
-    shape.to_mesh(data)
-    shape.free()
-    uv_layer = data.uv_layers.new(name=mesh.data.uv_layers.active.name)
-    uv_layer.data.foreach_set("uv", np.tile([u, v], len(uv_layer.data)).astype(np.float32))
-    core = bpy.data.objects.new("YarnCore", data)
-    bpy.context.scene.collection.objects.link(core)
-    bpy.ops.object.select_all(action='DESELECT')
-    core.select_set(True)
-    mesh.select_set(True)
-    bpy.context.view_layer.objects.active = mesh
-    bpy.ops.object.join()
-    print(f"wrote YarnBall core: radius {radius:.4f}, now {_triangles(mesh)} triangles")
+    print(f"wrote {mesh.name}: {count} -> {triangles(mesh)} triangles, {open_edges(mesh)} open edges")
 
 
 def _write_texture(image, path: str) -> None:
@@ -194,8 +171,7 @@ def build_ball(src: str, out: str) -> None:
     _place(mesh, *ball_fit(points.min(axis=0), points.max(axis=0)))
     mesh.name = "YarnBall"
     _write_texture(_base_colour(mesh), os.path.join(out, "YarnBall.png"))
-    _trim(mesh, BALL_TRIANGLES)
-    _add_core(mesh, core_radius(_vertices(mesh)), _base_colour(mesh))
+    trim(mesh, BALL_TRIANGLES)
     export.fbx([mesh], os.path.join(out, "YarnBall.fbx"), material="YarnBall")
 
 
@@ -214,7 +190,7 @@ def build_slingshot(src: str, out: str) -> None:
         anchor.location = (x, 0, ANCHOR_HEIGHT)
         anchor.parent = mesh
     _write_texture(image, os.path.join(out, "Slingshot.png"))
-    _trim(mesh, SLINGSHOT_TRIANGLES)
+    trim(mesh, SLINGSHOT_TRIANGLES)
     export.fbx([mesh], os.path.join(out, "Slingshot.fbx"), material="Slingshot")
 
 

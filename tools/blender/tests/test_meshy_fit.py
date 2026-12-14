@@ -48,25 +48,25 @@ class BallFitTest(unittest.TestCase):
         self.assertAlmostEqual(scale * 2.1, 0.18, places=6)
 
 
-class YarnCoreTest(unittest.TestCase):
-    def test_core_sits_just_under_the_innermost_strands(self):
-        rng = np.random.default_rng(1)
-        directions = rng.normal(size=(500, 3))
-        directions /= np.linalg.norm(directions, axis=1, keepdims=True)
-        radii = np.linspace(0.06, 0.09, 500)
-        points = directions * radii[:, None]
+class TrimTest(unittest.TestCase):
+    def test_trimming_a_seam_split_mesh_leaves_no_holes(self):
+        # glTF splits vertices along texture seams; trimming without welding them first tore holes that showed the
+        # floor through the yarn ball (owner, 2026-12-14).
+        import bmesh
+        import bpy
+        from lib import export
+        export.reset()
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0)
+        sphere = bpy.context.active_object
+        shape = bmesh.new()
+        shape.from_mesh(sphere.data)
+        seam = [e for e in shape.edges if all(abs(v.co.x) < 1e-6 and v.co.y >= -1e-6 for v in e.verts)]
+        bmesh.ops.split_edges(shape, edges=seam)
+        shape.to_mesh(sphere.data)
+        shape.free()
+        self.assertGreater(fit.open_edges(sphere), 0, "the seam split should open the sphere")
 
-        radius = fit.core_radius(points)
+        fit.trim(sphere, 300)
 
-        self.assertGreater(radius, 0.06)
-        self.assertLess(radius, 0.065)
-
-    def test_core_colour_is_a_shaded_texel_of_the_yarn(self):
-        pixels = np.zeros((4, 4, 4), dtype=np.float32)
-        pixels[..., :3] = (1.0, 0.3, 0.35)
-        pixels[2, 1, :3] = (0.85, 0.2, 0.24)
-
-        u, v = fit.shaded_texel_uv(pixels, quantile=0.0)
-
-        self.assertAlmostEqual(u, 1.5 / 4)
-        self.assertAlmostEqual(v, 2.5 / 4)
+        self.assertEqual(0, fit.open_edges(sphere))
+        self.assertLessEqual(fit.triangles(sphere), 320)
