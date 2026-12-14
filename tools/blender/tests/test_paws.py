@@ -25,8 +25,10 @@ def _rig_with_paws():
     head = bones.new("Head")
     head.head, head.tail, head.parent = (0, 0, 0.5), (0, 0, 1.0), spine
     for side, s in (("Left", 1), ("Right", -1)):
+        shoulder = bones.new(f"{side}Shoulder")
+        shoulder.head, shoulder.tail, shoulder.parent = (0.02 * s, 0, 0.45), (0.12 * s, 0, 0.45), spine
         arm = bones.new(f"{side}Arm")
-        arm.head, arm.tail, arm.parent = (0.12 * s, 0, 0.45), (0.1 * s, -0.25, 0.75), spine
+        arm.head, arm.tail, arm.parent = (0.12 * s, 0, 0.45), (0.1 * s, -0.25, 0.75), shoulder
         hand = bones.new(f"{side}Hand")
         hand.head, hand.tail, hand.parent = (0.1 * s, -0.25, 0.75), (0.1 * s, -0.3, 0.78), arm
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -50,11 +52,19 @@ def _rig_with_paws():
     return armature, mesh
 
 
-def _wave(armature, name="Cheer"):
-    """Both arms sway a little about their own length, every frame; the last key repeats the first."""
+def _wave(armature, name="Cheer", shoulders=True):
+    """Both arms sway a little about their own length, every frame; the last key repeats the first.
+
+    Like Meshy's baked takes, the shoulders hold a key on every frame too (unless shoulders is False).
+    """
     action = bpy.data.actions.new(name)
     armature.animation_data_create().action = action
     for side in ("Left", "Right"):
+        if shoulders:
+            shoulder = armature.pose.bones[f"{side}Shoulder"]
+            shoulder.rotation_mode = 'QUATERNION'
+            for step in range(KEYS):
+                shoulder.keyframe_insert("rotation_quaternion", frame=step + 1)
         bone = armature.pose.bones[f"{side}Arm"]
         bone.rotation_mode = 'QUATERNION'
         for step in range(KEYS):
@@ -103,6 +113,7 @@ class KeepPawsClearTests(unittest.TestCase):
         cls.armature, cls.mesh = _rig_with_paws()
         cls.action = _wave(cls.armature)
         cls.before = _paw_centres(cls.armature, cls.mesh, cls.action, 1)
+        cls.arm_before = {side: _keys(cls.action, f"{side}Arm") for side in ("Left", "Right")}
         paws.keep_paws_clear(cls.armature, cls.mesh, cls.action, FACE)
 
     def test_paws_start_over_the_eyes(self):
@@ -122,8 +133,20 @@ class KeepPawsClearTests(unittest.TestCase):
 
     def test_loop_seam_kept(self):
         for side in ("Left", "Right"):
-            keys = _keys(self.action, f"{side}Arm")
-            self.assertAlmostEqual(keys[0].rotation_difference(keys[-1]).angle, 0.0, places=4)
+            for bone in (f"{side}Shoulder", f"{side}Arm"):
+                keys = _keys(self.action, bone)
+                self.assertAlmostEqual(keys[0].rotation_difference(keys[-1]).angle, 0.0, places=4, msg=bone)
+
+    def test_shoulder_carries_its_share_of_the_swing(self):
+        """The arm rises out of a turning shoulder: a turn of the upper arm alone crumples the joint."""
+        share = paws.SHOULDER_SHARE
+        for side in ("Left", "Right"):
+            shoulder = [Quaternion().rotation_difference(q).angle for q in _keys(self.action, f"{side}Shoulder")]
+            arm = [b.rotation_difference(a).angle for b, a in zip(self.arm_before[side], _keys(self.action, f"{side}Arm"))]
+            self.assertGreater(max(shoulder), math.radians(5), f"{side} shoulder never turned")
+            for k, (s, a) in enumerate(zip(shoulder, arm)):
+                self.assertAlmostEqual(s * (1 - share), a * share, delta=math.radians(0.5),
+                                       msg=f"{side} key {k}: shoulder {math.degrees(s):.1f}°, arm {math.degrees(a):.1f}°")
 
 
 class ClearPawsUntouchedTests(unittest.TestCase):
@@ -143,6 +166,12 @@ class ClearPawsUntouchedTests(unittest.TestCase):
         armature.pose.bones["Head"].keyframe_insert("rotation_quaternion", frame=1)
         armature.animation_data.action = None
         with self.assertRaisesRegex(ValueError, "LeftArm"):
+            paws.keep_paws_clear(armature, mesh, action, FACE)
+
+    def test_unanimated_shoulder_needing_a_push_fails_clearly(self):
+        armature, mesh = _rig_with_paws()
+        action = _wave(armature, shoulders=False)
+        with self.assertRaisesRegex(ValueError, "LeftShoulder"):
             paws.keep_paws_clear(armature, mesh, action, FACE)
 
 
