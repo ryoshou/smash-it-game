@@ -12,8 +12,8 @@ namespace Game.Editor
     /// Renders the app icon and the Play feature graphic from the game itself (Play soft-launch spec §5.5): the cat beside
     /// the loaded slingshot, keycaps flying off, on the Home Office accent. The cat is lifted to the slingshot's height
     /// (the plain background shows no floor). Android shows only the middle 72 of an adaptive foreground's 108 dp, so the
-    /// adaptive foreground is the same shot taken wider, over a plain accent background layer. Re-run when the final cat
-    /// lands.
+    /// adaptive foreground is the same shot taken wider, over a plain accent background layer. Re-run when the cat, ball or slingshot
+    /// changes.
     /// </summary>
     public static class AppIconBuilder
     {
@@ -32,25 +32,25 @@ namespace Game.Editor
         private const float IconFieldOfView = 30f;
         /// <summary>The adaptive foreground's visible part is 72 of its 108 dp: widen the view by 108/72.</summary>
         private const float AdaptiveWidening = 108f / 72f;
-        private const float FeatureFieldOfView = 26f;
-        private const string CelebrateTake = "Celebrate";
-        private const float CelebrateSeconds = 0.45f;
+        private const float FeatureFieldOfView = 29f;
+        private const string CatTake = "Cheer";
+        private const float CatTakeSeconds = 0.45f;
 
         /// <summary>Camera framing, in metres around the cat and slingshot (found by eye; re-tune for a new cat).</summary>
         private static readonly Vector3 IconLookAt = new Vector3(-0.06f, 0.96f, -2.3f);
         private static readonly Vector3 IconCameraOffset = new Vector3(0.15f, 0.12f, -1.62f);
-        private static readonly Vector3 FeatureLookAt = new Vector3(0.3f, 0.95f, -2.3f);
+        private static readonly Vector3 FeatureLookAt = new Vector3(0.3f, 0.93f, -2.3f);
         private static readonly Vector3 FeatureCameraOffset = new Vector3(0.1f, 0.1f, -1.9f);
 
         /// <summary>The cat beside the slingshot, turned towards it and the camera.</summary>
-        private static readonly Vector3 CatAt = new Vector3(-0.24f, 0.36f, -2.22f);
+        private static readonly Vector3 CatAt = new Vector3(-0.2f, 0.42f, -2.5f);
         private const float CatYaw = 160f;
 
         /// <summary>Keycaps mid-flight above and behind the slingshot: position, then Euler rotation.</summary>
         private static readonly (PropKind kind, Vector3 at, Vector3 euler)[] FlyingKeycaps =
         {
             (PropKind.Keycap1u, new Vector3(0.17f, 1.2f, -2.3f), new Vector3(25f, 35f, 18f)),
-            (PropKind.Keycap1u, new Vector3(0.27f, 1.04f, -2.26f), new Vector3(-20f, 140f, -30f)),
+            (PropKind.Keycap1u, new Vector3(0.25f, 0.9f, -2.3f), new Vector3(-20f, 140f, -30f)),
             (PropKind.Keycap2u, new Vector3(0.03f, 1.28f, -2.34f), new Vector3(10f, -25f, 40f)),
         };
 
@@ -100,12 +100,10 @@ namespace Game.Editor
 
         private static void PoseCat()
         {
-            var cat = GameObject.Find("Cat");
-            cat.transform.SetPositionAndRotation(CatAt, Quaternion.Euler(0f, CatYaw, 0f));
-            var animator = cat.GetComponentInChildren<Animator>();
-            foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(CatAnimatorBuilder.ModelPath))
-                if (asset is AnimationClip clip && clip.name == CelebrateTake)
-                    clip.SampleAnimation(animator.gameObject, CelebrateSeconds);
+            var roster = Object.FindAnyObjectByType<Game.Juice.CatRoster>();
+            var animator = roster.CurrentAnimator;
+            animator.transform.parent.SetPositionAndRotation(CatAt, Quaternion.Euler(0f, CatYaw, 0f));
+            CatAnimatorBuilder.Clip(roster.CurrentName, CatTake).SampleAnimation(animator.gameObject, CatTakeSeconds);
         }
 
         private static void PlaceKeycaps()

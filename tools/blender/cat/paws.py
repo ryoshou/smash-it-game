@@ -1,9 +1,11 @@
 """Keeps a take's paws beside the eyes instead of over them.
 
 Meshy's Cheer holds both paws on the cheeks; on our big-headed cats they cover the eyes. For every key of the take
-the upper arm swings outward, about the face's forward axis through the shoulder joint, by the least angle that puts
-the paw beside the eyes; the angles are eased over neighbouring keys so the push never snaps, and the rest of the
-move (the bounce, the wave) plays as Meshy made it.
+the arm swings outward, about the face's forward axis, by the least angle that puts the paw beside the eyes: the
+shoulder (clavicle) turns SHOULDER_SHARE of it about its own joint and the upper arm the rest about the arm joint, so
+the arm rises out of a turning shoulder (the upper arm turning alone left a pinched, crumpled joint at the body). The
+angles are eased over neighbouring keys so the push never snaps, and the rest of the move (the bounce, the wave) plays
+as Meshy made it.
 """
 import math
 from dataclasses import dataclass
@@ -20,6 +22,7 @@ PAW_REACH = 0.9                 # the paw's size: 90% of its points lie this clo
                                 # inside FACE_MARGIN)
 FORWARD = Vector((0, -1, 0))    # Meshy's cats face -Y
 MAX_SWING = math.radians(90)    # the chibi cats need up to 88°; past this the build stops: not a cheer any more
+SHOULDER_SHARE = 0.75           # of each swing, turned by the shoulder; the upper arm turns the rest
 SWING_STEP = math.radians(0.5)
 SMOOTH_KEYS = 6                 # keys on each side the push is eased over (0.2 s at 30 keys a second)
 SIDES = ("Left", "Right")
@@ -55,7 +58,7 @@ def face_zone(mesh, pixels, head_z: float) -> Zone:
 
 
 def keep_paws_clear(armature, mesh, action, zone: Zone) -> None:
-    """Swings each upper arm outward, key by key, so its paw never covers the zone; untouched where it doesn't."""
+    """Swings each arm outward, key by key, so its paw never covers the zone; untouched where it doesn't."""
     animation = armature.animation_data_create()
     before = animation.action
     animation.action = action
@@ -89,11 +92,15 @@ def _clear_side(armature, action, paw, zone):
     swings = [_swing_needed(armature, paw, zone, frame, action.name) for frame in frames]
     if not any(swings):
         return
-    if not curves:
-        raise ValueError(f"take {action.name}: {bone} has no rotation keys to swing the {paw.side} paw clear")
-    if armature.pose.bones[bone].rotation_mode != 'QUATERNION':
-        raise ValueError(f"take {action.name}: {bone} must rotate by quaternion")
-    _apply(armature, bone, curves, frames, _ease(swings), paw, zone)
+    shoulder = f"{paw.side}Shoulder"
+    shoulder_curves = _rotation_curves(action, shoulder)
+    for name, found in ((bone, curves), (shoulder, shoulder_curves)):
+        if not found or len(found[0].keyframe_points) != len(frames):
+            raise ValueError(f"take {action.name}: {name} needs a rotation key on every {bone} key "
+                             f"to swing the {paw.side} paw clear")
+        if armature.pose.bones[name].rotation_mode != 'QUATERNION':
+            raise ValueError(f"take {action.name}: {name} must rotate by quaternion")
+    _apply(armature, paw.side, {shoulder: shoulder_curves, bone: curves}, frames, _ease(swings))
 
 
 def _rotation_curves(action, bone):
@@ -124,12 +131,21 @@ def _swing_needed(armature, paw, zone, frame, take):
                      f"after a {math.degrees(MAX_SWING):.0f}° swing")
 
 
-def _swing(armature, side, angle):
-    """The swing about the face's forward axis through the shoulder joint, as an armature-space matrix."""
+def _turn(armature, bone, angle):
+    """A turn about the face's forward axis through a bone's joint, as an armature-space matrix."""
     head = armature.pose.bones["Head"].matrix.to_3x3() @ armature.data.bones["Head"].matrix_local.to_3x3().inverted()
     axis = (head @ (armature.matrix_world.to_3x3().inverted() @ FORWARD)).normalized()
-    joint = armature.pose.bones[f"{side}Arm"].head
+    joint = armature.pose.bones[bone].head
     return Matrix.Translation(joint) @ Matrix.Rotation(angle, 4, axis) @ Matrix.Translation(-joint)
+
+
+def _shoulder_turn(armature, side, angle):
+    return _turn(armature, f"{side}Shoulder", angle * SHOULDER_SHARE)
+
+
+def _swing(armature, side, angle):
+    """The whole swing of the upper arm (and all below it): its own share, then the shoulder's carrying it."""
+    return _shoulder_turn(armature, side, angle) @ _turn(armature, f"{side}Arm", angle * (1 - SHOULDER_SHARE))
 
 
 def _face_point(armature, paw, angle):
@@ -173,22 +189,34 @@ def _ease(swings):
     return eased + [eased[0]]
 
 
-def _apply(armature, bone, curves, frames, swings, paw, zone):
-    pose_bone = armature.pose.bones[bone]
-    previous = None
+def _apply(armature, side, curves, frames, swings):
+    """Writes each key's turn into the shoulder's and the upper arm's rotation keys (curves: bone -> w/x/y/z)."""
+    shoulder, arm = armature.pose.bones[f"{side}Shoulder"], armature.pose.bones[f"{side}Arm"]
+    previous = {}
     for k, (frame, angle) in enumerate(zip(frames, swings)):
         _set_frame(frame)
-        moved = _swing(armature, paw.side, angle) @ pose_bone.matrix
-        local = armature.convert_space(pose_bone=pose_bone, matrix=moved, from_space='POSE', to_space='LOCAL')
-        q = local.to_quaternion()
-        if previous is not None and q.dot(previous) < 0:
-            q.negate()
-        previous = q
-        for curve, value in zip(curves, q):
-            point = curve.keyframe_points[k]
-            shift = value - point.co.y
-            point.co.y += shift
-            point.handle_left.y += shift
-            point.handle_right.y += shift
-    for curve in curves:
-        curve.update()
+        targets = ((shoulder, _shoulder_turn(armature, side, angle) @ shoulder.matrix),
+                   (arm, _swing(armature, side, angle) @ arm.matrix))
+        for pose_bone, moved in targets:  # the shoulder first: the arm's local turn is read against it
+            q = _write_key(armature, pose_bone, moved, curves[pose_bone.name], k, previous.get(pose_bone.name))
+            pose_bone.rotation_quaternion = q
+            bpy.context.view_layer.update()
+            previous[pose_bone.name] = q
+    for bone_curves in curves.values():
+        for curve in bone_curves:
+            curve.update()
+
+
+def _write_key(armature, pose_bone, moved, curves, k, previous):
+    """Sets key k so the bone sits at `moved` (armature space), kept on the same side as the previous key."""
+    local = armature.convert_space(pose_bone=pose_bone, matrix=moved, from_space='POSE', to_space='LOCAL')
+    q = local.to_quaternion()
+    if previous is not None and q.dot(previous) < 0:
+        q.negate()
+    for curve, value in zip(curves, q):
+        point = curve.keyframe_points[k]
+        shift = value - point.co.y
+        point.co.y += shift
+        point.handle_left.y += shift
+        point.handle_right.y += shift
+    return q
