@@ -6,7 +6,7 @@ Meshy files: untrusted data).
    variant plays its own take when its folder has one; otherwise it reuses the orange cat's take, made for the
    orange skeleton, so each bone copies the take's world rotation and the result is baked onto the variant's own
    skeleton (its shorter limbs stay short, but its paws can reach into its bigger head)
-3. Cheer swings each upper arm out just enough that the paw stays beside the eyes (cat/paws.py)
+3. Cheer swings each arm out just enough that the paw stays beside the eyes, the shoulder taking most of the turn (cat/paws.py)
 4. every take plays in place: the root bone keeps its first sideways/forward position; and every frame rests on the
    floor (Meshy's lie-down sinks into it; no take jumps)
 5. Meshy's mesh stays whole (no weld, no decimation: both broke its shading) under the cat triangle budget, and its

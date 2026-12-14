@@ -51,8 +51,10 @@ def _fake_rig(hips_z=0.4, cuts=30):
     head = bones.new("Head")
     head.head, head.tail, head.parent = (0, 0, 0.6), (0, 0, 1.0), hips
     for side, s in (("Left", 1), ("Right", -1)):  # arms low behind the back (under the neck): their paws never cover the face
+        shoulder = bones.new(f"{side}Shoulder")
+        shoulder.head, shoulder.tail, shoulder.parent = (0.1 * s, 0.3, 0.15), (0.2 * s, 0.3, 0.15), hips
         arm = bones.new(f"{side}Arm")
-        arm.head, arm.tail, arm.parent = (0.2 * s, 0.3, 0.15), (0.35 * s, 0.3, 0.15), hips
+        arm.head, arm.tail, arm.parent = (0.2 * s, 0.3, 0.15), (0.35 * s, 0.3, 0.15), shoulder
         hand = bones.new(f"{side}Hand")
         hand.head, hand.tail, hand.parent = (0.35 * s, 0.3, 0.15), (0.45 * s, 0.3, 0.15), arm
     bpy.ops.object.mode_set(mode='OBJECT')
