@@ -1,4 +1,6 @@
+using Game.Core;
 using Game.UI;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using static Game.Editor.UiSceneParts;
@@ -7,13 +9,14 @@ namespace Game.Editor
 {
     /// <summary>
     /// The first-play guide on the main canvas: a dim with a spotlight hole and a pulsing ring over the pouch, a finger
-    /// and a ghost ball with its trail, and a notebook card up top. Nothing on it takes a tap.
+    /// and a ghost of the real yarn ball with a trail drawn like the in-game aim line (white dots thinning toward where
+    /// the ball goes), and a notebook card up top. Nothing on it takes a tap.
     /// </summary>
-    internal static class CoachSceneParts
+    public static class CoachSceneParts
     {
         private static readonly Color DimColor = new Color(0.2f, 0.08f, 0.2f, 0.58f);
         private static readonly Color RingColor = new Color(1f, 0.95f, 0.6f);
-        private static readonly Color BallColor = new Color(1f, 0.62f, 0.72f);  // the pink yarn ball's colour, lightened
+        private static readonly Color TrailColor = Color.white;  // the aim line's dots (SlingshotSceneParts PreviewDot)
         private static readonly Color FingerShadow = new Color(0.2f, 0.08f, 0.2f, 0.55f);
         private const float SpotlightSize = 360f;
         private const float DimReach = 4000f;     // the side panels run well past any screen edge
@@ -22,8 +25,8 @@ namespace Game.Editor
         private static readonly Vector2 FingerTip = new Vector2(0.2f, 0.82f);  // the pointer glyph's fingertip, as a pivot
         private static readonly Vector2 ShadowOffset = new Vector2(6f, -8f);
         private const float BallSize = 84f;
-        private const float TrailDotSize = 34f;
-        private const int TrailDots = 7;
+        private const float TrailDotSize = 34f;    // the first dot; later ones thin like the aim line
+        public const int TrailDots = 7;
         private const float CardWidth = 860f;
         private const float CardHeight = 280f;
         private const float CardCentreY = 0.76f;  // above the desk, well clear of the slingshot and the demo arc
@@ -41,9 +44,13 @@ namespace Game.Editor
             var ringImage = Paint(ring, UiSprites.Ring, RingColor);
 
             var trail = new RectTransform[TrailDots];
-            for (int i = 0; i < TrailDots; i++) Paint(trail[i] = Centred($"Trail {i}", root, TrailDotSize, TrailDotSize), UiSprites.Circle, BallColor);
+            for (int i = 0; i < TrailDots; i++)
+            {
+                float size = TrailDotSize * TrajectoryMath.DotScale(i, TrailDots, SlingshotSceneParts.DotTipScale);
+                Paint(trail[i] = Centred($"Trail {i}", root, size, size), UiSprites.Circle, TrailColor);
+            }
             var ball = Centred("Ghost Ball", root, BallSize, BallSize);
-            Paint(ball, UiSprites.Circle, BallColor);
+            Paint(ball, AssetDatabase.LoadAssetAtPath<Sprite>(YarnBallSprite.Path), Color.white);
             var ballGroup = ball.gameObject.AddComponent<CanvasGroup>();
 
             var finger = Centred("Finger", root, FingerSize, FingerSize);
