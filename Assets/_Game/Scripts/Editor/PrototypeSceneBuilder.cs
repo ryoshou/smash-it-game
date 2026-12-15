@@ -16,7 +16,7 @@ namespace Game.Editor
     public static class PrototypeSceneBuilder
     {
         public const string ScenePath = "Assets/_Game/Scenes/Game.unity";
-        private const string PrefabsFolder = "Assets/_Game/Prefabs";
+        internal const string PrefabsFolder = "Assets/_Game/Prefabs";
         public const string DeskPrefabPath = PrefabsFolder + "/Desk.prefab";
         private const string MaterialsFolder = "Assets/_Game/Materials";
         private const string ConfigFolder = PrototypeAssetBuilder.ConfigFolder;
@@ -62,6 +62,7 @@ namespace Game.Editor
             var desk = WriteDeskPrefab();
             var backDesk = WriteBackDeskPrefab();
             var ball = WriteBallPrefab();
+            YarnBallSprite.LoadOrRender(ball); // the guide's ghost ball, drawn from the real ball
             BuildScene(desk, backDesk, ball);
         }
 

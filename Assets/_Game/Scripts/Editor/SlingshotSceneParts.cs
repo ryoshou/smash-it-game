@@ -29,7 +29,7 @@ namespace Game.Editor
         private static readonly Vector3 PouchCupOffset = new Vector3(0f, -0.05f, -0.005f);
         private const float DotSize = 0.035f;
         /// <summary>The last dot's size, as a share of the first: the line thins toward where the ball is going.</summary>
-        private const float DotTipScale = 0.5f;
+        internal const float DotTipScale = 0.5f;
 
         public static SlingshotView BuildSlingshot(Transform pouch, float previewSeconds, string materialsFolder, Func<string, Color, Material> material)
         {
