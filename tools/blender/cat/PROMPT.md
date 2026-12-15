@@ -89,4 +89,13 @@ Credits used: 168 (14 pictures) + 30 (models) + 10 (rigs) = **208**.
 
 Credits for own takes: 42 (14 takes, the calico's Cheer included).
 
+**Low-arm swap (2026-12-15).** Victory Cheer and Shake It Off throw the arms straight up; on these big-headed cats the arms then go inside the head and the shoulder skin folds into flaps, which no skinning change can fix. Both were replaced on every cat (old files kept in each folder's `old_takes/`):
+
+| Take | Now | Orange task | Calico task | Happy task |
+|---|---|---|---|---|
+| Celebrate | Happy Sway Standing (415) | 01a27a66-f3d1-7330-afc4-bf08c5d5da0d | 01a27a66-3e19-7338-9899-2bc64e932a7a | 01a27a67-08d7-7486-8cbb-8123c476996c |
+| Dance | Joyful Dance with Hand Sway (405) | 01a27a63-fcae-7274-82e8-bef4af65de44 | 01a27a64-045b-77a1-8bb5-134685a5558e | 01a27a64-0cb1-76a6-b78e-1fb414930043 |
+
+Tried and dropped: Victory Fist Pump (403; bows the head 76° and hides the face; bought for all three, 9 credits), Hip Hop Dance 2 (593, calico trial), Boxing Practice 609 (the same motion as 87), Angry Ground Stomp (255; bends over 66°). Credits for the swap: 36.
+
 Then `tools/blender/build.sh cat-rig` builds every cat (`Cat.fbx`, `Cat_Calico.fbx`, `Cat_Happy.fbx`), each with `<name>.png` and `<name>_Blink.png` (eyes painted shut by `blink.py`). The build also gives the arms' share of every head point to the Head bone (`keep_head_rigid`): Meshy's skinning let raised arms squash the face. Every take's upper arms and forearms keep their direction but lose their roll about their own length (`roll.py`): Meshy rolls them up to ~180°, which wrung the armpits into crumples. In Cheer each arm swings outward, key by key, just enough that the paw stays beside the eyes, the shoulder turning three quarters of it so the arm rises out of it rather than from a pinched joint (`paws.py`, `PAWS_CLEAR_TAKES`, `SHOULDER_SHARE`): Meshy's Cheer holds the paws on the cheeks, over our big-headed cats' eyes.
