@@ -9,7 +9,7 @@ using static Game.Tests.AppTestKit;
 namespace Game.Tests
 {
     /// <summary>The owner's home layout (2026-11-12): gear top right with No Ads under it, Rooms centred under Play;
-    /// the level on Play under the room's ribbon (2026-12-10).</summary>
+    /// "Play" under the level's ribbon (2026-12-14).</summary>
     public sealed class HomeLayoutPlayTests
     {
         [SetUp]
@@ -42,16 +42,17 @@ namespace Game.Tests
             Assert.Less(rooms.yMax, play.yMin, "Rooms is under Play");
         }
 
-        /// <summary>Home names the room on its ribbon, in the one pack look in every room (owner, 2026-12-04); the level
-        /// is on Play (owner, 2026-12-10; see UiLayoutPlayTests.Home_PlayShowsTheLevel_RibbonShowsTheRoom).</summary>
+        /// <summary>Home shows the level on its ribbon and no room name (owner, 2026-12-14), in the one pack look in every
+        /// room (owner, 2026-12-04); see UiLayoutPlayTests.Home_PlaySaysPlay_RibbonShowsTheLevel.</summary>
         [UnityTest]
-        public IEnumerator Home_ShowsTheRoomName_RibbonUntinted()
+        public IEnumerator Home_ShowsTheLevelNotTheRoom_RibbonUntinted()
         {
             yield return Launch(savedLevel: 30); // Kitchen
 
-            Assert.IsTrue(ShowsText<HomeScreen>("Kitchen"));
+            Assert.IsTrue(ShowsText<HomeScreen>("Level 31"));
+            Assert.IsFalse(ShowsText<HomeScreen>("Kitchen"));
             var home = Object.FindAnyObjectByType<HomeScreen>();
-            Assert.AreEqual(Color.white, home.transform.Find("Room Ribbon").GetComponent<Image>().color, "the room ribbon");
+            Assert.AreEqual(Color.white, home.transform.Find("Level Ribbon").GetComponent<Image>().color, "the level ribbon");
             Assert.AreEqual(Color.white, ButtonNamed<HomeScreen>("Play").transform.Find("Face").GetComponent<Image>().color, "Play");
         }
 

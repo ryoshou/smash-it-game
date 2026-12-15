@@ -6,15 +6,15 @@ using UnityEngine.UI;
 namespace Game.UI
 {
     /// <summary>
-    /// Home (spec §7): title, Play reading the level under a ribbon with the room's name, the room map, No Ads (until
-    /// bought) and the settings gear, over the live desk.
+    /// Home (spec §7): title, Play under a ribbon showing the level (no room name, owner 2026-12-14), the room map, No
+    /// Ads (until bought) and the settings gear, over the live desk.
     /// </summary>
     public sealed class HomeScreen : MonoBehaviour
     {
         [SerializeField] private Text titleText;
         [SerializeField] private Text subtitleText;
-        [SerializeField] private Text levelText;  // Play's own label: Play reads "Level N"
-        [SerializeField] private Text roomText;
+        [SerializeField] private Text levelText;  // on the ribbon over Play
+        [SerializeField] private Text playLabel;
         [SerializeField] private Button playButton;
         [SerializeField] private Button removeAdsButton;
         [SerializeField] private Text removeAdsLabel;
@@ -26,13 +26,13 @@ namespace Game.UI
 
         public void Bind(UiStrings uiStrings) => strings = uiStrings;
 
-        public void Show(int levelNumber, string roomName, bool showRemoveAds, Action onPlay, Action onRemoveAds,
+        public void Show(int levelNumber, bool showRemoveAds, Action onPlay, Action onRemoveAds,
             Action onSettings, Action onRooms)
         {
             titleText.text = strings.title;
             subtitleText.text = strings.subtitle;
             levelText.text = string.Format(strings.levelFormat, levelNumber);
-            roomText.text = roomName;
+            playLabel.text = strings.play;
             removeAdsLabel.text = strings.noAds;
             roomsLabel.text = strings.rooms;
             Listen(playButton, onPlay);
