@@ -8,6 +8,9 @@ namespace Game.Levels
         public readonly PropKind Next;
         public readonly float Progress01;
 
+        /// <summary>No bar: bonus sets reveal nothing (their props aren't part of the main path's order).</summary>
+        public static readonly Reveal None = default;
+
         public Reveal(bool hasNext, PropKind next, float progress01)
         {
             HasNext = hasNext;

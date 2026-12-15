@@ -9,6 +9,9 @@ namespace Game.Levels
         /// <summary>One report per room: docs/playtest/room&lt;N&gt;-report.json (Room 1's path is unchanged since M3).</summary>
         public static string PathFor(int room) => $"docs/playtest/room{room}-report.json";
 
+        /// <summary>A bonus set's report (bonus sets spec).</summary>
+        public static string PathForSet(string id) => $"docs/playtest/bonus-{id}-report.json";
+
         public Row[] rows = new Row[0];
 
         [Serializable]

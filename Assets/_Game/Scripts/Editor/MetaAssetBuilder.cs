@@ -91,6 +91,13 @@ namespace Game.Editor
             { PropKind.Lettuce, "Lettuce" },
             { PropKind.Grapes, "Grapes" },
             { PropKind.Cooler, "Cooler" },
+            { PropKind.GiftBoxSmall, "Gift Box" },
+            { PropKind.GiftBoxTall, "Tall Gift" },
+            { PropKind.CakeBig, "Birthday Cake" },
+            { PropKind.CakeSmall, "Little Cake" },
+            { PropKind.PartyCup, "Party Cup" },
+            { PropKind.PartyHat, "Party Hat" },
+            { PropKind.Pinata, "Piñata" },
         };
 
         [MenuItem("Smash/Build Meta Assets")]

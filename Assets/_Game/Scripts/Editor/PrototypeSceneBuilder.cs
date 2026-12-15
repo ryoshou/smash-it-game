@@ -26,7 +26,7 @@ namespace Game.Editor
             "tuningAsset", "levels", "catalog", "spawner", "pool", "pouch", "cam", "input", "view", "hud",
             "juice", "sfx", "shake", "shotFeedback", "impactFeedback", "debris",
             "propFeel", "vfx", "propFeedback", "winFeedback", "confetti", "confettiAnchor", "roomPresenter",
-            "catReactions", "catRoster", "comboFeedback", "slowMo",
+            "catReactions", "catRoster", "comboFeedback", "slowMo", "bonusSets",
         };
         private const string LitShader = "Universal Render Pipeline/Lit";
 
@@ -226,6 +226,7 @@ namespace Game.Editor
                 VfxBuilder.LoadConfetti(), ConfettiAnchor(), Room(camera, juice, juiceObject, out var music),
                 juiceObject.AddComponent<CatReactions>(), PlaceCats(),
                 ComboSceneParts.Build(juiceObject, ui.Canvas, camera), juiceObject.AddComponent<SlowMo>(),
+                BonusSetListBuilder.Build(),
             });
             var app = MetaSceneParts.Build(ui, money, game, sfx, music, appConfig, strings);
             SetReference(app, "coach", coach);

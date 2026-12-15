@@ -38,6 +38,7 @@ STYLES = {
     "RoomShell_Bakery": ("tan", "pink", "pink", "white", "cream"),  # a pastel bakery
     "RoomShell_Toy": ("butter", "sky", "sky", "white", "red"),  # a bright toy room
     "RoomShell_Market": ("brown", "butter", "butter", "pine", "pine"),  # a market stall under a pine awning
+    "RoomShell_Party": ("tan", "pink", "butter", "white", "yellow"),  # Birthday Bash: a pink party room
 }
 
 

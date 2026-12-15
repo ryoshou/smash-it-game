@@ -138,5 +138,43 @@ namespace Game.Tests
             Assert.IsFalse(data.firstRunDone);
             Assert.IsFalse(data.coachDone);
         }
+
+        [Test]
+        public void Read_V1Save_HasEmptyBonusProgress()
+        {
+            var read = SaveCodec.Read("{\"version\":1,\"levelIndex\":60}");
+            Assert.AreEqual(60, read.levelIndex);
+            Assert.AreEqual(SaveCodec.Version, read.version);
+            Assert.IsNotNull(read.bonusIds);
+            Assert.IsNotNull(read.bonusCleared);
+            Assert.AreEqual(0, read.bonusIds.Length);
+            Assert.AreEqual(0, read.bonusCleared.Length);
+        }
+
+        [Test]
+        public void RoundTrip_KeepsBonusProgress()
+        {
+            var data = new SaveData { bonusIds = new[] { "birthday" }, bonusCleared = new[] { 4 } };
+            var read = SaveCodec.Read(SaveCodec.Write(data));
+            CollectionAssert.AreEqual(new[] { "birthday" }, read.bonusIds);
+            CollectionAssert.AreEqual(new[] { 4 }, read.bonusCleared);
+        }
+
+        [Test]
+        public void Read_MismatchedBonusArrays_TrimsToShorter()
+        {
+            var data = new SaveData { bonusIds = new[] { "birthday", "lab" }, bonusCleared = new[] { 3 } };
+            var read = SaveCodec.Read(SaveCodec.Write(data));
+            Assert.AreEqual(1, read.bonusIds.Length);
+            Assert.AreEqual(1, read.bonusCleared.Length);
+            Assert.AreEqual(3, BonusProgress.Cleared(read, "birthday"));
+        }
+
+        [Test]
+        public void Read_NegativeCleared_ClampsToZero()
+        {
+            var data = new SaveData { bonusIds = new[] { "birthday" }, bonusCleared = new[] { -5 } };
+            Assert.AreEqual(0, SaveCodec.Read(SaveCodec.Write(data)).bonusCleared[0]);
+        }
     }
 }

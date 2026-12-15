@@ -2,7 +2,8 @@
 
 Blender Z up, +Y away from the camera. A key of width W is W wide, 0.15 tall (its keyboard depth) and 0.11 deep (its
 keyboard height). Top and bottom are flat so keys stack into walls; the left and right sides taper towards the
-letter face, which is dished and carries a raised legend that stands just proud of the rim.
+letter face, which is dished and carries a raised legend that stands just proud of the rim. Legends are set in the
+UI's font, Lilita One (owner, 2026-12-15).
 Writes Keycap<Size>_<colour>.fbx for every size and colour variant.
 """
 import math
@@ -24,6 +25,9 @@ DISH_DEPTH = 0.004
 LEGEND_DEPTH = 0.012
 LEGEND_PROUD = 0.002  # how far the legend stands in front of the rim
 BEVEL = 0.012
+FONT_PATH = "Assets/_Game/Art/Fonts/LilitaOne-Regular.ttf"  # relative to the repo root, where build.sh runs
+LETTER_SIZE = 0.5    # a single letter's size, as a share of TALL
+WORD_SIZE = 0.46     # "Shift" / "Enter"
 
 SIZES = {  # name: (width x, legend)
     "Keycap1u": (0.15, "A"),
@@ -55,6 +59,14 @@ def body(name, width):
     return obj
 
 
+def font():
+    """The legend font, loaded once per Blender session; fails loudly rather than falling back to Blender's own."""
+    path = os.path.abspath(FONT_PATH)
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"keycap legend font not found: {path}")
+    return bpy.data.fonts.load(path, check_existing=True)
+
+
 def legend(text):
     if not text:
         return None
@@ -62,7 +74,8 @@ def legend(text):
     curve.body = text
     curve.align_x = 'CENTER'
     curve.align_y = 'CENTER'
-    curve.size = TALL * (0.42 if len(text) == 1 else 0.2)
+    curve.font = font()
+    curve.size = TALL * (LETTER_SIZE if len(text) == 1 else WORD_SIZE)
     curve.extrude = LEGEND_DEPTH / 2
     curve.resolution_u = 2
     obj = bpy.data.objects.new("Legend", curve)

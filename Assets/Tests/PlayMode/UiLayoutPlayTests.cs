@@ -99,39 +99,42 @@ namespace Game.Tests
             Assert.IsNull(level.Find("Face"));
         }
 
-        /// <summary>Owner feedback (2026-12-10): Play reads the level; a yellow ribbon over its top edge names the room.
-        /// Nothing left in the top-left corner.</summary>
+        /// <summary>Owner feedback (2026-12-14): Play says "Play"; a yellow ribbon over its top edge shows the level. The
+        /// room's name is not on home. Nothing left in the top-left corner.</summary>
         [UnityTest]
-        public IEnumerator Home_PlayShowsTheLevel_RibbonShowsTheRoom()
+        public IEnumerator Home_PlaySaysPlay_RibbonShowsTheLevel()
         {
             yield return AppTestKit.Launch(savedLevel: 3);
             var home = Object.FindAnyObjectByType<HomeScreen>().transform;
 
             var play = (RectTransform)AppTestKit.ButtonNamed<HomeScreen>("Play").transform;
-            Assert.AreEqual("Level 4", play.GetComponentInChildren<Text>().text);
-            var ribbon = (RectTransform)home.Find("Room Ribbon");
-            Assert.AreEqual("Home Office", ribbon.Find("Label").GetComponent<Text>().text);
+            Assert.AreEqual("Play", play.GetComponentInChildren<Text>().text);
+            var ribbon = (RectTransform)home.Find("Level Ribbon");
+            Assert.AreEqual("Level 4", ribbon.Find("Label").GetComponent<Text>().text);
             Assert.AreEqual("headerAsim_yellow", ribbon.GetComponent<Image>().sprite.name);
             var r = Corners(ribbon);
             var p = Corners(play);
             Assert.Less(r[0].y, p[1].y, "the ribbon overlaps Play's top edge");
             Assert.Greater(r[1].y, p[1].y, "and rises above it");
             Assert.Greater(ribbon.GetSiblingIndex(), play.GetSiblingIndex(), "drawn over Play");
+            Assert.IsNull(home.Find("Room Ribbon"));
             Assert.IsNull(home.Find("Level"));
             Assert.IsNull(home.Find("Room"));
         }
 
-        /// <summary>Review focus 2: the longest room name fits the ribbon.</summary>
+        /// <summary>The longest level label ("Level 300") fits the ribbon on one line.</summary>
         [UnityTest]
-        public IEnumerator Home_LongestRoomNameFitsTheRibbon()
+        public IEnumerator Home_LongestLevelFitsTheRibbon()
         {
             yield return AppTestKit.Launch();
             var home = Object.FindAnyObjectByType<HomeScreen>();
-            home.Show(176, "Haunted Hall", true, () => { }, () => { }, () => { }, () => { });
+            home.Show(300, true, () => { }, () => { }, () => { }, () => { });
             Canvas.ForceUpdateCanvases();
 
-            var label = home.transform.Find("Room Ribbon/Label").GetComponent<Text>();
+            var label = home.transform.Find("Level Ribbon/Label").GetComponent<Text>();
+            Assert.AreEqual("Level 300", label.text);
             Assert.AreEqual(label.text.Length, label.cachedTextGenerator.characterCountVisible, label.text);
+            Assert.AreEqual(1, label.cachedTextGenerator.lineCount, label.text);
         }
 
         private static Vector3[] Corners(RectTransform rect)

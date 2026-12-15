@@ -1019,3 +1019,87 @@ MonoBehaviour:
     splashesOnTouch: 0
     propMaterial: 5
     hasFlatTop: 1
+  - kind: 75
+    variants:
+    - prefab: {fileID: 6509909108493056217, guid: adc2110bab87741d7a96093286f9a331, type: 3}
+      brokenPrefab: {fileID: 0}
+    size: {x: 0.22059003, y: 0.22000001, z: 0.22009994}
+    mass: 0.15
+    material: {fileID: 13400000, guid: 6de03a2b048784e988ac2269dd0ecf3d, type: 2}
+    collider: 0
+    breakMode: 1
+    splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 1
+  - kind: 76
+    variants:
+    - prefab: {fileID: 616934689725293446, guid: 690575466659141f099213ef55b6bd65, type: 3}
+      brokenPrefab: {fileID: 0}
+    size: {x: 0.13779594, y: 0.4, z: 0.11588211}
+    mass: 0.25
+    material: {fileID: 13400000, guid: 6de03a2b048784e988ac2269dd0ecf3d, type: 2}
+    collider: 0
+    breakMode: 1
+    splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 1
+  - kind: 77
+    variants:
+    - prefab: {fileID: 661626886718411460, guid: 15b84ab94c91149be9f8d09c65fa1483, type: 3}
+      brokenPrefab: {fileID: 5206707173870468003, guid: 15ec2b388b9464530a4c64e37084a4dd, type: 3}
+    size: {x: 0.5679779, y: 0.22, z: 0.56730515}
+    mass: 0.5
+    material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
+    collider: 0
+    breakMode: 4
+    splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 1
+  - kind: 78
+    variants:
+    - prefab: {fileID: 2364098137108134973, guid: e00ab014c3de844c2809a07f696806aa, type: 3}
+      brokenPrefab: {fileID: 166693365438684780, guid: 6e1503c9ba92041a5a27ab973275b9a9, type: 3}
+    size: {x: 0.35167664, y: 0.16, z: 0.35048535}
+    mass: 0.3
+    material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
+    collider: 0
+    breakMode: 4
+    splashesOnTouch: 0
+    propMaterial: 2
+    hasFlatTop: 1
+  - kind: 79
+    variants:
+    - prefab: {fileID: 2660991606793088462, guid: e896f7b9b077e464d88d7375f7070e04, type: 3}
+      brokenPrefab: {fileID: 0}
+    size: {x: 0.22891642, y: 0.29999998, z: 0.22880076}
+    mass: 0.08
+    material: {fileID: 13400000, guid: e72d3600601fc4fe8a47fe8bbc2e5e67, type: 2}
+    collider: 1
+    breakMode: 1
+    splashesOnTouch: 0
+    propMaterial: 5
+    hasFlatTop: 0
+  - kind: 80
+    variants:
+    - prefab: {fileID: 9139404511581391716, guid: a0c0d7c29e3444e04949c58b6bb6b7ea, type: 3}
+      brokenPrefab: {fileID: 0}
+    size: {x: 0.23381577, y: 0.34, z: 0.2330832}
+    mass: 0.06
+    material: {fileID: 13400000, guid: 6de03a2b048784e988ac2269dd0ecf3d, type: 2}
+    collider: 1
+    breakMode: 1
+    splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 0
+  - kind: 81
+    variants:
+    - prefab: {fileID: 1131275663988455589, guid: 13d6ffbbdd133438d9dbb26492fecaa1, type: 3}
+      brokenPrefab: {fileID: 4765797786624808963, guid: d6db8177e56f74de28d513266163583f, type: 3}
+    size: {x: 0.4337808, y: 0.45000002, z: 0.10963057}
+    mass: 0.3
+    material: {fileID: 13400000, guid: 6de03a2b048784e988ac2269dd0ecf3d, type: 2}
+    collider: 1
+    breakMode: 2
+    splashesOnTouch: 0
+    propMaterial: 4
+    hasFlatTop: 0

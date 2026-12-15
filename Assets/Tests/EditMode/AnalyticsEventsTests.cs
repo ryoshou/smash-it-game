@@ -77,6 +77,7 @@ namespace Game.Tests
             {
                 AnalyticsEvents.LevelStart(1, 1), AnalyticsEvents.LevelWin(1, 1, 1, 1), AnalyticsEvents.LevelFail(1, 1, 1, 1),
                 AnalyticsEvents.ContinueUsed(1), AnalyticsEvents.AdShown(AdFormat.Rewarded, 1), AnalyticsEvents.TutorialComplete(),
+                AnalyticsEvents.SetComplete("birthday"),
             };
             var safe = new Regex("^[a-z][a-z0-9_]{0,39}$");
 
@@ -86,6 +87,34 @@ namespace Game.Tests
                 foreach (var (key, _) in e.Ints) StringAssert.IsMatch(safe.ToString(), key);
                 foreach (var (key, _) in e.Strings) StringAssert.IsMatch(safe.ToString(), key);
             }
+        }
+
+        private static string Str(AnalyticsEvent e, string key) => e.Strings.Single(p => p.key == key).value;
+
+        [Test]
+        public void LevelWin_InSet_CarriesSetParam()
+        {
+            var e = AnalyticsEvents.LevelWin(levelNumber: 3, room: 2, shotsUsed: 4, shotsAllowed: 7, set: "birthday");
+
+            Assert.AreEqual("birthday", Str(e, "set"));
+            Assert.AreEqual(3, Int(e, "level"));
+        }
+
+        [Test]
+        public void LevelWin_Main_CarriesMain() =>
+            Assert.AreEqual("main", Str(AnalyticsEvents.LevelWin(5, 1, 3, 6), "set"));
+
+        [Test]
+        public void LevelStart_Main_CarriesMain() =>
+            Assert.AreEqual("main", Str(AnalyticsEvents.LevelStart(5, 1), "set"));
+
+        [Test]
+        public void SetComplete_NamesSet()
+        {
+            var e = AnalyticsEvents.SetComplete("birthday");
+
+            Assert.AreEqual("set_complete", e.Name);
+            Assert.AreEqual("birthday", Str(e, "set"));
         }
     }
 }

@@ -1,5 +1,7 @@
 # Generating the yarn ball and slingshot (Meshy)
 
+Bonus-set props (Birthday Bash and later sets) have their own record: `tools/blender/meshy/BONUS.md`.
+
 Made 2026-12-13 on the owner's Meshy Pro plan (commercial use allowed). Design:
 `docs/superpowers/specs/2026-12-13-meshy-yarn-ball-and-slingshot-design.md`. Sources (git-ignored) are in
 `download-assets/ai/props/2026-12-13/{yarn,slingshot}/`. Re-run only to replace a model.

@@ -31,37 +31,44 @@ namespace Game.UI
         [SerializeField] private GameObject[] locks;
         [SerializeField] private RectTransform[] fills;
         [SerializeField] private CanvasGroup[] cardGroups;
+        [SerializeField] private GameObject[] ribbons;
+        [SerializeField] private Text[] ribbonTexts;
+        /// <summary>Card slots past this index are bonus cards ("Bonus 1"…), placed after their room at Show.</summary>
+        [SerializeField] private int roomSlots = 12;
         [SerializeField] private Sprite cardSprite;
         [SerializeField] private Sprite currentCardSprite;
         [SerializeField] private Sprite playSprite;
         [SerializeField] private Sprite replaySprite;
         [SerializeField] private Sprite lockedSprite;
 
-        public void Show(IReadOnlyList<RoomEntry> rooms, UiStrings strings, Action<RoomEntry> onPick, Action onBack)
+        /// <summary>The rooms in order, each bonus set's card right below the room it follows (BonusMap.Entries).</summary>
+        public void Show(IReadOnlyList<MapEntry> entries, UiStrings strings, Action<RoomEntry> onPickRoom,
+            Action<BonusSet> onPickSet, Action onBack)
         {
             titleText.text = strings.rooms;
             backLabel.text = strings.back;
             backButton.onClick.RemoveAllListeners();
             backButton.onClick.AddListener(() => onBack());
-            for (int i = 0; i < cards.Length; i++)
+            for (int i = 0; i < cards.Length; i++) cards[i].gameObject.SetActive(false);
+            int room = 0, bonus = roomSlots, current = 0;
+            foreach (var entry in entries)
             {
-                bool hasRoom = i < rooms.Count;
-                cards[i].gameObject.SetActive(hasRoom);
-                if (hasRoom) ShowCard(i, rooms[i], strings, onPick);
+                int slot = entry.Kind == MapEntryKind.Room ? room++ : bonus++;
+                if (slot >= cards.Length || (entry.Kind == MapEntryKind.Room && slot >= roomSlots)) continue;
+                cards[slot].gameObject.SetActive(true);
+                cards[slot].transform.SetAsLastSibling();
+                if (entry.Kind == MapEntryKind.Room)
+                {
+                    ShowCard(slot, entry.Room, strings, onPickRoom);
+                    if (entry.Room.State == RoomState.Current) current = slot;
+                }
+                else ShowBonusCard(slot, entry.Bonus, strings, onPickSet);
             }
             gameObject.SetActive(true);
-            ScrollToCurrent(rooms);
+            ScrollToCard(current);
         }
 
         public void Hide() => gameObject.SetActive(false);
-
-        private void ScrollToCurrent(IReadOnlyList<RoomEntry> rooms)
-        {
-            int current = 0;
-            for (int i = 0; i < rooms.Count && i < cards.Length; i++)
-                if (rooms[i].State == RoomState.Current) current = i;
-            ScrollToCard(current);
-        }
 
         /// <summary>Scrolls the list so card `index` sits in the middle of the viewport, clamped to the list's ends.</summary>
         private void ScrollToCard(int index)
@@ -104,6 +111,37 @@ namespace Game.UI
             cards[i].interactable = room.CanPlay;
             cards[i].onClick.RemoveAllListeners();
             if (room.CanPlay) cards[i].onClick.AddListener(() => onPick(room));
+            SetRibbon(i, null);
+        }
+
+        /// <summary>A bonus card: the set's name, its progress (or "Finish Kitchen" while locked) and the Bonus ribbon.</summary>
+        private void ShowBonusCard(int i, BonusEntry bonus, UiStrings strings, Action<BonusSet> onPick)
+        {
+            bool locked = bonus.State == BonusState.Locked;
+            bool done = bonus.State == BonusState.Done;
+            int count = bonus.Set.Count;
+            nameTexts[i].text = strings.SetName(bonus.Set.id);
+            detailTexts[i].text = locked
+                ? string.Format(strings.bonusLockedFormat, strings.RoomName(bonus.AfterRoom))
+                : string.Format(strings.roomProgressFormat, bonus.Cleared, count);
+            fills[i].anchorMax = new Vector2(count > 0 ? (float)bonus.Cleared / count : 0f, 1f);
+            cardFaces[i].sprite = cardSprite;
+            statusTexts[i].text = locked ? "" : done ? strings.roomReplay : strings.roomPlay;
+            statusFaces[i].sprite = locked ? lockedSprite : done ? replaySprite : playSprite;
+            locks[i].SetActive(locked);
+            cardGroups[i].alpha = bonus.CanPlay ? 1f : LockedAlpha;
+            cards[i].interactable = bonus.CanPlay;
+            cards[i].onClick.RemoveAllListeners();
+            var set = bonus.Set;
+            if (bonus.CanPlay) cards[i].onClick.AddListener(() => onPick(set));
+            SetRibbon(i, strings.bonusRibbon);
+        }
+
+        private void SetRibbon(int i, string text)
+        {
+            if (ribbons == null || i >= ribbons.Length || ribbons[i] == null) return;
+            ribbons[i].SetActive(text != null);
+            if (text != null) ribbonTexts[i].text = text;
         }
     }
 }

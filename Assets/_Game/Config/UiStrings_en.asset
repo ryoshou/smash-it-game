@@ -71,6 +71,15 @@ MonoBehaviour:
   - Bakery
   - Toy Room
   - Farmers' Market
+  setLevelFormat: '{0} {1}'
+  setCompleteTitle: Set complete!
+  backToMap: Back to map
+  bonusRibbon: Bonus
+  bonusLockedFormat: Finish {0}
+  setIds:
+  - birthday
+  setNames:
+  - Birthday Bash
   propNames:
   - Keycap
   - Wide Keycap
@@ -147,3 +156,10 @@ MonoBehaviour:
   - Lettuce
   - Grapes
   - Cooler
+  - Gift Box
+  - Tall Gift
+  - Birthday Cake
+  - Little Cake
+  - Party Cup
+  - Party Hat
+  - "Pi\xF1ata"

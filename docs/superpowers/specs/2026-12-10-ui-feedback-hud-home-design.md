@@ -59,3 +59,8 @@ iPhone, iPhone SE and iPad, in at least one bright and one dark room.
 - Snapshots in `/private/tmp/claude-501/s/167875295008/scratchpad/c/`: HUD (`hud3t.png`, `hudset.png` SE), win
   (`win.png`, `win-se.png`), lose SE (`lose-se.png`), home (`home.png`, `home-se.png` with "Haunted Hall",
   `home-ipad.png`).
+
+## Owner change (2026-12-14)
+
+Play says "Play" again (`UiStrings.play`); the ribbon over it (now "Level Ribbon") shows "Level N"; home shows no
+room name (`HomeScreen.Show` no longer takes one). Same sizes as above.

@@ -1,0 +1,94 @@
+{
+    "rows": [
+        {
+            "id": "BB_L01",
+            "fingerprint": "c7ce5050ffff7c47",
+            "attempts": 30,
+            "wins": 24,
+            "clearRate": 0.800000011920929,
+            "medianShotsOnWin": 5.0,
+            "band": "normal"
+        },
+        {
+            "id": "BB_L02",
+            "fingerprint": "a384f56f1d927859",
+            "attempts": 30,
+            "wins": 23,
+            "clearRate": 0.7666666507720947,
+            "medianShotsOnWin": 4.0,
+            "band": "normal"
+        },
+        {
+            "id": "BB_L03",
+            "fingerprint": "e7902c439b119846",
+            "attempts": 30,
+            "wins": 17,
+            "clearRate": 0.5666666626930237,
+            "medianShotsOnWin": 5.0,
+            "band": "normal"
+        },
+        {
+            "id": "BB_L04",
+            "fingerprint": "27dcca61d2e54a92",
+            "attempts": 30,
+            "wins": 25,
+            "clearRate": 0.8333333134651184,
+            "medianShotsOnWin": 6.0,
+            "band": "normal"
+        },
+        {
+            "id": "BB_L05",
+            "fingerprint": "6406b47bf98a7fe4",
+            "attempts": 30,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
+            "medianShotsOnWin": 6.0,
+            "band": "normal"
+        },
+        {
+            "id": "BB_L06",
+            "fingerprint": "d152ff47bac0bb1b",
+            "attempts": 30,
+            "wins": 26,
+            "clearRate": 0.8666666746139526,
+            "medianShotsOnWin": 6.5,
+            "band": "normal"
+        },
+        {
+            "id": "BB_L07",
+            "fingerprint": "045154e8c140fb69",
+            "attempts": 30,
+            "wins": 24,
+            "clearRate": 0.800000011920929,
+            "medianShotsOnWin": 5.0,
+            "band": "normal"
+        },
+        {
+            "id": "BB_L08",
+            "fingerprint": "f517296aee80d2fb",
+            "attempts": 30,
+            "wins": 7,
+            "clearRate": 0.23333333432674408,
+            "medianShotsOnWin": 5.0,
+            "band": "hard"
+        },
+        {
+            "id": "BB_L09",
+            "fingerprint": "15cff8226ff68f2b",
+            "attempts": 30,
+            "wins": 11,
+            "clearRate": 0.36666667461395264,
+            "medianShotsOnWin": 5.0,
+            "band": "hard"
+        },
+        {
+            "id": "BB_L10",
+            "fingerprint": "1d13644a0e0f6089",
+            "attempts": 30,
+            "wins": 7,
+            "clearRate": 0.23333333432674408,
+            "medianShotsOnWin": 7.0,
+            "band": "hard"
+        }
+    ]
+}

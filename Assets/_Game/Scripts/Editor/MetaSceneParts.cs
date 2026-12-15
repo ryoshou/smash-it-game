@@ -41,7 +41,7 @@ namespace Game.Editor
         private const float PauseMessageBottom = 20f;
         private const float PauseMessageHeight = 50f;
         private const float HomeGap = 24f;
-        // The room's ribbon over Play's top edge (owner, 2026-12-10): it dips RibbonOverlap into the button.
+        // The level's ribbon over Play's top edge (owner, 2026-12-10; level instead of the room's name 2026-12-14): it dips RibbonOverlap into the button.
         private const float PlayTop = 0.51f;
         private const float RibbonWidth = 560f;
         private const float RibbonHeight = 110f;
@@ -51,6 +51,14 @@ namespace Game.Editor
         private const float NoAdsHeight = 96f;
         private const float TitleTilt = 4f;
         private const int RoomCards = 12;
+        // Bonus sets spec, goal 3: slots for bonus cards after the room cards ("Bonus 1"…); RoomMapPanel puts each
+        // right below the room it follows. Three covers Birthday Bash and job 2's two sets.
+        private const int BonusCards = 3;
+        private const int MapCards = RoomCards + BonusCards;
+        private const float BonusRibbonWidth = 220f;
+        private const float BonusRibbonHeight = 64f;
+        private const float BonusRibbonOverlap = 22f;  // the ribbon sits over the card's top edge
+        private const int BonusRibbonTextSize = 30;
 
         public static AppController Build(UiSceneParts.Parts ui, MonetizationSceneParts.Parts money, GameBootstrap bootstrap,
             SfxPlayer sfx, MusicPlayer music, AppConfig config, UiStrings strings)
@@ -91,6 +99,8 @@ namespace Game.Editor
             var (firebase, firebaseLabel) = UiSceneParts.Button("Firebase", debugPanel, new Vector2(0.52f, -0.30f),
                 new Vector2(1f, -0.17f), 40);
             var (crash, _) = UiSceneParts.Button("Test crash", debugPanel, new Vector2(0f, -0.44f), new Vector2(0.48f, -0.31f), 40);
+            var (unlockSets, _) = UiSceneParts.Button("Unlock sets", debugPanel, new Vector2(0.52f, -0.44f), new Vector2(1f, -0.31f), 40);
+            var (playSet, _) = UiSceneParts.Button("Play set", debugPanel, new Vector2(0f, -0.58f), new Vector2(0.48f, -0.45f), 40);
             var component = debugPanel.gameObject.AddComponent<DebugMetaButtons>();
             PrototypeSceneBuilder.SetReference(component, "app", app);
             PrototypeSceneBuilder.SetReference(component, "ads", ads);
@@ -101,6 +111,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "firebaseButton", firebase);
             PrototypeSceneBuilder.SetReference(component, "firebaseLabel", firebaseLabel);
             PrototypeSceneBuilder.SetReference(component, "testCrashButton", crash);
+            PrototypeSceneBuilder.SetReference(component, "unlockSetsButton", unlockSets);
+            PrototypeSceneBuilder.SetReference(component, "playSetButton", playSet);
         }
 
         /// <summary>The flash-in cover: full screen, the splash's cream, no raycast, off until AppController flashes it.</summary>
@@ -138,7 +150,7 @@ namespace Game.Editor
         }
 
         /// <summary>
-        /// No backdrop: the desk and the cat show through. The owner's layout (2026-11-12, level moved onto Play 2026-12-10): the
+        /// No backdrop: the desk and the cat show through. The owner's layout (2026-11-12, level on a ribbon over Play 2026-12-14): the
         /// settings gear top right with No Ads under it, the title, Play and Rooms (centred under it) on the floor
         /// between the desk and the slingshot, where the thumb is, so the cat and the slingshot stay in view.
         /// </summary>
@@ -170,15 +182,15 @@ namespace Game.Editor
                 CandyLook.Blue);
             // Built after Play, so it draws over the button's top edge.
             var playTop = new Vector2(0.5f, PlayTop);
-            var ribbon = UiSceneParts.Rect("Room Ribbon", root, playTop, playTop,
+            var ribbon = UiSceneParts.Rect("Level Ribbon", root, playTop, playTop,
                 new Vector2(-RibbonWidth / 2f, -RibbonOverlap), new Vector2(RibbonWidth / 2f, RibbonHeight - RibbonOverlap));
-            var room = UiStyle.Tab(ribbon, UiSprites.Ribbon, RibbonHeight, RibbonTextSize);
+            var level = UiStyle.Tab(ribbon, UiSprites.Ribbon, RibbonHeight, RibbonTextSize);
 
             var component = root.gameObject.AddComponent<HomeScreen>();
             PrototypeSceneBuilder.SetReference(component, "titleText", title);
             PrototypeSceneBuilder.SetReference(component, "subtitleText", subtitle);
-            PrototypeSceneBuilder.SetReference(component, "levelText", playLabel);  // Play reads "Level N"
-            PrototypeSceneBuilder.SetReference(component, "roomText", room);
+            PrototypeSceneBuilder.SetReference(component, "levelText", level);
+            PrototypeSceneBuilder.SetReference(component, "playLabel", playLabel);
             PrototypeSceneBuilder.SetReference(component, "playButton", play);
             PrototypeSceneBuilder.SetReference(component, "removeAdsButton", removeAds);
             PrototypeSceneBuilder.SetReference(component, "removeAdsLabel", removeAdsLabel);
@@ -262,18 +274,21 @@ namespace Game.Editor
             var pop = dim.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
             var (scroll, list) = RoomList(panel);
-            var cards = new Button[RoomCards];
-            var cardFaces = new Image[RoomCards];
-            var names = new Text[RoomCards];
-            var details = new Text[RoomCards];
-            var statuses = new Text[RoomCards];
-            var statusFaces = new Image[RoomCards];
-            var locks = new GameObject[RoomCards];
-            var fills = new RectTransform[RoomCards];
-            var groups = new CanvasGroup[RoomCards];
-            for (int i = 0; i < RoomCards; i++)
+            var cards = new Button[MapCards];
+            var cardFaces = new Image[MapCards];
+            var names = new Text[MapCards];
+            var details = new Text[MapCards];
+            var statuses = new Text[MapCards];
+            var statusFaces = new Image[MapCards];
+            var locks = new GameObject[MapCards];
+            var fills = new RectTransform[MapCards];
+            var groups = new CanvasGroup[MapCards];
+            var ribbons = new GameObject[MapCards];
+            var ribbonTexts = new Text[MapCards];
+            for (int i = 0; i < MapCards; i++)
             {
-                var card = UiSceneParts.Row($"Room {i + 1}", list, 0f, RoomCardHeight, 0f);
+                string cardName = i < RoomCards ? $"Room {i + 1}" : $"Bonus {i - RoomCards + 1}";
+                var card = UiSceneParts.Row(cardName, list, 0f, RoomCardHeight, 0f);
                 card.gameObject.AddComponent<LayoutElement>().preferredHeight = RoomCardHeight;
                 var face = cardFaces[i] = UiStyle.Card(card);
                 groups[i] = card.gameObject.AddComponent<CanvasGroup>();
@@ -294,6 +309,7 @@ namespace Game.Editor
                 statuses[i] = UiStyle.Badge(status, CandyLook.Green, 38);
                 statusFaces[i] = statuses[i].transform.parent.GetComponent<Image>();
                 locks[i] = UiStyle.BadgeIcon(statuses[i], UiSprites.IconLock).gameObject;
+                (ribbons[i], ribbonTexts[i]) = BonusRibbon(card);
             }
             var backRect = UiSceneParts.Rect("Back", panel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 new Vector2(-RoomBackWidth / 2f, -(backTop + RoomBackHeight)), new Vector2(RoomBackWidth / 2f, -backTop));
@@ -313,6 +329,8 @@ namespace Game.Editor
             UiSceneParts.SetArray(component, "locks", locks);
             UiSceneParts.SetArray(component, "fills", fills);
             UiSceneParts.SetArray(component, "cardGroups", groups);
+            UiSceneParts.SetArray(component, "ribbons", ribbons);
+            UiSceneParts.SetArray(component, "ribbonTexts", ribbonTexts);
             PrototypeSceneBuilder.SetReference(component, "cardSprite", UiSprites.CardCream);
             PrototypeSceneBuilder.SetReference(component, "currentCardSprite", UiSprites.CardCurrent);
             PrototypeSceneBuilder.SetReference(component, "playSprite", UiSprites.ButtonFace(CandyLook.Green.Pack));
@@ -320,6 +338,17 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "lockedSprite", UiSprites.ButtonFace(CandyLook.Black.Pack));
             dim.gameObject.SetActive(false);
             return component;
+        }
+
+        /// <summary>The yellow pack ribbon over a bonus card's top-right corner ("Bonus"); hidden on room cards.</summary>
+        private static (GameObject, Text) BonusRibbon(RectTransform card)
+        {
+            var corner = new Vector2(0.97f, 1f);
+            var rect = UiSceneParts.Rect("Ribbon", card, corner, corner,
+                new Vector2(-BonusRibbonWidth, BonusRibbonOverlap - BonusRibbonHeight), new Vector2(0f, BonusRibbonOverlap));
+            var label = UiStyle.Tab(rect, UiSprites.Ribbon, BonusRibbonHeight, BonusRibbonTextSize);
+            rect.gameObject.SetActive(false);
+            return (rect.gameObject, label);
         }
 
         /// <summary>The cards' scroll view: a masked viewport under the title, its content stacking the active cards

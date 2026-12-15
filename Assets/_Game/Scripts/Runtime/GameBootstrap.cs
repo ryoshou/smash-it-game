@@ -18,6 +18,7 @@ namespace Game
 
         [SerializeField] private ShotTuning tuningAsset;
         [SerializeField] private LevelList levels;
+        [SerializeField] private BonusSetList bonusSets;
         [SerializeField] private PropCatalog catalog;
         [SerializeField] private LevelSpawner spawner;
         [SerializeField] private BallPool pool;
@@ -60,6 +61,9 @@ namespace Game
         public RoundState State { get; private set; }
         public int ActiveDebrisSets => debris.ActiveSets;
         public LevelList Levels => levels;
+        public BonusSetList BonusSets => bonusSets;
+        /// <summary>The bonus set being played; null on the main path. LevelIndex is then the index within it.</summary>
+        public BonusSet CurrentSet { get; private set; }
         public LevelDef Level { get; private set; }
         /// <summary>The player's level index; it can run past the list, which wraps (LevelList.At).</summary>
         public int LevelIndex => levelIndex;
@@ -82,10 +86,27 @@ namespace Game
         /// <summary>A level's props and room are in place (every LoadLevel, including Next and Retry).</summary>
         public event Action LevelLoaded;
 
+        /// <summary>A main-path level (index wraps after the last room).</summary>
         public void LoadLevel(int index)
         {
+            CurrentSet = null;
+            Load(index, levels.At(index));
+            hud.SetLevel(index + 1, Level.difficulty);
+            LevelLoaded?.Invoke();
+        }
+
+        /// <summary>A bonus set's level: Next and Retry stay in the set (bonus sets spec, goal 5).</summary>
+        public void LoadSetLevel(BonusSet set, int indexInSet)
+        {
+            CurrentSet = set;
+            Load(indexInSet, set.At(indexInSet));
+            hud.SetSetLevel(set.id, indexInSet + 1);
+            LevelLoaded?.Invoke();
+        }
+
+        private void Load(int index, LevelDef level)
+        {
             levelIndex = index;
-            var level = levels.At(index);
             Level = level;
             roomPresenter.Apply(level.room);
             pool.DespawnAll();
@@ -98,13 +119,14 @@ namespace Game
             tally.Reset();
             State = RoundState.Playing;
             lastFireTime = float.NegativeInfinity;
-            hud.SetLevel(index + 1, level.difficulty);
             hud.SetShots(Budget.Remaining);
             catReactions.ResetRound();
-            LevelLoaded?.Invoke();
         }
 
         /// <summary>Same path as a real release.</summary>
+        /// <summary>Tests: a bonus-set list without building the real one.</summary>
+        public void SetBonusSetsForTest(BonusSetList sets) => bonusSets = sets;
+
         public void FireForTest(Vector2 pull) => OnReleased(SlingshotMath.Compute(pull, Tuning));
 
         /// <summary>A finger grabs the pouch and holds this pull (screen-height units), as SlingshotInput would.</summary>
@@ -119,9 +141,15 @@ namespace Game
         /// <summary>The test finger lifts, through the same path as a real lift.</summary>
         public void ReleaseHoldForTest() => OnReleased(gesture.End(TestTouchId, false));
 
-        public void Next() => LoadLevel(levelIndex + 1);
+        public void Next() => Reload(levelIndex + 1);
 
-        public void Retry() => LoadLevel(levelIndex);
+        public void Retry() => Reload(levelIndex);
+
+        private void Reload(int index)
+        {
+            if (CurrentSet != null) LoadSetLevel(CurrentSet, index);
+            else LoadLevel(index);
+        }
 
         /// <summary>Debug switch: shows the next cat (it starts sitting) and returns its skin name.</summary>
         public string NextCat()

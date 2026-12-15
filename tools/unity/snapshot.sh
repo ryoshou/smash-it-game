@@ -3,7 +3,8 @@
 # 1170x2532) with that level's props placed; --break stages a mug mid-shatter with effects; --win freezes the win confetti mid-air; --cat poses the cat from
 # one of its takes (Sit, StandUp, Guard, Cheer, Celebrate, Dance, Annoyed, Idle, Doze, SitDown); --skin Cat_Calico|Cat_Happy shows that cat; --eyes-shut shows it mid-blink; --screen home|pause|pause-gdpr|rooms|lose|win|coach|coach-flight shows that UI screen; --room N shows the
 # level inside room N's backdrop (a room with no levels yet); --theme Assets/…/X.asset shows it in that RoomTheme; --size WxH renders
-# at another device's pixels (iPad 1536x2048, iPhone SE 750x1334); --sheet 125,126,127 puts those levels (indices)
+# at another device's pixels; --set <id> shows that bonus set's level (the level argument and --sheet numbers then count
+# from 1 inside the set) (iPad 1536x2048, iPhone SE 750x1334); --sheet 125,126,127 puts those levels (indices)
 # side by side in one image, four across. Editor CLOSED (headless).
 cd "$(dirname "$0")/../.."
 [ -n "$1" ] || { echo "usage: $0 out.png [level] [--break] [--cat Take:seconds] [--screen home|pause]" >&2; exit 2; }
@@ -22,6 +23,7 @@ while [ $# -gt 0 ]; do
     --theme) args+=(-snapshotTheme "$2"); shift ;;
     --size) args+=(-snapshotSize "$2"); shift ;;
     --sheet) args+=(-snapshotSheet "$2"); shift ;;
+    --set) args+=(-snapshotSet "$2"); shift ;;
   esac
   shift
 done
