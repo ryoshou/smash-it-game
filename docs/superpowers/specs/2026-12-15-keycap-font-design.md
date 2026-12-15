@@ -34,3 +34,9 @@ Blender's built-in font (thin, plain). Use the UI's chunky font, Lilita One, so 
 ## Left to the builder
 
 Exact legend sizes, checked by snapshot (a Home Office level with 1u keys and one with Shift/Enter keys).
+
+## As built (2026-12-15)
+
+Lilita One via `keycap.font()` (fails if the file is missing). Single letters at 0.5 × TALL (was 0.42), words at
+0.46 × TALL (was 0.2: "Shift"/"Enter" were unreadable from the slingshot; now over half the face's width, inside it).
+Colours unchanged. Snapshots: `keys-l1.png`, `keys-wide2.png` in the session scratchpad.
