@@ -38,4 +38,8 @@ Privacy policy: https://ryoshou.github.io/smash-it-game/privacy/
 ## Graphics
 - App icon 512×512: `docs/store/play-icon-512.png`
 - Feature graphic 1024×500: `docs/store/feature-graphic.png`
-- Phone screenshots (1080×1920): `docs/store/screenshots/` — 01 Home Office (mid-smash), 02 Kitchen, 03 Café, 04 Diner, 05 Haunted Hall, 06 Toy Room, 07 room cleared, 08 room map
+- Phone screenshots (1080×1920, captioned): `docs/store/screenshots/`, upload in order — 01 "Knock it all off!" (mid-smash),
+  02 "Pull, aim… let it fly!" (first-play guide), 03 "Be one bad kitty" (Kitchen), 04 "Smash the snack bar!" (Diner),
+  05 "12 rooms of cat chaos" (room map), 06 "300 levels to wreck" (Toy Room), 07 "Even the haunted hall!", 08 "Clear it. Cheer!" (win).
+  Rebuild: `tools/store/render-raw.sh` (Unity editor closed; frames in `tools/store/shots.txt`), then `tools/store/compose.sh`
+  (captions in `tools/store/captions.txt`; never Best, #1, Free, prices or rankings — Play metadata policy).

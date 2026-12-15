@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- One Play screenshot: caption over a candy sunburst, the raw game frame on a tilted card below.
+     compose.sh opens it as frame.html?img=…&a=…&b=…&bg=…&tilt=… in headless Chrome at 1080x1920. -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: Lilita; src: url("../../Assets/_Game/Art/Fonts/LilitaOne-Regular.ttf"); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+body { position: relative; font-family: Lilita, sans-serif; background: var(--bg); }
+.rays { position: absolute; left: 50%; top: 300px; width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px;
+  background: repeating-conic-gradient(rgba(255,255,255,.16) 0 9deg, rgba(255,255,255,0) 9deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 62%); mask: radial-gradient(circle, #000 0 30%, transparent 62%); }
+.glow { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 40% at 50% 12%, rgba(255,255,255,.35), transparent 70%); }
+.cap { position: absolute; top: 70px; left: 0; right: 0; text-align: center; line-height: .98; letter-spacing: 1px; }
+.cap div { font-size: 132px; paint-order: stroke fill; -webkit-text-stroke: 26px #4a1d3f;
+  text-shadow: 0 12px 0 #4a1d3f, 0 18px 24px rgba(40,10,30,.35); }
+.a { color: #fff; } .b { color: #ffe14d; }
+.card { position: absolute; left: 140px; top: 420px; width: 800px; height: 1422px; border-radius: 56px; overflow: hidden;
+  border: 16px solid #fff; box-sizing: content-box; margin-left: -16px;
+  box-shadow: 0 30px 60px rgba(40,10,30,.40); transform: rotate(var(--tilt)); transform-origin: 50% 0; }
+.card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+</style></head><body>
+<div class="rays"></div><div class="glow"></div>
+<div class="card"><img id="img"></div>
+<div class="cap"><div class="a" id="a"></div><div class="b" id="b"></div></div>
+<script>
+const q = new URLSearchParams(location.search);
+document.body.style.setProperty('--bg', q.get('bg'));
+document.body.style.setProperty('--tilt', (q.get('tilt') || '0') + 'deg');
+document.getElementById('img').src = q.get('img');
+document.getElementById('a').textContent = q.get('a');
+document.getElementById('b').textContent = q.get('b');
+</script></body></html>

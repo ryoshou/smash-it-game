@@ -1,0 +1,8 @@
+01-smash|0|--break
+02-aim|0|--screen coach-flight
+03-kitchen|30|--cat Guard:0.5
+04-diner|205|--cat Cheer:0.45
+05-rooms|130|--screen rooms
+06-toy-room|255|
+07-haunted-hall|180|
+08-win|3|--screen win --win

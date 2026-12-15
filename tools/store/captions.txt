@@ -1,0 +1,10 @@
+# name|white line|yellow line|background|tilt (deg). Rules (Play policy + ASO): short, verb first, one idea a frame;
+# never Best, #1, Free, prices or rankings.
+01-smash|KNOCK IT|ALL OFF!|linear-gradient(#ff8fbf,#ff5c95)|-1.5
+02-aim|PULL, AIM…|LET IT FLY!|linear-gradient(#ffb15c,#ff8030)|1.5
+03-kitchen|BE ONE|BAD KITTY|linear-gradient(#6fd6c8,#2fae9f)|-1.5
+04-diner|SMASH THE|SNACK BAR!|linear-gradient(#b49bff,#7d5cf0)|1.5
+05-rooms|12 ROOMS|OF CAT CHAOS|linear-gradient(#ff8fbf,#ff5c95)|-1.5
+06-toy-room|300 LEVELS|TO WRECK|linear-gradient(#ffb15c,#ff8030)|1.5
+07-haunted-hall|EVEN THE|HAUNTED HALL!|linear-gradient(#6fd6c8,#2fae9f)|-1.5
+08-win|CLEAR IT.|CHEER!|linear-gradient(#b49bff,#7d5cf0)|1.5
