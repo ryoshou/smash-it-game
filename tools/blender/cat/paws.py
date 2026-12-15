@@ -11,10 +11,9 @@ import math
 from dataclasses import dataclass
 
 import bpy
-from mathutils import Matrix, Quaternion, Vector
+from mathutils import Matrix, Vector
 
-from cat import blink
-from lib.actions import fcurves
+from cat import blink, keys
 
 FACE_MARGIN = 0.02              # metres of fur kept clear around the eyes
 PAW_WEIGHT = 0.5                # a point is part of the paw when its Hand weight is over this
@@ -86,14 +85,14 @@ def _paw(armature, mesh, side):
 
 def _clear_side(armature, action, paw, zone):
     bone = f"{paw.side}Arm"
-    curves = _rotation_curves(action, bone)
+    curves = keys.rotation_curves(action, bone)
     frames = ([p.co.x for p in curves[0].keyframe_points] if curves
               else list(range(int(action.frame_range[0]), int(action.frame_range[1]) + 1)))
     swings = [_swing_needed(armature, paw, zone, frame, action.name) for frame in frames]
     if not any(swings):
         return
     shoulder = f"{paw.side}Shoulder"
-    shoulder_curves = _rotation_curves(action, shoulder)
+    shoulder_curves = keys.rotation_curves(action, shoulder)
     for name, found in ((bone, curves), (shoulder, shoulder_curves)):
         if not found or len(found[0].keyframe_points) != len(frames):
             raise ValueError(f"take {action.name}: {name} needs a rotation key on every {bone} key "
@@ -103,22 +102,9 @@ def _clear_side(armature, action, paw, zone):
     _apply(armature, paw.side, {shoulder: shoulder_curves, bone: curves}, frames, _ease(swings))
 
 
-def _rotation_curves(action, bone):
-    path = f'pose.bones["{bone}"].rotation_quaternion'
-    curves = sorted((c for c in fcurves(action) if c.data_path == path), key=lambda c: c.array_index)
-    if curves and (len(curves) != 4 or len({len(c.keyframe_points) for c in curves}) != 1):
-        raise ValueError(f"{bone}: rotation needs w/x/y/z keys on the same frames")
-    return curves
-
-
-def _set_frame(frame):
-    whole = math.floor(frame)
-    bpy.context.scene.frame_set(int(whole), subframe=frame - whole)
-
-
 def _swing_needed(armature, paw, zone, frame, take):
     """The signed outward swing that clears the paw at this frame (0 when it is clear already)."""
-    _set_frame(frame)
+    keys.set_frame(frame)
     if _gap(armature, paw, zone, 0.0) >= 0:
         return 0.0
     direction = 1.0 if _outward(armature, paw, SWING_STEP) > _outward(armature, paw, -SWING_STEP) else -1.0
@@ -194,29 +180,14 @@ def _apply(armature, side, curves, frames, swings):
     shoulder, arm = armature.pose.bones[f"{side}Shoulder"], armature.pose.bones[f"{side}Arm"]
     previous = {}
     for k, (frame, angle) in enumerate(zip(frames, swings)):
-        _set_frame(frame)
+        keys.set_frame(frame)
         targets = ((shoulder, _shoulder_turn(armature, side, angle) @ shoulder.matrix),
                    (arm, _swing(armature, side, angle) @ arm.matrix))
         for pose_bone, moved in targets:  # the shoulder first: the arm's local turn is read against it
-            q = _write_key(armature, pose_bone, moved, curves[pose_bone.name], k, previous.get(pose_bone.name))
+            q = keys.write_key(armature, pose_bone, moved, curves[pose_bone.name], k, previous.get(pose_bone.name))
             pose_bone.rotation_quaternion = q
             bpy.context.view_layer.update()
             previous[pose_bone.name] = q
     for bone_curves in curves.values():
         for curve in bone_curves:
             curve.update()
-
-
-def _write_key(armature, pose_bone, moved, curves, k, previous):
-    """Sets key k so the bone sits at `moved` (armature space), kept on the same side as the previous key."""
-    local = armature.convert_space(pose_bone=pose_bone, matrix=moved, from_space='POSE', to_space='LOCAL')
-    q = local.to_quaternion()
-    if previous is not None and q.dot(previous) < 0:
-        q.negate()
-    for curve, value in zip(curves, q):
-        point = curve.keyframe_points[k]
-        shift = value - point.co.y
-        point.co.y += shift
-        point.handle_left.y += shift
-        point.handle_right.y += shift
-    return q

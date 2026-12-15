@@ -1,3 +1,4 @@
+import math
 import os
 import shutil
 import tempfile
@@ -5,13 +6,14 @@ import unittest
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 from cat import build_rigged
 from lib import export, palette  # noqa: F401
 
 ROOT_DRIFT = Vector((0.3, 0.3, -0.6))  # a take's Hips travel: sideways + forward (dropped), down into the floor
 HEAD_TURN = 1.0                         # radians the Head bone turns over a take: tells start from end
+ARM_ROLL = 2.0                          # radians each upper arm rolls about its own length over a take, like Meshy's
 KEYS = 13
 
 
@@ -54,9 +56,11 @@ def _fake_rig(hips_z=0.4, cuts=30):
         shoulder = bones.new(f"{side}Shoulder")
         shoulder.head, shoulder.tail, shoulder.parent = (0.1 * s, 0.3, 0.15), (0.2 * s, 0.3, 0.15), hips
         arm = bones.new(f"{side}Arm")
-        arm.head, arm.tail, arm.parent = (0.2 * s, 0.3, 0.15), (0.35 * s, 0.3, 0.15), shoulder
+        arm.head, arm.tail, arm.parent = (0.2 * s, 0.3, 0.15), (0.28 * s, 0.3, 0.15), shoulder
+        forearm = bones.new(f"{side}ForeArm")
+        forearm.head, forearm.tail, forearm.parent = (0.28 * s, 0.3, 0.15), (0.35 * s, 0.3, 0.15), arm
         hand = bones.new(f"{side}Hand")
-        hand.head, hand.tail, hand.parent = (0.35 * s, 0.3, 0.15), (0.45 * s, 0.3, 0.15), arm
+        hand.head, hand.tail, hand.parent = (0.35 * s, 0.3, 0.15), (0.45 * s, 0.3, 0.15), forearm
     bpy.ops.object.mode_set(mode='OBJECT')
     bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0.5))
     mesh = bpy.context.object
@@ -93,9 +97,15 @@ def _key_hips(armature, name, head_turn=HEAD_TURN):
     hips = armature.pose.bones["Hips"]
     head = armature.pose.bones["Head"]
     head.rotation_mode = 'XYZ'
+    chain = [armature.pose.bones[f"{side}{bone}"] for side in ("Left", "Right") for bone in ("Arm", "ForeArm", "Hand")]
     for step in range(KEYS):  # Meshy bakes a key every 0.8 frame (30 fps against Blender's 24)
         t = step / (KEYS - 1)
         frame = 0.8 * (step + 1)
+        for bone in chain:  # Meshy keys every arm bone; the upper arm rolls about its own length
+            bone.rotation_mode = 'QUATERNION'
+            bone.rotation_quaternion = Quaternion((0, 1, 0), ARM_ROLL * t) if bone.name.endswith("Arm") and \
+                not bone.name.endswith("ForeArm") else Quaternion()
+            bone.keyframe_insert("rotation_quaternion", frame=frame)
         hips.location = armature.data.bones["Hips"].matrix_local.inverted().to_3x3() @ (ROOT_DRIFT * t)
         hips.keyframe_insert("location", frame=frame)
         head.rotation_euler = (head_turn * t, 0, 0)
@@ -145,6 +155,18 @@ class BuildRiggedTests(unittest.TestCase):
     def test_all_takes_on_one_armature(self):
         self.assertEqual(len(self.armatures), 1)
         self.assertEqual(sorted(self.actions), sorted(build_rigged.TAKES))
+
+    def test_arms_lose_their_roll(self):
+        """Meshy's upper arms roll about their own length; built, they keep their direction without the roll."""
+        armature = self.armatures[0]
+        for name, action in self.actions.items():
+            start, end = (int(f) for f in action.frame_range)
+            turns = []
+            for frame in (start, end):
+                self._pose(action, frame)
+                turns.append(armature.pose.bones["LeftArm"].matrix.to_quaternion())
+            with self.subTest(take=name):
+                self.assertLess(math.degrees(turns[0].rotation_difference(turns[1]).angle), 1.0)
 
     def test_meshy_mesh_kept_whole(self):
         """No weld and no decimation: every Meshy triangle (and its shading) reaches Unity."""

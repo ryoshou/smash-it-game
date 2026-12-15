@@ -6,7 +6,8 @@ Meshy files: untrusted data).
    variant plays its own take when its folder has one; otherwise it reuses the orange cat's take, made for the
    orange skeleton, so each bone copies the take's world rotation and the result is baked onto the variant's own
    skeleton (its shorter limbs stay short, but its paws can reach into its bigger head)
-3. Cheer swings each arm out just enough that the paw stays beside the eyes, the shoulder taking most of the turn (cat/paws.py)
+3. every take's upper arms and forearms keep their direction but lose their roll about their own length, which
+   wrung the armpits (cat/roll.py); then Cheer swings each arm out just enough that the paw stays beside the eyes, the shoulder taking most of the turn (cat/paws.py)
 4. every take plays in place: the root bone keeps its first sideways/forward position; and every frame rests on the
    floor (Meshy's lie-down sinks into it; no take jumps)
 5. Meshy's mesh stays whole (no weld, no decimation: both broke its shading) under the cat triangle budget, and its
@@ -28,7 +29,7 @@ import bpy  # noqa: E402
 import numpy as np  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-from cat import blink, paws  # noqa: E402
+from cat import blink, paws, roll  # noqa: E402
 from lib import export, shapes  # noqa: E402
 from lib.actions import fcurves  # noqa: E402
 
@@ -71,6 +72,7 @@ def build(src_dir: str, out_fbx: str, takes_dir: str = None) -> None:
     for take, glb in paths.items():
         own = os.path.dirname(glb) == os.path.normpath(src_dir)
         action = _import_take(glb, take) if own else _retarget_take(armature, glb, take)
+        roll.remove_arm_roll(armature, action)
         if take in PAWS_CLEAR_TAKES:
             paws.keep_paws_clear(armature, mesh, action, face)
         _play_in_place(armature, action)
