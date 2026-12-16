@@ -6,8 +6,8 @@ namespace Game.Editor
 {
     /// <summary>
     /// Room 11 (Toy Room, levels 251–275; rooms 9–12 spec §6): a bright toy room, sky walls over a butter floor, a
-    /// yellow play table with blue legs and a red band. An oval rug, a little bed along the left wall, a toy shelf with
-    /// two flags on the back wall, an armchair at the right. Daylight.
+    /// yellow play table with blue legs and a red band. An oval rug, a little bed along the left wall, a cactus stand and
+    /// a cabinet with two flags on the back wall, an armchair at the right. Daylight.
     /// </summary>
     public static class ToyRoomBuilder
     {
@@ -27,6 +27,8 @@ namespace Game.Editor
         private const float ShelfScale = 0.8f;
         private const float ChairScale = 0.55f;
         private const float FlagScale = 0.3f;
+        private const float FlagDx = 0.2f;   // flags either side of the cabinet top's centre …
+        private const float FlagDz = -0.28f; // … at its front, clear of the frame and book along the back
         private const float BedZ = 2.4f;
         private const float ChairZ = 2.5f;
 
@@ -38,11 +40,12 @@ namespace Game.Editor
             RoomKit.PlaceDesk(root, "Generated/ToyDesk.fbx", TinyTreats);
 
             RoomKit.PlaceRug(root, Furniture + "rug_oval_B.fbx", KayKit, new Vector3(0f, 0.002f, 0.3f), RugScale);
-            // A toy shelf on the back wall with two flags on it; a cabinet beside it.
-            var shelf = RoomKit.Solid(RoomKit.FlushBackWall(RoomKit.Place(root, Furniture + "shelf_B_small_decorated.fbx", KayKit, Vector3.zero, 0f, ShelfScale), 0.55f));
-            RoomKit.OnTopOf(root, shelf, Pieces + "flag_B_blue.fbx", BoardGame, -0.2f, 0f, 0f, FlagScale);
-            RoomKit.OnTopOf(root, shelf, Pieces + "flag_A_yellow.fbx", BoardGame, 0.2f, 0f, 0f, FlagScale);
-            RoomKit.Solid(RoomKit.FlushBackWall(RoomKit.Place(root, Furniture + "cabinet_small_decorated.fbx", KayKit, Vector3.zero, 0f, ShelfScale), -0.6f));
+            // A little stand with a potted cactus on the back wall; a cabinet beside it with two flags on the free front
+            // of its top (the cactus has no flat top to stand them on).
+            RoomKit.Solid(RoomKit.FlushBackWall(RoomKit.Place(root, Furniture + "shelf_B_small_decorated.fbx", KayKit, Vector3.zero, 0f, ShelfScale), 0.55f));
+            var cabinet = RoomKit.Solid(RoomKit.FlushBackWall(RoomKit.Place(root, Furniture + "cabinet_small_decorated.fbx", KayKit, Vector3.zero, 0f, ShelfScale), -0.6f));
+            RoomKit.OnTopOf(root, cabinet, Pieces + "flag_B_blue.fbx", BoardGame, -FlagDx, FlagDz, 0f, FlagScale);
+            RoomKit.OnTopOf(root, cabinet, Pieces + "flag_A_yellow.fbx", BoardGame, FlagDx, FlagDz, 0f, FlagScale);
             // A little bed along the left wall, an armchair turned to the table at the right.
             RoomKit.Solid(RoomKit.FlushSideWall(RoomKit.Place(root, Furniture + "bed_single_A.fbx", KayKit, Vector3.zero, 0f, BedScale), -1f, BedZ));
             RoomKit.Solid(RoomKit.FlushSideWall(RoomKit.Place(root, Furniture + "armchair.fbx", KayKit, Vector3.zero, -90f, ChairScale), 1f, ChairZ));

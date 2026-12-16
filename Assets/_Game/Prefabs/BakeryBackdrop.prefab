@@ -738,7 +738,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eb59e0a1d1554fe2aa476bbf21046c7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.7999997
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1eb59e0a1d1554fe2aa476bbf21046c7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -868,7 +868,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 056320cc244f94cd981ab022a28fb6ee, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.45
+      value: 2.45
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 056320cc244f94cd981ab022a28fb6ee, type: 3}
       propertyPath: m_LocalPosition.z
@@ -958,7 +958,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8b4d8b6aafff34628973675d7d5e2c53, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.5
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8b4d8b6aafff34628973675d7d5e2c53, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1045,7 +1045,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1.0000005, y: 1.5500001, z: 1.350334}
-  m_Center: {x: 0, y: 0.7749999, z: -0.07483345}
+  m_Center: {x: -0.000000059604645, y: 0.7749999, z: -0.07483339}
 --- !u!114 &6482294623879815172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1222,7 +1222,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b4678c28e6cbf43e3b930f7fb4922adb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.3295925
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b4678c28e6cbf43e3b930f7fb4922adb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1230,7 +1230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b4678c28e6cbf43e3b930f7fb4922adb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.5451045
+      value: 2.1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b4678c28e6cbf43e3b930f7fb4922adb, type: 3}
       propertyPath: m_LocalRotation.w

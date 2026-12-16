@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Game.Levels;
 using Game.World;
@@ -22,6 +23,8 @@ namespace Game.Editor
         public const float RugThickness = 0.01f; // under JuiceConfig.splatLift, so splats show on rugs
         private const float WallGap = 0.05f;
         private const float WallHeight = 3.1f;
+        public const float BaseBand = 0.01f;     // vertices this close to a model's lowest point form its base
+        private const float ProbeAbove = 0.05f;  // surface traces start this far above the piece below
 
         public static GameObject Place(GameObject root, string model, string atlas, Vector3 position, float yaw, float scale = 1f)
         {
@@ -96,12 +99,63 @@ namespace Game.Editor
             return furniture;
         }
 
-        /// <summary>Stands a model on top of another placed one, centred on it, offset in x and z.</summary>
+        /// <summary>
+        /// Stands a model on top of another placed one, centred on it, offset in x and z. It rests on the real surface
+        /// under its base, not on the top of the other's bounds: those include decorations (a cactus, a frame) that a
+        /// piece set beside them must not float at the height of.
+        /// </summary>
         public static GameObject OnTopOf(GameObject root, GameObject below, string model, string atlas, float dx, float dz,
             float yaw, float scale)
         {
             var bounds = WorldBounds(below);
-            return Place(root, model, atlas, new Vector3(bounds.center.x + dx, bounds.max.y, bounds.center.z + dz), yaw, scale);
+            var piece = Place(root, model, atlas, new Vector3(bounds.center.x + dx, bounds.max.y, bounds.center.z + dz), yaw, scale);
+            float surface = SurfaceUnder(piece, below, bounds);
+            piece.transform.position += Vector3.up * (surface - WorldBounds(piece).min.y);
+            return piece;
+        }
+
+        /// <summary>Lowers furniture whose model starts above its pivot (a counter hutch) until it stands on the floor.</summary>
+        public static GameObject OnFloor(GameObject furniture)
+        {
+            furniture.transform.position += Vector3.down * WorldBounds(furniture).min.y;
+            return furniture;
+        }
+
+        /// <summary>The vertices of a placed model within <see cref="BaseBand"/> of its lowest point, in scene space.</summary>
+        public static List<Vector3> BasePoints(GameObject placed)
+        {
+            var points = new List<Vector3>();
+            foreach (var filter in placed.GetComponentsInChildren<MeshFilter>())
+            foreach (var v in filter.sharedMesh.vertices)
+                points.Add(filter.transform.TransformPoint(v));
+            if (points.Count == 0) return points;
+            float lowest = float.MaxValue;
+            foreach (var p in points) lowest = Mathf.Min(lowest, p.y);
+            return points.FindAll(p => p.y < lowest + BaseBand);
+        }
+
+        /// <summary>The highest point of <paramref name="below"/>'s meshes straight under any of the piece's base points.</summary>
+        private static float SurfaceUnder(GameObject piece, GameObject below, Bounds belowBounds)
+        {
+            var colliders = new List<MeshCollider>();
+            foreach (var filter in below.GetComponentsInChildren<MeshFilter>())
+            {
+                var collider = filter.gameObject.AddComponent<MeshCollider>();
+                collider.sharedMesh = filter.sharedMesh;
+                colliders.Add(collider);
+            }
+            Physics.SyncTransforms();
+
+            float top = float.MinValue, start = belowBounds.max.y + ProbeAbove;
+            foreach (var p in BasePoints(piece))
+            foreach (var collider in colliders)
+                if (collider.Raycast(new Ray(new Vector3(p.x, start, p.z), Vector3.down), out var hit, start - belowBounds.min.y))
+                    top = Mathf.Max(top, hit.point.y);
+
+            foreach (var collider in colliders) Object.DestroyImmediate(collider);
+            if (top == float.MinValue)
+                throw new System.InvalidOperationException($"{piece.name} has no part of {below.name} under it");
+            return top;
         }
 
         /// <summary>The scene-space bounds of a placed model's renderers (rotation and scale included).</summary>

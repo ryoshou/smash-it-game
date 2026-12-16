@@ -24,6 +24,8 @@ namespace Game.Editor
         private const float BalloonScale = 1.8f;
         private const float BalloonX = 1.2f;
         private const float GiftScale = 2.2f;
+        private const float GiftYaw = 15f;
+        private const float HatScale = 0.5f; // of GiftScale: the hat's brim fits inside the tall gift's top
         private const float GiftZ = 2.3f;
 
         [MenuItem("Smash/Build Birthday Bash")]
@@ -41,9 +43,9 @@ namespace Game.Editor
             }
             // Balloons in the back-right corner; a pile of gifts against the left wall, out of the pieces' way.
             RoomKit.FlushBackWall(RoomKit.Place(root, Bonus + "BalloonCluster.fbx", TinyTreats, Vector3.zero, 0f, BalloonScale), BalloonX);
-            var tall = RoomKit.Solid(RoomKit.FlushSideWall(RoomKit.Place(root, Bonus + "GiftBoxTall.fbx", TinyTreats, Vector3.zero, 15f, GiftScale), -1f, GiftZ));
+            var tall = RoomKit.Solid(RoomKit.FlushSideWall(RoomKit.Place(root, Bonus + "GiftBoxTall.fbx", TinyTreats, Vector3.zero, GiftYaw, GiftScale), -1f, GiftZ));
             RoomKit.Solid(RoomKit.FlushSideWall(RoomKit.Place(root, Bonus + "GiftBoxSmall.fbx", TinyTreats, Vector3.zero, -10f, GiftScale), -1f, GiftZ - 0.55f));
-            RoomKit.OnTopOf(root, tall, Bonus + "PartyHat.fbx", TinyTreats, 0f, 0f, 0f, GiftScale * 0.6f);
+            RoomKit.OnTopOf(root, tall, Bonus + "PartyHat.fbx", TinyTreats, 0f, 0f, GiftYaw, GiftScale * HatScale);
 
             RoomKit.AddLight(root, "Daylight", new Vector3(-0.85f, 2.4f, 2.8f), Daylight, 2f, 6f);
             RoomKit.AddLight(root, "Pendant Light", new Vector3(0f, 2.4f, 1.2f), Daylight, 1.6f, 6f);
