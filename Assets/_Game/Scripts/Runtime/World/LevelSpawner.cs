@@ -142,14 +142,9 @@ namespace Game.World
 
         private void OnBroken(DeskObject prop, BreakMode mode)
         {
-            if (mode == BreakMode.Burst)
+            if (mode == BreakMode.Burst || mode == BreakMode.Splash)
             {
-                prop.gameObject.SetActive(false); // gone in the burst
-                return;
-            }
-            if (mode == BreakMode.Splash && prop.TryGetComponent(out Squash squash))
-            {
-                squash.Begin(prop.BrokeAt, tuning);
+                prop.gameObject.SetActive(false); // gone in the burst: food explodes into juice and chunks (PropFeedback)
                 return;
             }
             if (BreakRule.HasPieces(mode))

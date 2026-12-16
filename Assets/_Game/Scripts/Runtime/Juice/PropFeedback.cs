@@ -7,12 +7,15 @@ namespace Game.Juice
 {
     /// <summary>
     /// Each prop kind's own hit and break sounds, its break effect, and a light haptic when something shatters or
-    /// splashes. A splash effect carries a child <see cref="SplatName"/> that lies flat where the food landed.
+    /// splashes. Food bursts where it is; its effect's child <see cref="SplatName"/> stains the surface right under the
+    /// burst, and is cleared when the burst is in mid-air (<see cref="StainRule"/>).
     /// </summary>
     public sealed class PropFeedback : MonoBehaviour
     {
         public const string SplatName = "Splat";
         private const int KeysPerKind = 2;
+        private const int MaxStainHits = 8;
+        private readonly RaycastHit[] stainHits = new RaycastHit[MaxStainHits];
 
         private readonly RateGate hitGate = new RateGate();
         private readonly RateGate breakGate = new RateGate();
@@ -64,13 +67,43 @@ namespace Game.Juice
         {
             int chain = combo != null ? combo.CountBreak(position) : 0;
             if (!library.TryGet(kind, out var feel)) return;
-            if (mode == BreakMode.Splash) position += Vector3.up * config.splatLift;
-            vfx.Play(feel.breakVfx, position);
+            var effect = vfx.Play(feel.breakVfx, position);
+            if (mode == BreakMode.Splash) PlaceStain(effect, position);
             if (BreakRule.HasPieces(mode)) HapticsBridge.Play(HapticKind.Light, config.ShatterHaptic);
             if (feel.breakSound == null || !breakGate.TryPass(Time.unscaledTime, config.impactMinInterval)) return;
             float loudest = feel.breakSound.hardSpeed;
             sfx.PlayClip(feel.breakSound.Next(), VoiceKey(kind, 1), feel.breakSound.Volume(loudest),
                 feel.breakSound.Pitch(loudest) * (combo != null ? combo.Pitch(chain) : 1f), config.maxHitCopies);
+        }
+
+        /// <summary>Lays the splat on the fixed surface just under the burst (desk, floor, furniture), or clears it.</summary>
+        private void PlaceStain(ParticleSystem effect, Vector3 burst)
+        {
+            var splat = effect != null ? effect.transform.Find(SplatName) : null;
+            if (splat == null) return;
+            float drop = SurfaceDrop(burst);
+            if (StainRule.LeavesStain(drop, config.stainReach))
+                splat.position = burst + Vector3.down * drop + Vector3.up * config.splatLift;
+            else
+                splat.GetComponent<ParticleSystem>().Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        /// <summary>
+        /// How far below the burst the nearest fixed surface lies; infinity when there is none within reach. Moving
+        /// bodies (the ball, other props) are skipped: a stain stays where it lands, so it only goes on what stays put.
+        /// </summary>
+        private float SurfaceDrop(Vector3 burst)
+        {
+            int count = Physics.RaycastNonAlloc(burst, Vector3.down, stainHits, config.stainReach + config.splatLift,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            float nearest = float.PositiveInfinity;
+            for (int i = 0; i < count; i++)
+            {
+                var body = stainHits[i].rigidbody;
+                if (body != null && !body.isKinematic) continue;
+                nearest = Mathf.Min(nearest, stainHits[i].distance);
+            }
+            return nearest;
         }
 
         private int Copies(ParticleSystem effect) =>

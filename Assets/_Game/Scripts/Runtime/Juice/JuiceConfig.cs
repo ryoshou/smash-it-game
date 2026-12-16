@@ -63,6 +63,8 @@ namespace Game.Juice
         [Min(1)] public int materialFxPerKind = 4;
         [Tooltip("Metres above the contact point a splat lies: clear of the floor and of the rugs on it (RoomKit.RugThickness).")]
         [Min(0f)] public float splatLift = 0.015f;
+        [Tooltip("Metres below a food burst that its juice still stains a surface; a burst higher in the air leaves no stain.")]
+        [Min(0f)] public float stainReach = 0.2f;
 
         [Header("Slingshot view")]
         [Tooltip("World metres the pouch moves per screen height of pull.")]

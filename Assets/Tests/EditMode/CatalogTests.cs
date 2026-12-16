@@ -183,15 +183,13 @@ namespace Game.Tests
         /// rule); nothing splats on a mere touch.
         /// </summary>
         [Test]
-        public void OnlySoftFood_Squashes()
+        public void OnlySoftFood_Splashes()
         {
             foreach (var spec in catalog.specs)
             {
                 bool soft = spec.propMaterial == PropMaterial.SoftFood;
                 Assert.AreEqual(soft, spec.breakMode == BreakMode.Splash, spec.kind.ToString());
                 Assert.IsFalse(spec.splashesOnTouch, spec.kind.ToString());
-                foreach (var variant in spec.variants)
-                    Assert.AreEqual(soft, variant.prefab.GetComponent<Game.World.Squash>() != null, $"{spec.kind} squash component");
             }
         }
 

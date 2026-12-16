@@ -13,7 +13,6 @@ namespace Game.World
     [RequireComponent(typeof(Rigidbody))]
     public sealed class DeskObject : MonoBehaviour
     {
-        private const float GroundProbeDistance = 3f;
 
         private float deskTopY;
         private bool splashesOnTouch;
@@ -35,7 +34,7 @@ namespace Game.World
         public PropMaterial Material { get; private set; }
         /// <summary>Touched the floor (or furniture that counts as floor) since it spawned.</summary>
         public bool HasTouchedFloor { get; private set; }
-        /// <summary>Where it broke: for food, the ground its stain lies on and where it squashes.</summary>
+        /// <summary>Where it broke: its centre at the moment of the break (food bursts there; the juice finds the stain).</summary>
         public Vector3 BrokeAt { get; private set; }
         public ShotTuning Tuning => tuning;
         public Rigidbody Body { get; private set; }
@@ -92,7 +91,7 @@ namespace Game.World
             // Soft food only splats on what it lands on, so a glancing touch lets it fall on; but once it has touched the
             // floor (or furniture that counts as floor) and come to rest, it is lying there: splat it, never leave it wedged.
             else if (BreakMode == BreakMode.Splash && HasTouchedFloor && !IsMoving())
-                Break(BreakMode, raiseEvent: true, GroundUnder());
+                Break(BreakMode, raiseEvent: true);
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -105,21 +104,19 @@ namespace Game.World
             bool byBall = collision.rigidbody != null && collision.rigidbody.TryGetComponent(out YarnBall _);
             if (BreakRule.TouchBreaks(splashesOnTouch, byBall, speed, tuning.propImpactMinSpeed))
             {
-                Break(BreakMode, raiseEvent: true, GroundUnder());
+                Break(BreakMode, raiseEvent: true);
                 return;
             }
             float hit = BreakRule.EffectiveSpeed(speed, HitBy(collision.rigidbody, byBall), tuning.ballHitWeight);
             if (BreakRule.ImpactBreaks(BreakMode, IsBroken, hit, tuning.BreakSpeed(Material), tuning.propImpactMinSpeed))
             {
-                // A splat lies where the food was hit; anything else breaks where it stands.
-                Break(BreakMode, raiseEvent: true, BreakMode == BreakMode.Splash ? contact.point : Body.position);
+                Break(BreakMode, raiseEvent: true);
                 return;
             }
             bool touchedFloor = BreakMode != BreakMode.None && collision.collider.TryGetComponent(out FloorSurface _);
             if (touchedFloor) HasTouchedFloor = true;
             if (!BreakRule.ShouldBreak(BreakMode, IsBroken, touchedFloor && BreakRule.Lands(BreakMode, contact.normal.y))) return;
-            // A splash leaves its splat where the food landed, which may be a counter top rather than the floor.
-            Break(BreakMode, raiseEvent: true, BreakMode == BreakMode.Splash ? contact.point : Body.position);
+            Break(BreakMode, raiseEvent: true);
         }
 
         /// <summary>A moving body that is neither the ball nor a prop is a debris shard; no body is the desk or floor.</summary>
@@ -131,14 +128,6 @@ namespace Game.World
         }
 
         private void Break(BreakMode mode, bool raiseEvent) => Break(mode, raiseEvent, Body.position);
-
-        /// <summary>
-        /// The first surface straight below the prop, where a splat lies. The ray starts inside the prop's own collider,
-        /// which raycasts ignore; with nothing below, the prop's own position.
-        /// </summary>
-        private Vector3 GroundUnder() =>
-            Physics.Raycast(Body.position, Vector3.down, out var hit, GroundProbeDistance, Physics.DefaultRaycastLayers,
-                QueryTriggerInteraction.Ignore) ? hit.point : Body.position;
 
         private void Break(BreakMode mode, bool raiseEvent, Vector3 at)
         {

@@ -26,6 +26,11 @@ namespace Game.Editor
         private const float SplatSeconds = 4f;      // the owner's lingering stain (2–5 s)
         private const float SplatHoldUntil = 0.75f; // of its life, full size (3 s); then it shrinks to nothing
         private const float DefaultSplatSize = 0.35f;
+        private const int ChunkCount = 10;          // food chunks in a burst
+        private const float ChunkSeconds = 0.8f;
+        private static readonly Vector2 ChunkSize = new Vector2(0.05f, 0.1f);
+        private static readonly Vector2 ChunkSpeed = new Vector2(1.2f, 2.6f);
+        private const float ChunkGravity = 1.5f;
         private const int SplatTextureSize = 64;
 
         private static readonly Color Cream = new Color(0.98f, 0.92f, 0.86f);
@@ -280,13 +285,19 @@ namespace Game.Editor
         }
 
         /// <summary>
-        /// A juicy droplet burst in the food's colour plus a child <see cref="PropFeedback.SplatName"/>: one flat
-        /// particle lying where the food landed, full size for a moment, then shrinking away.
+        /// Food exploding: a juicy droplet burst in the food's colour, a child of chunks flung every way, and a child
+        /// <see cref="PropFeedback.SplatName"/>: one flat particle that PropFeedback lays on the surface under the burst
+        /// (or clears in mid-air), full size for a moment, then shrinking away.
         /// </summary>
         public static ParticleSystem Splash(string name, Color colour, float splatSize = DefaultSplatSize)
         {
             var droplets = Burst(name, ParticleMaterial(), 26, 0.5f, new Vector2(0.025f, 0.06f), new Vector2(1f, 2.2f), 1f,
                 colour, Color.Lerp(colour, Color.white, 0.35f));
+            var chunks = Burst("Chunks", ParticleMaterial(), ChunkCount, ChunkSeconds, ChunkSize, ChunkSpeed, ChunkGravity,
+                Color.Lerp(colour, Color.black, 0.15f), colour);
+            var chunkShape = chunks.shape;
+            chunkShape.shapeType = ParticleSystemShapeType.Sphere; // an explosion: every way, not just up off a floor
+            chunks.transform.SetParent(droplets.transform, false);
             var splat = NewSystem(PropFeedback.SplatName, SplatMaterial(), 1);
             splat.transform.SetParent(droplets.transform, false);
             var main = splat.main;

@@ -30,13 +30,15 @@ namespace Game.Juice
             }
         }
 
-        public void Play(ParticleSystem prefab, Vector3 position)
+        /// <summary>Plays a pooled copy at the position; returns it (null when the effect has no pool).</summary>
+        public ParticleSystem Play(ParticleSystem prefab, Vector3 position)
         {
-            if (prefab == null || !pools.TryGetValue(prefab, out var copies) || copies.items.Count == 0) return;
+            if (prefab == null || !pools.TryGetValue(prefab, out var copies) || copies.items.Count == 0) return null;
             var item = Idle(copies);
             item.transform.position = position;
             item.Clear(true);
             item.Play(true);
+            return item;
         }
 
         public void StopAll()

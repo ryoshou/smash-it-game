@@ -25,6 +25,7 @@ namespace Game.Tests
         private static readonly PropKind[] SoftFoods = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake, PropKind.Burger };
         private static readonly PropKind[] OnceSoft = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake };
         private static readonly Vector3 BesideDesk = new Vector3(1.6f, 1f, -1.2f);
+        private static readonly Vector3 HighInTheAir = new Vector3(0f, 2.2f, 0f); // over the desk, far above it
 
         private GameBootstrap bootstrap;
         private LevelSpawner spawner;
@@ -78,28 +79,52 @@ namespace Game.Tests
             Assert.Less(mostSquashed, 0.01f, "it should keep its shape as it shrinks");
         }
 
-        /// <summary>Soft food splats when it lands (honest-stacks spec §3, owner 2026-12-12): it squashes flat, never into pieces.</summary>
+        /// <summary>
+        /// Soft food bursts when it lands (owner 2026-12-16: explode, not squash): it is gone at once, in droplets and
+        /// chunks rather than pieces, and the floor it burst on keeps a stain.
+        /// </summary>
         [UnityTest]
-        public IEnumerator SoftFood_HitsFloor_SquashesFlat([ValueSource(nameof(SoftFoods))] PropKind kind)
+        public IEnumerator SoftFood_HitsFloor_BurstsAndStainsTheFloor([ValueSource(nameof(SoftFoods))] PropKind kind)
         {
             var food = Load(kind);
-            var start = food.transform.localScale;
             Teleport(food, BesideDesk);
-            float mostSquashed = 0f;
-            int peak = 0;
+            int peak = 0, splats = 0;
+            float goneAfter = -1f;
 
             for (int i = 0; i < Steps(3f); i++)
             {
                 yield return new WaitForFixedUpdate();
                 peak = Mathf.Max(peak, debris.ActiveSets);
-                var scale = food.transform.localScale;
-                if (food.gameObject.activeSelf && scale.x > 0f)
-                    mostSquashed = Mathf.Max(mostSquashed, start.y / start.x - scale.y / scale.x);
+                splats = Mathf.Max(splats, LiveSplats());
+                if (food.IsBroken && goneAfter < 0f) goneAfter = food.gameObject.activeSelf ? 1f : 0f;
             }
 
-            Assert.IsTrue(food.IsBroken && food.IsCleared, "it should splat on the floor");
-            Assert.AreEqual(0, peak, "it should not break into pieces");
-            Assert.Greater(mostSquashed, 0.2f, "it should squash flat");
+            Assert.IsTrue(food.IsBroken && food.IsCleared, "it should burst on the floor");
+            Assert.AreEqual(0f, goneAfter, "it should vanish the moment it bursts, not squash and shrink");
+            Assert.AreEqual(0, peak, "it should burst into droplets, not pre-cut pieces");
+            Assert.AreEqual(1, splats, "the floor under it should keep a stain");
+        }
+
+        /// <summary>Soft food burst in mid-air (the ball's full-power hit) has nothing under it to stain.</summary>
+        [UnityTest]
+        public IEnumerator SoftFood_BurstInTheAir_LeavesNoStain([ValueSource(nameof(OnceSoft))] PropKind kind)
+        {
+            var food = Load(kind);
+            food.Body.useGravity = false;
+            Teleport(food, HighInTheAir);
+            var tuning = bootstrap.Tuning;
+            Object.FindAnyObjectByType<BallPool>().Get().Launch(HighInTheAir + new Vector3(0f, 0f, -0.5f),
+                new Vector3(0f, 0f, tuning.maxSpeed), tuning, bootstrap.Events);
+            int splats = 0;
+
+            for (int i = 0; i < Steps(1f); i++)
+            {
+                yield return new WaitForFixedUpdate();
+                splats = Mathf.Max(splats, LiveSplats());
+            }
+
+            Assert.IsTrue(food.IsBroken, "precondition: a full-power ball bursts it");
+            Assert.AreEqual(0, splats, "a burst in the air should leave no stain");
         }
 
         /// <summary>A gentle ball (minimum speed) doesn't splat the sandwich, tomato or cupcake on the desk: its hit counts too softly.</summary>

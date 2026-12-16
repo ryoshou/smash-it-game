@@ -264,7 +264,6 @@ namespace Game.Editor
             body.interpolation = RigidbodyInterpolation.Interpolate;
             root.AddComponent<DeskObject>();
             root.AddComponent<FadeOut>();
-            if (BreakModeOf(source) == BreakMode.Splash) SetHeight(root.AddComponent<Squash>(), (source.size ?? bounds.size).y);
             if (source.fizzFuse) root.AddComponent<FizzFuse>();
             return Save(root, name);
         }
@@ -294,13 +293,6 @@ namespace Game.Editor
         /// <summary>Soft food splats (honest-stacks spec §3); every other kind breaks as its source says.</summary>
         private static BreakMode BreakModeOf(Source source) =>
             PropTraits.Material(source.kind) == PropMaterial.SoftFood ? BreakMode.Splash : source.breakMode;
-
-        private static void SetHeight(Squash squash, float height)
-        {
-            var so = new SerializedObject(squash);
-            so.FindProperty("height").floatValue = height;
-            so.ApplyModifiedPropertiesWithoutUndo();
-        }
 
         private static void SetTargets(FadeOut fade, Transform[] targets)
         {

@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 6027822779101126851}
   - component: {fileID: 7374218580098100266}
   - component: {fileID: 1738295695964980161}
-  - component: {fileID: 1581683510502788653}
   m_Layer: 0
   m_Name: CakeSmall_0
   m_TagString: Untagged
@@ -110,19 +109,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Game.World.FadeOut
   targets: []
---- !u!114 &1581683510502788653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2364098137108134973}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 627f879dd9d9d457ba82bdd3e719d1bf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Game.World.Squash
-  height: 0.16
 --- !u!1001 &6673915162366369467
 PrefabInstance:
   m_ObjectHideFlags: 0
