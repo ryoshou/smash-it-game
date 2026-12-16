@@ -50,6 +50,7 @@ namespace Game.Editor
             PrepareAndroid(isRelease: true);
             AndroidSigning.Apply(Environment.GetEnvironmentVariable, File.Exists);
             EditorUserBuildSettings.buildAppBundle = true;
+            IncludeNativeSymbols();
             int code = PlayerSettings.Android.bundleVersionCode;
             string output = $"{AndroidOutputFolder}/smashit-{PlayerSettings.bundleVersion}-{code}.aab";
             try
@@ -64,6 +65,21 @@ namespace Game.Editor
                 AndroidSigning.UseDebugKey(); // the passwords never stay in the editor session
                 AssetDatabase.SaveAssets();
             }
+        }
+
+        /// <summary>
+        /// Native symbol tables (IL2CPP + Unity) go inside the bundle, so Play symbolicates native crashes and ANRs on its
+        /// own, and also into a .symbols.zip beside it for Crashlytics. No deobfuscation file: minify (R8) stays off.
+        /// </summary>
+        private static void IncludeNativeSymbols()
+        {
+#if UNITY_ANDROID
+            UnityEditor.Android.UserBuildSettings.DebugSymbols.level = Unity.Android.Types.DebugSymbolLevel.SymbolTable;
+            UnityEditor.Android.UserBuildSettings.DebugSymbols.format =
+                Unity.Android.Types.DebugSymbolFormat.IncludeInBundle | Unity.Android.Types.DebugSymbolFormat.Zip;
+#else
+            throw new InvalidOperationException("[BuildScripts] switch the editor to Android before a release build.");
+#endif
         }
 
         private static void BuildIosProject(BuildOptions buildOptions)
