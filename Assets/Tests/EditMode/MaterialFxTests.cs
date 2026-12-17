@@ -33,10 +33,19 @@ namespace Game.Tests
         {
             foreach (var spec in Catalog().specs)
             {
-                if (spec.propMaterial != PropMaterial.SoftFood) continue;
+                if (spec.propMaterial != PropMaterial.SoftFood || spec.breakMode != BreakMode.Splash) continue;
                 Assert.IsTrue(Library().TryGet(spec.kind, out var feel), spec.kind.ToString());
                 Assert.IsNotNull(feel.breakVfx.transform.Find(PropFeedback.SplatName), $"{spec.kind} leaves no stain");
             }
+        }
+
+        /// <summary>Soft food that comes apart into its layers (the burger) throws crumbs and chunks, no juice stain.</summary>
+        [Test]
+        public void LayeredFood_BreaksIntoCrumbsAndChunksWithoutAStain()
+        {
+            Assert.IsTrue(Library().TryGet(PropKind.Burger, out var feel));
+            Assert.IsNotNull(feel.breakVfx.transform.Find(ChunksName), "the burger throws no chunks");
+            Assert.IsNull(feel.breakVfx.transform.Find(PropFeedback.SplatName), "the burger should leave no juice stain");
         }
 
         [Test]

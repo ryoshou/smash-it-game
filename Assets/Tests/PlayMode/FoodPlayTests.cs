@@ -22,7 +22,7 @@ namespace Game.Tests
         {
             PropKind.Apple, PropKind.Cheese, PropKind.Croissant, PropKind.JamJar, PropKind.KetchupBottle, PropKind.Donut,
         };
-        private static readonly PropKind[] SoftFoods = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake, PropKind.Burger };
+        private static readonly PropKind[] SoftFoods = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake };
         private static readonly PropKind[] OnceSoft = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake };
         private static readonly Vector3 BesideDesk = new Vector3(1.6f, 1f, -1.2f);
         private static readonly Vector3 HighInTheAir = new Vector3(0f, 2.2f, 0f); // over the desk, far above it
@@ -103,6 +103,27 @@ namespace Game.Tests
             Assert.AreEqual(0f, goneAfter, "it should vanish the moment it bursts, not squash and shrink");
             Assert.AreEqual(0, peak, "it should burst into droplets, not pre-cut pieces");
             Assert.AreEqual(1, splats, "the floor under it should keep a stain");
+        }
+
+        /// <summary>The burger comes apart into its layers on the floor (owner 2026-12-17): pieces, no juice stain.</summary>
+        [UnityTest]
+        public IEnumerator Burger_HitsFloor_ComesApartIntoItsLayers()
+        {
+            var burger = Load(PropKind.Burger);
+            Teleport(burger, BesideDesk);
+            int peak = 0, splats = 0;
+
+            for (int i = 0; i < Steps(1.5f); i++)
+            {
+                yield return new WaitForFixedUpdate();
+                peak = Mathf.Max(peak, debris.ActiveSets);
+                splats = Mathf.Max(splats, LiveSplats());
+            }
+
+            Assert.IsTrue(burger.IsBroken && burger.IsCleared, "it should break on the floor");
+            Assert.IsFalse(burger.gameObject.activeSelf, "the whole burger gives way to its layers");
+            Assert.AreEqual(1, peak, "it should come apart into its layers");
+            Assert.AreEqual(0, splats, "a burger leaves no juice stain");
         }
 
         /// <summary>Soft food burst in mid-air (the ball's full-power hit) has nothing under it to stain.</summary>

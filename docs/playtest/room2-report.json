@@ -110,28 +110,28 @@
         },
         {
             "id": "R2_L38",
-            "fingerprint": "d126eff2b9e7cddd",
+            "fingerprint": "911e9941c41b81b2",
             "attempts": 30,
-            "wins": 11,
-            "clearRate": 0.36666667461395264,
+            "wins": 19,
+            "clearRate": 0.6333333253860474,
             "medianShotsOnWin": 6.0,
             "band": "normal"
         },
         {
             "id": "R2_L39",
-            "fingerprint": "212df72793e23810",
+            "fingerprint": "eb399c22fab59ea9",
             "attempts": 30,
-            "wins": 23,
-            "clearRate": 0.7666666507720947,
-            "medianShotsOnWin": 7.0,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
+            "medianShotsOnWin": 6.0,
             "band": "normal"
         },
         {
             "id": "R2_L40",
             "fingerprint": "67e07af8967c4b27",
             "attempts": 30,
-            "wins": 15,
-            "clearRate": 0.5,
+            "wins": 12,
+            "clearRate": 0.4000000059604645,
             "medianShotsOnWin": 5.0,
             "band": "hard"
         },
@@ -139,8 +139,8 @@
             "id": "R2_L41",
             "fingerprint": "66c3ec52f183efd9",
             "attempts": 30,
-            "wins": 21,
-            "clearRate": 0.699999988079071,
+            "wins": 28,
+            "clearRate": 0.9333333373069763,
             "medianShotsOnWin": 12.0,
             "band": "feast"
         },

@@ -290,9 +290,13 @@ namespace Game.Editor
             return Save(root, name);
         }
 
-        /// <summary>Soft food splats (honest-stacks spec §3); every other kind breaks as its source says.</summary>
+        /// <summary>
+        /// Soft food splats (honest-stacks spec §3) unless it comes apart into its layers; every other kind breaks as its
+        /// source says.
+        /// </summary>
         private static BreakMode BreakModeOf(Source source) =>
-            PropTraits.Material(source.kind) == PropMaterial.SoftFood ? BreakMode.Splash : source.breakMode;
+            PropTraits.Material(source.kind) == PropMaterial.SoftFood && !PropTraits.ComesApart(source.kind)
+                ? BreakMode.Splash : source.breakMode;
 
         private static void SetTargets(FadeOut fade, Transform[] targets)
         {

@@ -216,8 +216,8 @@ namespace Game.Editor
         }
 
         /// <summary>
-        /// Honest-stacks spec §3: soft food splats (droplets and a stain in its colour); firm food adds a few heavy chunks to
-        /// its crumbs. Colours come from each kind's own burst.
+        /// Honest-stacks spec §3: soft food splats (droplets and a stain in its colour); firm food, and soft food that comes
+        /// apart into its layers (the burger), adds a few heavy chunks to its crumbs. Colours come from each kind's own burst.
         /// </summary>
         private static void ReactByMaterial(Dictionary<PropKind, ParticleSystem> bursts)
         {
@@ -226,8 +226,10 @@ namespace Game.Editor
                 if (!bursts.TryGetValue(kind, out var own)) continue;
                 var colour = own.main.startColor.colorMin;
                 var material = PropTraits.Material(kind);
-                if (material == PropMaterial.SoftFood) bursts[kind] = Save(Splash($"{kind}Splat", colour));
-                else if (material == PropMaterial.FirmFood) bursts[kind] = WithChunks(own, colour);
+                bool comesApart = PropTraits.ComesApart(kind);
+                if (material == PropMaterial.SoftFood && !comesApart) bursts[kind] = Save(Splash($"{kind}Splat", colour));
+                // Firm food, and layered food coming apart: crumbs with a few heavy chunks, no juice and no stain.
+                else if (material == PropMaterial.FirmFood || comesApart) bursts[kind] = WithChunks(own, colour);
             }
         }
 

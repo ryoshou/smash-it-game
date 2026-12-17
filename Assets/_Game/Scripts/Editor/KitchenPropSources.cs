@@ -54,7 +54,9 @@ namespace Game.Editor
             // bottom, and a hull's rounded top never lets anything stack on it.
             yield return Treat(PropKind.Tomato, Restaurant, $"Packs/{Restaurant}/food_ingredient_tomato.fbx", 0.1f, food, TomatoScale, PropColliderShape.Box);
             yield return Treat(PropKind.Cheese, TinyTreats, $"Packs/{TinyTreats}/cheese_A.fbx", 0.15f, food, CheeseScale, PropColliderShape.Box);
-            yield return Treat(PropKind.Burger, Restaurant, "Generated/Burger.fbx", 0.15f, food, BurgerScale);
+            // Comes apart into its layers (PropTraits.ComesApart), so it breaks into pieces like a dish.
+            yield return Breakable(PropKind.Burger, Restaurant, "Generated/Burger.fbx", 0.15f, food, BurgerScale,
+                BreakMode.Shatter, PropColliderShape.ConvexMesh);
             yield return Treat(PropKind.Cupcake, BakedGoods, $"Packs/{BakedGoods}/cupcake.fbx", 0.06f, food, CupcakeScale);
             yield return Treat(PropKind.Croissant, BakedGoods, $"Packs/{BakedGoods}/croissant.fbx", 0.05f, food, CroissantScale);
             yield return Treat(PropKind.Sandwich, TinyTreats, $"Packs/{TinyTreats}/sandwich.fbx", 0.1f, food, SandwichScale, PropColliderShape.Box);
@@ -72,7 +74,7 @@ namespace Game.Editor
             PhysicsMaterial physics, float scale, BreakMode mode, PropColliderShape collider) => new PropPrefabBuilder.Source
         {
             kind = kind, atlas = atlas, collider = collider, mass = mass, physics = physics, breakMode = mode,
-            // Only glass and china break into pieces.
+            // Only glass, china and layered food (the burger) break into pieces.
             variants = new[] { Art + model }, visualScale = scale,
             broken = mode == BreakMode.Shatter ? new[] { Art + $"Generated/{kind}_broken.fbx" } : null,
         };

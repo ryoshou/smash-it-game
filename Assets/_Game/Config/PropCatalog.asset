@@ -390,12 +390,12 @@ MonoBehaviour:
   - kind: 28
     variants:
     - prefab: {fileID: 3662612269356026287, guid: 873dd27253d0f423da5f68065f9d1ab7, type: 3}
-      brokenPrefab: {fileID: 0}
+      brokenPrefab: {fileID: 1807600903516577374, guid: 4e88258ead35048caaccb75a80c6d23c, type: 3}
     size: {x: 0.350343, y: 0.36160406, z: 0.3503431}
     mass: 0.15
     material: {fileID: 13400000, guid: 8aa06b14e6c484e7e9f16b023172b54d, type: 2}
     collider: 1
-    breakMode: 4
+    breakMode: 2
     splashesOnTouch: 0
     propMaterial: 2
     hasFlatTop: 0

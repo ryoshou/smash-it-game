@@ -156,7 +156,7 @@ MonoBehaviour:
   - kind: 28
     hit: {fileID: 11400000, guid: 111983d1b750a4ad5bf4e62268b0bf81, type: 2}
     breakSound: {fileID: 11400000, guid: d993acce6eb924c3ca4f20e7b06338e9, type: 2}
-    breakVfx: {fileID: 7692371035333325587, guid: c5ad6f66979334f41bff705971e83843, type: 3}
+    breakVfx: {fileID: 4664397524101085938, guid: 09108717980e848258ea5d0ab08b5fae, type: 3}
     hitMinSpeed: 0.5
   - kind: 29
     hit: {fileID: 11400000, guid: e33eda8c3fc634da291fb095bff0f894, type: 2}

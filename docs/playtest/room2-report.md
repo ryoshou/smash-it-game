@@ -16,10 +16,10 @@
 | R2_L35 | hard | 8 | 0.60 | 7 | yes |
 | R2_L36 | normal | 6 | 0.67 | 5 | yes |
 | R2_L37 | feast | 13 | 0.83 | 10 | yes |
-| R2_L38 | normal | 6 | 0.37 | 6 | yes |
-| R2_L39 | normal | 8 | 0.77 | 7 | yes |
-| R2_L40 | hard | 5 | 0.50 | 5 | yes |
-| R2_L41 | feast | 14 | 0.70 | 12 | yes |
+| R2_L38 | normal | 7 | 0.63 | 6 | yes |
+| R2_L39 | normal | 7 | 0.70 | 6 | yes |
+| R2_L40 | hard | 5 | 0.40 | 5 | yes |
+| R2_L41 | feast | 14 | 0.93 | 12 | yes |
 | R2_L42 | normal | 7 | 0.57 | 6 | yes |
 | R2_L43 | normal | 9 | 0.60 | 8 | yes |
 | R2_L44 | feast | 14 | 0.97 | 10 | yes |

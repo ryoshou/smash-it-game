@@ -75,6 +75,12 @@ namespace Game.Editor
 
         public static bool HasFlatTop(PropKind kind) => Get(kind).flatTop;
 
+        /// <summary>
+        /// Soft food built from separate layers comes apart into them instead of splashing (owner 2026-12-17: the
+        /// burger splits into bun, patty, cheese, tomato and lettuce). Its pieces are in Generated/{kind}_broken.fbx.
+        /// </summary>
+        public static bool ComesApart(PropKind kind) => kind == PropKind.Burger;
+
         private static (PropMaterial material, bool flatTop) Get(PropKind kind) =>
             Traits.TryGetValue(kind, out var traits)
                 ? traits

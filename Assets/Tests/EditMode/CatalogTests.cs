@@ -164,7 +164,7 @@ namespace Game.Tests
         [TestCase(PropKind.Apple, BreakMode.Pop, PropColliderShape.ConvexMesh)]
         [TestCase(PropKind.Tomato, BreakMode.Splash, PropColliderShape.Box)]
         [TestCase(PropKind.Cheese, BreakMode.Pop, PropColliderShape.Box)]
-        [TestCase(PropKind.Burger, BreakMode.Splash, PropColliderShape.ConvexMesh)]
+        [TestCase(PropKind.Burger, BreakMode.Shatter, PropColliderShape.ConvexMesh)] // comes apart into its layers
         [TestCase(PropKind.Cupcake, BreakMode.Splash, PropColliderShape.ConvexMesh)]
         [TestCase(PropKind.Croissant, BreakMode.Pop, PropColliderShape.ConvexMesh)]
         [TestCase(PropKind.Sandwich, BreakMode.Splash, PropColliderShape.Box)]
@@ -187,9 +187,24 @@ namespace Game.Tests
         {
             foreach (var spec in catalog.specs)
             {
-                bool soft = spec.propMaterial == PropMaterial.SoftFood;
-                Assert.AreEqual(soft, spec.breakMode == BreakMode.Splash, spec.kind.ToString());
+                bool splashes = spec.propMaterial == PropMaterial.SoftFood && spec.kind != PropKind.Burger;
+                Assert.AreEqual(splashes, spec.breakMode == BreakMode.Splash, spec.kind.ToString());
                 Assert.IsFalse(spec.splashesOnTouch, spec.kind.ToString());
+            }
+        }
+
+        /// <summary>Owner 2026-12-17: the burger comes apart into bun, patty, cheese, tomato, lettuce and bun, not a splash.</summary>
+        [Test]
+        public void Burger_ComesApartIntoItsSixLayers()
+        {
+            var spec = catalog.Get(PropKind.Burger);
+
+            Assert.AreEqual(BreakMode.Shatter, spec.breakMode);
+            Assert.AreEqual(PropMaterial.SoftFood, spec.propMaterial, "it still breaks as easily as soft food");
+            foreach (var variant in spec.variants)
+            {
+                Assert.IsNotNull(variant.brokenPrefab, "no layers to come apart into");
+                Assert.AreEqual(6, variant.brokenPrefab.GetComponentsInChildren<Rigidbody>(true).Length, "one body per layer");
             }
         }
 
