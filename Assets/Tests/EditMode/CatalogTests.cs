@@ -167,7 +167,7 @@ namespace Game.Tests
         [TestCase(PropKind.Burger, BreakMode.Shatter, PropColliderShape.ConvexMesh)] // comes apart into its layers
         [TestCase(PropKind.Cupcake, BreakMode.Splash, PropColliderShape.ConvexMesh)]
         [TestCase(PropKind.Croissant, BreakMode.Pop, PropColliderShape.ConvexMesh)]
-        [TestCase(PropKind.Sandwich, BreakMode.Splash, PropColliderShape.Box)]
+        [TestCase(PropKind.Sandwich, BreakMode.Shatter, PropColliderShape.Box)] // comes apart into its layers
         public void NewKinds_HaveTheirPersonality(PropKind kind, BreakMode mode, PropColliderShape shape)
         {
             var spec = catalog.Get(kind);
@@ -187,17 +187,23 @@ namespace Game.Tests
         {
             foreach (var spec in catalog.specs)
             {
-                bool splashes = spec.propMaterial == PropMaterial.SoftFood && spec.kind != PropKind.Burger;
+                bool splashes = spec.propMaterial == PropMaterial.SoftFood && System.Array.IndexOf(LayeredFoods, spec.kind) < 0;
                 Assert.AreEqual(splashes, spec.breakMode == BreakMode.Splash, spec.kind.ToString());
                 Assert.IsFalse(spec.splashesOnTouch, spec.kind.ToString());
             }
         }
 
-        /// <summary>Owner 2026-12-17: the burger comes apart into bun, patty, cheese, tomato, lettuce and bun, not a splash.</summary>
+        /// <summary>Food built in layers, not one soft lump (owner 2026-12-17).</summary>
+        private static readonly PropKind[] LayeredFoods = { PropKind.Burger, PropKind.Sandwich };
+
+        /// <summary>
+        /// Owner 2026-12-17: the burger comes apart into bun, patty, cheese, tomato, lettuce and bun, and the sandwich into
+        /// its breads, fillings and the toothpick with its olive, not a splash.
+        /// </summary>
         [Test]
-        public void Burger_ComesApartIntoItsSixLayers()
+        public void LayeredFood_ComesApartIntoItsSixLayers([ValueSource(nameof(LayeredFoods))] PropKind kind)
         {
-            var spec = catalog.Get(PropKind.Burger);
+            var spec = catalog.Get(kind);
 
             Assert.AreEqual(BreakMode.Shatter, spec.breakMode);
             Assert.AreEqual(PropMaterial.SoftFood, spec.propMaterial, "it still breaks as easily as soft food");

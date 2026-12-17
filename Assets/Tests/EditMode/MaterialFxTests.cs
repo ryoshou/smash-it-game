@@ -39,13 +39,13 @@ namespace Game.Tests
             }
         }
 
-        /// <summary>Soft food that comes apart into its layers (the burger) throws crumbs and chunks, no juice stain.</summary>
+        /// <summary>Soft food that comes apart into its layers (burger, sandwich) throws crumbs and chunks, no juice stain.</summary>
         [Test]
-        public void LayeredFood_BreaksIntoCrumbsAndChunksWithoutAStain()
+        public void LayeredFood_BreaksIntoCrumbsAndChunksWithoutAStain([Values(PropKind.Burger, PropKind.Sandwich)] PropKind kind)
         {
-            Assert.IsTrue(Library().TryGet(PropKind.Burger, out var feel));
-            Assert.IsNotNull(feel.breakVfx.transform.Find(ChunksName), "the burger throws no chunks");
-            Assert.IsNull(feel.breakVfx.transform.Find(PropFeedback.SplatName), "the burger should leave no juice stain");
+            Assert.IsTrue(Library().TryGet(kind, out var feel));
+            Assert.IsNotNull(feel.breakVfx.transform.Find(ChunksName), $"the {kind} throws no chunks");
+            Assert.IsNull(feel.breakVfx.transform.Find(PropFeedback.SplatName), $"the {kind} should leave no juice stain");
         }
 
         [Test]

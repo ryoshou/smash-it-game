@@ -184,8 +184,8 @@
             "id": "R2_L46",
             "fingerprint": "a4a8e50cb3f3bd0a",
             "attempts": 30,
-            "wins": 25,
-            "clearRate": 0.8333333134651184,
+            "wins": 26,
+            "clearRate": 0.8666666746139526,
             "medianShotsOnWin": 7.0,
             "band": "normal"
         },
@@ -193,8 +193,8 @@
             "id": "R2_L47",
             "fingerprint": "20be9a248d1c2074",
             "attempts": 30,
-            "wins": 29,
-            "clearRate": 0.9666666388511658,
+            "wins": 30,
+            "clearRate": 1.0,
             "medianShotsOnWin": 9.0,
             "band": "feast"
         },
@@ -202,8 +202,8 @@
             "id": "R2_L48",
             "fingerprint": "94be5915ecda545d",
             "attempts": 30,
-            "wins": 22,
-            "clearRate": 0.7333333492279053,
+            "wins": 23,
+            "clearRate": 0.7666666507720947,
             "medianShotsOnWin": 8.0,
             "band": "normal"
         },

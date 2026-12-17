@@ -59,7 +59,8 @@ namespace Game.Editor
                 BreakMode.Shatter, PropColliderShape.ConvexMesh);
             yield return Treat(PropKind.Cupcake, BakedGoods, $"Packs/{BakedGoods}/cupcake.fbx", 0.06f, food, CupcakeScale);
             yield return Treat(PropKind.Croissant, BakedGoods, $"Packs/{BakedGoods}/croissant.fbx", 0.05f, food, CroissantScale);
-            yield return Treat(PropKind.Sandwich, TinyTreats, $"Packs/{TinyTreats}/sandwich.fbx", 0.1f, food, SandwichScale, PropColliderShape.Box);
+            yield return Breakable(PropKind.Sandwich, TinyTreats, $"Packs/{TinyTreats}/sandwich.fbx", 0.1f, food, SandwichScale,
+                BreakMode.Shatter, PropColliderShape.Box);
         }
 
         private static PropPrefabBuilder.Source Dish(PropKind kind, string model, float mass, PhysicsMaterial physics, float scale) =>
@@ -74,7 +75,7 @@ namespace Game.Editor
             PhysicsMaterial physics, float scale, BreakMode mode, PropColliderShape collider) => new PropPrefabBuilder.Source
         {
             kind = kind, atlas = atlas, collider = collider, mass = mass, physics = physics, breakMode = mode,
-            // Only glass, china and layered food (the burger) break into pieces.
+            // Only glass, china and layered food (the burger, the sandwich) break into pieces.
             variants = new[] { Art + model }, visualScale = scale,
             broken = mode == BreakMode.Shatter ? new[] { Art + $"Generated/{kind}_broken.fbx" } : null,
         };

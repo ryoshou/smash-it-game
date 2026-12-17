@@ -171,7 +171,7 @@ MonoBehaviour:
   - kind: 31
     hit: {fileID: 11400000, guid: e0aefb954cf4d44c78652ac7573775b0, type: 2}
     breakSound: {fileID: 11400000, guid: fbdaceb1ce87d4afdba231c510722c1b, type: 2}
-    breakVfx: {fileID: 2484417711861083338, guid: 7755b3c0ca37f44f6b879cd25e94215a, type: 3}
+    breakVfx: {fileID: 7349735498556374684, guid: ac74bfd70d0f646c8acdfbde1bc64496, type: 3}
     hitMinSpeed: 0.5
   - kind: 32
     hit: {fileID: 11400000, guid: 69b1d6c350f034d3d92eaabe0c692129, type: 2}

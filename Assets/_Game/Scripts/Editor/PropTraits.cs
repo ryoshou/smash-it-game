@@ -77,9 +77,10 @@ namespace Game.Editor
 
         /// <summary>
         /// Soft food built from separate layers comes apart into them instead of splashing (owner 2026-12-17: the
-        /// burger splits into bun, patty, cheese, tomato and lettuce). Its pieces are in Generated/{kind}_broken.fbx.
+        /// burger splits into bun, patty, cheese, tomato and lettuce; the sandwich into its breads, fillings and the
+        /// toothpick with its olive). Its pieces are in Generated/{kind}_broken.fbx.
         /// </summary>
-        public static bool ComesApart(PropKind kind) => kind == PropKind.Burger;
+        public static bool ComesApart(PropKind kind) => kind == PropKind.Burger || kind == PropKind.Sandwich;
 
         private static (PropMaterial material, bool flatTop) Get(PropKind kind) =>
             Traits.TryGetValue(kind, out var traits)

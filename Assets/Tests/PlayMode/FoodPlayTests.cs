@@ -22,8 +22,9 @@ namespace Game.Tests
         {
             PropKind.Apple, PropKind.Cheese, PropKind.Croissant, PropKind.JamJar, PropKind.KetchupBottle, PropKind.Donut,
         };
-        private static readonly PropKind[] SoftFoods = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake };
-        private static readonly PropKind[] OnceSoft = { PropKind.Sandwich, PropKind.Tomato, PropKind.Cupcake };
+        private static readonly PropKind[] SoftFoods = { PropKind.Tomato, PropKind.Cupcake };
+        private static readonly PropKind[] OnceSoft = { PropKind.Tomato, PropKind.Cupcake };
+        private static readonly PropKind[] LayeredFoods = { PropKind.Burger, PropKind.Sandwich };
         private static readonly Vector3 BesideDesk = new Vector3(1.6f, 1f, -1.2f);
         private static readonly Vector3 HighInTheAir = new Vector3(0f, 2.2f, 0f); // over the desk, far above it
 
@@ -105,11 +106,11 @@ namespace Game.Tests
             Assert.AreEqual(1, splats, "the floor under it should keep a stain");
         }
 
-        /// <summary>The burger comes apart into its layers on the floor (owner 2026-12-17): pieces, no juice stain.</summary>
+        /// <summary>The burger and sandwich come apart into their layers on the floor (owner 2026-12-17): pieces, no stain.</summary>
         [UnityTest]
-        public IEnumerator Burger_HitsFloor_ComesApartIntoItsLayers()
+        public IEnumerator LayeredFood_HitsFloor_ComesApartIntoItsLayers([ValueSource(nameof(LayeredFoods))] PropKind kind)
         {
-            var burger = Load(PropKind.Burger);
+            var burger = Load(kind);
             Teleport(burger, BesideDesk);
             int peak = 0, splats = 0;
 
