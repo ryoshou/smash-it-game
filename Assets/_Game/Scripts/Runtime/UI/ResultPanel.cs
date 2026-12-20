@@ -29,6 +29,7 @@ namespace Game.UI
         [SerializeField] private Text revealText;
         [SerializeField] private RectTransform revealFill;
         [SerializeField] private GameObject sunburst;
+        [SerializeField] private StarsRow starsRow;
 
         private UiStrings strings;
         private bool isLocked;
@@ -36,14 +37,20 @@ namespace Game.UI
         private float labelRightWithIcon;
         private float homeXBesideReplay;
 
-        public void Bind(UiStrings uiStrings) => strings = uiStrings;
+        public void Bind(UiStrings uiStrings, float fillSeconds)
+        {
+            strings = uiStrings;
+            starsRow.Bind(uiStrings, fillSeconds);
+        }
 
-        /// <summary>A win: the title and the main button's label come from the app (a plain win or a room cleared).</summary>
-        public void ShowWin(string winTitle, string nextLabel, Reveal reveal, string nextName, Action onNext, Action onReplay,
-            Action onHome)
+        /// <summary>A win: the title and the main button's label come from the app (a plain win or a room cleared); the
+        /// stars row shows what the win earned.</summary>
+        public void ShowWin(string winTitle, string nextLabel, Reveal reveal, WinResult stars, string nextName, Action onNext,
+            Action onReplay, Action onHome)
         {
             CacheLayout();
             sunburst.SetActive(true);
+            starsRow.gameObject.SetActive(true);
             title.text = winTitle;
             SetButton(primary, primaryLabel, nextLabel, onNext);
             ShowTrailingIcon(nextSprite);
@@ -58,6 +65,7 @@ namespace Game.UI
                 revealFill.anchorMax = new Vector2(Mathf.Clamp01(reveal.Progress01), 1f);
             }
             Open();
+            starsRow.Show(stars.Stars, stars.Added, stars.Balance);
         }
 
         /// <summary>A loss: +3 shots (when an ad is ready; the video icon says it plays one), Retry, and Home; Replay is
@@ -66,6 +74,7 @@ namespace Game.UI
         {
             CacheLayout();
             sunburst.SetActive(false);
+            starsRow.gameObject.SetActive(false);
             title.text = strings.loseTitle;
             SetButton(primary, primaryLabel, offerContinue ? strings.continueAd : null, offerContinue ? onContinue : null);
             ShowTrailingIcon(offerContinue ? adSprite : null);

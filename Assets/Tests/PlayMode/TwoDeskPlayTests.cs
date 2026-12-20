@@ -123,7 +123,7 @@ namespace Game.Tests
             [Values(-0.3f, 0f, 0.3f)] float x)
         {
             var level = ScriptableObject.CreateInstance<LevelDef>();
-            level.id = "pushed-back";
+            level.id = "R1_L01";  // an id the star table knows, so a win here finds its thresholds
             level.hasBackDesk = true;
             level.props = new[] { new PropPlacement { kind = kind, basePosition = new Vector3(x, 0f, BackEdgeZ), isTarget = true } };
             list.levels = new[] { list.levels[0], list.levels[1], level };

@@ -1,7 +1,9 @@
 using Game.Juice;
+using Game.Levels;
 using Game.Meta;
 using Game.Monetization;
 using Game.UI;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -82,6 +84,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(app, "fade", fade);
             PrototypeSceneBuilder.SetReference(app, "sfx", sfx);
             PrototypeSceneBuilder.SetReference(app, "music", music);
+            PrototypeSceneBuilder.SetReference(app, "starTable",
+                AssetDatabase.LoadAssetAtPath<StarTable>(StarTableBuilder.TablePath));
             PrototypeSceneBuilder.SetReference(app, "editorAdService", money.Ads);
             PrototypeSceneBuilder.SetReference(app, "deviceAdService", money.DeviceAds);
             PrototypeSceneBuilder.SetReference(app, "purchaseService", money.Store);

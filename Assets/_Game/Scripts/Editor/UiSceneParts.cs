@@ -1,5 +1,6 @@
 using Game.Core;
 using Game.UI;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -33,8 +34,14 @@ namespace Game.Editor
         private const int DebugSliderCount = 7;
         // The result card, in reference px: the notebook strip, the main button, the reveal bar or Retry, then Home and Replay.
         private const float ResultWidth = 864f;
-        private const float ResultHeight = 584f;
-        private const float ResultTop = 110f;  // clear of the notebook strip
+        private const float StarSize = 110f;
+        private const float StarGap = 16f;
+        private const float StarOutline = 4f;
+        private const float StarsTextHeight = 56f;
+        private const float StarsBand = StarSize + StarsTextHeight + ResultGap;  // the stars row, above the buttons
+        private const float ResultHeight = 584f + StarsBand;
+        private const float StarsTop = 110f;  // clear of the notebook strip
+        private const float ResultTop = StarsTop + StarsBand;
         private const float ResultInset = 60f;
         private const float ResultPrimaryHeight = 140f;
         private const float ResultGap = 24f;
@@ -153,6 +160,7 @@ namespace Game.Editor
             var title = UiStyle.Notebook(panel, "Desk cleared!");
             var pop = root.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
+            var stars = BuildStarsRow(panel);
             var (primary, primaryLabel) = UiStyle.Candy(Row("Primary", panel, ResultTop, ResultPrimaryHeight, ResultInset), CandyLook.Green, 64);
             var nextIcon = UiStyle.TrailingIcon(primaryLabel, UiSprites.IconNext);
             float secondTop = ResultTop + ResultPrimaryHeight + ResultGap;
@@ -181,6 +189,7 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "revealText", revealText);
             PrototypeSceneBuilder.SetReference(component, "revealFill", fill);
             PrototypeSceneBuilder.SetReference(component, "sunburst", rays.gameObject);
+            PrototypeSceneBuilder.SetReference(component, "starsRow", stars);
             PrototypeSceneBuilder.SetReference(component, "title", title);
             PrototypeSceneBuilder.SetReference(component, "primary", primary);
             PrototypeSceneBuilder.SetReference(component, "primaryLabel", primaryLabel);
@@ -193,6 +202,40 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "replayButton", replay);
             root.gameObject.SetActive(false);
             return component;
+        }
+
+        /// <summary>Three stars (tinted by StarsRow), then "+N★" and the balance side by side under them.</summary>
+        private static StarsRow BuildStarsRow(RectTransform panel)
+        {
+            float width = StarSize * 3f + StarGap * 2f;
+            var root = Rect("Stars", panel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(-width / 2f, -(StarsTop + StarSize + StarsTextHeight)), new Vector2(width / 2f, -StarsTop));
+            var icons = new Image[3];
+            for (int i = 0; i < icons.Length; i++)
+            {
+                float left = i * (StarSize + StarGap);
+                var star = Rect($"Star {i + 1}", root, new Vector2(0f, 1f), new Vector2(0f, 1f),
+                    new Vector2(left, -StarSize), new Vector2(left + StarSize, 0f));
+                icons[i] = star.gameObject.AddComponent<Image>();
+                icons[i].sprite = UiSprites.IconStar;
+                icons[i].raycastTarget = false;
+                var outline = star.gameObject.AddComponent<Outline>();
+                outline.effectColor = UiStyle.Ink;
+                outline.effectDistance = new Vector2(StarOutline, -StarOutline);
+            }
+            var added = Label("Added", root, "", 44, TextAnchor.MiddleCenter);
+            Place(added.rectTransform, new Vector2(0f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 0f), new Vector2(0f, StarsTextHeight));
+            var balance = Label("Balance", root, "", 44, TextAnchor.MiddleCenter);
+            Place(balance.rectTransform, new Vector2(0.5f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f), new Vector2(0f, StarsTextHeight));
+            var row = root.gameObject.AddComponent<StarsRow>();
+            var so = new SerializedObject(row);
+            var list = so.FindProperty("stars");
+            list.arraySize = icons.Length;
+            for (int i = 0; i < icons.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = icons[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrototypeSceneBuilder.SetReference(row, "addedText", added);
+            PrototypeSceneBuilder.SetReference(row, "balanceText", balance);
+            return row;
         }
 
         /// <summary>Hidden tuning panel in the top half (away from the pouch); the level label becomes its toggle.</summary>

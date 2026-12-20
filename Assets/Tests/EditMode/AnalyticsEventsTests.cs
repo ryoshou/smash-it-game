@@ -23,11 +23,19 @@ namespace Game.Tests
         [Test]
         public void LevelWin_Level200_ReportsRoom8()
         {
-            var e = AnalyticsEvents.LevelWin(levelNumber: 200, room: 8, shotsUsed: 9, shotsAllowed: 12);
+            var e = AnalyticsEvents.LevelWin(levelNumber: 200, room: 8, shotsUsed: 9, shotsAllowed: 12, stars: 1);
 
             Assert.AreEqual("level_win", e.Name);
             Assert.AreEqual(200, Int(e, "level"));
             Assert.AreEqual(8, Int(e, "room"));
+        }
+
+        [Test]
+        public void LevelWin_CarriesStars()
+        {
+            var e = AnalyticsEvents.LevelWin(levelNumber: 5, room: 1, shotsUsed: 4, shotsAllowed: 6, stars: 2);
+
+            Assert.AreEqual(2, Int(e, "stars"));
         }
 
         [Test]
@@ -75,7 +83,7 @@ namespace Game.Tests
         {
             var names = new[]
             {
-                AnalyticsEvents.LevelStart(1, 1), AnalyticsEvents.LevelWin(1, 1, 1, 1), AnalyticsEvents.LevelFail(1, 1, 1, 1),
+                AnalyticsEvents.LevelStart(1, 1), AnalyticsEvents.LevelWin(1, 1, 1, 1, 1), AnalyticsEvents.LevelFail(1, 1, 1, 1),
                 AnalyticsEvents.ContinueUsed(1), AnalyticsEvents.AdShown(AdFormat.Rewarded, 1), AnalyticsEvents.TutorialComplete(),
                 AnalyticsEvents.SetComplete("birthday"),
             };
@@ -94,7 +102,7 @@ namespace Game.Tests
         [Test]
         public void LevelWin_InSet_CarriesSetParam()
         {
-            var e = AnalyticsEvents.LevelWin(levelNumber: 3, room: 2, shotsUsed: 4, shotsAllowed: 7, set: "birthday");
+            var e = AnalyticsEvents.LevelWin(levelNumber: 3, room: 2, shotsUsed: 4, shotsAllowed: 7, stars: 1, set: "birthday");
 
             Assert.AreEqual("birthday", Str(e, "set"));
             Assert.AreEqual(3, Int(e, "level"));
@@ -102,7 +110,7 @@ namespace Game.Tests
 
         [Test]
         public void LevelWin_Main_CarriesMain() =>
-            Assert.AreEqual("main", Str(AnalyticsEvents.LevelWin(5, 1, 3, 6), "set"));
+            Assert.AreEqual("main", Str(AnalyticsEvents.LevelWin(5, 1, 3, 6, 1), "set"));
 
         [Test]
         public void LevelStart_Main_CarriesMain() =>

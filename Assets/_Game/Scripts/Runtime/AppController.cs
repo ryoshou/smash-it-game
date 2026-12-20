@@ -28,6 +28,7 @@ namespace Game
         [SerializeField] private CoachOverlay coach;
         [SerializeField] private SfxPlayer sfx;
         [SerializeField] private MusicPlayer music;
+        [SerializeField] private StarTable starTable;
         [Tooltip("An IAdService, used in the editor (snapshots, tests, the bot).")]
         [SerializeField] private MonoBehaviour editorAdService;
         [Tooltip("The real ads, on device; disabled in the editor so it never asks for consent or loads.")]
@@ -45,6 +46,7 @@ namespace Game
         private int shotsThisAttempt;
         private Profile profile;
         private SetPlay setPlay;
+        private WinStars winStars;
         private bool unlockAllSets;
         private AppFlow flow;
         private AdPacing pacing;
@@ -94,12 +96,13 @@ namespace Game
 
             profile = new Profile(new PlayerPrefsSaveStore());
             setPlay = new SetPlay(bootstrap, profile);
+            winStars = new WinStars(starTable, profile);
             flow = new AppFlow(!profile.Data.firstRunDone);
             pacing = new AdPacing(config, clock());
             flow.Changed += OnScreenChanged;
 
             hud.Bind(strings, () => flow.Pause());
-            resultPanel.Bind(strings);
+            resultPanel.Bind(strings, config.starFillSeconds);
             home.Bind(strings);
             pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped,
                 StoreUi.ShowRestore(config.purchasesEnabled) ? Restore : (Action)null,
@@ -341,8 +344,10 @@ namespace Game
         private void OnRoundFinished(RoundState state)
         {
             int shotsAllowed = shotsThisAttempt + bootstrap.Budget.Remaining;
+            // Stars are saved before RecordWin, so a kill on the win panel keeps both.
+            int stars = state == RoundState.Won ? winStars.Record(bootstrap.Level, bootstrap.Budget.Remaining).Stars : 0;
             Report(state == RoundState.Won
-                ? AnalyticsEvents.LevelWin(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed, setPlay.AnalyticsSet)
+                ? AnalyticsEvents.LevelWin(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed, stars, setPlay.AnalyticsSet)
                 : AnalyticsEvents.LevelFail(LevelNumber, RoomNumber, shotsThisAttempt, shotsAllowed, setPlay.AnalyticsSet));
             if (state == RoundState.Won)
             {
@@ -387,17 +392,17 @@ namespace Game
             bool hasNextRoom = levels.NextRoomStart(index) != 0;
             string title = lastInRoom ? string.Format(strings.roomClearedFormat, strings.RoomName(room)) : strings.winTitle;
             string next = lastInRoom && hasNextRoom ? string.Format(strings.enterRoomFormat, strings.RoomName(room + 1)) : strings.next;
-            resultPanel.ShowWin(title, next, reveal, strings.PropName(reveal.Next), OnNextTapped, Restart, GoHomeTapped);
+            resultPanel.ShowWin(title, next, reveal, winStars.Last, strings.PropName(reveal.Next), OnNextTapped, Restart, GoHomeTapped);
         }
 
         /// <summary>No reveal bar in a set; its last level is the Set complete moment, back to the room map.</summary>
         private void ShowSetWin()
         {
             if (setPlay.IsLastLevel)
-                resultPanel.ShowWin(strings.setCompleteTitle, strings.backToMap, Reveal.None, "", BackToMapTapped, Restart,
+                resultPanel.ShowWin(strings.setCompleteTitle, strings.backToMap, Reveal.None, winStars.Last, "", BackToMapTapped, Restart,
                     GoHomeTapped);
             else
-                resultPanel.ShowWin(strings.winTitle, strings.next, Reveal.None, "", OnNextTapped, Restart, GoHomeTapped);
+                resultPanel.ShowWin(strings.winTitle, strings.next, Reveal.None, winStars.Last, "", OnNextTapped, Restart, GoHomeTapped);
         }
 
         private void BackToMapTapped()

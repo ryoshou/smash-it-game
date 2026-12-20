@@ -20,6 +20,8 @@ namespace Game.Meta
         public string roomProgressFormat = "{0} / {1}";
         public string roomClearedFormat = "{0} cleared!";
         public string enterRoomFormat = "Enter the {0}";
+        public string starsAddedFormat = "+{0}★";
+        public string starBalanceFormat = "★ {0}";
 
         [Header("Labels")]
         public string winTitle = "Desk cleared!";

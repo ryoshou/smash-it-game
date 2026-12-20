@@ -220,21 +220,22 @@ namespace Game.Editor
                     break;
                 case "lose":
                     var result = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
-                    result.Bind(strings);
+                    result.Bind(strings, 0f);
                     result.ShowLose(true, () => { }, () => { }, () => { });
                     break;
                 case "win":
                     // The room-cleared variant, with the reveal bar part way.
                     var win = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
-                    win.Bind(strings);
+                    win.Bind(strings, 0f);
                     win.ShowWin("Home Office cleared!", "Enter the Kitchen", new Reveal(true, PropKind.Mug, 0.6f),
-                        strings.PropName(PropKind.Mug), () => { }, () => { }, () => { });
+                        new WinResult(2, 2, 14), strings.PropName(PropKind.Mug), () => { }, () => { }, () => { });
                     break;
                 case "set-win":
                     // The last level of a bonus set: "Set complete!" with a way back to the room map.
                     var setWin = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
-                    setWin.Bind(strings);
-                    setWin.ShowWin(strings.setCompleteTitle, strings.backToMap, Reveal.None, "", () => { }, () => { }, () => { });
+                    setWin.Bind(strings, 0f);
+                    setWin.ShowWin(strings.setCompleteTitle, strings.backToMap, Reveal.None, new WinResult(3, 1, 40), "", () => { }, () => { },
+                        () => { });
                     break;
                 case "coach":
                 case "coach-flight":

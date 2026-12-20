@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Game.Meta
 {
     /// <summary>
@@ -11,6 +13,7 @@ namespace Game.Meta
         private const string Room = "room";
         private const string ShotsUsed = "shots_used";
         private const string ShotsAllowed = "shots_allowed";
+        private const string Stars = "stars";
         private const string Format = "format";
         private const string Set = "set";
         public const string Main = "main";
@@ -18,8 +21,9 @@ namespace Game.Meta
         public static AnalyticsEvent LevelStart(int levelNumber, int room, string set = Main) =>
             new AnalyticsEvent("level_start", new (string, long)[] { (Level, levelNumber), (Room, room) }, SetParam(set));
 
-        public static AnalyticsEvent LevelWin(int levelNumber, int room, int shotsUsed, int shotsAllowed, string set = Main) =>
-            LevelEnd("level_win", levelNumber, room, shotsUsed, shotsAllowed, set);
+        public static AnalyticsEvent LevelWin(int levelNumber, int room, int shotsUsed, int shotsAllowed, int stars,
+            string set = Main) =>
+            LevelEnd("level_win", levelNumber, room, shotsUsed, shotsAllowed, set, (Stars, stars));
 
         public static AnalyticsEvent LevelFail(int levelNumber, int room, int shotsUsed, int shotsAllowed, string set = Main) =>
             LevelEnd("level_fail", levelNumber, room, shotsUsed, shotsAllowed, set);
@@ -36,11 +40,15 @@ namespace Game.Meta
         public static AnalyticsEvent TutorialComplete() => new AnalyticsEvent("tutorial_complete");
 
         private static AnalyticsEvent LevelEnd(string name, int levelNumber, int room, int shotsUsed, int shotsAllowed,
-            string set) =>
-            new AnalyticsEvent(name, new (string, long)[]
+            string set, params (string, long)[] extra)
+        {
+            var ints = new List<(string, long)>
             {
                 (Level, levelNumber), (Room, room), (ShotsUsed, shotsUsed), (ShotsAllowed, shotsAllowed),
-            }, SetParam(set));
+            };
+            ints.AddRange(extra);
+            return new AnalyticsEvent(name, ints.ToArray(), SetParam(set));
+        }
 
         private static (string, string)[] SetParam(string set) => new[] { (Set, string.IsNullOrEmpty(set) ? Main : set) };
     }

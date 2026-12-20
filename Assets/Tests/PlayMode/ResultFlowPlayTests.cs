@@ -30,6 +30,23 @@ namespace Game.Tests
 
         private static void Tap(string button) => ButtonNamed<ResultPanel>(button).onClick.Invoke();
 
+        /// <summary>The stars are saved the moment the round is won, before the win panel's delay is up.</summary>
+        [UnityTest]
+        public IEnumerator Win_SavesStarsBeforePanel()
+        {
+            yield return LaunchAndPlay();
+            foreach (var prop in Object.FindAnyObjectByType<Game.World.LevelSpawner>().Spawned)
+            {
+                prop.Body.isKinematic = true;
+                prop.Body.position = new Vector3(prop.Body.position.x, -1f, prop.Body.position.z);
+            }
+
+            yield return WaitFor(() => Bootstrap.State == RoundState.Won);
+
+            Assert.IsFalse(IsShown<ResultPanel>(), "the panel should still be waiting");
+            Assert.GreaterOrEqual(Saved.stars, 1);
+        }
+
         /// <summary>Home from the win panel starts nothing: the next level_start is the Play tap's, once.</summary>
         [UnityTest]
         public IEnumerator WinThenHomeThenPlay_ReportsOneLevelStart()

@@ -43,6 +43,8 @@ namespace Game.Meta
         [Header("Stars")]
         [Tooltip("Fewest shots left a 3-star win may ask for on a level of 3 or more shots.")]
         public int threeStarFloor = 2;
+        [Tooltip("Seconds between one star filling in on the win panel and the next (unscaled time).")]
+        public float starFillSeconds = 0.25f;
 
         [Header("Simulated services (M3)")]
         public float simulatedAdSeconds = 3f;

@@ -23,6 +23,8 @@ MonoBehaviour:
   roomProgressFormat: '{0} / {1}'
   roomClearedFormat: '{0} cleared!'
   enterRoomFormat: Enter the {0}
+  starsAddedFormat: "+{0}\u2605"
+  starBalanceFormat: "\u2605 {0}"
   winTitle: Desk cleared!
   next: Next
   loseTitle: Out of shots

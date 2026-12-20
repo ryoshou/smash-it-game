@@ -125,8 +125,8 @@ namespace Game.Tests
                 StringAssert.Contains("{1}", format, field.Name);
                 Assert.DoesNotThrow(() => string.Format(format, "x", "y"), field.Name);
             }
-            Assert.AreEqual(12, formats,
-                "shots, level ×3, reveal, test purchase, room levels/progress, room cleared, enter room, set level, bonus locked");
+            Assert.AreEqual(14, formats,
+                "shots, level ×3, reveal, test purchase, room levels/progress, room cleared, enter room, set level, bonus locked, stars added/balance");
         }
 
         [Test]

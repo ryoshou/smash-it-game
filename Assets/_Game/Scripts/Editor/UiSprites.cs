@@ -83,6 +83,8 @@ namespace Game.Editor
         /// <summary>Solid but for a soft-edged round hole: the guide's dim, with the slingshot showing through.</summary>
         public static Sprite Spotlight => Ensure("Spotlight", () => Paint((p, _) =>
             (1f, Mathf.Clamp01((Vector2.Distance(p, Centre) - (Size / 2f - SpotlightSoftness)) / SpotlightSoftness))), 0);
+        /// <summary>FLAG: drawn, the pack has no star. White, tinted by its user (StarsRow).</summary>
+        public static Sprite IconStar => Ensure("IconStar", () => Paint((p, _) => (1f, StarCoverage(p))), 0);
         /// <summary>FLAG: still drawn, no pack has a no-ads sign.</summary>
         public static Sprite IconNoAds => Ensure("IconNoAds", () => Shape(NoAds), 0);
 
@@ -190,6 +192,39 @@ namespace Game.Editor
             var d = p - Centre;
             float bar = Mathf.Abs(d.x + d.y) / Mathf.Sqrt(2f) - 6f;
             return Mathf.Min(ring, Mathf.Max(bar, Disc(p, Centre, 36f)));
+        }
+
+        private const int StarPoints = 5;
+        private const float StarOuter = 58f;
+        private const float StarInner = 26f;
+        private const int StarSamples = 4;  // per axis, for the anti-aliased edge
+
+        /// <summary>A five-pointed star standing on two feet, its coverage by supersampling.</summary>
+        private static float StarCoverage(Vector2 p)
+        {
+            int hits = 0;
+            for (int sy = 0; sy < StarSamples; sy++)
+            for (int sx = 0; sx < StarSamples; sx++)
+            {
+                var q = p + new Vector2((sx + 0.5f) / StarSamples - 0.5f, (sy + 0.5f) / StarSamples - 0.5f);
+                if (InsideStar(q)) hits++;
+            }
+            return hits / (float)(StarSamples * StarSamples);
+        }
+
+        private static bool InsideStar(Vector2 q)
+        {
+            var d = q - Centre - new Vector2(0f, 3f);  // the star's optical centre sits a little below its box's
+            // Fold into one point's wedge, then test against the edge from the tip to the inner corner.
+            float sector = Mathf.PI * 2f / StarPoints;
+            float angle = Mathf.Atan2(d.x, d.y);  // 0 = straight up
+            angle = Mathf.Abs(Mathf.Repeat(angle + sector / 2f, sector) - sector / 2f);
+            var local = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * d.magnitude;
+            var tip = new Vector2(0f, StarOuter);
+            var inner = new Vector2(Mathf.Sin(sector / 2f), Mathf.Cos(sector / 2f)) * StarInner;
+            var edge = inner - tip;
+            var rel = local - tip;
+            return edge.x * rel.y - edge.y * rel.x <= 0f;
         }
 
         // Signed distances: negative inside.
