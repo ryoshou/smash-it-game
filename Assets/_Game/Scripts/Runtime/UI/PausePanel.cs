@@ -96,6 +96,9 @@ namespace Game.UI
             gameObject.SetActive(true);
         }
 
+        /// <summary>What the Reminders switch shows, overriding the saved choice (off while the phone blocks notifications).</summary>
+        public void SetRemindersShown(bool on) => remindersToggle.SetIsOnWithoutNotify(on);
+
         public void ShowMessage(string message) => messageText.text = message;
 
         public void Hide() => gameObject.SetActive(false);

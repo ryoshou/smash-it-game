@@ -32,12 +32,21 @@ namespace Game
         /// <summary>The OS allows notifications now (the Pause switch explains when it doesn't).</summary>
         public bool IsAllowed => service.IsAllowed;
 
+        /// <summary>The player was asked and the OS still blocks notifications: the switch can't be turned on from here.</summary>
+        public bool IsBlocked => profile.Data.reminderAsked && !service.IsAllowed;
+
+        /// <summary>What the Pause switch shows: off once the player declined or revoked, so it never promises what won't happen.</summary>
+        public bool SwitchShowsOn => profile.Data.reminders && !IsBlocked;
+
+        /// <summary>The system permission dialog is up; its pause and resume are not the player leaving or returning.</summary>
+        public bool IsPermissionPending { get; private set; }
+
         /// <summary>This run was opened by tapping a reminder.</summary>
         public bool LaunchedFromReminder => service.LaunchedFromReminder;
 
         public void OnLeave(bool isAdShowing)
         {
-            if (isAdShowing) return;
+            if (isAdShowing || IsPermissionPending) return;
             service.CancelAll();
             var context = new ReminderContext { IsOn = profile.Data.reminders, IsAllowed = service.IsAllowed };
             FillNearItem(ref context);
@@ -46,7 +55,7 @@ namespace Game
 
         public void OnReturn(bool isAdShowing)
         {
-            if (!isAdShowing) service.CancelAll();
+            if (!isAdShowing && !IsPermissionPending) service.CancelAll();
         }
 
         /// <summary>After the first win, once: asks the OS (not when it already allows, as before Android 13).</summary>
@@ -54,7 +63,8 @@ namespace Game
         {
             if (profile.Data.reminderAsked || service.IsAllowed) return;
             profile.MarkReminderAsked();
-            service.RequestPermission(null);
+            IsPermissionPending = true;
+            service.RequestPermission(_ => IsPermissionPending = false);
         }
 
         /// <summary>The Pause switch. Turning on never prompts; AppController says how to allow it when IsAllowed is false.</summary>

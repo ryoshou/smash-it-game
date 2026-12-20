@@ -267,6 +267,8 @@ namespace Game
 
         private void OnApplicationPause(bool paused)
         {
+            // The permission dialog pauses the app too: not the player leaving, so no pause panel over their win.
+            if (reminders.IsPermissionPending) return;
             // A full-screen ad pauses the app too (iOS); that is not the player leaving, so no pause panel after it.
             if (paused && !IsAdShowing) flow.Pause();
             // The same pause plans the reminders; coming back drops them. Neither while an ad owns the pause.
@@ -627,7 +629,11 @@ namespace Game
             pause.ShowMessage(owned ? strings.restored : strings.nothingToRestore);
         });
 
-        private void ShowPause(bool inGame) => pause.Show(inGame, profile.Data, ads != null && ads.PrivacyOptionsRequired);
+        private void ShowPause(bool inGame)
+        {
+            pause.Show(inGame, profile.Data, ads != null && ads.PrivacyOptionsRequired);
+            pause.SetRemindersShown(reminders.SwitchShowsOn);
+        }
 
         /// <summary>GDPR: the consent form again, from settings, whenever AdMob says the player may change it.</summary>
         private void OpenPrivacyChoices() => ads?.ShowPrivacyOptions(null);
@@ -655,8 +661,14 @@ namespace Game
         /// <summary>Switching on while the phone blocks notifications can't prompt: it says where to allow them.</summary>
         private void SetReminders(bool on)
         {
+            if (on && reminders.IsBlocked)
+            {
+                pause.SetRemindersShown(false);
+                pause.ShowMessage(strings.remindersDenied);
+                return;
+            }
             reminders.SetOn(on);
-            pause.ShowMessage(on && !reminders.IsAllowed ? strings.remindersDenied : "");
+            pause.ShowMessage("");
         }
 
         private void ApplySettings()

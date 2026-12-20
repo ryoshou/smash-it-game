@@ -27,7 +27,8 @@ namespace Game.Tests
             public int PermissionRequests;
             public readonly List<Reminder> Scheduled = new List<Reminder>();
 
-            public void RequestPermission(Action<bool> done) => PermissionRequests++;
+            public Action<bool> PendingDone;
+            public void RequestPermission(Action<bool> done) { PermissionRequests++; PendingDone = done; }
             public void CancelAll() { CancelCount++; Scheduled.Clear(); }
             public void Schedule(Reminder r) => Scheduled.Add(r);
         }
@@ -149,6 +150,70 @@ namespace Game.Tests
             scheduler.OnWin();
 
             Assert.AreEqual(0, service.PermissionRequests);
+        }
+
+        [Test]
+        public void SwitchShows_Off_WhenAskedAndNotAllowed()
+        {
+            service.IsAllowed = false;
+            profile.MarkReminderAsked();
+
+            Assert.IsFalse(scheduler.SwitchShowsOn);
+            Assert.IsTrue(scheduler.IsBlocked);
+        }
+
+        [Test]
+        public void SwitchShows_On_BeforeAsked()
+        {
+            service.IsAllowed = false;
+
+            Assert.IsTrue(scheduler.SwitchShowsOn);
+            Assert.IsFalse(scheduler.IsBlocked);
+        }
+
+        [Test]
+        public void SwitchShows_On_WhenAllowedAndOn()
+        {
+            profile.MarkReminderAsked();
+
+            Assert.IsTrue(scheduler.SwitchShowsOn);
+        }
+
+        [Test]
+        public void SwitchShows_Off_WhenPlayerTurnedOff()
+        {
+            profile.SetReminders(false);
+
+            Assert.IsFalse(scheduler.SwitchShowsOn);
+        }
+
+        [Test]
+        public void PermissionPending_IgnoresLeaveAndReturn()
+        {
+            service.IsAllowed = false;
+            scheduler.OnWin();
+            service.IsAllowed = true;
+
+            scheduler.OnLeave(isAdShowing: false);
+            scheduler.OnReturn(isAdShowing: false);
+
+            Assert.IsTrue(scheduler.IsPermissionPending);
+            Assert.IsEmpty(service.Scheduled);
+            Assert.AreEqual(0, service.CancelCount);
+        }
+
+        [Test]
+        public void PermissionAnswered_ResumesLeaveHandling()
+        {
+            service.IsAllowed = false;
+            scheduler.OnWin();
+
+            service.PendingDone(true);
+            service.IsAllowed = true;
+            scheduler.OnLeave(isAdShowing: false);
+
+            Assert.IsFalse(scheduler.IsPermissionPending);
+            Assert.AreEqual(3, service.Scheduled.Count);
         }
 
         [Test]
