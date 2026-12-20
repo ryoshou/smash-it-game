@@ -203,6 +203,7 @@ namespace Game.Editor
             rowList.arraySize = rows.Length;
             for (int i = 0; i < rows.Length; i++) rowList.GetArrayElementAtIndex(i).objectReferenceValue = rows[i];
             below.FindProperty("starsBandHeight").floatValue = StarsBand;
+            below.FindProperty("doubleBandHeight").floatValue = DoubleHeight + ResultGap;
             below.ApplyModifiedPropertiesWithoutUndo();
             PrototypeSceneBuilder.SetReference(component, "title", title);
             PrototypeSceneBuilder.SetReference(component, "primary", primary);

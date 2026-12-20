@@ -224,12 +224,13 @@ namespace Game.Editor
                     result.ShowLose(true, () => { }, () => { }, () => { });
                     break;
                 case "win":
+                case "win-plain": // the same win with no double offer (a replay, or no rewarded ad ready)
                     // The room-cleared variant, with the reveal bar part way.
                     var win = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
                     win.Bind(strings, 0f);
                     win.ShowWin("Home Office cleared!", "Enter the Kitchen", new Reveal(true, PropKind.Mug, 0.6f),
                         new WinResult(2, 2, 14), strings.PropName(PropKind.Mug), () => { }, () => { }, () => { });
-                    win.ShowDoubleOffer(2, () => { });
+                    if (screen == "win") win.ShowDoubleOffer(2, () => { });
                     break;
                 case "set-win":
                     // The last level of a bonus set: "Set complete!" with a way back to the room map.
@@ -244,7 +245,7 @@ namespace Game.Editor
                     var coach = UnityEngine.Object.FindAnyObjectByType<CoachOverlay>(FindObjectsInactive.Include);
                     coach.Show(strings.coachTitle, strings.coachHint);
                     break;
-                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win|set-win|coach|coach-flight)");
+                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win|win-plain|set-win|coach|coach-flight)");
             }
             foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>())
             {

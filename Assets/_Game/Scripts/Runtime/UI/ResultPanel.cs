@@ -36,11 +36,14 @@ namespace Game.UI
         [SerializeField] private RectTransform card;
         [SerializeField] private RectTransform[] rowsBelowStars = new RectTransform[0];
         [SerializeField] private float starsBandHeight;
+        [Tooltip("The part of the stars band the double button uses; a win with no offer gives it back.")]
+        [SerializeField] private float doubleBandHeight;
 
         private UiStrings strings;
         private bool isLocked;
         private bool isDoubleBusy;
-        private bool isBandReclaimed;
+        private bool isLoss;
+        private float reclaimed;
         private bool hasLayout;
         private float labelRightWithIcon;
         private float homeXBesideReplay;
@@ -59,7 +62,7 @@ namespace Game.UI
             CacheLayout();
             sunburst.SetActive(true);
             starsRow.gameObject.SetActive(true);
-            ReclaimStarsBand(false);
+            isLoss = false;
             HideDoubleOffer();
             title.text = winTitle;
             SetButton(primary, primaryLabel, nextLabel, onNext);
@@ -85,7 +88,7 @@ namespace Game.UI
             CacheLayout();
             sunburst.SetActive(false);
             starsRow.gameObject.SetActive(false);
-            ReclaimStarsBand(true);
+            isLoss = true;
             HideDoubleOffer();
             title.text = strings.loseTitle;
             SetButton(primary, primaryLabel, offerContinue ? strings.continueAd : null, offerContinue ? onContinue : null);
@@ -105,6 +108,7 @@ namespace Game.UI
         public void ShowDoubleOffer(int added, Action onWatch)
         {
             isDoubleBusy = false;
+            Reclaim(isLoss ? starsBandHeight : 0f);
             doubleLabel.text = string.Format(strings.doubleStarsFormat, added, added * 2);
             doubleButton.onClick.RemoveAllListeners();
             doubleButton.onClick.AddListener(() =>
@@ -116,22 +120,27 @@ namespace Game.UI
             doubleButton.gameObject.SetActive(true);
         }
 
-        public void HideDoubleOffer() => doubleButton.gameObject.SetActive(false);
+        public void HideDoubleOffer()
+        {
+            doubleButton.gameObject.SetActive(false);
+            Reclaim(isLoss ? starsBandHeight : doubleBandHeight);
+        }
 
         /// <summary>After the stars were doubled: the row shows the new total added and balance.</summary>
         public void ShowDoubled(int added, int balance) => starsRow.SetTotals(added, balance);
 
         /// <summary>
-        /// A loss shows no stars: the card's top comes down by the band (the title strip goes with it) and the rows under
-        /// it go up by the same, so they stay where they are and the card is as tall as before stars existed.
+        /// Gives back the part of the stars band that is not in use: a loss shows no stars (the whole band), a win with no
+        /// double offer shows no button (its part). The card's top comes down by the amount and the rows under it go up by
+        /// the same, so they stay where they are. Idempotent: it moves by the difference from what is already given back.
         /// </summary>
-        private void ReclaimStarsBand(bool reclaim)
+        private void Reclaim(float target)
         {
-            if (reclaim == isBandReclaimed) return;
-            isBandReclaimed = reclaim;
-            float sign = reclaim ? 1f : -1f;
-            card.offsetMax += new Vector2(0f, -sign * starsBandHeight);
-            foreach (var row in rowsBelowStars) row.anchoredPosition += new Vector2(0f, sign * starsBandHeight);
+            float delta = target - reclaimed;
+            if (Mathf.Approximately(delta, 0f)) return;
+            reclaimed = target;
+            card.offsetMax += new Vector2(0f, -delta);
+            foreach (var row in rowsBelowStars) row.anchoredPosition += new Vector2(0f, delta);
         }
 
         private RectTransform HomeRect => (RectTransform)homeButton.transform;
