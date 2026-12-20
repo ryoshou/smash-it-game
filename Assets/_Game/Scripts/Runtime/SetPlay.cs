@@ -30,6 +30,9 @@ namespace Game
         public void Play(BonusSet set) =>
             bootstrap.LoadSetLevel(set, BonusProgress.PlayIndex(BonusProgress.Cleared(profile.Data, set.id), set.Count));
 
+        /// <summary>A level picked from the set's picker.</summary>
+        public void PlayAt(BonusSet set, int indexInSet) => bootstrap.LoadSetLevel(set, indexInSet);
+
         public void RecordWin() => profile.RecordSetWin(Current.id, bootstrap.LevelIndex);
     }
 }

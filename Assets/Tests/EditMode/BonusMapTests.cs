@@ -79,14 +79,43 @@ namespace Game.Tests
         [Test]
         public void At_ClampsWithoutWrapping() => Assert.AreSame(set.levels[2], set.At(7));
 
+        [Test]
+        public void Entries_CountStars()
+        {
+            var big = ScriptableObject.CreateInstance<LevelList>();
+            var theme = Theme();
+            big.levels = new LevelDef[25];
+            for (int i = 0; i < 25; i++) big.levels[i] = Level(theme, "R" + i);
+            var save = new SaveData { levelIndex = 3 };
+            StarLedger.RecordWin(save, "R0", 3);
+            StarLedger.RecordWin(save, "R1", 2);
+            var room = BonusMap.Entries(big, null, save)[0];
+            Assert.AreEqual(5, room.StarsEarned);
+            Assert.AreEqual(75, room.StarsMax);
+        }
+
+        [Test]
+        public void Entries_CountStars_OfBonusSet()
+        {
+            set.levels[0].id = "B0";
+            set.levels[2].id = "B2";
+            var save = new SaveData { levelIndex = 4 };
+            StarLedger.RecordWin(save, "B0", 1);
+            StarLedger.RecordWin(save, "B2", 3);
+            var bonus = BonusMap.Entries(list, sets, save)[2];
+            Assert.AreEqual(4, bonus.StarsEarned);
+            Assert.AreEqual(9, bonus.StarsMax);
+        }
+
         private BonusEntry Bonus(SaveData save) => BonusMap.Entries(list, sets, save)[2].Bonus;
 
         private static RoomTheme Theme() => ScriptableObject.CreateInstance<RoomTheme>();
 
-        private static LevelDef Level(RoomTheme room)
+        private static LevelDef Level(RoomTheme room, string id = null)
         {
             var level = ScriptableObject.CreateInstance<LevelDef>();
             level.room = room;
+            level.id = id;
             return level;
         }
     }

@@ -22,6 +22,8 @@ namespace Game.Meta
         public string enterRoomFormat = "Enter the {0}";
         public string starsAddedFormat = "+{0}★";
         public string starBalanceFormat = "★ {0}";
+        public string roomStarsFormat = "★ {0}/{1}";
+        public string levelsTitleFormat = "{0}";
         public string doubleStarsFormat = "Watch: ★+{0} → ★+{1}";
 
         [Header("Labels")]
@@ -76,6 +78,7 @@ namespace Game.Meta
         public string setLevelFormat = "{0} {1}";
         public string setCompleteTitle = "Set complete!";
         public string backToMap = "Back to map";
+        public string backToLevels = "Levels";
         public string bonusRibbon = "Bonus";
         public string bonusLockedFormat = "Finish {0}";
 

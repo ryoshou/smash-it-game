@@ -11,7 +11,7 @@ namespace Game.UI
     /// The room map, opened from home: one card per room with its levels, a progress bar and a Play (green) or Replay
     /// (blue) badge, or a black badge with a lock. One UI look, no room colours (owner, 2026-12-04): the current room's
     /// card is the yellow pack card, the others cream; the badge's pack sprite shows the state.
-    /// Tapping a room that isn't locked plays it (RoomProgress.PlayIndex). The cards scroll (twelve don't fit a phone,
+    /// Tapping a room that isn't locked opens its level picker; each card shows the stars its levels earned. The cards scroll (twelve don't fit a phone,
     /// rooms 9–12 spec §7); the map opens with the current room's card centred where the list allows.
     /// </summary>
     public sealed class RoomMapPanel : MonoBehaviour
@@ -27,6 +27,7 @@ namespace Game.UI
         [SerializeField] private Text[] nameTexts;
         [SerializeField] private Text[] detailTexts;
         [SerializeField] private Text[] statusTexts;
+        [SerializeField] private Text[] starTexts;
         [SerializeField] private Image[] statusFaces;
         [SerializeField] private GameObject[] locks;
         [SerializeField] private RectTransform[] fills;
@@ -59,10 +60,10 @@ namespace Game.UI
                 cards[slot].transform.SetAsLastSibling();
                 if (entry.Kind == MapEntryKind.Room)
                 {
-                    ShowCard(slot, entry.Room, strings, onPickRoom);
+                    ShowCard(slot, entry, strings, onPickRoom);
                     if (entry.Room.State == RoomState.Current) current = slot;
                 }
-                else ShowBonusCard(slot, entry.Bonus, strings, onPickSet);
+                else ShowBonusCard(slot, entry, strings, onPickSet);
             }
             gameObject.SetActive(true);
             ScrollToCard(current);
@@ -95,8 +96,9 @@ namespace Game.UI
             return content.rect.yMax - middle;
         }
 
-        private void ShowCard(int i, RoomEntry room, UiStrings strings, Action<RoomEntry> onPick)
+        private void ShowCard(int i, MapEntry entry, UiStrings strings, Action<RoomEntry> onPick)
         {
+            var room = entry.Room;
             bool locked = room.State == RoomState.Locked;
             bool done = room.State == RoomState.Done;
             nameTexts[i].text = strings.RoomName(room.Number);
@@ -106,6 +108,7 @@ namespace Game.UI
             cardFaces[i].sprite = room.State == RoomState.Current ? currentCardSprite : cardSprite;
             statusTexts[i].text = locked ? "" : done ? strings.roomReplay : strings.roomPlay;
             statusFaces[i].sprite = locked ? lockedSprite : done ? replaySprite : playSprite;
+            starTexts[i].text = locked ? "" : string.Format(strings.roomStarsFormat, entry.StarsEarned, entry.StarsMax);
             locks[i].SetActive(locked);
             cardGroups[i].alpha = room.CanPlay ? 1f : LockedAlpha;
             cards[i].interactable = room.CanPlay;
@@ -115,8 +118,9 @@ namespace Game.UI
         }
 
         /// <summary>A bonus card: the set's name, its progress (or "Finish Kitchen" while locked) and the Bonus ribbon.</summary>
-        private void ShowBonusCard(int i, BonusEntry bonus, UiStrings strings, Action<BonusSet> onPick)
+        private void ShowBonusCard(int i, MapEntry entry, UiStrings strings, Action<BonusSet> onPick)
         {
+            var bonus = entry.Bonus;
             bool locked = bonus.State == BonusState.Locked;
             bool done = bonus.State == BonusState.Done;
             int count = bonus.Set.Count;
@@ -128,6 +132,7 @@ namespace Game.UI
             cardFaces[i].sprite = cardSprite;
             statusTexts[i].text = locked ? "" : done ? strings.roomReplay : strings.roomPlay;
             statusFaces[i].sprite = locked ? lockedSprite : done ? replaySprite : playSprite;
+            starTexts[i].text = locked ? "" : string.Format(strings.roomStarsFormat, entry.StarsEarned, entry.StarsMax);
             locks[i].SetActive(locked);
             cardGroups[i].alpha = bonus.CanPlay ? 1f : LockedAlpha;
             cards[i].interactable = bonus.CanPlay;

@@ -23,6 +23,8 @@ namespace Game.Editor
         private static int Width = DefaultWidth;
         private static int Height = DefaultHeight;
         private const float ShardSpread = 0.18f;
+        /// <summary>The bonus set `--set` asked for; the levels screen shows its picker instead of a room's.</summary>
+        private static BonusSet ScreenSet;
 
         /// <summary>Command line: -snapshotOut path.png [-snapshotLevel n] [-snapshotBreak] [-snapshotCatPose Take:seconds]
         /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own)
@@ -40,6 +42,7 @@ namespace Game.Editor
             (Width, Height) = ParseSize(Arg(args, "-snapshotSize"));
             string sheet = Arg(args, "-snapshotSheet");
             var set = FindSet(Arg(args, "-snapshotSet"));
+            ScreenSet = set;
             if (sheet != null)
             {
                 CaptureSheet(output, Array.ConvertAll(sheet.Split(','), int.Parse), set);
@@ -215,8 +218,23 @@ namespace Game.Editor
                     hud.gameObject.SetActive(false);
                     var map = UnityEngine.Object.FindAnyObjectByType<RoomMapPanel>(FindObjectsInactive.Include);
                     var bonusSets = UnityEngine.Object.FindAnyObjectByType<GameBootstrap>()?.BonusSets;
-                    map.Show(BonusMap.Entries(levels, bonusSets, new SaveData { levelIndex = levelIndex }), strings, _ => { },
+                    map.Show(BonusMap.Entries(levels, bonusSets, DemoSave(levels, levelIndex)), strings, _ => { },
                         _ => { }, () => { });
+                    break;
+                case "levels":
+                    // The level picker: the room holding the level, or (with --set) a finished bonus set.
+                    hud.gameObject.SetActive(false);
+                    var picker = UnityEngine.Object.FindAnyObjectByType<LevelPickerPanel>(FindObjectsInactive.Include);
+                    var pickerSave = DemoSave(levels, levelIndex);
+                    if (ScreenSet != null)
+                    {
+                        BonusProgress.RecordWin(pickerSave, ScreenSet.id, ScreenSet.Count - 1);
+                        picker.Show(strings.SetName(ScreenSet.id), LevelPicker.SetCells(ScreenSet, pickerSave), strings, _ => { }, () => { });
+                        break;
+                    }
+                    var room = RoomProgress.Rooms(levels, levelIndex).Find(r => levelIndex >= r.FirstIndex && levelIndex <= r.LastIndex);
+                    picker.Show(string.Format(strings.levelsTitleFormat, strings.RoomName(room.Number)),
+                        LevelPicker.RoomCells(levels, room, pickerSave), strings, _ => { }, () => { });
                     break;
                 case "lose":
                     var result = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
@@ -245,7 +263,7 @@ namespace Game.Editor
                     var coach = UnityEngine.Object.FindAnyObjectByType<CoachOverlay>(FindObjectsInactive.Include);
                     coach.Show(strings.coachTitle, strings.coachHint);
                     break;
-                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|lose|win|win-plain|set-win|coach|coach-flight)");
+                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|levels|lose|win|win-plain|set-win|coach|coach-flight)");
             }
             foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>())
             {
@@ -263,6 +281,16 @@ namespace Game.Editor
                 UnityEngine.Object.FindAnyObjectByType<CoachOverlay>().Pose(t);
                 UnityEngine.Object.FindAnyObjectByType<CoachOverlay>().GetComponent<CanvasGroup>().alpha = 1f;
             }
+        }
+
+        /// <summary>A player at `levelIndex` who earned 1–3 stars (in a 3, 2, 3, 1 rhythm) on every level before it.</summary>
+        private static SaveData DemoSave(LevelList levels, int levelIndex)
+        {
+            var save = new SaveData { levelIndex = levelIndex };
+            int[] pattern = { 3, 2, 3, 1 };
+            for (int i = 0; i < levelIndex && i < levels.Count; i++)
+                StarLedger.RecordWin(save, levels.levels[i].id, pattern[i % pattern.Length]);
+            return save;
         }
 
         private static void Burst(GameObject prefab, Vector3 at, float seconds)

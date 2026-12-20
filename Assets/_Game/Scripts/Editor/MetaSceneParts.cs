@@ -57,6 +57,12 @@ namespace Game.Editor
         // right below the room it follows. Three covers Birthday Bash and job 2's two sets.
         private const int BonusCards = 3;
         private const int MapCards = RoomCards + BonusCards;
+        // The level picker: a room's levels fit its 25 cells (rooms 1–12 spec), a bonus set's ten use the first ten.
+        private const int PickerCells = 25;
+        private const float PickerColumnGap = 14f;
+        private const int PickerNumberSize = 56;
+        private const float PickerStarsInset = 0.08f;  // of the cell's width, each side of the three stars
+        private const float PickerStarOutline = 2f;
         private const float BonusRibbonWidth = 220f;
         private const float BonusRibbonHeight = 64f;
         private const float BonusRibbonOverlap = 22f;  // the ribbon sits over the card's top edge
@@ -67,6 +73,7 @@ namespace Game.Editor
         {
             var home = BuildHome(ui.Safe);
             var roomMap = BuildRoomMap(ui.Canvas);
+            var levelPicker = BuildLevelPicker(ui.Canvas);
             var pause = BuildPause(ui.Canvas);
             var splash = BuildSplash(ui.Canvas);
             var fade = BuildFade(ui.Canvas); // last, so it covers every screen
@@ -81,6 +88,7 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(app, "home", home);
             PrototypeSceneBuilder.SetReference(app, "pause", pause);
             PrototypeSceneBuilder.SetReference(app, "roomMap", roomMap);
+            PrototypeSceneBuilder.SetReference(app, "levelPicker", levelPicker);
             PrototypeSceneBuilder.SetReference(app, "fade", fade);
             PrototypeSceneBuilder.SetReference(app, "sfx", sfx);
             PrototypeSceneBuilder.SetReference(app, "music", music);
@@ -284,6 +292,7 @@ namespace Game.Editor
             var details = new Text[MapCards];
             var statuses = new Text[MapCards];
             var statusFaces = new Image[MapCards];
+            var starTexts = new Text[MapCards];
             var locks = new GameObject[MapCards];
             var fills = new RectTransform[MapCards];
             var groups = new CanvasGroup[MapCards];
@@ -309,7 +318,13 @@ namespace Game.Editor
                 var bar = UiSceneParts.Rect("Bar", card, new Vector2(0.05f, 0.1f), new Vector2(0.66f, 0.24f), Vector2.zero, Vector2.zero);
                 fills[i] = UiStyle.Bar(bar);
 
-                var status = UiSceneParts.Rect("Status", card, new Vector2(0.71f, 0.24f), new Vector2(0.95f, 0.76f), Vector2.zero, Vector2.zero);
+                // The right column: the stars the room's levels earned over the Play / Replay / lock badge.
+                starTexts[i] = UiSceneParts.Label("Stars", card, "", 30, TextAnchor.MiddleCenter);
+                UiSceneParts.Place(starTexts[i].rectTransform, new Vector2(0.71f, 0.62f), new Vector2(0.95f, 0.94f), Vector2.zero, Vector2.zero);
+                starTexts[i].resizeTextForBestFit = true;
+                starTexts[i].resizeTextMinSize = 20;
+                starTexts[i].resizeTextMaxSize = 30;
+                var status = UiSceneParts.Rect("Status", card, new Vector2(0.71f, 0.08f), new Vector2(0.95f, 0.62f), Vector2.zero, Vector2.zero);
                 statuses[i] = UiStyle.Badge(status, CandyLook.Green, 38);
                 statusFaces[i] = statuses[i].transform.parent.GetComponent<Image>();
                 locks[i] = UiStyle.BadgeIcon(statuses[i], UiSprites.IconLock).gameObject;
@@ -330,6 +345,7 @@ namespace Game.Editor
             UiSceneParts.SetArray(component, "detailTexts", details);
             UiSceneParts.SetArray(component, "statusTexts", statuses);
             UiSceneParts.SetArray(component, "statusFaces", statusFaces);
+            UiSceneParts.SetArray(component, "starTexts", starTexts);
             UiSceneParts.SetArray(component, "locks", locks);
             UiSceneParts.SetArray(component, "fills", fills);
             UiSceneParts.SetArray(component, "cardGroups", groups);
@@ -340,6 +356,84 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "playSprite", UiSprites.ButtonFace(CandyLook.Green.Pack));
             PrototypeSceneBuilder.SetReference(component, "replaySprite", UiSprites.ButtonFace(CandyLook.Blue.Pack));
             PrototypeSceneBuilder.SetReference(component, "lockedSprite", UiSprites.ButtonFace(CandyLook.Black.Pack));
+            dim.gameObject.SetActive(false);
+            return component;
+        }
+
+        /// <summary>
+        /// The level picker: a notebook with a five-column grid of pack cards (number over three small stars, or a padlock)
+        /// and Back. LevelPickerPanel sizes the notebook to the rows it shows.
+        /// </summary>
+        private static LevelPickerPanel BuildLevelPicker(Transform canvas)
+        {
+            var dim = UiSceneParts.Rect("Level Picker", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            dim.gameObject.AddComponent<Image>().color = UiStyle.Dim; // blocks taps on the game below
+            var panel = UiSceneParts.Centred("Panel", dim, RoomPanelWidth, LevelPickerPanel.HeightFor(PickerCells));
+            var title = UiStyle.Notebook(panel, "Levels");
+            var pop = dim.gameObject.AddComponent<PopIn>();
+            PrototypeSceneBuilder.SetReference(pop, "target", panel);
+            var grid = UiSceneParts.Row("Grid", panel, LevelPickerPanel.GridTop, 0f, RoomCardInset);
+            float gridWidth = RoomPanelWidth - 2f * RoomCardInset;
+            var layout = grid.gameObject.AddComponent<GridLayoutGroup>();
+            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            layout.constraintCount = LevelPickerPanel.Columns;
+            layout.spacing = new Vector2(PickerColumnGap, LevelPickerPanel.RowGap);
+            layout.cellSize = new Vector2(
+                (gridWidth - (LevelPickerPanel.Columns - 1) * PickerColumnGap) / LevelPickerPanel.Columns, LevelPickerPanel.CellHeight);
+            layout.startCorner = GridLayoutGroup.Corner.UpperLeft;
+            layout.childAlignment = TextAnchor.UpperLeft;
+            var cells = new Button[PickerCells];
+            var faces = new Image[PickerCells];
+            var numbers = new Text[PickerCells];
+            var stars = new Image[PickerCells * LevelPickerPanel.StarsPerCell];
+            var locks = new GameObject[PickerCells];
+            var groups = new CanvasGroup[PickerCells];
+            for (int i = 0; i < PickerCells; i++)
+            {
+                var cell = UiSceneParts.Rect($"Level {i + 1}", grid, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                faces[i] = UiStyle.Card(cell);
+                groups[i] = cell.gameObject.AddComponent<CanvasGroup>();
+                cells[i] = cell.gameObject.AddComponent<Button>();
+                cells[i].targetGraphic = faces[i];
+                numbers[i] = UiSceneParts.Label("Number", cell, "", PickerNumberSize, TextAnchor.MiddleCenter);
+                UiSceneParts.Place(numbers[i].rectTransform, new Vector2(0f, 0.46f), new Vector2(1f, 0.94f), Vector2.zero, Vector2.zero);
+                for (int s = 0; s < LevelPickerPanel.StarsPerCell; s++)
+                {
+                    float left = PickerStarsInset + s * (1f - 2f * PickerStarsInset) / LevelPickerPanel.StarsPerCell;
+                    float right = left + (1f - 2f * PickerStarsInset) / LevelPickerPanel.StarsPerCell;
+                    var star = UiSceneParts.Rect($"Star {s + 1}", cell, new Vector2(left, 0.1f), new Vector2(right, 0.42f), Vector2.zero, Vector2.zero);
+                    var icon = stars[i * LevelPickerPanel.StarsPerCell + s] = star.gameObject.AddComponent<Image>();
+                    icon.sprite = UiSprites.IconStar;
+                    icon.preserveAspect = true;
+                    icon.raycastTarget = false;
+                    var outline = star.gameObject.AddComponent<Outline>();
+                    outline.effectColor = UiStyle.Ink;
+                    outline.effectDistance = new Vector2(PickerStarOutline, -PickerStarOutline);
+                }
+                var padlock = UiSceneParts.Rect("Lock", cell, new Vector2(0.28f, 0.08f), new Vector2(0.72f, 0.44f), Vector2.zero, Vector2.zero);
+                var padlockImage = padlock.gameObject.AddComponent<Image>();
+                padlockImage.sprite = UiSprites.IconLock;
+                padlockImage.preserveAspect = true;
+                padlockImage.raycastTarget = false;
+                locks[i] = padlock.gameObject;
+            }
+            var backRect = UiSceneParts.Rect("Back", panel, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
+                new Vector2(-RoomBackWidth / 2f, LevelPickerPanel.Foot), new Vector2(RoomBackWidth / 2f, LevelPickerPanel.Foot + LevelPickerPanel.BackHeight));
+            var (back, backLabel) = UiStyle.Candy(backRect, CandyLook.Blue, 56);
+
+            var component = dim.gameObject.AddComponent<LevelPickerPanel>();
+            PrototypeSceneBuilder.SetReference(component, "panel", panel);
+            PrototypeSceneBuilder.SetReference(component, "titleText", title);
+            PrototypeSceneBuilder.SetReference(component, "backButton", back);
+            PrototypeSceneBuilder.SetReference(component, "backLabel", backLabel);
+            UiSceneParts.SetArray(component, "cells", cells);
+            UiSceneParts.SetArray(component, "faces", faces);
+            UiSceneParts.SetArray(component, "numbers", numbers);
+            UiSceneParts.SetArray(component, "stars", stars);
+            UiSceneParts.SetArray(component, "locks", locks);
+            UiSceneParts.SetArray(component, "groups", groups);
+            PrototypeSceneBuilder.SetReference(component, "cardSprite", UiSprites.CardCream);
+            PrototypeSceneBuilder.SetReference(component, "currentCardSprite", UiSprites.CardCurrent);
             dim.gameObject.SetActive(false);
             return component;
         }

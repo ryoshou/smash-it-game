@@ -44,9 +44,13 @@ namespace Game.Tests
 
             Tap<RoomMapPanel>("Room 1");
             yield return null;
+            Assert.IsTrue(IsShown<LevelPickerPanel>(), "a room card opens its level picker");
+            Assert.IsFalse(IsShown<RoomMapPanel>());
+            Tap<LevelPickerPanel>("Level 1");
+            yield return null;
 
             Assert.AreEqual(AppScreen.Playing, App.Screen);
-            Assert.IsFalse(IsShown<RoomMapPanel>());
+            Assert.IsFalse(IsShown<LevelPickerPanel>());
             Assert.AreEqual(0, Bootstrap.LevelIndex);
             Assert.AreEqual(SavedInKitchen, Saved.levelIndex);
         }
@@ -59,6 +63,9 @@ namespace Game.Tests
             yield return null;
 
             Tap<RoomMapPanel>("Room 2");
+            yield return null;
+            Assert.IsFalse(ButtonNamed<LevelPickerPanel>($"Level {SavedInKitchen - 25 + 2}").interactable, "levels past the saved one are locked");
+            Tap<LevelPickerPanel>($"Level {SavedInKitchen - 25 + 1}");
             yield return null;
 
             Assert.AreEqual(SavedInKitchen, Bootstrap.LevelIndex);
@@ -174,6 +181,8 @@ namespace Game.Tests
             yield return null;
             Tap<RoomMapPanel>("Room 1");
             yield return null;
+            Tap<LevelPickerPanel>("Level 1");
+            yield return null;
             Tap<Hud>("Pause");
             yield return null;
 
@@ -184,6 +193,28 @@ namespace Game.Tests
             Assert.AreEqual(SavedInKitchen, Bootstrap.LevelIndex);
             Assert.IsTrue(ShowsText<HomeScreen>("Level 31"));
             Assert.AreEqual(1f, UnityEngine.Time.timeScale);
+        }
+
+        /// <summary>Stars spec, goal 1.5: a win on a level picked below the saved one goes back to its picker.</summary>
+        [UnityTest]
+        public IEnumerator ReplayWin_ReturnsToThePicker_SaveStays()
+        {
+            yield return Launch(SavedInKitchen);
+            Tap<HomeScreen>("Rooms");
+            yield return null;
+            Tap<RoomMapPanel>("Room 1");
+            yield return null;
+            Tap<LevelPickerPanel>("Level 1");
+            yield return null;
+
+            yield return Win();
+
+            Assert.IsTrue(ShowsText<ResultPanel>("Levels"));
+            Tap<ResultPanel>("Primary");
+            yield return null;
+            Assert.IsTrue(IsShown<LevelPickerPanel>());
+            Assert.AreEqual(AppScreen.Home, App.Screen);
+            Assert.AreEqual(SavedInKitchen, Saved.levelIndex);
         }
 
         [UnityTest]

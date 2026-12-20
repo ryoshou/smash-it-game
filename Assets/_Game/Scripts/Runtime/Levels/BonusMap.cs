@@ -30,16 +30,24 @@ namespace Game.Levels
         public readonly MapEntryKind Kind;
         public readonly RoomEntry Room;
         public readonly BonusEntry Bonus;
+        /// <summary>The best stars summed over the row's levels, and the most they could add up to (3 each).</summary>
+        public readonly int StarsEarned;
+        public readonly int StarsMax;
 
-        private MapEntry(MapEntryKind kind, RoomEntry room, BonusEntry bonus)
+        private MapEntry(MapEntryKind kind, RoomEntry room, BonusEntry bonus, int starsEarned, int starsMax)
         {
             Kind = kind;
             Room = room;
             Bonus = bonus;
+            StarsEarned = starsEarned;
+            StarsMax = starsMax;
         }
 
-        public static MapEntry ForRoom(RoomEntry room) => new MapEntry(MapEntryKind.Room, room, default);
-        public static MapEntry ForBonus(BonusEntry bonus) => new MapEntry(MapEntryKind.Bonus, default, bonus);
+        public static MapEntry ForRoom(RoomEntry room, int starsEarned, int starsMax) =>
+            new MapEntry(MapEntryKind.Room, room, default, starsEarned, starsMax);
+
+        public static MapEntry ForBonus(BonusEntry bonus, int starsEarned, int starsMax) =>
+            new MapEntry(MapEntryKind.Bonus, default, bonus, starsEarned, starsMax);
     }
 
     /// <summary>The room map's rows (bonus sets spec, goal 3): the rooms, each set right below the room it follows.</summary>
@@ -54,13 +62,23 @@ namespace Game.Levels
             var entries = new List<MapEntry>();
             foreach (var room in RoomProgress.Rooms(list, save.levelIndex))
             {
-                entries.Add(MapEntry.ForRoom(room));
+                var roomIds = new List<string>(room.Count);
+                for (int i = room.FirstIndex; i <= room.LastIndex; i++) roomIds.Add(list.levels[i].id);
+                entries.Add(MapEntry.ForRoom(room, StarLedger.Total(save, roomIds), room.Count * SaveCodec.MaxStarsPerLevel));
                 if (sets == null) continue;
                 foreach (var set in sets.sets)
                     if (set != null && set.afterRoom == room.Number)
-                        entries.Add(MapEntry.ForBonus(Entry(list, set, save, unlockAll)));
+                        entries.Add(MapEntry.ForBonus(Entry(list, set, save, unlockAll), SetStars(set, save),
+                            set.Count * SaveCodec.MaxStarsPerLevel));
             }
             return entries;
+        }
+
+        private static int SetStars(BonusSet set, SaveData save)
+        {
+            var ids = new List<string>(set.Count);
+            foreach (var level in set.levels) ids.Add(level.id);
+            return StarLedger.Total(save, ids);
         }
 
         private static BonusEntry Entry(LevelList list, BonusSet set, SaveData save, bool unlockAll)

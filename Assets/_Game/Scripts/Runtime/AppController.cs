@@ -24,6 +24,7 @@ namespace Game
         [SerializeField] private HomeScreen home;
         [SerializeField] private PausePanel pause;
         [SerializeField] private RoomMapPanel roomMap;
+        [SerializeField] private LevelPickerPanel levelPicker;
         [SerializeField] private ScreenFade fade;
         [SerializeField] private CoachOverlay coach;
         [SerializeField] private SfxPlayer sfx;
@@ -47,6 +48,7 @@ namespace Game
         private Profile profile;
         private SetPlay setPlay;
         private WinStars winStars;
+        private readonly PickerReplay replay = new PickerReplay();
         private bool unlockAllSets;
         private AppFlow flow;
         private AdPacing pacing;
@@ -81,6 +83,7 @@ namespace Game
             int next = bootstrap.Levels.NextRoomStart(bootstrap.LevelIndex);
             profile.JumpTo(next);
             resultPanel.Hide();
+            replay.Clear();
             bootstrap.LoadLevel(next);
         }
 
@@ -242,6 +245,7 @@ namespace Game
                     pause.Hide();
                     resultPanel.Hide();
                     roomMap.Hide();
+                    levelPicker.Hide();
                     hud.gameObject.SetActive(false);
                     SetPlaying(false);
                     UpdateCoach();
@@ -252,6 +256,7 @@ namespace Game
                     splash.Hide();
                     home.Hide();
                     roomMap.Hide();
+                    levelPicker.Hide();
                     pause.Hide();
                     hud.gameObject.SetActive(true);
                     SetPlaying(true);
@@ -279,12 +284,68 @@ namespace Game
         {
             int saved = profile.Data.levelIndex;
             home.Show(saved + 1, StoreUi.ShowNoAds(config.purchasesEnabled, profile.Data.removeAds),
-                () => PlayLevel(saved), BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
+                () =>
+                {
+                    replay.Clear();
+                    PlayLevel(saved);
+                }, BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
         }
 
-        private void ShowRoomMap() =>
+        private void ShowRoomMap()
+        {
+            levelPicker.Hide();
             roomMap.Show(BonusMap.Entries(bootstrap.Levels, bootstrap.BonusSets, profile.Data, unlockAllSets), strings,
-                room => PlayLevel(RoomProgress.PlayIndex(room, profile.Data.levelIndex)), PlaySet, roomMap.Hide);
+                ShowRoomPicker, OnSetCardTapped, roomMap.Hide);
+        }
+
+        /// <summary>A room card: that room's levels as a picker.</summary>
+        private void ShowRoomPicker(RoomEntry room)
+        {
+            roomMap.Hide();
+            levelPicker.Show(string.Format(strings.levelsTitleFormat, strings.RoomName(room.Number)),
+                LevelPicker.RoomCells(bootstrap.Levels, room, profile.Data), strings, cell => PickRoomLevel(room, cell), ShowRoomMap);
+        }
+
+        private void PickRoomLevel(RoomEntry room, PickerCell cell)
+        {
+            replay.PickRoomLevel(room.Number, cell.Index, profile.Data.levelIndex, bootstrap.Levels.Count);
+            PlayLevel(cell.Index);
+        }
+
+        /// <summary>A bonus card: an open set plays on from its first unbeaten level; a finished set opens its picker.</summary>
+        private void OnSetCardTapped(BonusSet set)
+        {
+            if (BonusProgress.Cleared(profile.Data, set.id) < set.Count) PlaySet(set);
+            else ShowSetPicker(set);
+        }
+
+        private void ShowSetPicker(BonusSet set)
+        {
+            roomMap.Hide();
+            levelPicker.Show(strings.SetName(set.id), LevelPicker.SetCells(set, profile.Data), strings,
+                cell => PickSetLevel(set, cell), ShowRoomMap);
+        }
+
+        private void PickSetLevel(BonusSet set, PickerCell cell)
+        {
+            replay.PickSetLevel(set, cell.Index, BonusProgress.Cleared(profile.Data, set.id));
+            levelPicker.Hide();
+            setPlay.PlayAt(set, cell.Index);
+            flow.Play();
+            ReportLevelStart();
+        }
+
+        /// <summary>After a replay's win: home's desk at the saved level, with the picker it came from open again.</summary>
+        private void BackToPicker()
+        {
+            int roomNumber = replay.RoomNumber;
+            var set = replay.Set;
+            GoHomeTapped();
+            if (set != null) ShowSetPicker(set);
+            else ShowRoomPicker(RoomProgress.Rooms(bootstrap.Levels, profile.Data.levelIndex)[roomNumber - 1]);
+        }
+
+        private string NextLabel(string normal) => replay.IsActive ? strings.backToLevels : normal;
 
         /// <summary>Debug panel: every bonus set opens on the map for this session (nothing is saved).</summary>
         public void UnlockBonusSets() => unlockAllSets = true;
@@ -293,6 +354,7 @@ namespace Game
         private void PlayLevel(int levelIndex)
         {
             roomMap.Hide();
+            levelPicker.Hide();
             if (setPlay.IsActive || bootstrap.LevelIndex != levelIndex) bootstrap.LoadLevel(levelIndex);
             flow.Play();
             ReportLevelStart();
@@ -301,6 +363,7 @@ namespace Game
         /// <summary>A bonus set from the room map (or the debug panel): its first unbeaten level.</summary>
         public void PlaySet(BonusSet set)
         {
+            replay.Clear();
             roomMap.Hide();
             setPlay.Play(set);
             flow.Play();
@@ -319,6 +382,7 @@ namespace Game
         private void GoHomeTapped()
         {
             isWinPanelDue = false;
+            replay.Clear();
             resultPanel.Hide();
             flow.GoHome(); // first, so the reload isn't reported as a level_start while the screen still says Playing
             bootstrap.LoadLevel(profile.Data.levelIndex);
@@ -373,7 +437,7 @@ namespace Game
                 return;
             }
             setPlay.RecordWin();
-            if (setPlay.IsLastLevel) Report(AnalyticsEvents.SetComplete(setPlay.Current.id));
+            if (setPlay.IsLastLevel && !replay.IsActive) Report(AnalyticsEvents.SetComplete(setPlay.Current.id));
         }
 
         private void ShowWin()
@@ -386,12 +450,13 @@ namespace Game
             }
             int index = bootstrap.LevelIndex;
             var levels = bootstrap.Levels;
-            var reveal = UnlockReveal.After(levels, index);
-            bool lastInRoom = RoomProgress.IsLastInRoom(levels, index);
+            // A replay unlocks nothing and doesn't celebrate the room again; its button goes back to the picker.
+            var reveal = replay.IsActive ? Reveal.None : UnlockReveal.After(levels, index);
+            bool lastInRoom = RoomProgress.IsLastInRoom(levels, index) && !replay.IsActive;
             int room = RoomProgress.RoomNumberOf(levels, index);
             bool hasNextRoom = levels.NextRoomStart(index) != 0;
             string title = lastInRoom ? string.Format(strings.roomClearedFormat, strings.RoomName(room)) : strings.winTitle;
-            string next = lastInRoom && hasNextRoom ? string.Format(strings.enterRoomFormat, strings.RoomName(room + 1)) : strings.next;
+            string next = lastInRoom && hasNextRoom ? string.Format(strings.enterRoomFormat, strings.RoomName(room + 1)) : NextLabel(strings.next);
             resultPanel.ShowWin(title, next, reveal, winStars.Last, strings.PropName(reveal.Next), OnNextTapped, Restart, GoHomeTapped);
             OfferDoubleStars();
         }
@@ -399,11 +464,11 @@ namespace Game
         /// <summary>No reveal bar in a set; its last level is the Set complete moment, back to the room map.</summary>
         private void ShowSetWin()
         {
-            if (setPlay.IsLastLevel)
+            if (setPlay.IsLastLevel && !replay.IsActive)
                 resultPanel.ShowWin(strings.setCompleteTitle, strings.backToMap, Reveal.None, winStars.Last, "", BackToMapTapped, Restart,
                     GoHomeTapped);
             else
-                resultPanel.ShowWin(strings.winTitle, strings.next, Reveal.None, winStars.Last, "", OnNextTapped, Restart, GoHomeTapped);
+                resultPanel.ShowWin(strings.winTitle, NextLabel(strings.next), Reveal.None, winStars.Last, "", OnNextTapped, Restart, GoHomeTapped);
             OfferDoubleStars();
         }
 
@@ -455,16 +520,18 @@ namespace Game
         {
             resultPanel.Hide();
             // A set paces ads by the player's main level, so a new player can't meet ads early through a set.
-            int wonLevelNumber = setPlay.IsActive ? profile.Data.levelIndex + 1 : bootstrap.LevelIndex + 1;
+            // A replayed level is paced the same way (by the saved level), then goes back to its picker, not on.
+            int wonLevelNumber = setPlay.IsActive || replay.IsActive ? profile.Data.levelIndex + 1 : bootstrap.LevelIndex + 1;
+            Action proceed = replay.IsActive ? BackToPicker : bootstrap.Next;
             if (ads == null || !ads.InterstitialReady
                 || !pacing.ShouldShowInterstitial(wonLevelNumber, clock(), profile.Data.removeAds))
             {
-                bootstrap.Next();
+                proceed();
                 return;
             }
             pacing.InterstitialShown(clock());
             Report(AnalyticsEvents.AdShown(AdFormat.Interstitial, LevelNumber, AdPlacement.Interstitial));
-            ads.ShowInterstitial(bootstrap.Next);
+            ads.ShowInterstitial(proceed);
         }
 
         /// <summary>
