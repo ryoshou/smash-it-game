@@ -29,6 +29,7 @@ MonoBehaviour:
   levelsTitleFormat: '{0}'
   doubleStarsFormat: "Watch: \u2605+{0} \u2192 \u2605+{1}"
   buyConfirmFormat: "Buy {0} for {1}\u2605?"
+  reminderNearItemFormat: "You're {0}\u2605 from the {1}!"
   winTitle: Desk cleared!
   next: Next
   loseTitle: Out of shots
@@ -113,6 +114,11 @@ MonoBehaviour:
   - Straw Hat
   - Wizard Hat
   - Crown
+  reminderTitle: Kitty Knockout
+  reminderCatLines:
+  - "Your cat has its eye on that mug\u2026"
+  - The desk looks far too tidy.
+  - Something on the desk needs knocking over.
   propNames:
   - Keycap
   - Wide Keycap

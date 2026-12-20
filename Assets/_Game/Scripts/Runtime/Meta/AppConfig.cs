@@ -46,6 +46,17 @@ namespace Game.Meta
         [Tooltip("Seconds between one star filling in on the win panel and the next (unscaled time).")]
         public float starFillSeconds = 0.25f;
 
+        [Header("Reminders")]
+        [Tooltip("Hours after the player leaves: about 24 h, 3 days and 7 days, then none until they return.")]
+        public int[] reminderDelayHours = { 24, 72, 168 };
+        [Tooltip("A reminder landing from this local hour on moves to quietMoveToHour (the next day's).")]
+        public int quietStartHour = 22;
+        [Tooltip("A reminder landing before this local hour moves to quietMoveToHour (the same day's).")]
+        public int quietEndHour = 9;
+        public int quietMoveToHour = 10;
+        [Tooltip("The reminder names a Closet item only when the player is at most this many stars short of it.")]
+        public int reminderReachStars = 30;
+
         [Header("Simulated services (M3)")]
         public float simulatedAdSeconds = 3f;
         public string removeAdsProductId = "remove_ads";

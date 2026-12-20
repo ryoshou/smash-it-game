@@ -26,6 +26,7 @@ namespace Game.Meta
         public string levelsTitleFormat = "{0}";
         public string doubleStarsFormat = "Watch: ★+{0} → ★+{1}";
         public string buyConfirmFormat = "Buy {0} for {1}★?";
+        public string reminderNearItemFormat = "You're {0}★ from the {1}!";
 
         [Header("Labels")]
         public string winTitle = "Desk cleared!";
@@ -97,6 +98,14 @@ namespace Game.Meta
         public string[] cosmeticIds = { "Cat", "Cat_Calico", "Cat_Happy", "PartyHat", "ChefHat", "Beret", "StrawHat", "WizardHat", "Crown" };
         public string[] cosmeticNames =
             { "Orange Cat", "Calico Cat", "Happy Cat", "Party Hat", "Chef Hat", "Beret", "Straw Hat", "Wizard Hat", "Crown" };
+
+        [Header("Reminders")]
+        public string reminderTitle = "Kitty Knockout";
+        [Tooltip("Reminder text when no Closet item is within reach; picked by the day of the year.")]
+        public string[] reminderCatLines =
+        {
+            "Your cat has its eye on that mug…", "The desk looks far too tidy.", "Something on the desk needs knocking over.",
+        };
 
         [Tooltip("Indexed by (int)PropKind.")]
         public string[] propNames = new string[0];

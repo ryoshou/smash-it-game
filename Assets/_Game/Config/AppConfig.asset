@@ -26,6 +26,13 @@ MonoBehaviour:
   androidInterstitialAdUnit: ca-app-pub-2966863592908236/1054573009
   androidRewardedAdUnit: ca-app-pub-2966863592908236/7146559825
   purchasesEnabled: 0
+  threeStarFloor: 2
+  starFillSeconds: 0.25
+  reminderDelayHours: 1800000048000000a8000000i
+  quietStartHour: 22
+  quietEndHour: 9
+  quietMoveToHour: 10
+  reminderReachStars: 30
   simulatedAdSeconds: 3
   removeAdsProductId: remove_ads
   simulatedPrice: $3.99

@@ -104,7 +104,8 @@ namespace Game.Editor
         [MenuItem("Smash/Build Meta Assets")]
         public static void Build()
         {
-            LoadOrCreate<AppConfig>(AppConfigPath);
+            var config = LoadOrCreate<AppConfig>(AppConfigPath);
+            EditorUtility.SetDirty(config);
             var strings = LoadOrCreate<UiStrings>(StringsPath);
             var kinds = (PropKind[])Enum.GetValues(typeof(PropKind));
             var names = new string[kinds.Length];
