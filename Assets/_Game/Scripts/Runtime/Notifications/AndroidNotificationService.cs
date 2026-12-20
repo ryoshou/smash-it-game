@@ -27,7 +27,17 @@ namespace Game.Notifications
 
         public bool IsAllowed => AndroidNotificationCenter.UserPermissionToPost == PermissionStatus.Allowed;
 
-        public bool LaunchedFromReminder => AndroidNotificationCenter.GetLastNotificationIntent() != null;
+        private int lastReportedIntentId = int.MinValue;
+        private PermissionPoll poll;
+
+        /// <summary>The package keeps the last tapped notification until another is tapped: report each one once.</summary>
+        public bool ConsumeLaunchedFromReminder()
+        {
+            var intent = AndroidNotificationCenter.GetLastNotificationIntent();
+            if (intent == null || intent.Id == lastReportedIntentId) return false;
+            lastReportedIntentId = intent.Id;
+            return true;
+        }
 
         public void RequestPermission(Action<bool> done)
         {
@@ -37,7 +47,13 @@ namespace Game.Notifications
                 done?.Invoke(request.Status == PermissionStatus.Allowed);
                 return;
             }
-            PermissionPoll.Begin(request, done);
+            poll = PermissionPoll.Begin(request, done);
+        }
+
+        public void StopWaitingForPermission()
+        {
+            if (poll != null) poll.Stop();
+            poll = null;
         }
 
         public void CancelAll() => AndroidNotificationCenter.CancelAllScheduledNotifications();

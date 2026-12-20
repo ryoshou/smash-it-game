@@ -20,13 +20,14 @@ namespace Game.Meta
         public string roomProgressFormat = "{0} / {1}";
         public string roomClearedFormat = "{0} cleared!";
         public string enterRoomFormat = "Enter the {0}";
-        public string starsAddedFormat = "+{0}★";
-        public string starBalanceFormat = "★ {0}";
-        public string roomStarsFormat = "★ {0}/{1}";
+        // The star itself is a drawn icon beside these numbers (the UI font has no star glyph).
+        public string starsAddedFormat = "+{0}";
+        public string starBalanceFormat = "{0}";
+        public string roomStarsFormat = "{0}/{1}";
         public string levelsTitleFormat = "{0}";
-        public string doubleStarsFormat = "Watch: ★+{0} → ★+{1}";
-        public string buyConfirmFormat = "Buy {0} for {1}★?";
-        public string reminderNearItemFormat = "You're {0}★ from the {1}!";
+        public string doubleStarsFormat = "Watch for +{0}";
+        public string buyConfirmFormat = "Buy {0} for {1} stars?";
+        public string reminderNearItemFormat = "You're {0} stars from the {1}!";
 
         [Header("Labels")]
         public string winTitle = "Desk cleared!";

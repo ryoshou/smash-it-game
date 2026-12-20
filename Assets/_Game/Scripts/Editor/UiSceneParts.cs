@@ -37,6 +37,7 @@ namespace Game.Editor
         private const float StarSize = 110f;
         private const float StarGap = 16f;
         private const float StarOutline = 4f;
+        private const float DoubleStarSize = 56f;
         private const float StarsTextHeight = 56f;
         private const float DoubleHeight = 100f;  // the "double your stars" button under the stars
         private const float StarsBand = StarSize + StarsTextHeight + ResultGap + DoubleHeight + ResultGap;  // stars + double, above the buttons
@@ -164,6 +165,7 @@ namespace Game.Editor
             var stars = BuildStarsRow(panel);
             var (doubleButton, doubleLabel) = UiStyle.Candy(Row("Double Stars", panel,
                 StarsTop + StarSize + StarsTextHeight + ResultGap, DoubleHeight, ResultInset + 40f), CandyLook.Yellow, 48);
+            StarLabels.Beside(doubleLabel, starFirst: false, DoubleStarSize, isTight: true);
             doubleButton.gameObject.SetActive(false);
             var (primary, primaryLabel) = UiStyle.Candy(Row("Primary", panel, ResultTop, ResultPrimaryHeight, ResultInset), CandyLook.Green, 64);
             var nextIcon = UiStyle.TrailingIcon(primaryLabel, UiSprites.IconNext);
@@ -219,7 +221,7 @@ namespace Game.Editor
             return component;
         }
 
-        /// <summary>Three stars (tinted by StarsRow), then "+N★" and the balance side by side under them.</summary>
+        /// <summary>Three stars (tinted by StarsRow), then "+N" and the balance side by side under them.</summary>
         private static StarsRow BuildStarsRow(RectTransform panel)
         {
             float width = StarSize * 3f + StarGap * 2f;
@@ -242,6 +244,8 @@ namespace Game.Editor
             Place(added.rectTransform, new Vector2(0f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 0f), new Vector2(0f, StarsTextHeight));
             var balance = Label("Balance", root, "", 44, TextAnchor.MiddleCenter);
             Place(balance.rectTransform, new Vector2(0.5f, 0f), new Vector2(1f, 0f), new Vector2(0f, 0f), new Vector2(0f, StarsTextHeight));
+            StarLabels.Beside(added, starFirst: false, StarsTextHeight * 0.8f, isTight: true);
+            StarLabels.Beside(balance, starFirst: true, StarsTextHeight * 0.8f, isTight: true);
             var row = root.gameObject.AddComponent<StarsRow>();
             var so = new SerializedObject(row);
             var list = so.FindProperty("stars");

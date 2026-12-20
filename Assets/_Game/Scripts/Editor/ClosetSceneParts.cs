@@ -50,6 +50,7 @@ namespace Game.Editor
             var balance = UiSceneParts.Label("Balance", panel, "", BalanceSize, TextAnchor.MiddleRight);
             UiSceneParts.Place(balance.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f),
                 new Vector2(-Inset - BalanceWidth, -(TabsTop + TabHeight)), new Vector2(-Inset, -TabsTop));
+            StarLabels.Beside(balance, starFirst: true, BalanceSize, isTight: true);
 
             var (cards, faces, names, badges, actions, actionLabels) = Cards(panel);
             var (takeOff, takeOffLabel) = Foot(panel, "Take Off", CandyLook.Red, true);
@@ -134,6 +135,7 @@ namespace Game.Editor
                 badges[i].raycastTarget = false;
                 var action = UiSceneParts.Rect($"Item {i + 1} Action", cell, new Vector2(0.08f, 0.04f), new Vector2(0.92f, 0.34f), Vector2.zero, Vector2.zero);
                 (actions[i], labels[i]) = UiStyle.Candy(action, CandyLook.Green, ActionSize);
+                StarLabels.Beside(labels[i], starFirst: true, ActionSize, isTight: true);
             }
             return (cards, faces, names, badges, actions, labels);
         }

@@ -225,7 +225,7 @@ namespace Game
             bootstrap.Events.Fired += OnFired; // Events exists once the bootstrap's Awake has run
             ApplyWorn();
             reminders.OnReturn(IsAdShowing);
-            if (reminders.LaunchedFromReminder) Report(AnalyticsEvents.ReminderOpened());
+            ReportReminderOpened();
             bootstrap.LoadLevel(editorLevel >= 0 ? editorLevel : profile.Data.levelIndex);
             splash.Show(strings.title);
             splashEndsAt = Time.unscaledTime + config.splashSeconds;
@@ -278,6 +278,7 @@ namespace Game
 
         private void Update()
         {
+            reminders.Tick();
             if (flow.Screen == AppScreen.Splash && Time.unscaledTime >= splashEndsAt) flow.SplashDone();
             // Held while paused; real time, so a test clock can't stall it.
             if (isWinPanelDue && flow.Screen == AppScreen.Playing && Time.unscaledTime >= winPanelAt) ShowWin();
@@ -286,13 +287,27 @@ namespace Game
 
         private void OnApplicationPause(bool paused)
         {
-            // The permission dialog pauses the app too: not the player leaving, so no pause panel over their win.
-            if (reminders.IsPermissionPending) return;
+            // The permission dialog pauses the app too: not the player leaving, so no pause panel over their win. Coming
+            // back means the dialog is gone, answered or backed out of (which reports nothing): the wait is over.
+            if (reminders.IsPermissionPending)
+            {
+                if (!paused) reminders.EndPermissionWait();
+                return;
+            }
             // A full-screen ad pauses the app too (iOS); that is not the player leaving, so no pause panel after it.
             if (paused && !IsAdShowing) flow.Pause();
             // The same pause plans the reminders; coming back drops them. Neither while an ad owns the pause.
             if (paused) reminders.OnLeave(IsAdShowing);
-            else reminders.OnReturn(IsAdShowing);
+            else
+            {
+                reminders.OnReturn(IsAdShowing);
+                ReportReminderOpened(); // tapping a reminder while the app is warm resumes it without a Start
+            }
+        }
+
+        private void ReportReminderOpened()
+        {
+            if (reminders.ConsumeLaunchedFromReminder()) Report(AnalyticsEvents.ReminderOpened());
         }
 
         private void OnApplicationQuit() => reminders.OnLeave(IsAdShowing);

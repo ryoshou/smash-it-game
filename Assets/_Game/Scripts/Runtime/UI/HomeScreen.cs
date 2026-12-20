@@ -38,7 +38,7 @@ namespace Game.UI
             playLabel.text = strings.play;
             removeAdsLabel.text = strings.noAds;
             roomsLabel.text = strings.rooms;
-            closetLabel.text = $"{strings.closet}  {string.Format(strings.starBalanceFormat, starBalance)}";
+            closetLabel.text = $"{strings.closet} {string.Format(strings.starBalanceFormat, starBalance)}";
             Listen(playButton, onPlay);
             Listen(removeAdsButton, onRemoveAds);
             Listen(settingsButton, onSettings);

@@ -38,11 +38,16 @@ namespace Game
         /// <summary>What the Pause switch shows: off once the player declined or revoked, so it never promises what won't happen.</summary>
         public bool SwitchShowsOn => profile.Data.reminders && !IsBlocked;
 
+        /// <summary>How long the app waits for the permission dialog's answer before it stops treating pauses as the dialog's.</summary>
+        public const double PermissionWaitSeconds = 60;
+
         /// <summary>The system permission dialog is up; its pause and resume are not the player leaving or returning.</summary>
         public bool IsPermissionPending { get; private set; }
 
-        /// <summary>This run was opened by tapping a reminder.</summary>
-        public bool LaunchedFromReminder => service.LaunchedFromReminder;
+        /// <summary>True once per reminder the player tapped to open (or bring back) the app; false after it was reported.</summary>
+        public bool ConsumeLaunchedFromReminder() => service.ConsumeLaunchedFromReminder();
+
+        private DateTime permissionAskedAt;
 
         private Reminder? testReminder;
 
@@ -76,7 +81,25 @@ namespace Game
             if (profile.Data.reminderAsked || service.IsAllowed) return;
             profile.MarkReminderAsked();
             IsPermissionPending = true;
+            permissionAskedAt = now();
             service.RequestPermission(_ => IsPermissionPending = false);
+        }
+
+        /// <summary>
+        /// The dialog is gone: the app came back to the front (backing out of it reports no answer) or it took too long.
+        /// An answer that still arrives later is harmless.
+        /// </summary>
+        public void EndPermissionWait()
+        {
+            if (!IsPermissionPending) return;
+            IsPermissionPending = false;
+            service.StopWaitingForPermission();
+        }
+
+        /// <summary>Every frame: ends a wait the OS never answered.</summary>
+        public void Tick()
+        {
+            if (IsPermissionPending && (now() - permissionAskedAt).TotalSeconds >= PermissionWaitSeconds) EndPermissionWait();
         }
 
         /// <summary>The Pause switch. Turning on never prompts; AppController says how to allow it when IsAllowed is false.</summary>

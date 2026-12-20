@@ -108,7 +108,7 @@ namespace Game.Tests
             var twoValues = new[]
             {
                 nameof(UiStrings.roomLevelsFormat), nameof(UiStrings.roomProgressFormat), nameof(UiStrings.setLevelFormat),
-                nameof(UiStrings.doubleStarsFormat), nameof(UiStrings.roomStarsFormat), nameof(UiStrings.buyConfirmFormat),
+                nameof(UiStrings.roomStarsFormat), nameof(UiStrings.buyConfirmFormat),
                 nameof(UiStrings.reminderNearItemFormat),
             };
             var strings = Strings();

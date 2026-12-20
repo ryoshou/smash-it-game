@@ -211,6 +211,7 @@ namespace Game.Editor
             var topLeft = new Vector2(0f, 1f);
             var (closet, closetLabel) = UiStyle.Candy(UiSceneParts.Rect("Closet", root, topLeft, topLeft,
                 new Vector2(0f, -ClosetButtonHeight), new Vector2(ClosetButtonWidth, 0f)), CandyLook.Purple, 44);
+            StarLabels.Beside(closetLabel, starFirst: false, 44f, isTight: true);
             // Built after Play, so it draws over the button's top edge.
             var playTop = new Vector2(0.5f, PlayTop);
             var ribbon = UiSceneParts.Rect("Level Ribbon", root, playTop, playTop,
@@ -348,6 +349,7 @@ namespace Game.Editor
                 starTexts[i].resizeTextForBestFit = true;
                 starTexts[i].resizeTextMinSize = 20;
                 starTexts[i].resizeTextMaxSize = 30;
+                StarLabels.Beside(starTexts[i], starFirst: true, 30f, isTight: true);
                 var status = UiSceneParts.Rect("Status", card, new Vector2(0.71f, 0.08f), new Vector2(0.95f, 0.62f), Vector2.zero, Vector2.zero);
                 statuses[i] = UiStyle.Badge(status, CandyLook.Green, 38);
                 statusFaces[i] = statuses[i].transform.parent.GetComponent<Image>();

@@ -109,7 +109,7 @@ namespace Game.UI
         {
             isDoubleBusy = false;
             Reclaim(isLoss ? starsBandHeight : 0f);
-            doubleLabel.text = string.Format(strings.doubleStarsFormat, added, added * 2);
+            doubleLabel.text = string.Format(strings.doubleStarsFormat, added * 2);
             doubleButton.onClick.RemoveAllListeners();
             doubleButton.onClick.AddListener(() =>
             {

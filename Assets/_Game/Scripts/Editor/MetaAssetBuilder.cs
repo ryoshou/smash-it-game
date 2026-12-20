@@ -126,6 +126,7 @@ namespace Game.Editor
             }
             // Owner feedback (2026-12-10): the shipped "Shots: N" became the bare number under a "Shots" tab.
             if (strings.shotsFormat == LegacyShotsFormat) strings.shotsFormat = "{0}";
+            MigrateStarFormats(strings);
             if (string.IsNullOrEmpty(strings.shotsTitle)) strings.shotsTitle = "Shots";
             if (strings.cosmeticIds == null || strings.cosmeticIds.Length == 0)
             {
@@ -137,6 +138,19 @@ namespace Game.Editor
             EditorUtility.SetDirty(strings);
             AssetDatabase.SaveAssets();
             BuildCosmeticCatalog();
+        }
+
+        /// <summary>The UI font has no star or arrow glyph: formats that shipped with them become the plain ones (the icon is drawn).</summary>
+        private static void MigrateStarFormats(UiStrings strings)
+        {
+            var fresh = ScriptableObject.CreateInstance<UiStrings>();
+            if (strings.starsAddedFormat.Contains("\u2605")) strings.starsAddedFormat = fresh.starsAddedFormat;
+            if (strings.starBalanceFormat.Contains("\u2605")) strings.starBalanceFormat = fresh.starBalanceFormat;
+            if (strings.roomStarsFormat.Contains("\u2605")) strings.roomStarsFormat = fresh.roomStarsFormat;
+            if (strings.doubleStarsFormat.Contains("\u2605")) strings.doubleStarsFormat = fresh.doubleStarsFormat;
+            if (strings.buyConfirmFormat.Contains("\u2605")) strings.buyConfirmFormat = fresh.buyConfirmFormat;
+            if (strings.reminderNearItemFormat.Contains("\u2605")) strings.reminderNearItemFormat = fresh.reminderNearItemFormat;
+            UnityEngine.Object.DestroyImmediate(fresh);
         }
 
         /// <summary>Creates the Closet catalog if missing; an existing one keeps its tuned prices; each hat's prefab is rebuilt from its model.</summary>

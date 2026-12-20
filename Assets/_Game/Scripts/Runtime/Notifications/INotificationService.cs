@@ -19,7 +19,10 @@ namespace Game.Notifications
 
         void Schedule(Reminder r);
 
-        /// <summary>This run of the app was opened by tapping one of our reminders.</summary>
-        bool LaunchedFromReminder { get; }
+        /// <summary>The player no longer waits for the answer (the app came back without one): drop any polling.</summary>
+        void StopWaitingForPermission();
+
+        /// <summary>The app was opened (or brought back) by tapping one of our reminders, and nobody asked since: true once per tap.</summary>
+        bool ConsumeLaunchedFromReminder();
     }
 }

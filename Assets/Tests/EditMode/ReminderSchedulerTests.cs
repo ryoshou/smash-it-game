@@ -22,7 +22,10 @@ namespace Game.Tests
         private sealed class FakeService : INotificationService
         {
             public bool IsAllowed { get; set; } = true;
-            public bool LaunchedFromReminder => false;
+            public bool Launched;
+            public int StopWaits;
+            public bool ConsumeLaunchedFromReminder() { bool was = Launched; Launched = false; return was; }
+            public void StopWaitingForPermission() => StopWaits++;
             public int CancelCount;
             public int PermissionRequests;
             public readonly List<Reminder> Scheduled = new List<Reminder>();
@@ -40,17 +43,19 @@ namespace Game.Tests
         private UiStrings strings;
         private CosmeticCatalog catalog;
         private ReminderScheduler scheduler;
+        private DateTime clock;
 
         [SetUp]
         public void SetUp()
         {
+            clock = Afternoon;
             service = new FakeService();
             store = new FakeStore();
             profile = new Profile(store);
             config = ScriptableObject.CreateInstance<AppConfig>();
             strings = ScriptableObject.CreateInstance<UiStrings>();
             catalog = ScriptableObject.CreateInstance<CosmeticCatalog>();
-            scheduler = new ReminderScheduler(service, profile, catalog, config, strings, () => Afternoon);
+            scheduler = new ReminderScheduler(service, profile, catalog, config, strings, () => clock);
         }
 
         [TearDown]
@@ -200,6 +205,69 @@ namespace Game.Tests
             Assert.IsTrue(scheduler.IsPermissionPending);
             Assert.IsEmpty(service.Scheduled);
             Assert.AreEqual(0, service.CancelCount);
+        }
+
+        [Test]
+        public void PermissionWait_EndsOnResume()
+        {
+            service.IsAllowed = false;
+            scheduler.OnWin();
+            Assert.IsTrue(scheduler.IsPermissionPending, "backing out of the dialog reports no answer");
+
+            scheduler.EndPermissionWait();
+            service.IsAllowed = true;
+            scheduler.OnLeave(isAdShowing: false);
+            scheduler.OnReturn(isAdShowing: false);
+
+            Assert.IsFalse(scheduler.IsPermissionPending);
+            Assert.AreEqual(1, service.StopWaits, "the polling stops with the wait");
+            Assert.AreEqual(2, service.CancelCount, "leave and return are handled again");
+        }
+
+        [Test]
+        public void PermissionWait_AnswerAfterItEnded_IsHarmless()
+        {
+            service.IsAllowed = false;
+            scheduler.OnWin();
+            scheduler.EndPermissionWait();
+
+            service.PendingDone(true);
+
+            Assert.IsFalse(scheduler.IsPermissionPending);
+        }
+
+        [Test]
+        public void PermissionWait_EndsAfterTheTimeout()
+        {
+            service.IsAllowed = false;
+            scheduler.OnWin();
+
+            clock = Afternoon.AddSeconds(ReminderScheduler.PermissionWaitSeconds - 1);
+            scheduler.Tick();
+            Assert.IsTrue(scheduler.IsPermissionPending, "still within the wait");
+
+            clock = Afternoon.AddSeconds(ReminderScheduler.PermissionWaitSeconds);
+            scheduler.Tick();
+
+            Assert.IsFalse(scheduler.IsPermissionPending);
+            Assert.AreEqual(1, service.StopWaits);
+        }
+
+        [Test]
+        public void EndPermissionWait_WithNoWait_DoesNothing()
+        {
+            scheduler.EndPermissionWait();
+
+            Assert.AreEqual(0, service.StopWaits);
+        }
+
+        [Test]
+        public void ConsumeLaunchedFromReminder_ReportsEachTapOnce()
+        {
+            service.Launched = true;
+
+            Assert.IsTrue(scheduler.ConsumeLaunchedFromReminder());
+            Assert.IsFalse(scheduler.ConsumeLaunchedFromReminder());
         }
 
         [Test]

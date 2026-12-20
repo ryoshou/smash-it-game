@@ -12,7 +12,9 @@ namespace Game.Notifications
     {
         public bool IsAllowed => true;
 
-        public bool LaunchedFromReminder => false;
+        public bool ConsumeLaunchedFromReminder() => false;
+
+        public void StopWaitingForPermission() { }
 
         public void RequestPermission(Action<bool> done) => done?.Invoke(true);
 
