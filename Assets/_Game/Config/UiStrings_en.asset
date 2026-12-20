@@ -86,6 +86,26 @@ MonoBehaviour:
   - birthday
   setNames:
   - Birthday Bash
+  cosmeticIds:
+  - Cat
+  - Cat_Calico
+  - Cat_Happy
+  - PartyHat
+  - ChefHat
+  - Beret
+  - StrawHat
+  - WizardHat
+  - Crown
+  cosmeticNames:
+  - Orange Cat
+  - Calico Cat
+  - Happy Cat
+  - Party Hat
+  - Chef Hat
+  - Beret
+  - Straw Hat
+  - Wizard Hat
+  - Crown
   propNames:
   - Keycap
   - Wide Keycap

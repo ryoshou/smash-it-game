@@ -18,6 +18,9 @@ namespace Game.Meta
         private const string Set = "set";
         private const string Placement = "placement";
         private const string StarsAdded = "stars_added";
+        private const string Price = "price";
+        private const string BalanceAfter = "balance_after";
+        private const string Item = "item";
         public const string Main = "main";
 
         public static AnalyticsEvent LevelStart(int levelNumber, int room, string set = Main) =>
@@ -45,6 +48,13 @@ namespace Game.Meta
 
         public static AnalyticsEvent DoubleStars(int levelNumber, int starsAdded) =>
             new AnalyticsEvent("double_stars", new (string, long)[] { (Level, levelNumber), (StarsAdded, starsAdded) });
+
+        public static AnalyticsEvent ClosetBuy(string item, int price, int balanceAfter) =>
+            new AnalyticsEvent("closet_buy", new (string, long)[] { (Price, price), (BalanceAfter, balanceAfter) },
+                new[] { (Item, item) });
+
+        public static AnalyticsEvent ClosetWear(string item) =>
+            new AnalyticsEvent("closet_wear", null, new[] { (Item, item) });
 
         public static AnalyticsEvent TutorialComplete() => new AnalyticsEvent("tutorial_complete");
 

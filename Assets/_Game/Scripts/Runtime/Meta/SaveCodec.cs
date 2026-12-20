@@ -14,7 +14,7 @@ namespace Game.Meta
         public const int MaxStars = 999999;
         /// <summary>Most stars one level can give.</summary>
         public const int MaxStarsPerLevel = 3;
-        public const string DefaultCat = "Cat";
+        public const string DefaultCat = CosmeticCatalog.DefaultCat;
         /// <summary>A sane ceiling for a saved level (a tampered save can't overflow the level number).</summary>
         public const int MaxLevelIndex = 99999;
 

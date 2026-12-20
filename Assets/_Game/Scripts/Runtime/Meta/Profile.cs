@@ -52,6 +52,27 @@ namespace Game.Meta
             Flush();
         }
 
+        /// <summary>Buys and wears a Closet item; false when it is owned already or costs more than the balance.</summary>
+        public bool BuyItem(CosmeticItem item)
+        {
+            if (!Closet.TryBuy(Data, item)) return false;
+            Flush();
+            return true;
+        }
+
+        public bool WearItem(CosmeticItem item)
+        {
+            if (!Closet.Wear(Data, item)) return false;
+            Flush();
+            return true;
+        }
+
+        public void TakeOffHat()
+        {
+            Closet.TakeOffHat(Data);
+            Flush();
+        }
+
         /// <summary>Debug jump: sets the saved level outright, even backwards.</summary>
         public void JumpTo(int levelIndex)
         {

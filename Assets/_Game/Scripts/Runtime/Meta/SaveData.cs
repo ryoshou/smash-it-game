@@ -26,7 +26,7 @@ namespace Game.Meta
         public int[] starBest = new int[0];
         /// <summary>Closet item ids bought; the free orange cat is always available.</summary>
         public string[] owned = new string[0];
-        public string wornCat = "Cat";
+        public string wornCat = CosmeticCatalog.DefaultCat;
         /// <summary>Empty = no hat.</summary>
         public string wornHat = "";
         public bool reminders = true;

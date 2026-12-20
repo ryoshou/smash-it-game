@@ -11,6 +11,7 @@ namespace Game.Editor
     public static class MetaAssetBuilder
     {
         public const string AppConfigPath = PrototypeAssetBuilder.ConfigFolder + "/AppConfig.asset";
+        public const string CosmeticCatalogPath = PrototypeAssetBuilder.ConfigFolder + "/CosmeticCatalog.asset";
         private const string LegacyShotsFormat = "Shots: {0}";
         public const string StringsPath = PrototypeAssetBuilder.ConfigFolder + "/UiStrings_en.asset";
 
@@ -125,9 +126,53 @@ namespace Game.Editor
             // Owner feedback (2026-12-10): the shipped "Shots: N" became the bare number under a "Shots" tab.
             if (strings.shotsFormat == LegacyShotsFormat) strings.shotsFormat = "{0}";
             if (string.IsNullOrEmpty(strings.shotsTitle)) strings.shotsTitle = "Shots";
+            if (strings.cosmeticIds == null || strings.cosmeticIds.Length == 0)
+            {
+                var fresh = ScriptableObject.CreateInstance<UiStrings>();
+                strings.cosmeticIds = fresh.cosmeticIds;
+                strings.cosmeticNames = fresh.cosmeticNames;
+                UnityEngine.Object.DestroyImmediate(fresh);
+            }
             EditorUtility.SetDirty(strings);
             AssetDatabase.SaveAssets();
+            BuildCosmeticCatalog();
         }
+
+        /// <summary>Creates the Closet catalog if missing; an existing one keeps its hat prefabs and tuned prices.</summary>
+        [MenuItem("Smash/Build Cosmetic Catalog")]
+        public static void BuildCosmeticCatalog()
+        {
+            var catalog = LoadOrCreate<CosmeticCatalog>(CosmeticCatalogPath);
+            var items = new List<CosmeticItem>();
+            foreach (var wanted in CatalogItems())
+            {
+                var existing = catalog.Find(wanted.id);
+                if (existing != null) wanted.hatPrefab = existing.hatPrefab;
+                items.Add(wanted);
+            }
+            catalog.items = items.ToArray();
+            EditorUtility.SetDirty(catalog);
+            AssetDatabase.SaveAssets();
+        }
+
+        private static IEnumerable<CosmeticItem> CatalogItems()
+        {
+            yield return Cat(CosmeticCatalog.DefaultCat, 0, CosmeticCatalog.DefaultCat);
+            yield return Cat("Cat_Calico", 80, "Cat_Calico");
+            yield return Cat("Cat_Happy", 140, "Cat_Happy");
+            yield return Hat("PartyHat", 30);
+            yield return Hat("ChefHat", 35);
+            yield return Hat("Beret", 40);
+            yield return Hat("StrawHat", 45);
+            yield return Hat("WizardHat", 50);
+            yield return Hat("Crown", 60);
+        }
+
+        private static CosmeticItem Cat(string id, int price, string skin) =>
+            new CosmeticItem { id = id, kind = CosmeticKind.Cat, price = price, catSkin = skin };
+
+        private static CosmeticItem Hat(string id, int price) =>
+            new CosmeticItem { id = id, kind = CosmeticKind.Hat, price = price, catSkin = "" };
 
         public static AppConfig LoadAppConfig() => AssetDatabase.LoadAssetAtPath<AppConfig>(AppConfigPath);
         public static UiStrings LoadStrings() => AssetDatabase.LoadAssetAtPath<UiStrings>(StringsPath);

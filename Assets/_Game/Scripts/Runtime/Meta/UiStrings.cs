@@ -86,6 +86,11 @@ namespace Game.Meta
         public string[] setIds = { "birthday" };
         public string[] setNames = { "Birthday Bash" };
 
+        [Tooltip("Closet item ids, each beside its name in cosmeticNames.")]
+        public string[] cosmeticIds = { "Cat", "Cat_Calico", "Cat_Happy", "PartyHat", "ChefHat", "Beret", "StrawHat", "WizardHat", "Crown" };
+        public string[] cosmeticNames =
+            { "Orange Cat", "Calico Cat", "Happy Cat", "Party Hat", "Chef Hat", "Beret", "Straw Hat", "Wizard Hat", "Crown" };
+
         [Tooltip("Indexed by (int)PropKind.")]
         public string[] propNames = new string[0];
 
@@ -100,6 +105,15 @@ namespace Game.Meta
         {
             int i = setIds == null ? -1 : System.Array.IndexOf(setIds, setId);
             return i >= 0 && setNames != null && i < setNames.Length && !string.IsNullOrEmpty(setNames[i]) ? setNames[i] : setId;
+        }
+
+        /// <summary>A Closet item's display name; the id itself when no name is listed.</summary>
+        public string CosmeticName(string id)
+        {
+            int i = cosmeticIds == null ? -1 : System.Array.IndexOf(cosmeticIds, id);
+            return i >= 0 && cosmeticNames != null && i < cosmeticNames.Length && !string.IsNullOrEmpty(cosmeticNames[i])
+                ? cosmeticNames[i]
+                : id;
         }
 
         public string PropName(PropKind kind)
