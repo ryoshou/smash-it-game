@@ -40,6 +40,10 @@ namespace Game.Meta
         [Tooltip("v1 ships without purchases: hides No Ads and Restore purchases.")]
         public bool purchasesEnabled;
 
+        [Header("Stars")]
+        [Tooltip("Fewest shots left a 3-star win may ask for on a level of 3 or more shots.")]
+        public int threeStarFloor = 2;
+
         [Header("Simulated services (M3)")]
         public float simulatedAdSeconds = 3f;
         public string removeAdsProductId = "remove_ads";

@@ -1,0 +1,1565 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c79d0ba2ef4443dbac401006e91f2e3, type: 3}
+  m_Name: StarTable
+  m_EditorClassIdentifier: Game.Runtime::Game.Levels.StarTable
+  entries:
+  - id: R1_L01
+    fingerprint: 175a909ed6ecea8c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L02
+    fingerprint: 397b2a974fe0b6b3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L03
+    fingerprint: 96c75d6f8c0fb79f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L04
+    fingerprint: 364ab361f9236624
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L05
+    fingerprint: abefa2aafbde9453
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L06
+    fingerprint: aee11fc513c86cd1
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R1_L07
+    fingerprint: fcfcd961cbcd2c12
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L08
+    fingerprint: 5e9e4c5d4e0d59e2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L09
+    fingerprint: 3e06bba07ac24a3c
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R1_L10
+    fingerprint: 5b3a96e53be802d8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L11
+    fingerprint: 08feca4f79898e59
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L12
+    fingerprint: aa407dba7b10facb
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L13
+    fingerprint: 9dedc29e79a618ae
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L14
+    fingerprint: e672e1d5ce23eeda
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L15
+    fingerprint: 6edc0ca2f860c499
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L16
+    fingerprint: bc113f9c14841d30
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L17
+    fingerprint: c4079d71f236dbd8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L18
+    fingerprint: 54ebc24a1618d969
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L19
+    fingerprint: 05ec829a21a0b200
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L20
+    fingerprint: f80326bbabd7693e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L21
+    fingerprint: 1a204525489ab1e2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L22
+    fingerprint: bc1b6c98fd9f47ec
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L23
+    fingerprint: 37f8cb23dd0492c6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L24
+    fingerprint: efb8f5fa1240608b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R1_L25
+    fingerprint: af82f9bda13f7207
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L26
+    fingerprint: b6b2a2c301d45d73
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L27
+    fingerprint: 9a2c6e98c3bd5413
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L28
+    fingerprint: 8bb88aa1edd8ae90
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L29
+    fingerprint: 0b0495978a5f9ce3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L30
+    fingerprint: e5429d957e0e9efa
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L31
+    fingerprint: 6a5bc06e4fac7c2d
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L32
+    fingerprint: ccca651bd3917780
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L33
+    fingerprint: ef65dff51f947ec1
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L34
+    fingerprint: b70a7e2cc07170a4
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L35
+    fingerprint: e8d4d089568f0836
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L36
+    fingerprint: 961b556baaad17ce
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L37
+    fingerprint: fa47f87828703181
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R2_L38
+    fingerprint: 911e9941c41b81b2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L39
+    fingerprint: eb399c22fab59ea9
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L40
+    fingerprint: 67e07af8967c4b27
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L41
+    fingerprint: 66c3ec52f183efd9
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L42
+    fingerprint: f56906dca1ce8bb8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L43
+    fingerprint: 6aa31e054fa2725a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L44
+    fingerprint: d36caee4f372d7b4
+    thresholds:
+      threeStarShotsLeft: 4
+      twoStarShotsLeft: 2
+  - id: R2_L45
+    fingerprint: 22c99f98a92dda45
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L46
+    fingerprint: a4a8e50cb3f3bd0a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L47
+    fingerprint: 20be9a248d1c2074
+    thresholds:
+      threeStarShotsLeft: 5
+      twoStarShotsLeft: 2
+  - id: R2_L48
+    fingerprint: 94be5915ecda545d
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L49
+    fingerprint: 3f3e141d24f63fa7
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R2_L50
+    fingerprint: abea4c170c8c6b53
+    thresholds:
+      threeStarShotsLeft: 5
+      twoStarShotsLeft: 2
+  - id: R3_L51
+    fingerprint: c6dbd03dd67d31a2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L52
+    fingerprint: ea5f4c8bcfc0634e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L53
+    fingerprint: 80a5ed38994d9d75
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L54
+    fingerprint: a2963951e8f25630
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L55
+    fingerprint: 071c4ae7bc6d8422
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L56
+    fingerprint: 4b0962f9e97c5a57
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L57
+    fingerprint: cc4619e7501a5b83
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L58
+    fingerprint: dd343850ae091140
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L59
+    fingerprint: 5dff17a5e6528e8f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L60
+    fingerprint: fa789cee18debd27
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L61
+    fingerprint: ac6a877968ee755b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L62
+    fingerprint: b24016249004b63e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L63
+    fingerprint: 403281bac3c2cd50
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L64
+    fingerprint: c50efba817e7e41b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L65
+    fingerprint: 12d96999d7cbd1be
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L66
+    fingerprint: 42532139f6a0bff8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L67
+    fingerprint: 2f9f2d6035efed1c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L68
+    fingerprint: c42586dc924ea0ff
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L69
+    fingerprint: 5103bb0166015592
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L70
+    fingerprint: 0f2807cb2be5923a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L71
+    fingerprint: 938a78ffcb861a91
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L72
+    fingerprint: a31007aee52810d1
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L73
+    fingerprint: fdaffede5e72ba52
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L74
+    fingerprint: 7d3163ebb26c98a7
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R3_L75
+    fingerprint: 2e84fbf2cfe9441b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L76
+    fingerprint: d0f50e355afb762e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L77
+    fingerprint: 4be8b7af2929cdf2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L78
+    fingerprint: 1392d7d6beffd617
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L79
+    fingerprint: 084df23cf427c131
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R4_L80
+    fingerprint: 73c1c0189464b231
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L81
+    fingerprint: bae58fa68fa1148b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L82
+    fingerprint: 557028d27fb5e93b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L83
+    fingerprint: d92c556fd3a27b83
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L84
+    fingerprint: 6a295ac0e2ed1feb
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L85
+    fingerprint: 4f5f04a890700c8a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L86
+    fingerprint: 672eb22fdeb11040
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L87
+    fingerprint: 76a045596e5423e0
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L88
+    fingerprint: f305ad4f2eb567e1
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L89
+    fingerprint: 2390b9e81fa22f39
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L90
+    fingerprint: 088cc555c527eaff
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L91
+    fingerprint: 4e31bd391c4c11d6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L92
+    fingerprint: 04b50f9fdd9765e0
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L93
+    fingerprint: fd112b8c60c5d4a3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L94
+    fingerprint: 94fba33893a93ce5
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L95
+    fingerprint: a3f3dcf663c1b941
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L96
+    fingerprint: d02e0a5c7c6bd10b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L97
+    fingerprint: 12d27e6cd3d9e903
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L98
+    fingerprint: dfc2ec07101d6e48
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L99
+    fingerprint: bda8732ad047dbc2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R4_L100
+    fingerprint: 414d8bb15732161c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L101
+    fingerprint: 2d651bc316244318
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L102
+    fingerprint: abeec030ccd105c0
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L103
+    fingerprint: 931df1add0ebdd15
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L104
+    fingerprint: 63cd53adedaa045b
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R5_L105
+    fingerprint: 739885eaaf26f96c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L106
+    fingerprint: 0c7452ba57796b9a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L107
+    fingerprint: 20dc6c3f22b19cc1
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L108
+    fingerprint: b75481f93decdcab
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L109
+    fingerprint: fd414d5182f5e1b0
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L110
+    fingerprint: 72096ac3650c1033
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L111
+    fingerprint: 8ee7a37904b2ef05
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L112
+    fingerprint: 461ccafd0465e5d0
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L113
+    fingerprint: 39a0fe3e67ac3cb8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L114
+    fingerprint: b1e82ae8598030a5
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L115
+    fingerprint: 5dc24c4a3d3fa645
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L116
+    fingerprint: 65df94f67673219c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L117
+    fingerprint: 480701097c4ace26
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L118
+    fingerprint: d21d98e7b0bfcc32
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L119
+    fingerprint: 8144534dee700487
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L120
+    fingerprint: c0bbac0161b67e58
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L121
+    fingerprint: 8fb28798373c7595
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L122
+    fingerprint: 0dc157030c0f4e65
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L123
+    fingerprint: 2abf3a262630c13c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L124
+    fingerprint: 284e52f6e6e083b3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R5_L125
+    fingerprint: 02f488b18caeaa8b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L126
+    fingerprint: d32b210fdeab6af5
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L127
+    fingerprint: 6031f7763295790b
+    thresholds:
+      threeStarShotsLeft: 7
+      twoStarShotsLeft: 3
+  - id: R6_L128
+    fingerprint: 1300a2b3e705cda5
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L129
+    fingerprint: e01538e68a7bd12b
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R6_L130
+    fingerprint: f4de74d48065e441
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L131
+    fingerprint: 7911addec8ccd52a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L132
+    fingerprint: 9d2ef3a2eaf983d2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L133
+    fingerprint: 56d2e8a8e34d9edf
+    thresholds:
+      threeStarShotsLeft: 7
+      twoStarShotsLeft: 3
+  - id: R6_L134
+    fingerprint: fd10df2a57ae9715
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L135
+    fingerprint: 0b72a8951ab9b003
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L136
+    fingerprint: 178c9b9d40d71ac6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L137
+    fingerprint: 22cdc93aaaab8430
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L138
+    fingerprint: 7b7b3eb520617ea1
+    thresholds:
+      threeStarShotsLeft: 6
+      twoStarShotsLeft: 3
+  - id: R6_L139
+    fingerprint: 31ad7491b59d0932
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L140
+    fingerprint: fd28c82871264118
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L141
+    fingerprint: 6f798354d7e9ef7c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L142
+    fingerprint: d38e880ff1df0a74
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L143
+    fingerprint: c61e1c52245ffaaa
+    thresholds:
+      threeStarShotsLeft: 7
+      twoStarShotsLeft: 3
+  - id: R6_L144
+    fingerprint: 87a9c836e53f4511
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L145
+    fingerprint: b8d9c096190fca83
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L146
+    fingerprint: 9b3d6df9e34387e7
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L147
+    fingerprint: 014344f8d4b928c3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L148
+    fingerprint: 39134304cd319769
+    thresholds:
+      threeStarShotsLeft: 8
+      twoStarShotsLeft: 4
+  - id: R6_L149
+    fingerprint: 59e3047162c632b4
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R6_L150
+    fingerprint: 3357bc230cef0453
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L151
+    fingerprint: 00a7bfeeb68cf6e6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L152
+    fingerprint: 5c43ae934f47caaa
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L153
+    fingerprint: 0a1255d9d08cffa5
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L154
+    fingerprint: b8c807b63a166a08
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L155
+    fingerprint: bd04bad57cb01183
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L156
+    fingerprint: c5ee7b11e2560b42
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L157
+    fingerprint: 118e796de77a272e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L158
+    fingerprint: 3565788e20c3bd65
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L159
+    fingerprint: 79d29af7cb6f5884
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L160
+    fingerprint: 8578afa1a58a21cd
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L161
+    fingerprint: 41b0698358fea6d7
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L162
+    fingerprint: b44729d55f2c0f37
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L163
+    fingerprint: 4d819297196fd81c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L164
+    fingerprint: 99462ad5318fe354
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L165
+    fingerprint: 2dc024add7162615
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L166
+    fingerprint: 60f5e12c437f0dc6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L167
+    fingerprint: 46b0711dbf41afff
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L168
+    fingerprint: 5c60abb52fb92ba2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L169
+    fingerprint: 3a3a18e8b843162d
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L170
+    fingerprint: 80014dec9bdd04af
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L171
+    fingerprint: 0ce7d8d1d1da1810
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L172
+    fingerprint: 27116c36d03664d9
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L173
+    fingerprint: 3cf23e6bd75dd7eb
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L174
+    fingerprint: 11e313609c41d21e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R7_L175
+    fingerprint: 2982b6f1c0cdea2c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L176
+    fingerprint: 55421491d04b35c8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L177
+    fingerprint: def7d68a2dbbd838
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L178
+    fingerprint: b1f806c32488f6ba
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L179
+    fingerprint: 9997fff3a818dbef
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L180
+    fingerprint: 6e5d875160d395d2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L181
+    fingerprint: 49b0ab8ae5f56320
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L182
+    fingerprint: f93ee607527c101f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L183
+    fingerprint: 631302e5cf825f81
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L184
+    fingerprint: c0825c54ebfe4ab9
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L185
+    fingerprint: a6e83ee8477717bf
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L186
+    fingerprint: 3db9b0b0e19fc397
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L187
+    fingerprint: 5e7c06e49ee50d5e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L188
+    fingerprint: d085ab61a4cfe030
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L189
+    fingerprint: ec9ee5220bec93a6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L190
+    fingerprint: 1ad861adcbd2b66c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L191
+    fingerprint: 069d64cb3b5d2115
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L192
+    fingerprint: 4fcd9dfe922269f9
+    thresholds:
+      threeStarShotsLeft: 5
+      twoStarShotsLeft: 2
+  - id: R8_L193
+    fingerprint: 19a5b54c53673684
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R8_L194
+    fingerprint: b301f0f68ce8dc0f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L195
+    fingerprint: 5db1c28d936dbf19
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L196
+    fingerprint: 669c008b2386fc3e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L197
+    fingerprint: 7f8020b5871f223c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L198
+    fingerprint: 6ef192a449e0b04a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L199
+    fingerprint: 715667c638aa7e67
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R8_L200
+    fingerprint: dc71b6b43b04ae76
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L201
+    fingerprint: ec612f29af6ca1f2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L202
+    fingerprint: 2f6c237246b31620
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L203
+    fingerprint: 0e02dabc12e09155
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L204
+    fingerprint: 3554968ef625f349
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L205
+    fingerprint: 63b371c61bbeae4a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L206
+    fingerprint: 712a5677bf719e30
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L207
+    fingerprint: 630ef09f790cd56b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L208
+    fingerprint: 6726b91ad0601521
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L209
+    fingerprint: c6bd1c2cec716b6b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L210
+    fingerprint: eef15898c73c6369
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L211
+    fingerprint: c01b998c6860c4f2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L212
+    fingerprint: d15300e1cd349f22
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L213
+    fingerprint: 5aa8a9d159cba227
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L214
+    fingerprint: 98af9b8834d631de
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L215
+    fingerprint: cdc8b0ca7120bc07
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L216
+    fingerprint: d7331024a688ac60
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L217
+    fingerprint: 4ca0dfad271e81ab
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L218
+    fingerprint: 35c62dc32ed2e62f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L219
+    fingerprint: 7ba6c22b13d3907f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L220
+    fingerprint: 82a3d068446da5bd
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L221
+    fingerprint: 7aa4424e3727610b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L222
+    fingerprint: 131fbe2714c564ce
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L223
+    fingerprint: 0ea9d2fb84085836
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L224
+    fingerprint: 2d65258b513d18a9
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R9_L225
+    fingerprint: 650dfb90cb9bdf04
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L226
+    fingerprint: 23195e03039511c4
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L227
+    fingerprint: a375a56f57dda7e3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L228
+    fingerprint: 1e046ab5f12049fc
+    thresholds:
+      threeStarShotsLeft: 6
+      twoStarShotsLeft: 3
+  - id: R10_L229
+    fingerprint: 7c214c7ddc133e0d
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L230
+    fingerprint: c619c14cf806037b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L231
+    fingerprint: 25328d05866feb34
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L232
+    fingerprint: 5c609277ef4a7899
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L233
+    fingerprint: be7718a42eb1ad8e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L234
+    fingerprint: 32a48c85420c24e6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L235
+    fingerprint: 196ac1353fdd1d8d
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L236
+    fingerprint: ef987a6c7b7e1c35
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L237
+    fingerprint: 0023429c6cc97305
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L238
+    fingerprint: 0ff19ef9cb715f8e
+    thresholds:
+      threeStarShotsLeft: 7
+      twoStarShotsLeft: 3
+  - id: R10_L239
+    fingerprint: 523a689a4e17a1fc
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L240
+    fingerprint: 2b10b165720c688a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L241
+    fingerprint: 4e04694059984299
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L242
+    fingerprint: 16e8f9610e2688de
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L243
+    fingerprint: bf28eaabb6851172
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L244
+    fingerprint: 4ae20872f25954de
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L245
+    fingerprint: ec426b922cbc5f81
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L246
+    fingerprint: 84cd20286a875c36
+    thresholds:
+      threeStarShotsLeft: 6
+      twoStarShotsLeft: 3
+  - id: R10_L247
+    fingerprint: 2e0ed74022350b85
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L248
+    fingerprint: 5404d498d54d5a9f
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R10_L249
+    fingerprint: 4cea80f17538980d
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R10_L250
+    fingerprint: b294db5ca14b1039
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L251
+    fingerprint: 0f3ce95afa1e279a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L252
+    fingerprint: 02a41e1f82255197
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L253
+    fingerprint: f64cb1ea5c35f324
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L254
+    fingerprint: 8c3fe0eb9c2fdc15
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L255
+    fingerprint: 6237d10d1d77f155
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L256
+    fingerprint: 1cd052ea85636108
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L257
+    fingerprint: 45da554d1f2de08c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L258
+    fingerprint: 27ed84189dc475a7
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L259
+    fingerprint: 0abdc01f21206f4e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L260
+    fingerprint: ea0d3ba5a4fb8770
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L261
+    fingerprint: dfb71ce8fc43880a
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L262
+    fingerprint: ca31afc1103c4614
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L263
+    fingerprint: 4126b93c4dae7164
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L264
+    fingerprint: fabfc6884973fecb
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L265
+    fingerprint: 263a196164fc9fcf
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L266
+    fingerprint: 7afd67b1e7a693d3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L267
+    fingerprint: 7cdbe1df8b44e4d8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L268
+    fingerprint: 85afc8893bab8a13
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L269
+    fingerprint: ebfb658090253806
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L270
+    fingerprint: 6580f1879f6c09f1
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L271
+    fingerprint: 34c8ee3a4370260c
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L272
+    fingerprint: 1fdf1a7f0ecc5dc3
+    thresholds:
+      threeStarShotsLeft: 3
+      twoStarShotsLeft: 1
+  - id: R11_L273
+    fingerprint: 2631cc76c2db1a40
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L274
+    fingerprint: e7a85025b0e0e7e6
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R11_L275
+    fingerprint: 3de8608ee4bc6e48
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L276
+    fingerprint: 15f2da900db37ecc
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L277
+    fingerprint: e73f96928a69b86f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L278
+    fingerprint: 0730dcea9fb8f540
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L279
+    fingerprint: 2798e401d286adcf
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L280
+    fingerprint: c68f21b5225e6a4e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L281
+    fingerprint: 68f08fb452cae511
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L282
+    fingerprint: 11a12837d6b5f402
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L283
+    fingerprint: f2f7a2b7cbf25417
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L284
+    fingerprint: cf6aab16203937e3
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L285
+    fingerprint: 439f18ef022242c9
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L286
+    fingerprint: 43640d92771d9c7f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L287
+    fingerprint: 5016fe21bedf9d70
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L288
+    fingerprint: 9cff89ebdc414606
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L289
+    fingerprint: 4e39200013cef8ba
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L290
+    fingerprint: b5445b8ef8849cc8
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L291
+    fingerprint: 5eb9be096a8b6b05
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L292
+    fingerprint: 6ac513115cefdbee
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L293
+    fingerprint: d8d0493a945d4e05
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L294
+    fingerprint: 4c08b50f88bb39bf
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L295
+    fingerprint: 3d9fc32695a76857
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L296
+    fingerprint: 4d8f81c70c317e1f
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L297
+    fingerprint: 2a311cbeae503d5e
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L298
+    fingerprint: a2d4ef7277953300
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L299
+    fingerprint: 9ea458c83d61bfd2
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: R12_L300
+    fingerprint: 5f80082facce1fcb
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L01
+    fingerprint: c7ce5050ffff7c47
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L02
+    fingerprint: a384f56f1d927859
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L03
+    fingerprint: e7902c439b119846
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L04
+    fingerprint: 27dcca61d2e54a92
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L05
+    fingerprint: 6406b47bf98a7fe4
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L06
+    fingerprint: d152ff47bac0bb1b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L07
+    fingerprint: 045154e8c140fb69
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L08
+    fingerprint: f517296aee80d2fb
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L09
+    fingerprint: 15cff8226ff68f2b
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
+  - id: BB_L10
+    fingerprint: 1d13644a0e0f6089
+    thresholds:
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
