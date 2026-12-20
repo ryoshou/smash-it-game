@@ -27,6 +27,8 @@ namespace Game.Editor
         private static BonusSet ScreenSet;
         /// <summary>`--hat-test`: a placeholder hat (a HAT_WIDTH cube) on the shown cat, to check where the HatSpot sits.</summary>
         private static bool HatTest;
+        /// <summary>`--hat <id>`: that catalog hat (CosmeticCatalog) on the shown cat, through the wardrobe.</summary>
+        private static string HatId;
 
         /// <summary>Command line: -snapshotOut path.png [-snapshotLevel n] [-snapshotBreak] [-snapshotCatPose Take:seconds]
         /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own)
@@ -46,6 +48,7 @@ namespace Game.Editor
             var set = FindSet(Arg(args, "-snapshotSet"));
             ScreenSet = set;
             HatTest = Array.IndexOf(args, "-snapshotHatTest") >= 0;
+            HatId = Arg(args, "-snapshotHat");
             if (sheet != null)
             {
                 CaptureSheet(output, Array.ConvertAll(sheet.Split(','), int.Parse), set);
@@ -89,6 +92,7 @@ namespace Game.Editor
             if (stageWin) Burst(VfxBuilder.LoadConfetti().gameObject, WinConfettiAt, WinConfettiSeconds);
             var cat = ShowCat(skin);
             if (HatTest) WearTestHat(cat);
+            if (HatId != null) WearCatalogHat(cat, HatId);
             if (catPose != null) PoseCat(cat, catPose);
             if (eyesShut) cat.CurrentAnimator.GetComponent<Game.Juice.CatBlink>().Show(true);
             if (screen != null) ShowScreen(screen, levelIndex, levels);
@@ -205,6 +209,15 @@ namespace Game.Editor
             cube.transform.localPosition = Vector3.up * (width * TestHatHeightShare / 2f);
             roster.GetComponent<Game.Juice.CatWardrobe>().Apply(roster.CurrentName, hat);
             UnityEngine.Object.DestroyImmediate(hat);
+        }
+
+        private static void WearCatalogHat(CatRoster roster, string id)
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<CosmeticCatalog>(MetaAssetBuilder.CosmeticCatalogPath);
+            var item = catalog != null ? catalog.Find(id) : null;
+            if (item == null || item.kind != CosmeticKind.Hat || item.hatPrefab == null)
+                throw new ArgumentException($"--hat {id}: no hat with a prefab in the catalog (run Smash/Build Cosmetic Catalog)");
+            roster.GetComponent<Game.Juice.CatWardrobe>().Apply(roster.CurrentName, item.hatPrefab);
         }
 
         /// <summary>"Take:seconds" — samples one of the cat's takes onto the shown cat (edit mode cannot run the Animator).</summary>

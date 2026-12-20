@@ -101,6 +101,16 @@ namespace Game.Tests
             Assert.AreEqual(4000, budget.maxTriangles);
         }
 
+        [TestCase("Assets/_Game/Art/Generated/Hats/Crown.fbx")]
+        [TestCase("Assets/_Game/Art/Generated/Hats/PartyHat.fbx")]
+        public void For_HatPath_KeepsItsOwnTextureWith800(string path)
+        {
+            var budget = AssetBudget.For(path);
+
+            Assert.IsFalse(budget.requireAtlasCells);
+            Assert.AreEqual(800, budget.maxTriangles);
+        }
+
         [Test]
         public void For_OtherGeneratedProp_StillNeedsAtlasAnd1500()
         {

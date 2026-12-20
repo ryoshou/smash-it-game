@@ -32,29 +32,29 @@ MonoBehaviour:
     kind: 1
     price: 30
     catSkin: 
-    hatPrefab: {fileID: 0}
+    hatPrefab: {fileID: 2279433655692403066, guid: 5f992387459bd4582b5ac7c1bcfd5ee7, type: 3}
   - id: ChefHat
     kind: 1
     price: 35
     catSkin: 
-    hatPrefab: {fileID: 0}
+    hatPrefab: {fileID: 5340156769350439878, guid: 5cde20d3126b84da3a89d7dbbe37a572, type: 3}
   - id: Beret
     kind: 1
     price: 40
     catSkin: 
-    hatPrefab: {fileID: 0}
+    hatPrefab: {fileID: 8438271879662126284, guid: 6e5f91056fb07459ab01bb309fdb3be6, type: 3}
   - id: StrawHat
     kind: 1
     price: 45
     catSkin: 
-    hatPrefab: {fileID: 0}
+    hatPrefab: {fileID: 9126031179371209905, guid: 1c232c79f3ac44c9b8527e7854ab2d14, type: 3}
   - id: WizardHat
     kind: 1
     price: 50
     catSkin: 
-    hatPrefab: {fileID: 0}
+    hatPrefab: {fileID: 8733244875108216176, guid: 66d0518db2caa4c178bb198940414541, type: 3}
   - id: Crown
     kind: 1
     price: 60
     catSkin: 
-    hatPrefab: {fileID: 0}
+    hatPrefab: {fileID: 7584941787129843725, guid: 900d36e3b945c4c859980efb713e3543, type: 3}

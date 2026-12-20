@@ -2,7 +2,7 @@
 # Usage: build.sh [--tests] [name ...]
 #   --tests   run the Python tests in tools/blender/tests inside Blender
 #   name      build only these generators (props/<name>.py, "fracture", "cat-rig" for the Meshy cats, "meshy" for the
-#             Meshy yarn ball and slingshot, "meshy-props" for the bonus-set props in meshy/props.py); default builds
+#             Meshy yarn ball and slingshot, "meshy-props" for the bonus-set props in meshy/props.py, "meshy-hats" for the Closet hats); default builds
 #             every prop and the fracture sets (the Meshy builds need the owner's git-ignored Meshy files: build them by name)
 # Generated files land in Assets/_Game/Art/Generated/. Blender runs headless with factory settings.
 set -euo pipefail
@@ -36,6 +36,7 @@ for name in "${targets[@]}"; do
     cat-rig)  run tools/blender/cat/build_rigged.py --out "$out" ;;
     meshy)    run tools/blender/meshy/fit.py --out "$out" ;;
     meshy-props) run tools/blender/meshy/build_props.py --out "$out/Bonus" ;;
+    meshy-hats) run tools/blender/meshy/build_hats.py --out "$out/Hats" ;;
     *)        run "tools/blender/props/$name.py" --out "$out" ;;
   esac
 done

@@ -15,11 +15,14 @@ namespace Game.Editor
 
         /// <summary>Creates or refreshes the material for <paramref name="name"/>; <paramref name="rebuildHint"/> says
         /// which build writes the texture when it is missing.</summary>
-        public static Material Load(string name, string rebuildHint)
+        public static Material Load(string name, string rebuildHint) =>
+            Load(TexturePathOf(name), MaterialPathOf(name), rebuildHint);
+
+        /// <summary>Same, for a texture and material at paths of their own (the hats live in Generated/Hats/).</summary>
+        public static Material Load(string texturePath, string path, string rebuildHint)
         {
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(TexturePathOf(name))
-                ?? throw new FileNotFoundException($"{TexturePathOf(name)} missing (run {rebuildHint})");
-            string path = MaterialPathOf(name);
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath)
+                ?? throw new FileNotFoundException($"{texturePath} missing (run {rebuildHint})");
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
             {

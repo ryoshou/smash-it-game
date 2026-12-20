@@ -12,6 +12,8 @@ SOURCES = os.path.join(ROOT, "download-assets", "ai", "bonus")
 # Measured by HatSpotBuilder when the cats are built (`Smash/Build Cat Animator` logs it): the orange Cat, 2026-12-21 (Cat_Calico 0.431, Cat_Happy 0.419)
 HAT_WIDTH = 0.289
 
+HatRow = namedtuple("HatRow", "glb budget")
+
 Row = namedtuple("Row", "glb height budget pieces keep", defaults=(1.0,))
 
 # Birthday Bash (download-assets/ai/bonus/birthday/<Name>/model.glb; prompts and task ids in PROMPT.md)
@@ -27,3 +29,16 @@ PROPS = {
     "Bunting": Row(_BB.format("Bunting"), 0.30, 1200, 0),
     "BalloonCluster": Row(_BB.format("BalloonCluster"), 0.80, 1500, 0),
 }
+
+# Closet hats (build_hats.py, `build.sh meshy-hats`): glb is relative to download-assets/ai. Prompts and task ids in HATS.md.
+# The Party hat reuses the Birthday Bash model (no new credits) but is exported as a hat of its own.
+HAT_BUDGET = 800
+HATS = {
+    "PartyHat": HatRow("bonus/birthday/PartyHat/model.glb", HAT_BUDGET),
+    "ChefHat": HatRow("hats/ChefHat/model.glb", HAT_BUDGET),
+    "Beret": HatRow("hats/Beret/model.glb", HAT_BUDGET),
+    "StrawHat": HatRow("hats/StrawHat/model.glb", HAT_BUDGET),
+    "WizardHat": HatRow("hats/WizardHat/model.glb", HAT_BUDGET),
+    "Crown": HatRow("hats/Crown/model.glb", HAT_BUDGET),
+}
+HAT_SOURCES = os.path.join(ROOT, "download-assets", "ai")

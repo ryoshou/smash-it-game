@@ -152,10 +152,10 @@ def trim(mesh, target: int) -> None:
     print(f"wrote {mesh.name}: {count} -> {triangles(mesh)} triangles, {open_edges(mesh)} open edges")
 
 
-def _write_texture(image, path: str) -> None:
+def _write_texture(image, path: str, size: int = TEXTURE_SIZE) -> None:
     import bpy
     copy = image.copy()
-    copy.scale(TEXTURE_SIZE, TEXTURE_SIZE)
+    copy.scale(size, size)
     copy.filepath_raw = path
     copy.file_format = 'PNG'
     copy.save()

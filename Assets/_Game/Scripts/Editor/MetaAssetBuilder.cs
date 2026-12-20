@@ -138,7 +138,7 @@ namespace Game.Editor
             BuildCosmeticCatalog();
         }
 
-        /// <summary>Creates the Closet catalog if missing; an existing one keeps its hat prefabs and tuned prices.</summary>
+        /// <summary>Creates the Closet catalog if missing; an existing one keeps its tuned prices; each hat's prefab is rebuilt from its model.</summary>
         [MenuItem("Smash/Build Cosmetic Catalog")]
         public static void BuildCosmeticCatalog()
         {
@@ -147,7 +147,8 @@ namespace Game.Editor
             foreach (var wanted in CatalogItems())
             {
                 var existing = catalog.Find(wanted.id);
-                if (existing != null) wanted.hatPrefab = existing.hatPrefab;
+                if (wanted.kind == CosmeticKind.Hat) wanted.hatPrefab = HatPrefabBuilder.Build(wanted.id);
+                else if (existing != null) wanted.hatPrefab = existing.hatPrefab;
                 items.Add(wanted);
             }
             catalog.items = items.ToArray();
