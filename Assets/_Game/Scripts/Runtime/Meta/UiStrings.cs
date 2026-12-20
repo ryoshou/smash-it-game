@@ -22,6 +22,7 @@ namespace Game.Meta
         public string enterRoomFormat = "Enter the {0}";
         public string starsAddedFormat = "+{0}★";
         public string starBalanceFormat = "★ {0}";
+        public string doubleStarsFormat = "Watch: ★+{0} → ★+{1}";
 
         [Header("Labels")]
         public string winTitle = "Desk cleared!";

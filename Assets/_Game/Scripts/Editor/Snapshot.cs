@@ -229,6 +229,7 @@ namespace Game.Editor
                     win.Bind(strings, 0f);
                     win.ShowWin("Home Office cleared!", "Enter the Kitchen", new Reveal(true, PropKind.Mug, 0.6f),
                         new WinResult(2, 2, 14), strings.PropName(PropKind.Mug), () => { }, () => { }, () => { });
+                    win.ShowDoubleOffer(2, () => { });
                     break;
                 case "set-win":
                     // The last level of a bonus set: "Set complete!" with a way back to the room map.

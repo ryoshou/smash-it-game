@@ -40,8 +40,23 @@ namespace Game
         /// <summary>The latest win's result (all zeros before the first).</summary>
         public WinResult Last { get; private set; }
 
+        /// <summary>True once this win's stars were doubled; the next <see cref="Record"/> clears it.</summary>
+        public bool DoubleUsed { get; private set; }
+
+        /// <summary>Adds this win's stars again (the rewarded ad was watched to the end). Returns what was added; 0 and
+        /// no change if already used or the win added nothing.</summary>
+        public int ApplyDouble()
+        {
+            if (DoubleUsed || Last.Added <= 0) return 0;
+            DoubleUsed = true;
+            profile.AddStars(Last.Added);
+            Last = new WinResult(Last.Stars, Last.Added, profile.Data.stars);
+            return Last.Added;
+        }
+
         public WinResult Record(LevelDef level, int shotsLeft)
         {
+            DoubleUsed = false;
             int stars = StarsFor(level.id, shotsLeft);
             int added = profile.RecordStars(level.id, stars);
             Last = new WinResult(stars, added, profile.Data.stars);

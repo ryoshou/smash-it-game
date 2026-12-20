@@ -65,5 +65,24 @@ namespace Game.Tests
 
         [Test]
         public void RemoveAds_NeverShows() => Assert.IsFalse(Win(new AdPacing(config, 0f), 6, 1000f, removeAds: true));
+
+        [Test]
+        public void AdPacing_AfterDoubleWatched_NoInterstitial()
+        {
+            var pacing = new AdPacing(config, 0f);
+            pacing.LevelWon();
+            pacing.RewardedWatchedOnWin(100f);
+
+            Assert.IsFalse(pacing.ShouldShowInterstitial(10, 300f, false));
+        }
+
+        [Test]
+        public void AdPacing_UnfinishedDouble_KeepsInterstitialDue()
+        {
+            var pacing = new AdPacing(config, 0f);
+            pacing.LevelWon();
+
+            Assert.IsTrue(pacing.ShouldShowInterstitial(10, 300f, false));
+        }
     }
 }

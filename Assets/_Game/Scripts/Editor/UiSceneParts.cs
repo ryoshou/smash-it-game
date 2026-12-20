@@ -38,7 +38,8 @@ namespace Game.Editor
         private const float StarGap = 16f;
         private const float StarOutline = 4f;
         private const float StarsTextHeight = 56f;
-        private const float StarsBand = StarSize + StarsTextHeight + ResultGap;  // the stars row, above the buttons
+        private const float DoubleHeight = 100f;  // the "double your stars" button under the stars
+        private const float StarsBand = StarSize + StarsTextHeight + ResultGap + DoubleHeight + ResultGap;  // stars + double, above the buttons
         private const float ResultHeight = 584f + StarsBand;
         private const float StarsTop = 110f;  // clear of the notebook strip
         private const float ResultTop = StarsTop + StarsBand;
@@ -161,6 +162,9 @@ namespace Game.Editor
             var pop = root.gameObject.AddComponent<PopIn>();
             PrototypeSceneBuilder.SetReference(pop, "target", panel);
             var stars = BuildStarsRow(panel);
+            var (doubleButton, doubleLabel) = UiStyle.Candy(Row("Double Stars", panel,
+                StarsTop + StarSize + StarsTextHeight + ResultGap, DoubleHeight, ResultInset + 40f), CandyLook.Yellow, 48);
+            doubleButton.gameObject.SetActive(false);
             var (primary, primaryLabel) = UiStyle.Candy(Row("Primary", panel, ResultTop, ResultPrimaryHeight, ResultInset), CandyLook.Green, 64);
             var nextIcon = UiStyle.TrailingIcon(primaryLabel, UiSprites.IconNext);
             float secondTop = ResultTop + ResultPrimaryHeight + ResultGap;
@@ -190,6 +194,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "revealFill", fill);
             PrototypeSceneBuilder.SetReference(component, "sunburst", rays.gameObject);
             PrototypeSceneBuilder.SetReference(component, "starsRow", stars);
+            PrototypeSceneBuilder.SetReference(component, "doubleButton", doubleButton);
+            PrototypeSceneBuilder.SetReference(component, "doubleLabel", doubleLabel);
             PrototypeSceneBuilder.SetReference(component, "card", panel);
             var below = new SerializedObject(component);
             var rows = new Object[] { primary.transform, secondary.transform, reveal, home.transform, replay.transform };

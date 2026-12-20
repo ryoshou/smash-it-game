@@ -16,6 +16,8 @@ namespace Game.Meta
         private const string Stars = "stars";
         private const string Format = "format";
         private const string Set = "set";
+        private const string Placement = "placement";
+        private const string StarsAdded = "stars_added";
         public const string Main = "main";
 
         public static AnalyticsEvent LevelStart(int levelNumber, int room, string set = Main) =>
@@ -33,9 +35,16 @@ namespace Game.Meta
         public static AnalyticsEvent ContinueUsed(int levelNumber) =>
             new AnalyticsEvent("continue_used", new (string, long)[] { (Level, levelNumber) });
 
-        public static AnalyticsEvent AdShown(AdFormat format, int levelNumber) =>
+        public static AnalyticsEvent AdShown(AdFormat format, int levelNumber, AdPlacement placement) =>
             new AnalyticsEvent("ad_shown", new (string, long)[] { (Level, levelNumber) },
-                new[] { (Format, format == AdFormat.Interstitial ? "interstitial" : "rewarded") });
+                new[]
+                {
+                    (Format, format == AdFormat.Interstitial ? "interstitial" : "rewarded"),
+                    (Placement, placement.ToString().ToLowerInvariant()),
+                });
+
+        public static AnalyticsEvent DoubleStars(int levelNumber, int starsAdded) =>
+            new AnalyticsEvent("double_stars", new (string, long)[] { (Level, levelNumber), (StarsAdded, starsAdded) });
 
         public static AnalyticsEvent TutorialComplete() => new AnalyticsEvent("tutorial_complete");
 

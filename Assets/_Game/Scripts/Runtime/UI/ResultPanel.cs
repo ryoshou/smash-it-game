@@ -30,6 +30,8 @@ namespace Game.UI
         [SerializeField] private RectTransform revealFill;
         [SerializeField] private GameObject sunburst;
         [SerializeField] private StarsRow starsRow;
+        [SerializeField] private Button doubleButton;
+        [SerializeField] private Text doubleLabel;
         [Tooltip("The card, and the rows under the stars band; a loss has no stars, so the band is given back.")]
         [SerializeField] private RectTransform card;
         [SerializeField] private RectTransform[] rowsBelowStars = new RectTransform[0];
@@ -37,6 +39,7 @@ namespace Game.UI
 
         private UiStrings strings;
         private bool isLocked;
+        private bool isDoubleBusy;
         private bool isBandReclaimed;
         private bool hasLayout;
         private float labelRightWithIcon;
@@ -57,6 +60,7 @@ namespace Game.UI
             sunburst.SetActive(true);
             starsRow.gameObject.SetActive(true);
             ReclaimStarsBand(false);
+            HideDoubleOffer();
             title.text = winTitle;
             SetButton(primary, primaryLabel, nextLabel, onNext);
             ShowTrailingIcon(nextSprite);
@@ -82,6 +86,7 @@ namespace Game.UI
             sunburst.SetActive(false);
             starsRow.gameObject.SetActive(false);
             ReclaimStarsBand(true);
+            HideDoubleOffer();
             title.text = strings.loseTitle;
             SetButton(primary, primaryLabel, offerContinue ? strings.continueAd : null, offerContinue ? onContinue : null);
             ShowTrailingIcon(offerContinue ? adSprite : null);
@@ -94,6 +99,27 @@ namespace Game.UI
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        /// <summary>The "watch an ad to double these stars" button on a win. One tap at a time: it stays busy until the
+        /// offer is shown again or hidden.</summary>
+        public void ShowDoubleOffer(int added, Action onWatch)
+        {
+            isDoubleBusy = false;
+            doubleLabel.text = string.Format(strings.doubleStarsFormat, added, added * 2);
+            doubleButton.onClick.RemoveAllListeners();
+            doubleButton.onClick.AddListener(() =>
+            {
+                if (isLocked || isDoubleBusy) return;
+                isDoubleBusy = true;
+                onWatch();
+            });
+            doubleButton.gameObject.SetActive(true);
+        }
+
+        public void HideDoubleOffer() => doubleButton.gameObject.SetActive(false);
+
+        /// <summary>After the stars were doubled: the row shows the new total added and balance.</summary>
+        public void ShowDoubled(int added, int balance) => starsRow.SetTotals(added, balance);
 
         /// <summary>
         /// A loss shows no stars: the card's top comes down by the band (the title strip goes with it) and the rows under

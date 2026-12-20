@@ -25,6 +25,7 @@ MonoBehaviour:
   enterRoomFormat: Enter the {0}
   starsAddedFormat: "+{0}\u2605"
   starBalanceFormat: "\u2605 {0}"
+  doubleStarsFormat: "Watch: \u2605+{0} \u2192 \u2605+{1}"
   winTitle: Desk cleared!
   next: Next
   loseTitle: Out of shots

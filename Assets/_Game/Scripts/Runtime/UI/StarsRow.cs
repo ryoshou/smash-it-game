@@ -38,6 +38,13 @@ namespace Game.UI
             else filling = StartCoroutine(Fill(earned));
         }
 
+        /// <summary>The win's added stars and the balance changed after the filling (doubled): text only.</summary>
+        public void SetTotals(int added, int balance)
+        {
+            addedText.text = added > 0 ? string.Format(strings.starsAddedFormat, added) : "";
+            balanceText.text = string.Format(strings.starBalanceFormat, balance);
+        }
+
         private IEnumerator Fill(int earned)
         {
             for (int i = 0; i < earned && i < stars.Length; i++)

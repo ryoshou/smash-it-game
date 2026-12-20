@@ -61,11 +61,31 @@ namespace Game.Tests
         [TestCase(AdFormat.Rewarded, "rewarded")]
         public void AdShown_UsesFormatName(AdFormat format, string name)
         {
-            var e = AnalyticsEvents.AdShown(format, levelNumber: 6);
+            var e = AnalyticsEvents.AdShown(format, levelNumber: 6, AdPlacement.Interstitial);
 
             Assert.AreEqual("ad_shown", e.Name);
             Assert.AreEqual(name, e.Strings.Single(p => p.key == "format").value);
             Assert.AreEqual(6, Int(e, "level"));
+        }
+
+        [TestCase(AdPlacement.Interstitial, "interstitial")]
+        [TestCase(AdPlacement.Continue, "continue")]
+        [TestCase(AdPlacement.Double, "double")]
+        public void AdShown_CarriesPlacement(AdPlacement placement, string name)
+        {
+            var e = AnalyticsEvents.AdShown(AdFormat.Rewarded, 6, placement);
+
+            Assert.AreEqual(name, e.Strings.Single(p => p.key == "placement").value);
+        }
+
+        [Test]
+        public void DoubleStars_HasLevelAndStarsAdded()
+        {
+            var e = AnalyticsEvents.DoubleStars(levelNumber: 9, starsAdded: 3);
+
+            Assert.AreEqual("double_stars", e.Name);
+            Assert.AreEqual(9, Int(e, "level"));
+            Assert.AreEqual(3, Int(e, "stars_added"));
         }
 
         [Test]
@@ -84,7 +104,7 @@ namespace Game.Tests
             var names = new[]
             {
                 AnalyticsEvents.LevelStart(1, 1), AnalyticsEvents.LevelWin(1, 1, 1, 1, 1), AnalyticsEvents.LevelFail(1, 1, 1, 1),
-                AnalyticsEvents.ContinueUsed(1), AnalyticsEvents.AdShown(AdFormat.Rewarded, 1), AnalyticsEvents.TutorialComplete(),
+                AnalyticsEvents.ContinueUsed(1), AnalyticsEvents.AdShown(AdFormat.Rewarded, 1, AdPlacement.Double), AnalyticsEvents.DoubleStars(1, 2), AnalyticsEvents.TutorialComplete(),
                 AnalyticsEvents.SetComplete("birthday"),
             };
             var safe = new Regex("^[a-z][a-z0-9_]{0,39}$");

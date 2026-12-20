@@ -25,6 +25,9 @@ namespace Game.Meta
             winsSinceAd = 0;
         }
 
+        /// <summary>A rewarded ad watched on the win panel (double stars) counts as that win's ad.</summary>
+        public void RewardedWatchedOnWin(float now) => InterstitialShown(now);
+
         public bool ShouldShowInterstitial(int wonLevelNumber, float now, bool removeAds) =>
             !removeAds
             && wonLevelNumber >= config.firstInterstitialLevel

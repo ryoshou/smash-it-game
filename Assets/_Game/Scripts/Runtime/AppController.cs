@@ -393,6 +393,7 @@ namespace Game
             string title = lastInRoom ? string.Format(strings.roomClearedFormat, strings.RoomName(room)) : strings.winTitle;
             string next = lastInRoom && hasNextRoom ? string.Format(strings.enterRoomFormat, strings.RoomName(room + 1)) : strings.next;
             resultPanel.ShowWin(title, next, reveal, winStars.Last, strings.PropName(reveal.Next), OnNextTapped, Restart, GoHomeTapped);
+            OfferDoubleStars();
         }
 
         /// <summary>No reveal bar in a set; its last level is the Set complete moment, back to the room map.</summary>
@@ -403,6 +404,37 @@ namespace Game
                     GoHomeTapped);
             else
                 resultPanel.ShowWin(strings.winTitle, strings.next, Reveal.None, winStars.Last, "", OnNextTapped, Restart, GoHomeTapped);
+            OfferDoubleStars();
+        }
+
+        /// <summary>The win panel's "watch an ad to double the stars" button, checked once when the panel opens (and again
+        /// after an ad closed early). A double watched to the end counts as this win's ad: no interstitial after it.</summary>
+        private void OfferDoubleStars()
+        {
+            if (ads == null || !DoubleStars.IsOffered(winStars.Last.Added, ads.RewardedReady, winStars.DoubleUsed))
+            {
+                resultPanel.HideDoubleOffer();
+                return;
+            }
+            resultPanel.ShowDoubleOffer(winStars.Last.Added, OnDoubleTapped);
+        }
+
+        private void OnDoubleTapped()
+        {
+            Report(AnalyticsEvents.AdShown(AdFormat.Rewarded, LevelNumber, AdPlacement.Double));
+            ads.ShowRewarded(watched =>
+            {
+                int added = watched ? winStars.ApplyDouble() : 0;
+                if (added == 0)
+                {
+                    OfferDoubleStars();
+                    return;
+                }
+                pacing.RewardedWatchedOnWin(clock());
+                Report(AnalyticsEvents.DoubleStars(LevelNumber, added));
+                resultPanel.HideDoubleOffer();
+                resultPanel.ShowDoubled(added * 2, winStars.Last.Balance);
+            });
         }
 
         private void BackToMapTapped()
@@ -431,7 +463,7 @@ namespace Game
                 return;
             }
             pacing.InterstitialShown(clock());
-            Report(AnalyticsEvents.AdShown(AdFormat.Interstitial, LevelNumber));
+            Report(AnalyticsEvents.AdShown(AdFormat.Interstitial, LevelNumber, AdPlacement.Interstitial));
             ads.ShowInterstitial(bootstrap.Next);
         }
 
@@ -441,7 +473,7 @@ namespace Game
         /// </summary>
         private void OnContinueTapped()
         {
-            if (ads.RewardedReady) Report(AnalyticsEvents.AdShown(AdFormat.Rewarded, LevelNumber));
+            if (ads.RewardedReady) Report(AnalyticsEvents.AdShown(AdFormat.Rewarded, LevelNumber, AdPlacement.Continue));
             ads.ShowRewarded(watched =>
             {
                 if (!watched)
