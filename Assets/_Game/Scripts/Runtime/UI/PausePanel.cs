@@ -13,8 +13,8 @@ namespace Game.UI
     public sealed class PausePanel : MonoBehaviour
     {
         /// <summary>Panel heights in reference px, sized to the rows each mode shows.</summary>
-        public const float InGameHeight = 1000f;
-        public const float SettingsHeight = 730f;
+        public const float InGameHeight = 1150f;
+        public const float SettingsHeight = 880f;
         /// <summary>Added when the Privacy choices link shows (a second links row): Apple's 44 pt tap height.</summary>
         public const float PrivacyChoicesHeight = 110f;
 
@@ -26,6 +26,8 @@ namespace Game.UI
         [SerializeField] private Text musicLabel;
         [SerializeField] private Toggle hapticsToggle;
         [SerializeField] private Text hapticsLabel;
+        [SerializeField] private Toggle remindersToggle;
+        [SerializeField] private Text remindersLabel;
         [SerializeField] private Button resumeButton;
         [SerializeField] private Text resumeLabel;
         [SerializeField] private Button restartButton;
@@ -44,12 +46,14 @@ namespace Game.UI
 
         /// <summary>A null onRestore hides Restore (purchases off); a null onPrivacy hides the privacy button (no policy URL yet).</summary>
         public void Bind(UiStrings uiStrings, Action<bool> onSound, Action<bool> onMusic, Action<bool> onHaptics,
-            Action onResume, Action onRestart, Action onHome, Action onRestore, Action onPrivacy, Action onPrivacyChoices)
+            Action onResume, Action onRestart, Action onHome, Action onRestore, Action onPrivacy, Action onPrivacyChoices,
+            Action<bool> onReminders)
         {
             strings = uiStrings;
             soundLabel.text = strings.sound;
             musicLabel.text = strings.music;
             hapticsLabel.text = strings.haptics;
+            remindersLabel.text = strings.reminders;
             restartLabel.text = strings.restart;
             homeLabel.text = strings.home;
             restoreLabel.text = strings.restore;
@@ -59,6 +63,7 @@ namespace Game.UI
             Listen(soundToggle, onSound);
             Listen(musicToggle, onMusic);
             Listen(hapticsToggle, onHaptics);
+            Listen(remindersToggle, onReminders);
             Listen(resumeButton, onResume);
             Listen(restartButton, onRestart);
             Listen(homeButton, onHome);
@@ -86,6 +91,7 @@ namespace Game.UI
             soundToggle.SetIsOnWithoutNotify(settings.sound);
             musicToggle.SetIsOnWithoutNotify(settings.music);
             hapticsToggle.SetIsOnWithoutNotify(settings.haptics);
+            remindersToggle.SetIsOnWithoutNotify(settings.reminders);
             messageText.text = "";
             gameObject.SetActive(true);
         }

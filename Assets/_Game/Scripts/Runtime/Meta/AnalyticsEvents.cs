@@ -49,6 +49,9 @@ namespace Game.Meta
         public static AnalyticsEvent DoubleStars(int levelNumber, int starsAdded) =>
             new AnalyticsEvent("double_stars", new (string, long)[] { (Level, levelNumber), (StarsAdded, starsAdded) });
 
+        /// <summary>This run started from a tap on a reminder notification.</summary>
+        public static AnalyticsEvent ReminderOpened() => new AnalyticsEvent("reminder_opened");
+
         public static AnalyticsEvent ClosetBuy(string item, int price, int balanceAfter) =>
             new AnalyticsEvent("closet_buy", new (string, long)[] { (Price, price), (BalanceAfter, balanceAfter) },
                 new[] { (Item, item) });

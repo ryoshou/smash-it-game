@@ -83,6 +83,8 @@ namespace Game.Meta
         public void SetSound(bool on) { Data.sound = on; Flush(); }
         public void SetMusic(bool on) { Data.music = on; Flush(); }
         public void SetHaptics(bool on) { Data.haptics = on; Flush(); }
+        public void SetReminders(bool on) { Data.reminders = on; Flush(); }
+        public void MarkReminderAsked() { Data.reminderAsked = true; Flush(); }
         public void SetRemoveAds(bool owned) { Data.removeAds = owned; Flush(); }
         public void MarkFirstRunDone() { Data.firstRunDone = true; Flush(); }
         public void MarkCoachDone() { Data.coachDone = true; Flush(); }

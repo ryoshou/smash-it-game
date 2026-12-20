@@ -47,6 +47,8 @@ MonoBehaviour:
   nothingToRestore: Nothing to restore
   privacy: Privacy policy
   privacyChoices: Privacy choices
+  reminders: Reminders
+  remindersDenied: Turn on notifications for Kitty Knockout in your phone's settings.
   trackingUsageDescription: Your data will be used to show you more relevant ads and keep Kitty Knockout free.
   testAd: Test ad
   close: Close

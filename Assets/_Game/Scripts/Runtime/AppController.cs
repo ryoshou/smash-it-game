@@ -4,6 +4,7 @@ using Game.Juice;
 using Game.Levels;
 using Game.Meta;
 using Game.Monetization;
+using Game.Notifications;
 using Game.UI;
 using UnityEngine;
 
@@ -51,6 +52,7 @@ namespace Game
         private SetPlay setPlay;
         private WinStars winStars;
         private ClosetFlow closet;
+        private ReminderScheduler reminders;
         private readonly PickerReplay replay = new PickerReplay();
         private bool unlockAllSets;
         private AppFlow flow;
@@ -134,6 +136,8 @@ namespace Game
             winStars = new WinStars(starTable, profile);
             closet = new ClosetFlow(profile, cosmetics, strings, closetPanel,
                 (cat, hat) => bootstrap.DressCat(cat.catSkin, hat?.hatPrefab), Report, () => ShowHome());
+            reminders = new ReminderScheduler(NotificationServices.Create(strings), profile, cosmetics, config, strings,
+                () => DateTime.Now);
             flow = new AppFlow(!profile.Data.firstRunDone);
             pacing = new AdPacing(config, clock());
             flow.Changed += OnScreenChanged;
@@ -143,7 +147,7 @@ namespace Game
             home.Bind(strings);
             pause.Bind(strings, SetSound, SetMusic, SetHaptics, OnResumeTapped, Restart, GoHomeTapped,
                 StoreUi.ShowRestore(config.purchasesEnabled) ? Restore : (Action)null,
-                string.IsNullOrEmpty(config.privacyPolicyUrl) ? null : OpenPrivacyPolicy, OpenPrivacyChoices);
+                string.IsNullOrEmpty(config.privacyPolicyUrl) ? null : OpenPrivacyPolicy, OpenPrivacyChoices, SetReminders);
             bootstrap.RoundFinished += OnRoundFinished;
             bootstrap.LevelLoaded += OnLevelLoaded;
             ApplySettings();
@@ -201,6 +205,8 @@ namespace Game
             hud.gameObject.SetActive(false);
             bootstrap.Events.Fired += OnFired; // Events exists once the bootstrap's Awake has run
             ApplyWorn();
+            reminders.OnReturn(IsAdShowing);
+            if (reminders.LaunchedFromReminder) Report(AnalyticsEvents.ReminderOpened());
             bootstrap.LoadLevel(editorLevel >= 0 ? editorLevel : profile.Data.levelIndex);
             splash.Show(strings.title);
             splashEndsAt = Time.unscaledTime + config.splashSeconds;
@@ -262,8 +268,15 @@ namespace Game
         private void OnApplicationPause(bool paused)
         {
             // A full-screen ad pauses the app too (iOS); that is not the player leaving, so no pause panel after it.
-            if (paused && (ads == null || !ads.IsShowing)) flow.Pause();
+            if (paused && !IsAdShowing) flow.Pause();
+            // The same pause plans the reminders; coming back drops them. Neither while an ad owns the pause.
+            if (paused) reminders.OnLeave(IsAdShowing);
+            else reminders.OnReturn(IsAdShowing);
         }
+
+        private void OnApplicationQuit() => reminders.OnLeave(IsAdShowing);
+
+        private bool IsAdShowing => ads != null && ads.IsShowing;
 
         private void OnScreenChanged(AppScreen screen)
         {
@@ -458,6 +471,7 @@ namespace Game
             if (state == RoundState.Won)
             {
                 RecordWin();
+                reminders.OnWin();
                 pacing.LevelWon();
                 isWinPanelDue = true;
                 winPanelAt = Time.unscaledTime + config.winPanelDelaySeconds;
@@ -636,6 +650,13 @@ namespace Game
         {
             profile.SetHaptics(on);
             ApplySettings();
+        }
+
+        /// <summary>Switching on while the phone blocks notifications can't prompt: it says where to allow them.</summary>
+        private void SetReminders(bool on)
+        {
+            reminders.SetOn(on);
+            pause.ShowMessage(on && !reminders.IsAllowed ? strings.remindersDenied : "");
         }
 
         private void ApplySettings()

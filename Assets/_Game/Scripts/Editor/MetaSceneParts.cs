@@ -33,15 +33,15 @@ namespace Game.Editor
         private const float PauseInset = 80f;
         private const float PauseToggleTop = 90f;
         private const float PauseToggleHeight = 100f;
-        private const float PauseResumeTop = 420f;
+        private const float PauseResumeTop = 520f;
         private const float PauseResumeHeight = 130f;
-        private const float PauseRestartTop = 574f;
-        private const float PauseHomeTop = 704f;
+        private const float PauseRestartTop = 674f;
+        private const float PauseHomeTop = 804f;
         private const float PauseButtonHeight = 110f;
-        private const float PauseLinksBottom = 65f;
+        private const float PauseLinksBottom = 115f;
         private const float PauseLinksHeight = 110f;  // Apple's 44 pt minimum tap height
-        private const float PauseMessageBottom = 20f;
-        private const float PauseMessageHeight = 50f;
+        private const float PauseMessageBottom = 15f;
+        private const float PauseMessageHeight = 100f;
         private const float HomeGap = 24f;
         // The level's ribbon over Play's top edge (owner, 2026-12-10; level instead of the room's name 2026-12-14): it dips RibbonOverlap into the button.
         private const float PlayTop = 0.51f;
@@ -238,6 +238,7 @@ namespace Game.Editor
             var (sound, soundLabel) = Toggle("Sound", panel, PauseToggleTop);
             var (music, musicLabel) = Toggle("Music", panel, PauseToggleTop + PauseToggleHeight);
             var (haptics, hapticsLabel) = Toggle("Vibration", panel, PauseToggleTop + 2f * PauseToggleHeight);
+            var (reminders, remindersLabel) = Toggle("Reminders", panel, PauseToggleTop + 3f * PauseToggleHeight);
             var (resume, resumeLabel) = UiStyle.Candy(UiSceneParts.Row("Resume", panel, PauseResumeTop, PauseResumeHeight, PauseInset),
                 CandyLook.Green, 64);
             var (restart, restartLabel) = UiStyle.Candy(UiSceneParts.Row("Restart", panel, PauseRestartTop, PauseButtonHeight, PauseInset),
@@ -268,6 +269,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "musicLabel", musicLabel);
             PrototypeSceneBuilder.SetReference(component, "hapticsToggle", haptics);
             PrototypeSceneBuilder.SetReference(component, "hapticsLabel", hapticsLabel);
+            PrototypeSceneBuilder.SetReference(component, "remindersToggle", reminders);
+            PrototypeSceneBuilder.SetReference(component, "remindersLabel", remindersLabel);
             PrototypeSceneBuilder.SetReference(component, "resumeButton", resume);
             PrototypeSceneBuilder.SetReference(component, "resumeLabel", resumeLabel);
             PrototypeSceneBuilder.SetReference(component, "restartButton", restart);

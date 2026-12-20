@@ -252,10 +252,12 @@ namespace Game.Editor
                     break;
                 case "pause":
                 case "pause-gdpr": // as a player in the EEA/UK sees it: with the Privacy choices link
+                case "pause-denied": // the Reminders switch turned on while the phone blocks notifications
                     var pause = UnityEngine.Object.FindAnyObjectByType<PausePanel>(FindObjectsInactive.Include);
                     pause.Bind(strings, _ => { }, _ => { }, _ => { }, () => { }, () => { }, () => { }, () => { }, () => { },
-                        () => { });
+                        () => { }, _ => { });
                     pause.Show(true, new SaveData { music = false }, screen == "pause-gdpr");
+                    if (screen == "pause-denied") pause.ShowMessage(strings.remindersDenied);
                     break;
                 case "rooms":
                     hud.gameObject.SetActive(false);
@@ -318,7 +320,7 @@ namespace Game.Editor
                     var coach = UnityEngine.Object.FindAnyObjectByType<CoachOverlay>(FindObjectsInactive.Include);
                     coach.Show(strings.coachTitle, strings.coachHint);
                     break;
-                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|levels|closet|closet-hats|closet-confirm|lose|win|win-plain|set-win|coach|coach-flight)");
+                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|pause-denied|rooms|levels|closet|closet-hats|closet-confirm|lose|win|win-plain|set-win|coach|coach-flight)");
             }
             foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>())
             {

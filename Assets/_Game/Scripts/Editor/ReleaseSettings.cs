@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Unity.Notifications;
 using UnityEditor;
 using UnityEditor.Android;
 using UnityEditor.Build;
@@ -38,6 +39,20 @@ namespace Game.Editor
             // "Auto" is the highest installed platform; Android builds check it is at least MinimumTargetSdk.
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             ApplyIcons();
+            ApplyNotifications();
+        }
+
+        /// <summary>
+        /// The notifications package's own settings (ProjectSettings/NotificationsSettings.asset): the reminder icon,
+        /// reminders surviving a phone restart, and no permission pop-up at launch on iOS (reminders ask after the first win).
+        /// </summary>
+        private static void ApplyNotifications()
+        {
+            NotificationIcon.Ensure();
+            if (!NotificationSettings.AndroidSettings.RescheduleOnDeviceRestart)
+                NotificationSettings.AndroidSettings.RescheduleOnDeviceRestart = true;
+            if (NotificationSettings.iOSSettings.RequestAuthorizationOnAppLaunch)
+                NotificationSettings.iOSSettings.RequestAuthorizationOnAppLaunch = false;
         }
 
         /// <summary>

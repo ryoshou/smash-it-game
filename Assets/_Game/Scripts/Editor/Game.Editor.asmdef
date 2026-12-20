@@ -5,7 +5,8 @@
         "Game.Runtime",
         "Unity.InputSystem",
         "UnityEngine.UI",
-        "Unity.RenderPipelines.Universal.Runtime"
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.Notifications"
     ],
     "includePlatforms": [
         "Editor"

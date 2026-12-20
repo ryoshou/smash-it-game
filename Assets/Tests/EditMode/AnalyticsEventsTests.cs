@@ -89,6 +89,16 @@ namespace Game.Tests
         }
 
         [Test]
+        public void ReminderOpened_HasNoParameters()
+        {
+            var e = AnalyticsEvents.ReminderOpened();
+
+            Assert.AreEqual("reminder_opened", e.Name);
+            Assert.IsEmpty(e.Ints);
+            Assert.IsEmpty(e.Strings);
+        }
+
+        [Test]
         public void TutorialComplete_HasNoParameters()
         {
             var e = AnalyticsEvents.TutorialComplete();
@@ -105,7 +115,7 @@ namespace Game.Tests
             {
                 AnalyticsEvents.LevelStart(1, 1), AnalyticsEvents.LevelWin(1, 1, 1, 1, 1), AnalyticsEvents.LevelFail(1, 1, 1, 1),
                 AnalyticsEvents.ContinueUsed(1), AnalyticsEvents.AdShown(AdFormat.Rewarded, 1, AdPlacement.Double), AnalyticsEvents.DoubleStars(1, 2), AnalyticsEvents.TutorialComplete(),
-                AnalyticsEvents.SetComplete("birthday"),
+                AnalyticsEvents.SetComplete("birthday"), AnalyticsEvents.ReminderOpened(),
             };
             var safe = new Regex("^[a-z][a-z0-9_]{0,39}$");
 

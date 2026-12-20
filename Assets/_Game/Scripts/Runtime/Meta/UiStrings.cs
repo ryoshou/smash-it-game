@@ -46,6 +46,8 @@ namespace Game.Meta
         public string nothingToRestore = "Nothing to restore";
         public string privacy = "Privacy policy";
         public string privacyChoices = "Privacy choices";
+        public string reminders = "Reminders";
+        public string remindersDenied = "Turn on notifications for Kitty Knockout in your phone's settings.";
         [Tooltip("Apple's tracking prompt (Info.plist NSUserTrackingUsageDescription), written at build time.")]
         public string trackingUsageDescription =
             "Your data will be used to show you more relevant ads and keep Kitty Knockout free.";
