@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Game.Meta
 {
@@ -49,6 +50,22 @@ namespace Game.Meta
         {
             var worn = catalog.Find(save.wornHat);
             return worn != null && worn.kind == CosmeticKind.Hat && IsOwned(save, worn) ? worn : null;
+        }
+
+        /// <summary>
+        /// What the Closet lists for a kind, in catalog order. A hat with no model yet is left out, so a hat that is not
+        /// made never sells.
+        /// </summary>
+        public static List<CosmeticItem> Shelf(CosmeticCatalog catalog, CosmeticKind kind)
+        {
+            var shelf = new List<CosmeticItem>();
+            foreach (var item in catalog.items)
+            {
+                if (item == null || item.kind != kind) continue;
+                if (kind == CosmeticKind.Hat && item.hatPrefab == null) continue;
+                shelf.Add(item);
+            }
+            return shelf;
         }
 
         /// <summary>The cheapest item not owned (catalog order breaks ties); null when everything is owned.</summary>

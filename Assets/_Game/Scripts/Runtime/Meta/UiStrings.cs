@@ -25,6 +25,7 @@ namespace Game.Meta
         public string roomStarsFormat = "★ {0}/{1}";
         public string levelsTitleFormat = "{0}";
         public string doubleStarsFormat = "Watch: ★+{0} → ★+{1}";
+        public string buyConfirmFormat = "Buy {0} for {1}★?";
 
         [Header("Labels")]
         public string winTitle = "Desk cleared!";
@@ -50,6 +51,12 @@ namespace Game.Meta
         public string testAd = "Test ad";
         public string close = "Close";
         public string buy = "Buy";
+        public string closet = "Closet";
+        public string catsTab = "Cats";
+        public string hatsTab = "Hats";
+        public string wear = "Wear";
+        public string worn = "Worn";
+        public string takeOff = "Take off";
         public string cancel = "Cancel";
         public string title = "Kitty Knockout";
         public string subtitle = "cat chaos!";

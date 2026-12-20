@@ -128,7 +128,7 @@ namespace Game.Tests
         {
             yield return AppTestKit.Launch();
             var home = Object.FindAnyObjectByType<HomeScreen>();
-            home.Show(300, true, () => { }, () => { }, () => { }, () => { });
+            home.Show(300, true, () => { }, () => { }, () => { }, () => { }, 0, () => { });
             Canvas.ForceUpdateCanvases();
 
             var label = home.transform.Find("Level Ribbon/Label").GetComponent<Text>();

@@ -108,7 +108,7 @@ namespace Game.Tests
             var twoValues = new[]
             {
                 nameof(UiStrings.roomLevelsFormat), nameof(UiStrings.roomProgressFormat), nameof(UiStrings.setLevelFormat),
-                nameof(UiStrings.doubleStarsFormat), nameof(UiStrings.roomStarsFormat),
+                nameof(UiStrings.doubleStarsFormat), nameof(UiStrings.roomStarsFormat), nameof(UiStrings.buyConfirmFormat),
             };
             var strings = Strings();
             int formats = 0;
@@ -126,8 +126,8 @@ namespace Game.Tests
                 StringAssert.Contains("{1}", format, field.Name);
                 Assert.DoesNotThrow(() => string.Format(format, "x", "y"), field.Name);
             }
-            Assert.AreEqual(17, formats,
-                "shots, level ×3, reveal, test purchase, room levels/progress, room cleared, enter room, set level, bonus locked, stars added/balance, double stars, room stars, levels title");
+            Assert.AreEqual(18, formats,
+                "shots, level ×3, reveal, test purchase, room levels/progress, room cleared, enter room, set level, bonus locked, stars added/balance, double stars, room stars, levels title, buy confirm");
         }
 
         [Test]

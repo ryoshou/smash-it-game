@@ -51,6 +51,8 @@ namespace Game.Editor
         private const int RibbonTextSize = 52;
         private const float NoAdsWidth = 300f;
         private const float NoAdsHeight = 96f;
+        private const float ClosetButtonWidth = 420f;
+        private const float ClosetButtonHeight = 110f;
         private const float TitleTilt = 4f;
         private const int RoomCards = 12;
         // Bonus sets spec, goal 3: slots for bonus cards after the room cards ("Bonus 1"…); RoomMapPanel puts each
@@ -74,6 +76,7 @@ namespace Game.Editor
             var home = BuildHome(ui.Safe);
             var roomMap = BuildRoomMap(ui.Canvas);
             var levelPicker = BuildLevelPicker(ui.Canvas);
+            var closet = ClosetSceneParts.Build(ui.Safe);
             var pause = BuildPause(ui.Canvas);
             var splash = BuildSplash(ui.Canvas);
             var fade = BuildFade(ui.Canvas); // last, so it covers every screen
@@ -89,6 +92,7 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(app, "pause", pause);
             PrototypeSceneBuilder.SetReference(app, "roomMap", roomMap);
             PrototypeSceneBuilder.SetReference(app, "levelPicker", levelPicker);
+            PrototypeSceneBuilder.SetReference(app, "closetPanel", closet);
             PrototypeSceneBuilder.SetReference(app, "fade", fade);
             PrototypeSceneBuilder.SetReference(app, "sfx", sfx);
             PrototypeSceneBuilder.SetReference(app, "music", music);
@@ -195,6 +199,10 @@ namespace Game.Editor
             var (play, playLabel) = UiSceneParts.Button("Play", root, new Vector2(0.14f, 0.43f), new Vector2(0.86f, PlayTop), 84);
             var (rooms, roomsLabel) = UiSceneParts.Button("Rooms", root, new Vector2(0.3f, 0.355f), new Vector2(0.7f, 0.415f), 56,
                 CandyLook.Blue);
+            // Top left, level with the gear: the floor under Rooms is the slingshot's, and nothing may cover it.
+            var topLeft = new Vector2(0f, 1f);
+            var (closet, closetLabel) = UiStyle.Candy(UiSceneParts.Rect("Closet", root, topLeft, topLeft,
+                new Vector2(0f, -ClosetButtonHeight), new Vector2(ClosetButtonWidth, 0f)), CandyLook.Purple, 44);
             // Built after Play, so it draws over the button's top edge.
             var playTop = new Vector2(0.5f, PlayTop);
             var ribbon = UiSceneParts.Rect("Level Ribbon", root, playTop, playTop,
@@ -212,6 +220,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "settingsButton", settings);
             PrototypeSceneBuilder.SetReference(component, "roomsButton", rooms);
             PrototypeSceneBuilder.SetReference(component, "roomsLabel", roomsLabel);
+            PrototypeSceneBuilder.SetReference(component, "closetButton", closet);
+            PrototypeSceneBuilder.SetReference(component, "closetLabel", closetLabel);
             root.gameObject.SetActive(false);
             return component;
         }

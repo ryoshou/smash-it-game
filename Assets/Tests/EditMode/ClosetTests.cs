@@ -342,6 +342,26 @@ namespace Game.Tests
                 CollectionAssert.Contains(strings.cosmeticIds, item.id, $"{item.id} has no display name");
         }
 
+        [Test]
+        public void Shelf_Cats_ListsEveryCatInCatalogOrder()
+        {
+            var ids = Closet.Shelf(catalog, CosmeticKind.Cat).Select(i => i.id);
+
+            CollectionAssert.AreEqual(new[] { CosmeticCatalog.DefaultCat, "Cat_Calico", "Cat_Happy" }, ids);
+        }
+
+        [Test]
+        public void Shelf_Hats_HidesAHatWithoutAModel()
+        {
+            var model = new GameObject("model");
+            party.hatPrefab = model;
+
+            var ids = Closet.Shelf(catalog, CosmeticKind.Hat).Select(i => i.id).ToArray();
+            Object.DestroyImmediate(model);
+
+            CollectionAssert.AreEqual(new[] { "PartyHat" }, ids);
+        }
+
         private sealed class FakeStore : ISaveStore
         {
             public string Json;

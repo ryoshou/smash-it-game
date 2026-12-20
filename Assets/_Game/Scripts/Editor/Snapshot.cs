@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Game.Juice;
 using Game.Levels;
 using Game.Meta;
@@ -9,6 +10,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 namespace Game.Editor
 {
@@ -246,7 +248,7 @@ namespace Game.Editor
                     var home = UnityEngine.Object.FindAnyObjectByType<HomeScreen>(FindObjectsInactive.Include);
                     home.Bind(strings);
                     home.Show(levelIndex + 1, true,
-                        () => { }, () => { }, () => { }, () => { });
+                        () => { }, () => { }, () => { }, () => { }, DemoStars, () => { });
                     break;
                 case "pause":
                 case "pause-gdpr": // as a player in the EEA/UK sees it: with the Privacy choices link
@@ -277,6 +279,18 @@ namespace Game.Editor
                     picker.Show(string.Format(strings.levelsTitleFormat, strings.RoomName(room.Number)),
                         LevelPicker.RoomCells(levels, room, pickerSave), strings, _ => { }, () => { });
                     break;
+                case "closet":
+                case "closet-hats":
+                case "closet-confirm":
+                    // The Closet over home's desk, as a player with 100 stars and a worn Party hat sees it.
+                    hud.gameObject.SetActive(false);
+                    var closet = UnityEngine.Object.FindAnyObjectByType<ClosetPanel>(FindObjectsInactive.Include);
+                    var catalog = AssetDatabase.LoadAssetAtPath<CosmeticCatalog>(MetaAssetBuilder.CosmeticCatalogPath);
+                    var closetSave = new SaveData { stars = DemoStars, owned = new[] { "PartyHat" }, wornHat = "PartyHat" };
+                    closet.Show(catalog, closetSave, strings, _ => { }, _ => { }, _ => { }, () => { }, () => { });
+                    if (screen == "closet-hats") closet.GetComponentsInChildren<Button>(true).First(b => b.name == "Hats Tab").onClick.Invoke();
+                    if (screen == "closet-confirm") closet.GetComponentsInChildren<Button>(true).First(b => b.name == "Item 2 Action").onClick.Invoke();
+                    break;
                 case "lose":
                     var result = UnityEngine.Object.FindAnyObjectByType<ResultPanel>(FindObjectsInactive.Include);
                     result.Bind(strings, 0f);
@@ -304,7 +318,7 @@ namespace Game.Editor
                     var coach = UnityEngine.Object.FindAnyObjectByType<CoachOverlay>(FindObjectsInactive.Include);
                     coach.Show(strings.coachTitle, strings.coachHint);
                     break;
-                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|levels|lose|win|win-plain|set-win|coach|coach-flight)");
+                default: throw new ArgumentException($"unknown screen '{screen}' (home|pause|rooms|levels|closet|closet-hats|closet-confirm|lose|win|win-plain|set-win|coach|coach-flight)");
             }
             foreach (var canvas in UnityEngine.Object.FindObjectsByType<Canvas>())
             {
@@ -325,6 +339,8 @@ namespace Game.Editor
         }
 
         /// <summary>A player at `levelIndex` who earned 1–3 stars (in a 3, 2, 3, 1 rhythm) on every level before it.</summary>
+        private const int DemoStars = 100;
+
         private static SaveData DemoSave(LevelList levels, int levelIndex)
         {
             var save = new SaveData { levelIndex = levelIndex };

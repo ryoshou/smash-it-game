@@ -25,6 +25,7 @@ namespace Game
         [SerializeField] private PausePanel pause;
         [SerializeField] private RoomMapPanel roomMap;
         [SerializeField] private LevelPickerPanel levelPicker;
+        [SerializeField] private ClosetPanel closetPanel;
         [SerializeField] private ScreenFade fade;
         [SerializeField] private CoachOverlay coach;
         [SerializeField] private SfxPlayer sfx;
@@ -49,6 +50,7 @@ namespace Game
         private Profile profile;
         private SetPlay setPlay;
         private WinStars winStars;
+        private ClosetFlow closet;
         private readonly PickerReplay replay = new PickerReplay();
         private bool unlockAllSets;
         private AppFlow flow;
@@ -98,6 +100,7 @@ namespace Game
         /// <summary>Debug panel: wipe the save and go back to a fresh home screen.</summary>
         public void ResetSave()
         {
+            closet.Dismiss();
             profile.ResetAll();
             ApplySettings();
             ApplyWorn();
@@ -129,6 +132,8 @@ namespace Game
             profile = new Profile(new PlayerPrefsSaveStore());
             setPlay = new SetPlay(bootstrap, profile);
             winStars = new WinStars(starTable, profile);
+            closet = new ClosetFlow(profile, cosmetics, strings, closetPanel,
+                (cat, hat) => bootstrap.DressCat(cat.catSkin, hat?.hatPrefab), Report, () => ShowHome());
             flow = new AppFlow(!profile.Data.firstRunDone);
             pacing = new AdPacing(config, clock());
             flow.Changed += OnScreenChanged;
@@ -318,7 +323,14 @@ namespace Game
                 {
                     replay.Clear();
                     PlayLevel(saved);
-                }, BuyRemoveAds, () => ShowPause(false), ShowRoomMap);
+                }, BuyRemoveAds, () => ShowPause(false), ShowRoomMap, profile.Data.stars, OpenCloset);
+        }
+
+        /// <summary>The Closet over home's desk: the cat stays in view above it; closing puts the saved cat and hat back.</summary>
+        private void OpenCloset()
+        {
+            home.Hide();
+            closet.Open();
         }
 
         private void ShowRoomMap()
