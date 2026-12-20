@@ -45,6 +45,7 @@ namespace Game
         [SerializeField] private ComboFeedback comboFeedback;
         [SerializeField] private SlowMo slowMo;
 
+        private CatWardrobe wardrobe;
         private ShotTally tally;
         private RoundJudge judge;
         private SlingshotGesture gesture;
@@ -151,12 +152,14 @@ namespace Game
             else LoadLevel(index);
         }
 
-        /// <summary>Debug switch: shows the next cat (it starts sitting) and returns its skin name.</summary>
-        public string NextCat()
+        /// <summary>
+        /// Shows that cat wearing that hat (null: bare). A different cat starts at rest, whatever the last was doing.
+        /// </summary>
+        public void DressCat(string catSkin, GameObject hatPrefab)
         {
-            int next = CatChoice.Next(catRoster.Current, catRoster.Count);
-            catReactions.UseAnimator(catRoster.Show(next));
-            return catRoster.CurrentName;
+            string before = catRoster.CurrentName;
+            wardrobe.Apply(catSkin, hatPrefab);
+            if (catRoster.CurrentName != before) catReactions.UseAnimator(catRoster.CurrentAnimator);
         }
 
         public void Continue()
@@ -190,6 +193,7 @@ namespace Game
             comboFeedback.Bind(Events, juice, slowMo, catReactions);
             propFeedback.Bind(Events, juice, propFeel, sfx, vfx, comboFeedback);
             winFeedback.Bind(Events, vfx, confetti, confettiAnchor);
+            wardrobe = catRoster.GetComponent<CatWardrobe>();
             catReactions.Bind(Events, catRoster.Show(catRoster.Current), juice);
         }
 

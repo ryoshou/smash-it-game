@@ -94,6 +94,8 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(app, "music", music);
             PrototypeSceneBuilder.SetReference(app, "starTable",
                 AssetDatabase.LoadAssetAtPath<StarTable>(StarTableBuilder.TablePath));
+            PrototypeSceneBuilder.SetReference(app, "cosmetics",
+                AssetDatabase.LoadAssetAtPath<CosmeticCatalog>(MetaAssetBuilder.CosmeticCatalogPath));
             PrototypeSceneBuilder.SetReference(app, "editorAdService", money.Ads);
             PrototypeSceneBuilder.SetReference(app, "deviceAdService", money.DeviceAds);
             PrototypeSceneBuilder.SetReference(app, "purchaseService", money.Store);
@@ -113,6 +115,7 @@ namespace Game.Editor
             var (crash, _) = UiSceneParts.Button("Test crash", debugPanel, new Vector2(0f, -0.44f), new Vector2(0.48f, -0.31f), 40);
             var (unlockSets, _) = UiSceneParts.Button("Unlock sets", debugPanel, new Vector2(0.52f, -0.44f), new Vector2(1f, -0.31f), 40);
             var (playSet, _) = UiSceneParts.Button("Play set", debugPanel, new Vector2(0f, -0.58f), new Vector2(0.48f, -0.45f), 40);
+            PrototypeSceneBuilder.SetReference(debugPanel.GetComponentInParent<DebugTuningPanel>(), "app", app);
             var component = debugPanel.gameObject.AddComponent<DebugMetaButtons>();
             PrototypeSceneBuilder.SetReference(component, "app", app);
             PrototypeSceneBuilder.SetReference(component, "ads", ads);

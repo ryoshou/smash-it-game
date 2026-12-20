@@ -7,6 +7,11 @@ from collections import namedtuple
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 SOURCES = os.path.join(ROOT, "download-assets", "ai", "bonus")
 
+# Closet hats (spec 2026-12-18-stars-closet-reminders): every hat is one standard size, worn unchanged on every cat, so it is
+# made this wide in metres (the x extent of the head, as the cat stands in the game) to fit the smallest cat's head.
+# Measured by HatSpotBuilder when the cats are built (`Smash/Build Cat Animator` logs it): the orange Cat, 2026-12-21 (Cat_Calico 0.431, Cat_Happy 0.419)
+HAT_WIDTH = 0.289
+
 Row = namedtuple("Row", "glb height budget pieces keep", defaults=(1.0,))
 
 # Birthday Bash (download-assets/ai/bonus/birthday/<Name>/model.glb; prompts and task ids in PROMPT.md)

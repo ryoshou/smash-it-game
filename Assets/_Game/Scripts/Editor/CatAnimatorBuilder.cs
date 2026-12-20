@@ -35,13 +35,21 @@ namespace Game.Editor
         private static string BlinkTexturePathOf(string skin) => $"Assets/_Game/Art/Generated/{skin}_Blink.png";
 
         [MenuItem("Smash/Build Cat Animator")]
-        public static GameObject[] BuildAll() => Skins.Select(Build).ToArray();
+        public static GameObject[] BuildAll()
+        {
+            var widths = new float[Skins.Length];
+            var prefabs = new GameObject[Skins.Length];
+            for (int i = 0; i < Skins.Length; i++) prefabs[i] = Build(Skins[i], out widths[i]);
+            int smallest = System.Array.IndexOf(widths, widths.Min());
+            Debug.Log($"[HatSpot] smallest head: {Skins[smallest]}, {widths[smallest]:F4} m (HAT_WIDTH in tools/blender/meshy/props.py)");
+            return prefabs;
+        }
 
-        private static GameObject Build(string skin)
+        private static GameObject Build(string skin, out float headWidth)
         {
             NameAndLoopClips(skin);
             var controller = BuildController(skin);
-            return BuildPrefab(skin, controller);
+            return BuildPrefab(skin, controller, out headWidth);
         }
 
         /// <summary>Always from the FBX's own takes, so takes added in Blender reach Unity.</summary>
@@ -137,7 +145,7 @@ namespace Game.Editor
             throw new FileNotFoundException($"Cat take '{name}' missing in {ModelPathOf(skin)} (run tools/blender/build.sh cat-rig)");
         }
 
-        private static GameObject BuildPrefab(string skin, AnimatorController controller)
+        private static GameObject BuildPrefab(string skin, AnimatorController controller, out float headWidth)
         {
             var root = new GameObject(skin);
             var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPathOf(skin)), root.transform);
@@ -150,6 +158,7 @@ namespace Game.Editor
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             AddBlink(model, skin);
+            headWidth = HatSpotBuilder.Add(model, skin);
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPathOf(skin));
             Object.DestroyImmediate(root);
             return prefab;

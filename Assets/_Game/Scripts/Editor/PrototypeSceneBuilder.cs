@@ -267,6 +267,7 @@ namespace Game.Editor
                 cat.SetActive(i == 0);
             }
             UiSceneParts.SetArray(roster, "cats", animators);
+            SetReference(roster.gameObject.AddComponent<CatWardrobe>(), "roster", roster);
             return roster;
         }
 

@@ -18,6 +18,14 @@ namespace Game.Juice
 
         public string NameOf(int index) => cats[index].transform.parent.name;
 
+        /// <summary>The index of the cat with that skin name, or -1.</summary>
+        public int IndexOf(string name)
+        {
+            for (int i = 0; i < cats.Length; i++)
+                if (NameOf(i) == name) return i;
+            return -1;
+        }
+
         /// <summary>Shows that cat, hides the others, and returns the shown cat's Animator.</summary>
         public Animator Show(int index)
         {

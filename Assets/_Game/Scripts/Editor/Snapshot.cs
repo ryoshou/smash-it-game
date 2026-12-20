@@ -25,6 +25,8 @@ namespace Game.Editor
         private const float ShardSpread = 0.18f;
         /// <summary>The bonus set `--set` asked for; the levels screen shows its picker instead of a room's.</summary>
         private static BonusSet ScreenSet;
+        /// <summary>`--hat-test`: a placeholder hat (a HAT_WIDTH cube) on the shown cat, to check where the HatSpot sits.</summary>
+        private static bool HatTest;
 
         /// <summary>Command line: -snapshotOut path.png [-snapshotLevel n] [-snapshotBreak] [-snapshotCatPose Take:seconds]
         /// [-snapshotScreen home|pause|rooms] [-snapshotRoom n] [-snapshotTheme path] (show the level in room n's backdrop, or that RoomTheme's, instead of its own)
@@ -43,6 +45,7 @@ namespace Game.Editor
             string sheet = Arg(args, "-snapshotSheet");
             var set = FindSet(Arg(args, "-snapshotSet"));
             ScreenSet = set;
+            HatTest = Array.IndexOf(args, "-snapshotHatTest") >= 0;
             if (sheet != null)
             {
                 CaptureSheet(output, Array.ConvertAll(sheet.Split(','), int.Parse), set);
@@ -85,6 +88,7 @@ namespace Game.Editor
             if (stageBreak) StageBreak(catalog);
             if (stageWin) Burst(VfxBuilder.LoadConfetti().gameObject, WinConfettiAt, WinConfettiSeconds);
             var cat = ShowCat(skin);
+            if (HatTest) WearTestHat(cat);
             if (catPose != null) PoseCat(cat, catPose);
             if (eyesShut) cat.CurrentAnimator.GetComponent<Game.Juice.CatBlink>().Show(true);
             if (screen != null) ShowScreen(screen, levelIndex, levels);
@@ -177,6 +181,30 @@ namespace Game.Editor
                 return roster;
             }
             throw new ArgumentException($"unknown cat '{skinName}'; known: {string.Join(", ", CatAnimatorBuilder.Skins)}");
+        }
+
+        private const string HatWidthKey = "HAT_WIDTH";
+        private const string PropsScript = "tools/blender/meshy/props.py";
+        private const float TestHatHeightShare = 0.5f;
+
+        /// <summary>
+        /// Puts a cube as wide as the standard hat (HAT_WIDTH in props.py) on the shown cat's HatSpot, through the wardrobe,
+        /// its base on the spot (a hat model's origin is its base).
+        /// </summary>
+        private static void WearTestHat(CatRoster roster)
+        {
+            var match = System.Text.RegularExpressions.Regex.Match(System.IO.File.ReadAllText(PropsScript),
+                @"^" + HatWidthKey + @"\s*=\s*([0-9.]+)", System.Text.RegularExpressions.RegexOptions.Multiline);
+            float width = match.Success ? float.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture)
+                : throw new InvalidOperationException($"{HatWidthKey} not found in {PropsScript}");
+            var hat = new GameObject("Test Hat");
+            var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            UnityEngine.Object.DestroyImmediate(cube.GetComponent<Collider>());
+            cube.transform.SetParent(hat.transform, false);
+            cube.transform.localScale = new Vector3(width, width * TestHatHeightShare, width);
+            cube.transform.localPosition = Vector3.up * (width * TestHatHeightShare / 2f);
+            roster.GetComponent<Game.Juice.CatWardrobe>().Apply(roster.CurrentName, hat);
+            UnityEngine.Object.DestroyImmediate(hat);
         }
 
         /// <summary>"Take:seconds" — samples one of the cat's takes onto the shown cat (edit mode cannot run the Animator).</summary>

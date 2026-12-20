@@ -20,12 +20,16 @@ namespace Game.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            AppTestKit.ClearSave(); // the debug cat switch writes the worn cat into the save
             yield return SceneManager.LoadSceneAsync("Game");
             yield return null;
             bootstrap = Object.FindAnyObjectByType<GameBootstrap>();
             cat = GameObject.Find("Cat").GetComponentInChildren<Animator>();
             Assert.IsNotNull(cat, "scene has no cat");
         }
+
+        [TearDown]
+        public void TearDown() => AppTestKit.ClearSave();
 
         [UnityTest]
         public IEnumerator NewRound_CatStandsIdle()
@@ -118,7 +122,7 @@ namespace Game.Tests
         {
             var roster = Object.FindAnyObjectByType<CatRoster>();
 
-            string shown = bootstrap.NextCat();
+            string shown = Object.FindAnyObjectByType<AppController>().DebugNextCat();
             yield return null;
 
             Assert.AreEqual("Cat_Calico", shown);
@@ -128,7 +132,7 @@ namespace Game.Tests
         [UnityTest]
         public IEnumerator NextCat_NewCatReachesGuardOnPull()
         {
-            bootstrap.NextCat();
+            Object.FindAnyObjectByType<AppController>().DebugNextCat();
             cat = Object.FindAnyObjectByType<CatRoster>().CurrentAnimator;
 
             bootstrap.Events.RaisePullChanged(0.6f);
@@ -142,7 +146,7 @@ namespace Game.Tests
             bootstrap.Events.RaiseFired(Vector3.forward);
             yield return WaitForState("Cheer", BlendSeconds);
 
-            bootstrap.NextCat();
+            Object.FindAnyObjectByType<AppController>().DebugNextCat();
             cat = Object.FindAnyObjectByType<CatRoster>().CurrentAnimator;
 
             yield return WaitForState("Idle", ReactSeconds);

@@ -30,6 +30,7 @@ namespace Game
         [SerializeField] private SfxPlayer sfx;
         [SerializeField] private MusicPlayer music;
         [SerializeField] private StarTable starTable;
+        [SerializeField] private CosmeticCatalog cosmetics;
         [Tooltip("An IAdService, used in the editor (snapshots, tests, the bot).")]
         [SerializeField] private MonoBehaviour editorAdService;
         [Tooltip("The real ads, on device; disabled in the editor so it never asks for consent or loads.")]
@@ -67,11 +68,39 @@ namespace Game
             pacing = new AdPacing(config, clock());
         }
 
+        /// <summary>Shows the worn cat and hat (the save's, read through the Closet rules). Call after any Closet change.</summary>
+        public void ApplyWorn()
+        {
+            var cat = Closet.WornCat(profile.Data, cosmetics);
+            var hat = Closet.WornHat(profile.Data, cosmetics);
+            bootstrap.DressCat(cat.catSkin, hat?.hatPrefab);
+        }
+
+        /// <summary>
+        /// Debug panel: wears the next cat of the catalog, owned or not (it is owned from then on in this debug save),
+        /// keeps the worn hat, and returns the cat's skin name.
+        /// </summary>
+        public string DebugNextCat()
+        {
+            var cats = Array.FindAll(cosmetics.items, item => item != null && item.kind == CosmeticKind.Cat);
+            int worn = Array.IndexOf(cats, Closet.WornCat(profile.Data, cosmetics));
+            var next = cats[CatChoice.Next(Mathf.Max(worn, 0), cats.Length)];
+            if (Array.IndexOf(profile.Data.owned, next.id) < 0)
+            {
+                Array.Resize(ref profile.Data.owned, profile.Data.owned.Length + 1);
+                profile.Data.owned[profile.Data.owned.Length - 1] = next.id;
+            }
+            profile.WearItem(next);
+            ApplyWorn();
+            return next.catSkin;
+        }
+
         /// <summary>Debug panel: wipe the save and go back to a fresh home screen.</summary>
         public void ResetSave()
         {
             profile.ResetAll();
             ApplySettings();
+            ApplyWorn();
             bootstrap.LoadLevel(profile.Data.levelIndex);
             flow.GoHome();
             if (flow.Screen == AppScreen.Home) ShowHome();
@@ -166,6 +195,7 @@ namespace Game
             bootstrap.InputEnabled = false;
             hud.gameObject.SetActive(false);
             bootstrap.Events.Fired += OnFired; // Events exists once the bootstrap's Awake has run
+            ApplyWorn();
             bootstrap.LoadLevel(editorLevel >= 0 ? editorLevel : profile.Data.levelIndex);
             splash.Show(strings.title);
             splashEndsAt = Time.unscaledTime + config.splashSeconds;

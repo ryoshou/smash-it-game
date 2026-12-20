@@ -15,6 +15,7 @@ namespace Game.UI
         private const float TripleTapWindowSeconds = 1f;
 
         [SerializeField] private GameBootstrap bootstrap;
+        [SerializeField] private AppController app;
         [SerializeField] private ShotTuning tuningAsset;
         [SerializeField] private Button toggleTarget;
         [SerializeField] private GameObject panelRoot;
@@ -127,8 +128,8 @@ namespace Game.UI
             RefreshTexts();
         }
 
-        /// <summary>Shows the next cat, to compare them in play (spec 2026-12-12-cat-variants; not saved).</summary>
-        private void OnCatTapped() => catLabel.text = CatLabel(bootstrap.NextCat());
+        /// <summary>Wears the next cat, to compare them in play (spec 2026-12-12-cat-variants), through the wardrobe.</summary>
+        private void OnCatTapped() => catLabel.text = CatLabel(app.DebugNextCat());
 
         /// <summary>"Cat" → "Orange", "Cat_Calico" → "Calico": the button's caption (debug only, not in UiStrings).</summary>
         public static string CatLabel(string skin) =>
