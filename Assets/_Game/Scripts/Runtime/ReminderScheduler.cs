@@ -44,10 +44,20 @@ namespace Game
         /// <summary>This run was opened by tapping a reminder.</summary>
         public bool LaunchedFromReminder => service.LaunchedFromReminder;
 
+        private Reminder? testReminder;
+
+        /// <summary>Debug panel: one reminder this many seconds from now, kept through the next leave so it fires with the app away.</summary>
+        public void ScheduleTest(int seconds)
+        {
+            testReminder = new Reminder(now().AddSeconds(seconds), strings.reminderTitle);
+            service.Schedule(testReminder.Value);
+        }
+
         public void OnLeave(bool isAdShowing)
         {
             if (isAdShowing || IsPermissionPending) return;
             service.CancelAll();
+            if (testReminder.HasValue && testReminder.Value.FireAt > now()) service.Schedule(testReminder.Value);
             var context = new ReminderContext { IsOn = profile.Data.reminders, IsAllowed = service.IsAllowed };
             FillNearItem(ref context);
             foreach (var reminder in ReminderPlan.Build(now(), context, config, strings)) service.Schedule(reminder);
@@ -55,7 +65,9 @@ namespace Game
 
         public void OnReturn(bool isAdShowing)
         {
-            if (!isAdShowing && !IsPermissionPending) service.CancelAll();
+            if (isAdShowing || IsPermissionPending) return;
+            testReminder = null;
+            service.CancelAll();
         }
 
         /// <summary>After the first win, once: asks the OS (not when it already allows, as before Android 13).</summary>

@@ -251,5 +251,26 @@ namespace Game.Tests
             StringAssert.Contains("5", service.Scheduled[0].Text);
             StringAssert.Contains(strings.CosmeticName("ChefHat"), service.Scheduled[0].Text);
         }
+
+        [Test]
+        public void TestReminder_SurvivesTheNextLeave()
+        {
+            scheduler.ScheduleTest(10);
+
+            scheduler.OnLeave(isAdShowing: false);
+
+            Assert.IsTrue(service.Scheduled.Exists(r => r.FireAt == Afternoon.AddSeconds(10)));
+        }
+
+        [Test]
+        public void TestReminder_AfterReturn_IsGone()
+        {
+            scheduler.ScheduleTest(10);
+            scheduler.OnReturn(isAdShowing: false);
+
+            scheduler.OnLeave(isAdShowing: false);
+
+            Assert.IsFalse(service.Scheduled.Exists(r => r.FireAt == Afternoon.AddSeconds(10)));
+        }
     }
 }

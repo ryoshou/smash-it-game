@@ -1,6 +1,6 @@
 # Stars, the Closet and reminders: reasons to come back
 
-Status: design, awaiting owner approval (2026-12-18). Ships in v1.0.0: the Play soft launch waits for it (owner
+Status: built (2026-12-21) on branch feat/stars-closet-reminders; approved 2026-12-20. Debug panel: +100 stars, Reset stars, Unlock Closet, Reminder 10 s. Ships in v1.0.0: the Play soft launch waits for it (owner
 2026-12-20), so retention is measured with it.
 
 ## Intent and why

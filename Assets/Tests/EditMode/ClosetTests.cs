@@ -281,6 +281,18 @@ namespace Game.Tests
         }
 
         [Test]
+        public void Profile_OwnAll_AddsEachIdOnceAndWritesThrough()
+        {
+            var store = new FakeStore();
+            var profile = new Profile(store);
+            profile.OwnAll(new[] { "PartyHat", "Cat_Calico" });
+            profile.OwnAll(new[] { "PartyHat", "ChefHat", null, "" });
+
+            var owned = new Profile(store).Data.owned;
+            CollectionAssert.AreEquivalent(new[] { "PartyHat", "Cat_Calico", "ChefHat" }, owned);
+        }
+
+        [Test]
         public void Analytics_ClosetEvents_CarryItemPriceAndBalance()
         {
             var buy = AnalyticsEvents.ClosetBuy("Cat_Calico", 80, 20);

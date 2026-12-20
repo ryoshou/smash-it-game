@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Meta
@@ -49,6 +50,16 @@ namespace Game.Meta
             Data.stars = 0;
             Data.starIds = new string[0];
             Data.starBest = new int[0];
+            Flush();
+        }
+
+        /// <summary>Debug: owns every given id (no cost, no duplicates).</summary>
+        public void OwnAll(IEnumerable<string> ids)
+        {
+            var owned = new List<string>(Data.owned);
+            foreach (string id in ids)
+                if (!string.IsNullOrEmpty(id) && !owned.Contains(id)) owned.Add(id);
+            Data.owned = owned.ToArray();
             Flush();
         }
 

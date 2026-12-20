@@ -99,6 +99,25 @@ namespace Game
             return next.catSkin;
         }
 
+        /// <summary>Debug panel: +100 stars.</summary>
+        public void DebugAddStars() => profile.AddStars(DebugStarGrant);
+
+        /// <summary>Debug panel: zero the balance and every level's best.</summary>
+        public void DebugResetStars() => profile.ResetStars();
+
+        /// <summary>Debug panel: own every Closet item (free), then show the worn cat and hat.</summary>
+        public void DebugUnlockCloset()
+        {
+            profile.OwnAll(Array.ConvertAll(cosmetics.items, item => item?.id));
+            ApplyWorn();
+        }
+
+        /// <summary>Debug panel: one reminder in 10 s through the real service (log only in the editor).</summary>
+        public void DebugTestReminder() => reminders.ScheduleTest(DebugReminderSeconds);
+
+        private const int DebugStarGrant = 100;
+        private const int DebugReminderSeconds = 10;
+
         /// <summary>Debug panel: wipe the save and go back to a fresh home screen.</summary>
         public void ResetSave()
         {

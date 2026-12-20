@@ -119,6 +119,10 @@ namespace Game.Editor
             var (crash, _) = UiSceneParts.Button("Test crash", debugPanel, new Vector2(0f, -0.44f), new Vector2(0.48f, -0.31f), 40);
             var (unlockSets, _) = UiSceneParts.Button("Unlock sets", debugPanel, new Vector2(0.52f, -0.44f), new Vector2(1f, -0.31f), 40);
             var (playSet, _) = UiSceneParts.Button("Play set", debugPanel, new Vector2(0f, -0.58f), new Vector2(0.48f, -0.45f), 40);
+            var (addStars, _) = UiSceneParts.Button("+100 stars", debugPanel, new Vector2(0.52f, -0.58f), new Vector2(1f, -0.45f), 40);
+            var (resetStars, _) = UiSceneParts.Button("Reset stars", debugPanel, new Vector2(0f, -0.72f), new Vector2(0.48f, -0.59f), 40);
+            var (unlockCloset, _) = UiSceneParts.Button("Unlock Closet", debugPanel, new Vector2(0.52f, -0.72f), new Vector2(1f, -0.59f), 40);
+            var (testReminder, _) = UiSceneParts.Button("Reminder 10 s", debugPanel, new Vector2(0f, -0.86f), new Vector2(0.48f, -0.73f), 40);
             PrototypeSceneBuilder.SetReference(debugPanel.GetComponentInParent<DebugTuningPanel>(), "app", app);
             var component = debugPanel.gameObject.AddComponent<DebugMetaButtons>();
             PrototypeSceneBuilder.SetReference(component, "app", app);
@@ -132,6 +136,10 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "testCrashButton", crash);
             PrototypeSceneBuilder.SetReference(component, "unlockSetsButton", unlockSets);
             PrototypeSceneBuilder.SetReference(component, "playSetButton", playSet);
+            PrototypeSceneBuilder.SetReference(component, "addStarsButton", addStars);
+            PrototypeSceneBuilder.SetReference(component, "resetStarsButton", resetStars);
+            PrototypeSceneBuilder.SetReference(component, "unlockClosetButton", unlockCloset);
+            PrototypeSceneBuilder.SetReference(component, "testReminderButton", testReminder);
         }
 
         /// <summary>The flash-in cover: full screen, the splash's cream, no raycast, off until AppController flashes it.</summary>
