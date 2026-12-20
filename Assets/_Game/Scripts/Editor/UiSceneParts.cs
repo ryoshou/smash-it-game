@@ -190,6 +190,14 @@ namespace Game.Editor
             PrototypeSceneBuilder.SetReference(component, "revealFill", fill);
             PrototypeSceneBuilder.SetReference(component, "sunburst", rays.gameObject);
             PrototypeSceneBuilder.SetReference(component, "starsRow", stars);
+            PrototypeSceneBuilder.SetReference(component, "card", panel);
+            var below = new SerializedObject(component);
+            var rows = new Object[] { primary.transform, secondary.transform, reveal, home.transform, replay.transform };
+            var rowList = below.FindProperty("rowsBelowStars");
+            rowList.arraySize = rows.Length;
+            for (int i = 0; i < rows.Length; i++) rowList.GetArrayElementAtIndex(i).objectReferenceValue = rows[i];
+            below.FindProperty("starsBandHeight").floatValue = StarsBand;
+            below.ApplyModifiedPropertiesWithoutUndo();
             PrototypeSceneBuilder.SetReference(component, "title", title);
             PrototypeSceneBuilder.SetReference(component, "primary", primary);
             PrototypeSceneBuilder.SetReference(component, "primaryLabel", primaryLabel);

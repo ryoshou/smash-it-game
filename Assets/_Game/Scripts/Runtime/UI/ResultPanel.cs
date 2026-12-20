@@ -30,9 +30,14 @@ namespace Game.UI
         [SerializeField] private RectTransform revealFill;
         [SerializeField] private GameObject sunburst;
         [SerializeField] private StarsRow starsRow;
+        [Tooltip("The card, and the rows under the stars band; a loss has no stars, so the band is given back.")]
+        [SerializeField] private RectTransform card;
+        [SerializeField] private RectTransform[] rowsBelowStars = new RectTransform[0];
+        [SerializeField] private float starsBandHeight;
 
         private UiStrings strings;
         private bool isLocked;
+        private bool isBandReclaimed;
         private bool hasLayout;
         private float labelRightWithIcon;
         private float homeXBesideReplay;
@@ -51,6 +56,7 @@ namespace Game.UI
             CacheLayout();
             sunburst.SetActive(true);
             starsRow.gameObject.SetActive(true);
+            ReclaimStarsBand(false);
             title.text = winTitle;
             SetButton(primary, primaryLabel, nextLabel, onNext);
             ShowTrailingIcon(nextSprite);
@@ -75,6 +81,7 @@ namespace Game.UI
             CacheLayout();
             sunburst.SetActive(false);
             starsRow.gameObject.SetActive(false);
+            ReclaimStarsBand(true);
             title.text = strings.loseTitle;
             SetButton(primary, primaryLabel, offerContinue ? strings.continueAd : null, offerContinue ? onContinue : null);
             ShowTrailingIcon(offerContinue ? adSprite : null);
@@ -87,6 +94,19 @@ namespace Game.UI
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        /// <summary>
+        /// A loss shows no stars: the card's top comes down by the band (the title strip goes with it) and the rows under
+        /// it go up by the same, so they stay where they are and the card is as tall as before stars existed.
+        /// </summary>
+        private void ReclaimStarsBand(bool reclaim)
+        {
+            if (reclaim == isBandReclaimed) return;
+            isBandReclaimed = reclaim;
+            float sign = reclaim ? 1f : -1f;
+            card.offsetMax += new Vector2(0f, -sign * starsBandHeight);
+            foreach (var row in rowsBelowStars) row.anchoredPosition += new Vector2(0f, sign * starsBandHeight);
+        }
 
         private RectTransform HomeRect => (RectTransform)homeButton.transform;
 
