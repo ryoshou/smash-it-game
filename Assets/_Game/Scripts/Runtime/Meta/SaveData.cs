@@ -19,5 +19,18 @@ namespace Game.Meta
         /// <summary>Bonus sets played (BonusProgress): set ids, and beside each, how many of its levels are beaten.</summary>
         public string[] bonusIds = new string[0];
         public int[] bonusCleared = new int[0];
+        /// <summary>Star balance to spend in the Closet (StarLedger).</summary>
+        public int stars;
+        /// <summary>Best stars per level id (main and bonus ids are distinct), parallel arrays.</summary>
+        public string[] starIds = new string[0];
+        public int[] starBest = new int[0];
+        /// <summary>Closet item ids bought; the free orange cat is always available.</summary>
+        public string[] owned = new string[0];
+        public string wornCat = "Cat";
+        /// <summary>Empty = no hat.</summary>
+        public string wornHat = "";
+        public bool reminders = true;
+        /// <summary>The notification permission has been asked (once, after the first win).</summary>
+        public bool reminderAsked;
     }
 }

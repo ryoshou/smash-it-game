@@ -176,5 +176,78 @@ namespace Game.Tests
             var data = new SaveData { bonusIds = new[] { "birthday" }, bonusCleared = new[] { -5 } };
             Assert.AreEqual(0, SaveCodec.Read(SaveCodec.Write(data)).bonusCleared[0]);
         }
+
+        [Test]
+        public void Read_V2Save_GetsDefaults()
+        {
+            var read = SaveCodec.Read("{\"version\":2,\"levelIndex\":40,\"bonusIds\":[\"birthday\"],\"bonusCleared\":[2]}");
+
+            Assert.AreEqual(3, read.version);
+            Assert.AreEqual(40, read.levelIndex);
+            Assert.AreEqual(0, read.stars);
+            Assert.AreEqual(0, read.starIds.Length);
+            Assert.AreEqual(0, read.starBest.Length);
+            Assert.AreEqual(0, read.owned.Length);
+            Assert.AreEqual("Cat", read.wornCat);
+            Assert.AreEqual("", read.wornHat);
+            Assert.IsTrue(read.reminders);
+            Assert.IsFalse(read.reminderAsked);
+        }
+
+        [Test]
+        public void RoundTrip_KeepsStarsAndCloset()
+        {
+            var data = new SaveData
+            {
+                stars = 12, starIds = new[] { "a", "b" }, starBest = new[] { 3, 1 },
+                owned = new[] { "Cat_Calico", "Hat_Party" }, wornCat = "Cat_Calico", wornHat = "Hat_Party",
+                reminders = false, reminderAsked = true,
+            };
+
+            var read = SaveCodec.Read(SaveCodec.Write(data));
+
+            Assert.AreEqual(12, read.stars);
+            CollectionAssert.AreEqual(new[] { "a", "b" }, read.starIds);
+            CollectionAssert.AreEqual(new[] { 3, 1 }, read.starBest);
+            CollectionAssert.AreEqual(new[] { "Cat_Calico", "Hat_Party" }, read.owned);
+            Assert.AreEqual("Cat_Calico", read.wornCat);
+            Assert.AreEqual("Hat_Party", read.wornHat);
+            Assert.IsFalse(read.reminders);
+            Assert.IsTrue(read.reminderAsked);
+        }
+
+        [Test]
+        public void Read_TamperedStars_TrimsAndClamps()
+        {
+            var data = new SaveData
+            {
+                stars = -5,
+                starIds = new[] { "a", "b", "c" }, starBest = new[] { 9, -1 },
+                owned = new[] { "Hat_A", "", "Hat_A", "Hat_B" },
+            };
+
+            var read = SaveCodec.Read(SaveCodec.Write(data));
+
+            Assert.AreEqual(0, read.stars);
+            CollectionAssert.AreEqual(new[] { "a" }, read.starIds);
+            CollectionAssert.AreEqual(new[] { 3 }, read.starBest);
+            CollectionAssert.AreEqual(new[] { "Hat_A", "Hat_B" }, read.owned);
+        }
+
+        [Test]
+        public void Read_HugeBalance_ClampsToMax()
+        {
+            var read = SaveCodec.Read("{\"stars\":2000000000}");
+            Assert.AreEqual(SaveCodec.MaxStars, read.stars);
+        }
+
+        [Test]
+        public void Read_NullOwnedAndEmptyWorn_FallsBackToDefaults()
+        {
+            var read = SaveCodec.Read("{\"owned\":null,\"wornCat\":\"\",\"wornHat\":null}");
+            Assert.AreEqual(0, read.owned.Length);
+            Assert.AreEqual("Cat", read.wornCat);
+            Assert.AreEqual("", read.wornHat);
+        }
     }
 }

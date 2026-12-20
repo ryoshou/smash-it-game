@@ -29,6 +29,29 @@ namespace Game.Meta
             Flush();
         }
 
+        /// <summary>Records a win's stars for a level id; returns the stars it added to the balance.</summary>
+        public int RecordStars(string levelId, int stars)
+        {
+            int added = StarLedger.RecordWin(Data, levelId, stars);
+            Flush();
+            return added;
+        }
+
+        public void AddStars(int amount)
+        {
+            StarLedger.Add(Data, amount);
+            Flush();
+        }
+
+        /// <summary>Debug: clears the balance and every level's best.</summary>
+        public void ResetStars()
+        {
+            Data.stars = 0;
+            Data.starIds = new string[0];
+            Data.starBest = new int[0];
+            Flush();
+        }
+
         /// <summary>Debug jump: sets the saved level outright, even backwards.</summary>
         public void JumpTo(int levelIndex)
         {
