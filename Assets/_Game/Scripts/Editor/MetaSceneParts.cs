@@ -422,7 +422,7 @@ namespace Game.Editor
                 cells[i] = cell.gameObject.AddComponent<Button>();
                 cells[i].targetGraphic = faces[i];
                 numbers[i] = UiSceneParts.Label("Number", cell, "", PickerNumberSize, TextAnchor.MiddleCenter);
-                UiSceneParts.Place(numbers[i].rectTransform, new Vector2(0f, 0.46f), new Vector2(1f, 0.94f), Vector2.zero, Vector2.zero);
+                UiStyle.CardHeading(numbers[i], 0f);
                 for (int s = 0; s < LevelPickerPanel.StarsPerCell; s++)
                 {
                     float left = PickerStarsInset + s * (1f - 2f * PickerStarsInset) / LevelPickerPanel.StarsPerCell;

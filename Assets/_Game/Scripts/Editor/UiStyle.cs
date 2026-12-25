@@ -20,6 +20,8 @@ namespace Game.Editor
         private const float ButtonUnits = 2f;
         private const float PaperUnits = 1.9f;  // a grid cell reads ~60 canvas px
         private const float CardUnits = 1.4f;  // the band holds the room name (top ~48% of a 132 px card)
+        private const float CardBandTop = 10f;  // source px: the band's colour starts here, under the card's outline
+        private const float CardBandLine = 84f;  // source px: the dark line under the band
         private const float BarUnits = 4f;
         private const float TrackUnits = 2.5f;
         private const float StripSpriteHeight = 209f;
@@ -165,6 +167,17 @@ namespace Game.Editor
 
         /// <summary>A cream pack row card (a list row is built on it); the image is the button's graphic.</summary>
         public static Image Card(RectTransform card) => Sliced(card.gameObject, UiSprites.CardCream, CardUnits);
+
+        /// <summary>
+        /// Puts a card's heading in its coloured band, clear of the line under it. The band is a fixed height whatever the
+        /// card's (its sprite is sliced), so this measures from the card's top. `side` is the gap at each end.
+        /// </summary>
+        public static void CardHeading(Text label, float side)
+        {
+            UiSceneParts.Place(label.rectTransform, new Vector2(0f, 1f), Vector2.one,
+                new Vector2(side, -CardBandLine / CardUnits), new Vector2(-side, -CardBandTop / CardUnits));
+            label.verticalOverflow = VerticalWrapMode.Overflow; // the font's line is taller than its letters, which fit
+        }
 
         /// <summary>The pack's dark bar on `bar` with a yellow "Fill" child half full; set the fill's anchorMax.x to show progress.</summary>
         public static RectTransform Bar(RectTransform bar)

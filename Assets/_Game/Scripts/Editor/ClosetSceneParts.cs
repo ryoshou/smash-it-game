@@ -21,6 +21,7 @@ namespace Game.Editor
         private const float BalanceWidth = 300f;
         
         private const float FootWidth = 300f;
+        private const float CardNameSide = 11f;
         private const int CardNameSize = 40;
         private const int CardNameMinSize = 24;
         private const int ActionSize = 44;
@@ -124,7 +125,7 @@ namespace Game.Editor
                 cards[i] = cell.gameObject.AddComponent<Button>();
                 cards[i].targetGraphic = faces[i];
                 names[i] = UiSceneParts.Label("Name", cell, "", CardNameSize, TextAnchor.MiddleCenter);
-                UiSceneParts.Place(names[i].rectTransform, new Vector2(0.04f, 0.7f), new Vector2(0.96f, 0.97f), Vector2.zero, Vector2.zero);
+                UiStyle.CardHeading(names[i], CardNameSide);
                 names[i].resizeTextForBestFit = true;
                 names[i].resizeTextMinSize = CardNameMinSize;
                 names[i].resizeTextMaxSize = CardNameSize;
