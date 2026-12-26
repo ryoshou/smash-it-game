@@ -24,7 +24,7 @@
 | R3_L68 | normal | 9 | 0.60 | 7 | yes |
 | R3_L69 | normal | 6 | 0.80 | 5 | yes |
 | R3_L70 | hard | 6 | 0.37 | 6 | yes |
-| R3_L71 | normal | 5 | 0.93 | 3 | yes |
+| R3_L71 | normal | 5 | 0.70 | 4 | yes |
 | R3_L72 | normal | 5 | 0.90 | 4 | yes |
 | R3_L73 | normal | 7 | 0.80 | 6 | yes |
 | R3_L74 | normal | 7 | 0.63 | 7 | yes |
