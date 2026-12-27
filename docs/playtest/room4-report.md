@@ -25,7 +25,7 @@
 | R4_L94 | normal | 6 | 0.53 | 5 | yes |
 | R4_L95 | hard | 5 | 0.30 | 5 | yes |
 | R4_L96 | normal | 5 | 0.73 | 4 | yes |
-| R4_L97 | normal | 5 | 0.53 | 5 | yes |
+| R4_L97 | normal | 5 | 0.53 | 4 | yes |
 | R4_L98 | normal | 5 | 0.70 | 4 | yes |
 | R4_L99 | normal | 8 | 0.53 | 7 | yes |
 | R4_L100 | hard | 8 | 0.43 | 7 | yes |

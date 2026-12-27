@@ -24,7 +24,7 @@
 | R5_L118 | normal | 5 | 0.83 | 3 | yes |
 | R5_L119 | normal | 8 | 0.60 | 8 | yes |
 | R5_L120 | hard | 5 | 0.40 | 5 | yes |
-| R5_L121 | normal | 6 | 0.60 | 5.5 | yes |
+| R5_L121 | normal | 6 | 0.70 | 6 | yes |
 | R5_L122 | normal | 6 | 0.77 | 4 | yes |
 | R5_L123 | normal | 8 | 0.60 | 6 | yes |
 | R5_L124 | normal | 7 | 0.87 | 5.5 | yes |

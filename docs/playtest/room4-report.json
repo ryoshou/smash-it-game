@@ -191,11 +191,11 @@
         },
         {
             "id": "R4_L97",
-            "fingerprint": "12d27e6cd3d9e903",
+            "fingerprint": "c7de86e3936f17b1",
             "attempts": 30,
             "wins": 16,
             "clearRate": 0.5333333611488342,
-            "medianShotsOnWin": 5.0,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {
