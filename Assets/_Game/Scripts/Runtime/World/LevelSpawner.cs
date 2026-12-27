@@ -19,6 +19,10 @@ namespace Game.World
 
         public static Vector3 DeskTop(int desk) => desk == LevelDef.BackDesk ? BackDeskTop : new Vector3(0f, DeskTopY, 0f);
 
+        /// <summary>Where a placed prop's centre goes so that its own look, not just its kind, rests on its base.</summary>
+        public static Vector3 Centre(PropPlacement placement, PropSpec spec) =>
+            DeskTop(placement.desk) + placement.basePosition + Vector3.up * (spec.Height(placement.variant) / 2f);
+
         private readonly List<DeskObject> spawned = new List<DeskObject>();
         /// <summary>Per spawned prop: seconds it has rested with its centre over the gap between the desks (WedgeRule).</summary>
         private readonly List<float> restedOverGap = new List<float>();
@@ -64,7 +68,7 @@ namespace Game.World
             foreach (var placement in level.props)
             {
                 var spec = catalog.Get(placement.kind);
-                var position = DeskTop(placement.desk) + placement.basePosition + Vector3.up * (spec.size.y / 2f);
+                var position = Centre(placement, spec);
                 var rotation = Quaternion.Euler(0f, placement.yawDegrees, 0f);
                 var instance = Instantiate(spec.Variant(placement.variant).prefab, position, rotation, transform);
                 spawned.Add(Configure(instance, spec, placement, t, events));

@@ -111,6 +111,7 @@ namespace Game.Tests
             .Select(p => $"{p.name}@{p.transform.position.x:0.00},{p.transform.position.z:0.00}"));
 
         private const float DeskTopY = 0.95f;
+        private const float MaxSpawnGap = 0.001f;
 
         [UnityTest]
         public IEnumerator AllPropKinds_AreStableAtSpawn()
@@ -175,6 +176,33 @@ namespace Game.Tests
                 Assert.Greater(Vector3.Dot(prop.transform.up, Vector3.up), 0.99f, $"{prop.name} is not upright");
             }
             Object.Destroy(level);
+        }
+
+        /// <summary>
+        /// Looks of one kind can differ in height (the plain donut is shorter than the frosted ones): each must start with
+        /// its own base on the desk, not hang in the air and drop when physics starts.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Load_EveryLookOfEveryKind_StartsWithItsBaseOnTheDesk()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<PropCatalog>(CatalogPath);
+            var level = ScriptableObject.CreateInstance<LevelDef>();
+            level.id = "OneLook";
+            var wrong = new System.Collections.Generic.List<string>();
+
+            foreach (var spec in catalog.specs)
+            for (int look = 0; look < spec.variants.Length; look++)
+            {
+                level.props = new[] { Look(Place(spec.kind, 0f, 0f), look) };
+                spawner.Load(level, catalog, tuning, null, null);
+                Physics.SyncTransforms();
+                float gap = spawner.Spawned[0].GetComponentsInChildren<Collider>().Min(c => c.bounds.min.y) - LevelSpawner.DeskTopY;
+                if (Mathf.Abs(gap) > MaxSpawnGap) wrong.Add($"{spec.kind} look {look}: {gap * 100f:F1} cm off the desk");
+            }
+
+            Assert.IsEmpty(wrong, string.Join("\n", wrong));
+            Object.Destroy(level);
+            yield return null;
         }
 
         /// <summary>

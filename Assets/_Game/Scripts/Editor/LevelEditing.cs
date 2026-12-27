@@ -35,7 +35,7 @@ namespace Game.Editor
             int variant = spec.VariantIndex(placement.variant);
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(spec.Variant(variant).prefab, root);
             instance.name = Name(placement.kind, variant, placement.isTarget);
-            instance.transform.SetPositionAndRotation(WorldPosition(placement.desk, placement.basePosition, spec.size),
+            instance.transform.SetPositionAndRotation(LevelSpawner.Centre(placement, spec),
                 Quaternion.Euler(0f, placement.yawDegrees, 0f));
             foreach (var body in instance.GetComponentsInChildren<Rigidbody>()) body.isKinematic = true;
             return instance;
@@ -61,15 +61,15 @@ namespace Game.Editor
         {
             placement = default;
             if (!TryParse(child.name, out var kind, out int variant, out bool isTarget)) return false;
-            var size = catalog.Get(kind).size;
-            int desk = DeskUnder(child.position - Vector3.up * (size.y / 2f));
+            var baseWorld = child.position - Vector3.up * (catalog.Get(kind).Height(variant) / 2f);
+            int desk = DeskUnder(baseWorld);
             placement = new PropPlacement
             {
                 kind = kind,
                 variant = variant,
                 isTarget = isTarget,
                 desk = desk,
-                basePosition = child.position - WorldPosition(desk, Vector3.zero, size),
+                basePosition = baseWorld - LevelSpawner.DeskTop(desk),
                 yawDegrees = Mathf.DeltaAngle(0f, child.eulerAngles.y),
             };
             return true;
@@ -101,9 +101,6 @@ namespace Game.Editor
         }
 
         public static bool IsTarget(GameObject instance) => TryParse(instance.name, out _, out _, out bool isTarget) && isTarget;
-
-        private static Vector3 WorldPosition(int desk, Vector3 basePosition, Vector3 size) =>
-            LevelSpawner.DeskTop(desk) + basePosition + Vector3.up * (size.y / 2f);
 
         /// <summary>The back desk when the prop's base is at or above its top and within its footprint, else the main desk.</summary>
         private static int DeskUnder(Vector3 baseWorld)

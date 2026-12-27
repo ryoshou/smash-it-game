@@ -121,7 +121,7 @@ namespace Game.Editor
             foreach (var placement in level.props)
             {
                 var spec = catalog.Get(placement.kind);
-                var position = LevelSpawner.DeskTop(placement.desk) + placement.basePosition + Vector3.up * (spec.size.y / 2f);
+                var position = LevelSpawner.Centre(placement, spec);
                 UnityEngine.Object.Instantiate(spec.Variant(placement.variant).prefab, position, Quaternion.Euler(0f, placement.yawDegrees, 0f));
             }
         }

@@ -1,5 +1,6 @@
 using Game.Editor;
 using Game.Levels;
+using Game.World;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -33,6 +34,24 @@ namespace Game.Tests
 
         [TearDown]
         public void TearDown() => Object.DestroyImmediate(level);
+
+        [TestCase(PropKind.Donut, 0)]
+        [TestCase(PropKind.Donut, 1)]
+        [TestCase(PropKind.Crate, 0)]
+        [TestCase(PropKind.Crate, 1)]
+        public void Add_ALookShorterThanItsKind_StandsOnTheDeskAndRoundTrips(PropKind kind, int look)
+        {
+            var root = new GameObject("Edit").transform;
+            var placement = new PropPlacement { kind = kind, variant = look, basePosition = new Vector3(0.2f, 0f, 0.1f), isTarget = true };
+
+            var instance = LevelEditing.Add(root, catalog, placement);
+            Physics.SyncTransforms();
+            var captured = LevelEditing.Capture(root, catalog);
+
+            float bottom = instance.GetComponentInChildren<Collider>().bounds.min.y;
+            Assert.AreEqual(LevelSpawner.DeskTopY, bottom, 0.001f, "its base is on the desk");
+            Assert.AreEqual(0f, Vector3.Distance(placement.basePosition, captured[0].basePosition), 1e-4f);
+        }
 
         [Test]
         public void SpawnThenCapture_RoundTripsPlacements()
