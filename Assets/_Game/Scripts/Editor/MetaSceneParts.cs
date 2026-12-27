@@ -266,8 +266,8 @@ namespace Game.Editor
             var (choices, choicesLabel) = UiStyle.TextLink(UiSceneParts.Rect("Link", choicesRow, Vector2.zero, Vector2.one,
                 Vector2.zero, Vector2.zero), "Privacy choices", 34);
             var message = UiSceneParts.Label("Message", panel, "", 36, TextAnchor.MiddleCenter);
-            UiSceneParts.Place(message.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(0f, PauseMessageBottom),
-                new Vector2(0f, PauseMessageBottom + PauseMessageHeight));
+            UiSceneParts.Place(message.rectTransform, Vector2.zero, new Vector2(1f, 0f), new Vector2(PauseInset, PauseMessageBottom),
+                new Vector2(-PauseInset, PauseMessageBottom + PauseMessageHeight));
 
             var component = dim.gameObject.AddComponent<PausePanel>();
             PrototypeSceneBuilder.SetReference(component, "panel", panel);

@@ -81,7 +81,7 @@ namespace Game.UI
             starsRow.Show(stars.Stars, stars.Added, stars.Balance);
         }
 
-        /// <summary>A loss: +3 shots (when an ad is ready; the video icon says it plays one), Retry, and Home; Replay is
+        /// <summary>A loss: "Watch for +3 shots" (when an ad is ready), Retry, and Home; Replay is
         /// hidden since Retry replays.</summary>
         public void ShowLose(bool offerContinue, Action onContinue, Action onRetry, Action onHome)
         {

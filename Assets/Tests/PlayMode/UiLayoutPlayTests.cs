@@ -204,6 +204,41 @@ namespace Game.Tests
             Assert.GreaterOrEqual(restore.rect.height, MinTapHeight);
         }
 
+        /// <summary>The longest pause message (notifications are blocked) wraps inside the column the buttons use, clear of
+        /// the page's torn edges, and is not cut.</summary>
+        [UnityTest]
+        public IEnumerator Pause_MessageStaysInsideTheButtonsColumn()
+        {
+            yield return AppTestKit.LaunchAndPlay();
+            AppTestKit.ButtonNamed<Hud>("Pause").onClick.Invoke();
+            yield return null;
+            var pause = Object.FindAnyObjectByType<PausePanel>();
+            pause.ShowMessage(ScriptableObject.CreateInstance<Game.Meta.UiStrings>().remindersDenied);
+            Canvas.ForceUpdateCanvases();
+
+            var message = pause.transform.Find("Panel/Message").GetComponent<Text>();
+            var column = Corners((RectTransform)AppTestKit.ButtonNamed<PausePanel>("Resume").transform);
+            var text = Corners(message.rectTransform);
+            Assert.GreaterOrEqual(text[0].x, column[0].x - 0.5f, "left");
+            Assert.LessOrEqual(text[2].x, column[2].x + 0.5f, "right");
+            Assert.AreEqual(message.text.Length, message.cachedTextGenerator.characterCountVisible, "cut");
+        }
+
+        /// <summary>The ad offer's label fits beside its icon at a size as easy to read as Retry's under it.</summary>
+        [UnityTest]
+        public IEnumerator LoseScreen_AdOfferFitsItsButton()
+        {
+            yield return AppTestKit.LaunchAndPlay();
+            yield return AppTestKit.Lose();
+            Canvas.ForceUpdateCanvases();
+
+            var label = AppTestKit.ButtonNamed<ResultPanel>("Primary").transform.Find("Face/Label").GetComponent<Text>();
+            StringAssert.StartsWith("Watch ", label.text);
+            Assert.AreEqual(label.text.Length, label.cachedTextGenerator.characterCountVisible, label.text);
+            Assert.AreEqual(1, label.cachedTextGenerator.lineCount, "one line");
+            Assert.GreaterOrEqual(label.cachedTextGenerator.fontSizeUsedForBestFit / label.pixelsPerUnit, 48f, "size");
+        }
+
         /// <summary>UI/UX polish: every popup's spiral strip (it spans the card) fits a tall iPhone's canvas with a gutter,
         /// so nothing runs off the screen's sides.</summary>
         [UnityTest]
