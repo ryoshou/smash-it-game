@@ -32,7 +32,7 @@ namespace Game.Editor
         private const float ShelfX = 0.75f;
         private const float LowShelfY = 1.45f;
         private const float HighShelfY = 1.95f;
-        private const float PictureY = 2.5f;
+        private const float PictureY = 2.62f; // its frame clears the books on the high shelf
 
         [MenuItem("Smash/Build Library")]
         public static RoomTheme Build()

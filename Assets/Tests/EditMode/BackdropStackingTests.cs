@@ -23,6 +23,10 @@ namespace Game.Tests
         private const int MinLevelContacts = 3;      // fewer level contact points cannot hold a piece up
         private const float MinLevelNormalY = 0.9f;  // about 25° from level: steeper is a slope, a dome or a cactus
         private const int MaxBasePoints = 64;
+        private const string HungPicture = "pictureframe_";
+        private const string StandingPicture = "pictureframe_standing"; // stands on a table: checked as a stacked piece
+        private const float PictureClearance = 0.05f; // wall that shows between a hung picture and the pieces under it
+        private const float NearTheWall = 0.2f;       // pieces this close in front of a picture hide it from the player
 
         private static readonly string[] Backdrops =
         {
@@ -46,6 +50,34 @@ namespace Game.Tests
 
             Assert.IsEmpty(problems, $"{backdropPath}:\n" + string.Join("\n", problems));
         }
+
+        /// <summary>
+        /// A picture on the wall hangs clear of what stands under it: books on a shelf must not hide or cut into it.
+        /// Picture against picture is not checked: the Home Office's two frames meet, and that look is the owner's call.
+        /// </summary>
+        [TestCaseSource(nameof(Backdrops))]
+        public void HungPictures_ClearThePiecesUnderThem(string backdropPath)
+        {
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var root = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(backdropPath));
+            var pieces = Pieces(root).Where(p => !p.name.StartsWith("RoomShell")).ToList();
+            var pictures = pieces.Where(IsHungPicture).ToList();
+
+            var problems = (from picture in pictures
+                from piece in pieces.Except(pictures)
+                where Hides(RoomKit.WorldBounds(piece), RoomKit.WorldBounds(picture))
+                select $"{piece.name} covers the bottom of {picture.name}").ToList();
+
+            Assert.IsEmpty(problems, $"{backdropPath}:\n" + string.Join("\n", problems));
+        }
+
+        private static bool IsHungPicture(GameObject piece) =>
+            piece.name.StartsWith(HungPicture) && !piece.name.StartsWith(StandingPicture);
+
+        private static bool Hides(Bounds piece, Bounds picture) =>
+            piece.max.x > picture.min.x && piece.min.x < picture.max.x
+            && piece.max.z > picture.min.z - NearTheWall
+            && piece.min.y < picture.max.y && piece.max.y > picture.min.y - PictureClearance;
 
         private static List<GameObject> Pieces(GameObject root)
         {
@@ -71,6 +103,7 @@ namespace Game.Tests
         /// <summary>Null when the piece is fine; otherwise one line saying what it stands on and how.</summary>
         private static string Check(GameObject piece, Dictionary<Collider, GameObject> owner)
         {
+            if (IsHungPicture(piece)) return null; // the wall holds it; HungPictures_ClearThePiecesUnderThem checks it
             var basePoints = BasePoints(piece);
             if (basePoints.Count == 0 || basePoints[0].y < FloorHeight) return null;
             float baseY = basePoints[0].y;

@@ -10,16 +10,21 @@ from lib.palette import CELLS  # noqa: E402
 
 SPAN = 0.17         # half the distance between the ear cups
 BAND_SEGMENTS = 9
+BAND_THICKNESS = 0.03
+BAND_BEVEL = 0.008
+BAND_STEP = math.pi / (BAND_SEGMENTS - 1)
+# Long enough for neighbours to meet at the arch's outer edge, plus the bevels that round off their ends.
+BAND_PIECE_LENGTH = 2 * (SPAN + BAND_THICKNESS / 2) * math.tan(BAND_STEP / 2) + 2 * BAND_BEVEL
 CUP_RADIUS = 0.07
 CUP_DEPTH = 0.05
 
 
-def build(out):
-    export.reset()
+def headphones():
     parts = []
     for i in range(BAND_SEGMENTS):
-        angle = math.pi * i / (BAND_SEGMENTS - 1)
-        piece = shapes.rounded_box("Band", (0.05, 0.045, 0.03), bevel=0.008, segments=1)
+        angle = BAND_STEP * i
+        piece = shapes.rounded_box("Band", (BAND_PIECE_LENGTH, 0.045, BAND_THICKNESS), bevel=BAND_BEVEL, segments=1,
+                                   base_at_origin=False)
         piece.location = (math.cos(angle) * SPAN, 0.0, CUP_RADIUS + math.sin(angle) * SPAN)
         piece.rotation_euler = (0.0, -angle + math.pi / 2, 0.0)
         atlas.paint(piece, CELLS["charcoal"])
@@ -30,7 +35,12 @@ def build(out):
         cup.location = (sx * SPAN, 0.0, CUP_RADIUS)
         atlas.paint(cup, CELLS["periwinkle"])
         parts.append(cup)
-    export.fbx([shapes.join("Headphones", parts)], os.path.join(out, "Headphones.fbx"))
+    return shapes.join("Headphones", parts)
+
+
+def build(out):
+    export.reset()
+    export.fbx([headphones()], os.path.join(out, "Headphones.fbx"))
 
 
 if __name__ == "__main__":
