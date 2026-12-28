@@ -6,6 +6,7 @@ using Game.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 using static Game.Tests.AppTestKit;
 
 namespace Game.Tests
@@ -17,6 +18,10 @@ namespace Game.Tests
         private const int CalicoPrice = 80;
         private const int CalicoItem = 2;  // the second cat on the Cats tab
         private const int CrownItem = 6;  // the sixth hat on the Hats tab
+        private const int OrangeItem = 1;  // the worn cat of a new save
+        private const float ReadableContrast = 4.5f;  // WCAG AA for text
+        // A greyed-out button as drawn: the green face, half see-through, over the cream card (sampled from a snapshot).
+        private static readonly Color GreyedFace = new Color(0.81f, 0.79f, 0.57f);
         private const string Calico = "Cat_Calico";
         private const string Crown = "Crown";
 
@@ -126,6 +131,62 @@ namespace Game.Tests
             yield return null;
 
             Assert.AreEqual(Calico, Object.FindAnyObjectByType<CatRoster>().CurrentName, "an unowned cat can still be tried on");
+        }
+
+        [UnityTest]
+        public IEnumerator Closet_GreyedButtons_StayReadable()
+        {
+            yield return LaunchWith(0);
+            yield return OpenCloset();
+
+            Assert.GreaterOrEqual(ContrastOnGreyedFace(ActionLabel(CalicoItem)), ReadableContrast,
+                "the price of a cat the player is still saving for");
+            Assert.GreaterOrEqual(ContrastOnGreyedFace(ActionLabel(OrangeItem)), ReadableContrast, "Worn");
+        }
+
+        [UnityTest]
+        public IEnumerator Closet_PriceBecomesAffordable_LooksLikeAnyOtherButton()
+        {
+            yield return LaunchWith(0);
+            yield return OpenCloset();
+            var label = ActionLabel(CalicoItem);
+            var normal = ButtonNamed<ClosetPanel>("Close").GetComponentInChildren<Text>(true);
+            Assert.AreNotEqual(normal.color, label.color, "a greyed price should not be drawn in the live buttons' white");
+
+            Object.FindAnyObjectByType<ClosetPanel>().Refresh(new SaveData { stars = Balance });
+            yield return null;
+
+            Assert.AreEqual(normal.color, label.color);
+            Assert.IsTrue(label.GetComponent<Outline>().enabled, "white text needs its outline back");
+        }
+
+        [UnityTest]
+        public IEnumerator Closet_BuyQuestion_BreaksBeforeThePrice()
+        {
+            yield return LaunchWith(Balance);
+            yield return OpenCloset();
+
+            Tap($"Item {CalicoItem} Action");
+            yield return null;
+
+            Assert.IsTrue(ShowsText<ClosetPanel>($"Buy Calico Cat\nfor {CalicoPrice} stars?"));
+        }
+
+        private static Text ActionLabel(int item) =>
+            ButtonNamed<ClosetPanel>($"Item {item} Action").GetComponentInChildren<Text>(true);
+
+        private static float ContrastOnGreyedFace(Text label)
+        {
+            float alpha = label.color.a * label.canvasRenderer.GetAlpha();
+            float text = Luminance(Color.Lerp(GreyedFace, label.color, alpha));
+            float face = Luminance(GreyedFace);
+            return (Mathf.Max(text, face) + 0.05f) / (Mathf.Min(text, face) + 0.05f);
+        }
+
+        private static float Luminance(Color color)
+        {
+            var linear = color.linear;
+            return 0.2126f * linear.r + 0.7152f * linear.g + 0.0722f * linear.b;
         }
 
         [UnityTest]

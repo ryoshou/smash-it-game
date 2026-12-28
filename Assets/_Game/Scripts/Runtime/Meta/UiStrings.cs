@@ -26,7 +26,7 @@ namespace Game.Meta
         public string roomStarsFormat = "{0}/{1}";
         public string levelsTitleFormat = "{0}";
         public string doubleStarsFormat = "Watch for +{0}";
-        public string buyConfirmFormat = "Buy {0} for {1} stars?";
+        public string buyConfirmFormat = "Buy {0}\nfor {1} stars?";
         public string reminderNearItemFormat = "You're {0} stars from the {1}!";
 
         [Header("Labels")]

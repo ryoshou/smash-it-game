@@ -14,6 +14,7 @@ namespace Game.Editor
         public const string CosmeticCatalogPath = PrototypeAssetBuilder.ConfigFolder + "/CosmeticCatalog.asset";
         private const string LegacyShotsFormat = "Shots: {0}";
         private const string LegacyContinueAd = "+3 shots";
+        private const string LegacyBuyConfirm = "Buy {0} for {1} stars?";
         public const string StringsPath = PrototypeAssetBuilder.ConfigFolder + "/UiStrings_en.asset";
 
         private static readonly Dictionary<PropKind, string> PropNames = new Dictionary<PropKind, string>
@@ -130,6 +131,8 @@ namespace Game.Editor
             MigrateStarFormats(strings);
             // UI/UX polish (2026-12-27): the button plays an ad, so its label says so, like the win screen's.
             if (strings.continueAd == LegacyContinueAd) strings.continueAd = "Watch for +3 shots";
+            // UI/UX polish (2026-12-28): the price starts the second line, so "stars?" is never left there alone.
+            if (strings.buyConfirmFormat == LegacyBuyConfirm) strings.buyConfirmFormat = "Buy {0}\nfor {1} stars?";
             if (string.IsNullOrEmpty(strings.shotsTitle)) strings.shotsTitle = "Shots";
             if (strings.cosmeticIds == null || strings.cosmeticIds.Length == 0)
             {

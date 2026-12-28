@@ -17,7 +17,6 @@ namespace Game.UI
         public const int Columns = 3;
         public const int Rows = 2;
         public const int CellCount = Columns * Rows;
-        private const float CantAffordAlpha = 0.55f;
         /// <summary>The notebook's height above the first row (clear of the strip, the tabs and a gap), a card, the gap
         /// between cards, and the foot (Take off / Close, with their gap above and the notebook's edge under).</summary>
         public const float GridTop = 212f;
@@ -59,6 +58,8 @@ namespace Game.UI
         [SerializeField] private Sprite triedCardSprite;
         [SerializeField] private Color catBadgeColor = new Color(1f, 0.6f, 0.24f, 1f);
         [SerializeField] private Color hatBadgeColor = new Color(0.36f, 0.29f, 0.84f, 1f);
+        [SerializeField] private Color actionTextColor = Color.white;
+        [SerializeField] private Color greyedActionTextColor = new Color(0.3f, 0.22f, 0.3f, 1f);
 
         private CosmeticCatalog catalog;
         private UiStrings strings;
@@ -168,10 +169,18 @@ namespace Game.UI
                 ItemState.Owned => strings.wear,
                 _ => string.Format(strings.starBalanceFormat, item.price),
             };
-            bool isCantAfford = state == ItemState.CantAfford;
-            actionLabels[i].canvasRenderer.SetAlpha(isCantAfford ? CantAffordAlpha : 1f);
-            actions[i].interactable = state != ItemState.Worn && !isCantAfford;
+            bool isPressable = state == ItemState.Buyable || state == ItemState.Owned;
+            actions[i].interactable = isPressable;
+            InkAction(actionLabels[i], isPressable);
             Listen(actions[i], () => PressAction(item, state));
+        }
+
+        /// <summary>White with its outline on a live button; plain dark ink on a greyed one, where white vanishes (a price
+        /// the player is saving for has to be readable).</summary>
+        private void InkAction(Text label, bool isPressable)
+        {
+            label.color = isPressable ? actionTextColor : greyedActionTextColor;
+            if (label.TryGetComponent<Outline>(out var outline)) outline.enabled = isPressable;
         }
 
         private void TryOn(CosmeticItem item)

@@ -28,7 +28,9 @@ MonoBehaviour:
   roomStarsFormat: '{0}/{1}'
   levelsTitleFormat: '{0}'
   doubleStarsFormat: Watch for +{0}
-  buyConfirmFormat: Buy {0} for {1} stars?
+  buyConfirmFormat: 'Buy {0}
+
+    for {1} stars?'
   reminderNearItemFormat: You're {0} stars from the {1}!
   winTitle: Desk cleared!
   next: Next
