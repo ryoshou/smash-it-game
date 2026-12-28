@@ -237,6 +237,7 @@ namespace Game.Editor
                 var prefab = BuildIntact(source, source.variants[i], name, atlas, out var bounds);
                 spec.size = source.size ?? bounds.size;
                 spec.variants[i].prefab = prefab;
+                spec.variants[i].height = spec.size.y;
                 if (source.broken != null)
                     spec.variants[i].brokenPrefab = BuildBroken(source, source.broken[i], name + "_Broken", atlas, bounds.center);
             }

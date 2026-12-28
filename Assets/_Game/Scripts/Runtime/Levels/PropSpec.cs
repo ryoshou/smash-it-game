@@ -25,6 +25,13 @@ namespace Game.Levels
         /// <summary>The variant at index, or the first one when the index is out of range.</summary>
         public PropVariant Variant(int index) => variants[VariantIndex(index)];
 
+        /// <summary>How tall the look at index is (the kind's height when the look has none of its own).</summary>
+        public float Height(int index)
+        {
+            float own = Variant(index).height;
+            return own > 0f ? own : size.y;
+        }
+
         public int VariantIndex(int index) => index >= 0 && index < variants.Length ? index : 0;
     }
 }
