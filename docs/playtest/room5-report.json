@@ -182,11 +182,11 @@
         },
         {
             "id": "R5_L121",
-            "fingerprint": "8fb28798373c7595",
+            "fingerprint": "ed69a45e8b1f9401",
             "attempts": 30,
-            "wins": 18,
-            "clearRate": 0.6000000238418579,
-            "medianShotsOnWin": 5.5,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
+            "medianShotsOnWin": 6.0,
             "band": "normal"
         },
         {

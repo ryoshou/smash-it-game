@@ -88,8 +88,9 @@ namespace Game.Editor
         /// <summary>Pencil cups on books.</summary>
         public static PropPlacement[] PencilCupsOnBooks() =>
             Thirds.SelectMany((x, i) => new[] { Prop(PropKind.Book, x, 0f, 0.45f), Prop(PropKind.PencilCup, x, Book, 0.45f, i) })
-                .Append(Candle(-0.85f, 0f, 0.6f, 0))
-                .Append(Candle(0.85f, 0f, 0.6f, 1))
+                // Between the outer books (they end at x ±0.85) and the desk's side edge.
+                .Append(Candle(-0.93f, 0f, 0.6f, 0))
+                .Append(Candle(0.93f, 0f, 0.6f, 1))
                 .ToArray();
 
         /// <summary>Pencil cups and candles, staggered in two rows.</summary>
