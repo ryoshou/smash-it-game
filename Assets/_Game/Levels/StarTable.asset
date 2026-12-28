@@ -564,7 +564,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R5_L111
-    fingerprint: 8ee7a37904b2ef05
+    fingerprint: e0d0939d509e3b32
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -584,7 +584,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R5_L115
-    fingerprint: 5dc24c4a3d3fa645
+    fingerprint: 5ec5f85a1224838c
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
