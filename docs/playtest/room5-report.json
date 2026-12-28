@@ -92,11 +92,11 @@
         },
         {
             "id": "R5_L111",
-            "fingerprint": "8ee7a37904b2ef05",
+            "fingerprint": "e0d0939d509e3b32",
             "attempts": 30,
-            "wins": 28,
-            "clearRate": 0.9333333373069763,
-            "medianShotsOnWin": 7.0,
+            "wins": 23,
+            "clearRate": 0.7666666507720947,
+            "medianShotsOnWin": 6.0,
             "band": "normal"
         },
         {
@@ -128,10 +128,10 @@
         },
         {
             "id": "R5_L115",
-            "fingerprint": "5dc24c4a3d3fa645",
+            "fingerprint": "5ec5f85a1224838c",
             "attempts": 30,
-            "wins": 6,
-            "clearRate": 0.20000000298023224,
+            "wins": 13,
+            "clearRate": 0.4333333373069763,
             "medianShotsOnWin": 7.0,
             "band": "hard"
         },

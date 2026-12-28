@@ -14,11 +14,11 @@
 | R5_L108 | normal | 8 | 0.57 | 6 | yes |
 | R5_L109 | normal | 7 | 0.83 | 6 | yes |
 | R5_L110 | hard | 7 | 0.60 | 6 | yes |
-| R5_L111 | normal | 8 | 0.93 | 7 | yes |
+| R5_L111 | normal | 7 | 0.77 | 6 | yes |
 | R5_L112 | normal | 8 | 0.83 | 7 | yes |
 | R5_L113 | normal | 5 | 0.80 | 4 | yes |
 | R5_L114 | normal | 5 | 0.47 | 5 | yes |
-| R5_L115 | hard | 7 | 0.20 | 7 | yes |
+| R5_L115 | hard | 8 | 0.43 | 7 | yes |
 | R5_L116 | normal | 5 | 0.60 | 4 | yes |
 | R5_L117 | normal | 5 | 0.73 | 4 | yes |
 | R5_L118 | normal | 5 | 0.83 | 3 | yes |
