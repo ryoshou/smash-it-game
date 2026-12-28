@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Game.Core;
 using Game.Levels;
 using Game.Meta;
 using Game.UI;
@@ -48,6 +49,22 @@ namespace Game.Tests
         {
             Assert.AreEqual("{0}", Strings().shotsFormat);
             Assert.AreEqual("Shots", Strings().shotsTitle);
+        }
+
+        /// <summary>A button that plays an ad says so in words: the pack has no video icon, only a bolt.</summary>
+        [Test]
+        public void Strings_AdButtonsSayWatch()
+        {
+            StringAssert.StartsWith("Watch ", Strings().continueAd);
+            StringAssert.StartsWith("Watch ", Strings().doubleStarsFormat);
+        }
+
+        [Test]
+        public void Strings_ContinueAdPromisesTheShotsItGives()
+        {
+            var tuning = AssetDatabase.LoadAssetAtPath<ShotTuning>("Assets/_Game/Config/ShotTuning.asset");
+
+            StringAssert.Contains($"+{tuning.continueShots} shots", Strings().continueAd);
         }
 
         [Test]

@@ -13,6 +13,7 @@ namespace Game.Editor
         public const string AppConfigPath = PrototypeAssetBuilder.ConfigFolder + "/AppConfig.asset";
         public const string CosmeticCatalogPath = PrototypeAssetBuilder.ConfigFolder + "/CosmeticCatalog.asset";
         private const string LegacyShotsFormat = "Shots: {0}";
+        private const string LegacyContinueAd = "+3 shots";
         public const string StringsPath = PrototypeAssetBuilder.ConfigFolder + "/UiStrings_en.asset";
 
         private static readonly Dictionary<PropKind, string> PropNames = new Dictionary<PropKind, string>
@@ -127,6 +128,8 @@ namespace Game.Editor
             // Owner feedback (2026-12-10): the shipped "Shots: N" became the bare number under a "Shots" tab.
             if (strings.shotsFormat == LegacyShotsFormat) strings.shotsFormat = "{0}";
             MigrateStarFormats(strings);
+            // UI/UX polish (2026-12-27): the button plays an ad, so its label says so, like the win screen's.
+            if (strings.continueAd == LegacyContinueAd) strings.continueAd = "Watch for +3 shots";
             if (string.IsNullOrEmpty(strings.shotsTitle)) strings.shotsTitle = "Shots";
             if (strings.cosmeticIds == null || strings.cosmeticIds.Length == 0)
             {

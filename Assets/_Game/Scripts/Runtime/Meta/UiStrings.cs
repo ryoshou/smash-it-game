@@ -33,7 +33,7 @@ namespace Game.Meta
         public string winTitle = "Desk cleared!";
         public string next = "Next";
         public string loseTitle = "Out of shots";
-        public string continueAd = "+3 shots";
+        public string continueAd = "Watch for +3 shots";
         public string retry = "Retry";
         public string paused = "Paused";
         public string settings = "Settings";

@@ -234,7 +234,7 @@ namespace Game.Tests
         }
 
         /// <summary>Room identity: a room's last level is a room-cleared moment that names the next room.</summary>
-        /// <summary>+3 shots plays an ad, so its button carries the pack's bolt (a flagged stand-in); Next shows the pack's
+        /// <summary>"Watch for +3 shots" plays an ad, so its button carries the pack's bolt (a flagged stand-in); Next shows the pack's
         /// arrow, which points up in the pack and is turned to point right — the bolt is never turned.</summary>
         [UnityTest]
         public IEnumerator Lose_ContinueShowsTheAdIcon_WinShowsTheArrow()
