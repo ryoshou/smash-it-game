@@ -364,7 +364,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R3_L71
-    fingerprint: 938a78ffcb861a91
+    fingerprint: 7c98ae2493c030d0
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1

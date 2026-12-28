@@ -182,11 +182,11 @@
         },
         {
             "id": "R3_L71",
-            "fingerprint": "938a78ffcb861a91",
+            "fingerprint": "7c98ae2493c030d0",
             "attempts": 30,
-            "wins": 28,
-            "clearRate": 0.9333333373069763,
-            "medianShotsOnWin": 3.0,
+            "wins": 21,
+            "clearRate": 0.699999988079071,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {

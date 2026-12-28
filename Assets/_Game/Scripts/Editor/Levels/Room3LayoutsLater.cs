@@ -79,10 +79,15 @@ namespace Game.Editor
                 .Concat(Room3Layouts.MugOnPlate(0.65f, 0.1f, 2))
                 .ToArray();
 
-        /// <summary>New: the milk bottle. Two staggered rows of bottles.</summary>
+        /// <summary>
+        /// New: the milk bottle. Two staggered rows of bottles, the middle back one on a plate that must go too: bottles
+        /// alone shatter at any hit and cleared 0.97 however they were spaced.
+        /// </summary>
         public static PropPlacement[] MilkRow() =>
             new[] { -0.6f, -0.2f, 0.2f, 0.6f }.Select(x => Prop(PropKind.MilkBottle, x, 0f, 0.1f))
-                .Concat(new[] { -0.4f, 0f, 0.4f }.Select(x => Prop(PropKind.MilkBottle, x, 0f, 0.5f)))
+                .Concat(new[] { -0.4f, 0.4f }.Select(x => Prop(PropKind.MilkBottle, x, 0f, 0.5f)))
+                .Append(Prop(PropKind.Plate, 0f, 0f, 0.5f))
+                .Append(Prop(PropKind.MilkBottle, 0f, Plate, 0.5f))
                 .ToArray();
 
         /// <summary>Bottle dominoes: two lines of bottles running away from the player.</summary>
