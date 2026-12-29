@@ -11,8 +11,8 @@ namespace Game.Tests
     /// <summary>
     /// A backdrop piece that stands on another (flags on a shelf, a kettle on a stove) must stand on a flat, level part
     /// of it: a real flag could not balance on a cactus or a dome, nor hover above a shelf. Each piece's lowest points are
-    /// traced straight down onto whatever is under them; the points that touch must mostly face up, and a piece with
-    /// something just under it must touch it.
+    /// traced straight down onto whatever is under them; the points that touch must mostly face up and reach round the
+    /// piece's centre (or it would tip), and a piece with something just under it must touch it.
     /// </summary>
     public sealed class BackdropStackingTests
     {
@@ -23,6 +23,9 @@ namespace Game.Tests
         private const int MinLevelContacts = 3;      // fewer level contact points cannot hold a piece up
         private const float MinLevelNormalY = 0.9f;  // about 25° from level: steeper is a slope, a dome or a cactus
         private const int MaxBasePoints = 64;
+        // The Kitchen's kettle stands between two burners on one grate bar, too thin for its base points to span: it needs
+        // a placement that sees the bars, so only the centre check leaves it out.
+        private const string OnThinBars = "kettle";
         private const string HungPicture = "pictureframe_";
         private const string StandingPicture = "pictureframe_standing"; // stands on a table: checked as a stacked piece
         private const float PictureClearance = 0.05f; // wall that shows between a hung picture and the pieces under it
@@ -111,6 +114,7 @@ namespace Game.Tests
             int level = 0, sloped = 0;
             float nearestGap = float.MaxValue;
             GameObject support = null;
+            var contacts = new List<Vector3>();
             foreach (var point in basePoints)
             {
                 if (!TraceDown(point, piece, owner, out var hit)) continue;
@@ -118,6 +122,7 @@ namespace Game.Tests
                 nearestGap = Mathf.Min(nearestGap, gap);
                 support = owner[hit.collider];
                 if (gap > ContactGap) continue; // under the base but not touching it (a bevel, a lower ledge)
+                contacts.Add(hit.point);
                 if (hit.normal.y < MinLevelNormalY) sloped++;
                 else level++;
             }
@@ -126,7 +131,18 @@ namespace Game.Tests
             if (level + sloped == 0) return $"{piece.name} floats {nearestGap * 100f:F0} cm above {support.name}";
             if (sloped > level) return $"{piece.name} rests on a curve of {support.name} ({sloped} sloped, {level} level contacts)";
             if (level < MinLevelContacts) return $"{piece.name} balances on {level} level points of {support.name}";
+            if (!piece.name.StartsWith(OnThinBars) && !IsHeldUnderItsCentre(basePoints, contacts))
+                return $"{piece.name} perches on an edge of {support.name}: its centre is not over what holds it";
             return null;
+        }
+
+        /// <summary>The middle of the base lies within the span of the contacts, seen from above.</summary>
+        private static bool IsHeldUnderItsCentre(List<Vector3> basePoints, List<Vector3> contacts)
+        {
+            float x = (basePoints.Min(p => p.x) + basePoints.Max(p => p.x)) / 2f;
+            float z = (basePoints.Min(p => p.z) + basePoints.Max(p => p.z)) / 2f;
+            return contacts.Min(c => c.x) <= x && x <= contacts.Max(c => c.x)
+                && contacts.Min(c => c.z) <= z && z <= contacts.Max(c => c.z);
         }
 
         private static List<Vector3> BasePoints(GameObject piece)
