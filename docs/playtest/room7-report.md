@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | R7_L151 | normal | 5 | 0.57 | 5 | yes |
 | R7_L152 | normal | 8 | 0.80 | 7 | yes |
-| R7_L153 | normal | 6 | 0.87 | 4.5 | yes |
+| R7_L153 | normal | 5 | 0.87 | 4 | yes |
 | R7_L154 | normal | 9 | 0.50 | 8 | yes |
 | R7_L155 | hard | 5 | 0.47 | 5 | yes |
 | R7_L156 | normal | 6 | 0.77 | 5 | yes |
