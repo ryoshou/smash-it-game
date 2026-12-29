@@ -155,7 +155,7 @@ namespace Game.Editor
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            PrefabUtility.InstantiatePrefab(deskPrefab);
+            var mainDesk = (GameObject)PrefabUtility.InstantiatePrefab(deskPrefab);
             var backDesk = (GameObject)PrefabUtility.InstantiatePrefab(backDeskPrefab);
             backDesk.name = "Back Desk";
             backDesk.SetActive(false);
@@ -194,6 +194,7 @@ namespace Game.Editor
             var pool = new GameObject("Ball Pool").AddComponent<BallPool>();
             SetReference(pool, "ballPrefab", ballPrefab.GetComponent<YarnBall>());
             var spawner = new GameObject("Level Spawner").AddComponent<LevelSpawner>();
+            SetReference(spawner, "mainDesk", mainDesk);
             SetReference(spawner, "backDesk", backDesk);
             var debris = new GameObject("Debris Pool").AddComponent<DebrisPool>();
             var ui = UiSceneParts.Build();

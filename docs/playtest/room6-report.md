@@ -20,7 +20,7 @@
 | R6_L139 | normal | 9 | 0.83 | 7 | yes |
 | R6_L140 | hard | 5 | 0.50 | 5 | yes |
 | R6_L141 | normal | 5 | 0.87 | 4 | yes |
-| R6_L142 | normal | 5 | 0.93 | 4 | yes |
+| R6_L142 | normal | 5 | 0.80 | 4 | yes |
 | R6_L143 | feast | 15 | 1.00 | 8 | yes |
 | R6_L144 | normal | 9 | 0.80 | 8 | yes |
 | R6_L145 | hard | 5 | 0.50 | 4 | yes |

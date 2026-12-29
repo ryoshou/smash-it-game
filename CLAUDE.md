@@ -7,9 +7,9 @@ no purchase (`AppConfig.purchasesEnabled` off), Firebase crash reports + play ev
 release later (no Apple developer account yet); iOS builds must keep working. 300 levels in 12 rooms: Home Office 1–25,
 Kitchen 26–50, Café 51–75, Library 76–100, Gaming Den 101–125, Garden 126–150, Game Night 151–175, Haunted Hall
 176–200, Diner 201–225, Bakery 226–250, Toy Room 251–275, Farmers' Market 276–300; after 300 play wraps to 1. Bonus sets (`docs/superpowers/specs/2026-12-13-bonus-sets-design.md`): optional ~10-level side trips on the room map, opened by main-path progress, saved apart (save v2); Birthday Bash (after the Kitchen) ships in v1.0.0 with Meshy-made props. Stars, the Closet and reminders ship in v1.0.0 too (`docs/superpowers/specs/2026-12-18-stars-closet-reminders-design.md`): a win earns 1–3 stars (shots left, `StarRule` + generated `StarTable`), stars buy cats and hats in the Closet, the level picker replays any open level, a rewarded ad doubles a win's stars, and local reminders (Android) call the player back. Approved feel is frozen: don't change existing ShotTuning defaults, keycap
-colliders/masses, camera, pouch, ball physics, Room 1 layouts or the back desk's position. A prop resting over the gap
-between the desks for `wedgeStuckSeconds` is let through the back desk's top to fall (`WedgeRule`, owner 2026-11-10:
-nothing may stay stuck there). Player settings are code (`ReleaseSettings`), applied by every build.
+colliders/masses, camera, pouch, ball physics, Room 1 layouts or the back desk's position. A prop resting with its centre
+over no desk top (between the desks, or beside or behind one, leaning on a wall) for `wedgeStuckSeconds` is let through
+the desks to fall, and the round waits for it (`WedgeRule`, owner 2026-11-10 and 2026-12-29: nothing may stay stuck). Player settings are code (`ReleaseSettings`), applied by every build.
 
 ## Layout
 - `Assets/_Game/Scripts/Runtime/` → `Game.Runtime.asmdef`

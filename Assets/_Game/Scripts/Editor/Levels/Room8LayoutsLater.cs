@@ -49,7 +49,7 @@ namespace Game.Editor
         /// <summary>New: the skull candle. Skull candles along the back, lanterns at the ends, pumpkins in front.</summary>
         public static PropPlacement[] SkullCandles() =>
             Row(PropKind.SkullCandle, 0.45f, -0.5f, 0f, 0.5f).Concat(Row(PropKind.Lantern, 0.45f, -0.85f, 0.85f))
-                .Concat(Row(PropKind.SkullCandle, 0f, -0.25f, 0.25f))
+                .Concat(Row(PropKind.SkullCandle, 0f, -0.7f, -0.25f, 0.25f, 0.7f))
                 .Concat(Row(PropKind.Pumpkin, -0.4f, -0.6f, 0f, 0.6f)).ToArray();
 
         /// <summary>Hard: the haunted shelf, skull candles on book plinths, a line of lanterns guarding them.</summary>

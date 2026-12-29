@@ -14,6 +14,7 @@ namespace Game.World
         public static readonly Vector3 BackDeskTop = new Vector3(0f, 1.3f, 1.2f);
         public static readonly Bounds PlayVolume = new Bounds(new Vector3(0f, 2f, 0f), new Vector3(8f, 6f, 8f));
 
+        [SerializeField] private GameObject mainDesk;
         [Tooltip("Shown only on levels that use it.")]
         [SerializeField] private GameObject backDesk;
 
@@ -24,13 +25,15 @@ namespace Game.World
             DeskTop(placement.desk) + placement.basePosition + Vector3.up * (spec.Height(placement.variant) / 2f);
 
         private readonly List<DeskObject> spawned = new List<DeskObject>();
-        /// <summary>Per spawned prop: seconds it has rested with its centre over the gap between the desks (WedgeRule).</summary>
-        private readonly List<float> restedOverGap = new List<float>();
+        /// <summary>Per spawned prop: seconds it has rested with its centre over no desk top (WedgeRule).</summary>
+        private readonly List<float> restedOffDesks = new List<float>();
+        /// <summary>Per spawned prop: already let through the desks (once is enough; the desks stay ignored).</summary>
+        private readonly List<bool> letThrough = new List<bool>();
         private readonly List<Collider> propColliders = new List<Collider>();
-        private Collider[] backDeskColliders = Array.Empty<Collider>();
-        private bool watchGap;
-        private float mainDeskBackZ;
-        private float backDeskFrontZ;
+        private readonly List<Collider> deskColliders = new List<Collider>();
+        private bool hasBackDesk;
+        private Vector2 mainDeskSize;
+        private Vector2 backDeskSize;
 
         /// <summary>Targets remaining.</summary>
         public event Action<int> TargetCleared;
@@ -38,11 +41,14 @@ namespace Game.World
         public IReadOnlyList<DeskObject> Spawned => spawned;
         public int TargetsRemaining { get; private set; }
 
-        /// <summary>True while any prop still on the desk is moving. Cleared props no longer count.</summary>
+        /// <summary>
+        /// True while any prop still on the desk is moving, or rests stuck off the desks and is about to be let through:
+        /// the round must wait for that drop. Cleared props no longer count.
+        /// </summary>
         public bool AnyMoving()
         {
             for (int i = 0; i < spawned.Count; i++)
-                if (!spawned[i].IsCleared && spawned[i].IsMoving()) return true;
+                if (!spawned[i].IsCleared && (spawned[i].IsMoving() || restedOffDesks[i] > 0f)) return true;
             return false;
         }
 
@@ -51,7 +57,8 @@ namespace Game.World
 
         private void Awake()
         {
-            if (backDesk != null) backDeskColliders = backDesk.GetComponentsInChildren<Collider>(true);
+            if (mainDesk != null) deskColliders.AddRange(mainDesk.GetComponentsInChildren<Collider>(true));
+            if (backDesk != null) deskColliders.AddRange(backDesk.GetComponentsInChildren<Collider>(true));
         }
 
         /// <param name="debrisPool">May be null (tests): shattering props then just disappear.</param>
@@ -62,9 +69,9 @@ namespace Game.World
             debris = debrisPool;
             tuning = t;
             if (backDesk != null) backDesk.SetActive(level.hasBackDesk);
-            watchGap = backDesk != null && level.hasBackDesk;
-            mainDeskBackZ = level.deskSize.y / 2f;
-            backDeskFrontZ = BackDeskTop.z - level.backDeskSize.y / 2f;
+            hasBackDesk = level.hasBackDesk;
+            mainDeskSize = level.deskSize;
+            backDeskSize = level.backDeskSize;
             foreach (var placement in level.props)
             {
                 var spec = catalog.Get(placement.kind);
@@ -72,7 +79,8 @@ namespace Game.World
                 var rotation = Quaternion.Euler(0f, placement.yawDegrees, 0f);
                 var instance = Instantiate(spec.Variant(placement.variant).prefab, position, rotation, transform);
                 spawned.Add(Configure(instance, spec, placement, t, events));
-                restedOverGap.Add(0f);
+                restedOffDesks.Add(0f);
+                letThrough.Add(false);
                 if (placement.isTarget) TargetsRemaining++;
             }
         }
@@ -98,35 +106,41 @@ namespace Game.World
                 Destroy(prop.gameObject);
             }
             spawned.Clear();
-            restedOverGap.Clear();
+            restedOffDesks.Clear();
+            letThrough.Clear();
             TargetsRemaining = 0;
         }
 
         private void FixedUpdate()
         {
-            if (!watchGap) return;
             for (int i = 0; i < spawned.Count; i++)
             {
+                if (letThrough[i]) continue;
                 var prop = spawned[i];
                 bool resting = !prop.IsBroken && !prop.IsMoving() && prop.gameObject.activeSelf;
-                restedOverGap[i] = resting && WedgeRule.IsOverGap(prop.Body.position, mainDeskBackZ, backDeskFrontZ)
-                    ? restedOverGap[i] + Time.fixedDeltaTime
+                restedOffDesks[i] = resting && !IsOverADesk(prop.Body.position)
+                    ? restedOffDesks[i] + Time.fixedDeltaTime
                     : 0f;
-                if (!WedgeRule.IsStuck(restedOverGap[i], tuning.wedgeStuckSeconds)) continue;
+                if (!WedgeRule.IsStuck(restedOffDesks[i], tuning.wedgeStuckSeconds)) continue;
                 LetThrough(prop);
-                restedOverGap[i] = 0f;
+                letThrough[i] = true;
+                restedOffDesks[i] = 0f;
             }
         }
 
+        private bool IsOverADesk(Vector3 centre) =>
+            WedgeRule.IsOver(centre, DeskTop(LevelDef.MainDesk), mainDeskSize)
+            || (hasBackDesk && WedgeRule.IsOver(centre, BackDeskTop, backDeskSize));
+
         /// <summary>
-        /// Frees a prop wedged against the back desk's top: it passes through that top, tips into the gap and falls to the
-        /// floor, where it breaks as usual. Props are destroyed with their level, so the ignored pairs never outlive it.
+        /// Frees a prop wedged against a desk: it passes through the desks, tips off the edge and falls to the floor,
+        /// where it breaks as usual. Props are destroyed with their level, so the ignored pairs never outlive it.
         /// </summary>
         private void LetThrough(DeskObject prop)
         {
             prop.GetComponentsInChildren(propColliders);
             foreach (var mine in propColliders)
-                foreach (var desk in backDeskColliders)
+                foreach (var desk in deskColliders)
                     Physics.IgnoreCollision(mine, desk);
             prop.Body.WakeUp();
         }

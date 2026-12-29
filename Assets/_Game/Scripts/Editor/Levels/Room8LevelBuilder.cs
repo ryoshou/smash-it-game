@@ -39,14 +39,14 @@ namespace Game.Editor
                 Write("R8_L189", room, 10, N, Room8Layouts.Graveyard()),
                 Write("R8_L190", room, 10, H, Room8Layouts.JackFortress()),
                 Write("R8_L191", room, 7, N, Room8Layouts.Lanterns()),
-                Write("R8_L192", room, 10, N, Room8Layouts.LanternAlley()),
+                Write("R8_L192", room, 5, N, Room8Layouts.LanternAlley()),
                 Write("R8_L193", room, 10, N, Room8Layouts.LanternsBesideTheBackDesk(), backDesk: true),
-                Write("R8_L194", room, 7, N, Room8Layouts.SkullCandles()),
-                Write("R8_L195", room, 7, H, Room8Layouts.HauntedShelf()),
+                Write("R8_L194", room, 5, N, Room8Layouts.SkullCandles()),
+                Write("R8_L195", room, 6, H, Room8Layouts.HauntedShelf()),
                 Write("R8_L196", room, 7, N, Room8Layouts.PumpkinPatch()),
                 Write("R8_L197", room, 10, N, Room8Layouts.TriosOnTheBackDesk(), backDesk: true),
                 Write("R8_L198", room, 5, N, Room8Layouts.Seance()),
-                Write("R8_L199", room, 10, N, Room8Layouts.EverythingHaunted()),
+                Write("R8_L199", room, 8, N, Room8Layouts.EverythingHaunted()),
                 Write("R8_L200", room, 10, H, Room8Layouts.GrandFinale(), backDesk: true),
             };
             EditorUtility.SetDirty(list);

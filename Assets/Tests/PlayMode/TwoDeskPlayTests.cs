@@ -1,4 +1,5 @@
 using System.Collections;
+using Game.Core;
 using Game.Levels;
 using Game.World;
 using NUnit.Framework;
@@ -14,6 +15,7 @@ namespace Game.Tests
         private const float StayPutMetres = 0.01f;
         private const float BackEdgeZ = 0.75f; // the main desk's back edge: the prop starts half over the gap
         private const float PushSpeed = 0.5f;
+        private const float OutermostX = 0.93f; // no level stands a prop further out
         private static readonly PropKind[] PushedBack =
         {
             PropKind.Book, PropKind.Mug, PropKind.CactusPot, PropKind.DeskLamp, PropKind.MilkBottle, PropKind.Candle,
@@ -122,10 +124,7 @@ namespace Game.Tests
         public IEnumerator PropPushedOffTheBackEdge_NeverStaysStuckBetweenTheDesks([ValueSource(nameof(PushedBack))] PropKind kind,
             [Values(-0.3f, 0f, 0.3f)] float x)
         {
-            var level = ScriptableObject.CreateInstance<LevelDef>();
-            level.id = "R1_L01";  // an id the star table knows, so a win here finds its thresholds
-            level.hasBackDesk = true;
-            level.props = new[] { new PropPlacement { kind = kind, basePosition = new Vector3(x, 0f, BackEdgeZ), isTarget = true } };
+            var level = SingleProp(kind, new Vector3(x, 0f, BackEdgeZ), true);
             list.levels = new[] { list.levels[0], list.levels[1], level };
             bootstrap.LoadLevel(2);
             yield return new WaitForFixedUpdate();
@@ -136,6 +135,73 @@ namespace Game.Tests
 
             // Either it fell and cleared, or it never went over and still stands on the main desk.
             Assert.IsTrue(prop.IsCleared || prop.Body.position.z <= BackEdgeZ, $"{kind} is stuck between the desks at {prop.Body.position}");
+        }
+
+        /// <summary>
+        /// The same call for the desk's sides: a tall prop tipped off the edge used to lean between the desk and the room's
+        /// wall, never clear, and lose the round. Poses are where the playtest bot's lost rounds left them.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator PropLeaningBetweenTheDeskAndTheWall_FallsAndClears(
+            [Values(PropKind.WineBottle, PropKind.Thermos, PropKind.KetchupBottle, PropKind.Bread)] PropKind kind,
+            [Values(-1f, 1f)] float side)
+        {
+            var level = SingleProp(kind, Vector3.zero, false);
+            list.levels = new[] { list.levels[0], list.levels[1], level };
+            bootstrap.LoadLevel(2);
+            yield return new WaitForFixedUpdate();
+            var prop = spawner.Spawned[0];
+
+            LeanOnTheWall(prop, side);
+            yield return new WaitForSeconds(4f);
+
+            Assert.IsTrue(prop.IsCleared, $"{kind} is stuck beside the desk at {prop.Body.position}");
+        }
+
+        /// <summary>The round must wait for the drop: it is judged after the same 0.6 s of quiet that frees the prop.</summary>
+        [UnityTest]
+        public IEnumerator LastTargetLeaningOnTheWall_NoShotsLeft_WinsInsteadOfLosing(
+            [Values(PropKind.WineBottle, PropKind.Thermos, PropKind.KetchupBottle)] PropKind kind, [Values(-1f, 1f)] float side)
+        {
+            var level = SingleProp(kind, Vector3.zero, false);
+            list.levels = new[] { list.levels[0], list.levels[1], level };
+            bootstrap.LoadLevel(2);
+            yield return new WaitForFixedUpdate();
+            LeanOnTheWall(spawner.Spawned[0], side);
+            bootstrap.Budget.ResetAttempt(0);
+
+            float deadline = Time.time + 10f;
+            while (bootstrap.State == RoundState.Playing && Time.time < deadline) yield return null;
+
+            Assert.AreEqual(RoundState.Won, bootstrap.State);
+        }
+
+        /// <summary>Foot on the desk's edge, head on the wall.</summary>
+        private static void LeanOnTheWall(DeskObject prop, float side)
+        {
+            prop.Body.position = new Vector3(side * 1.27f, 1.35f, 0.1f);
+            prop.Body.rotation = Quaternion.Euler(0f, 0f, side * -50f);
+        }
+
+        [UnityTest]
+        public IEnumerator PropStandingAtTheDesksSideEdge_IsLeftAlone()
+        {
+            var level = SingleProp(PropKind.Mug, new Vector3(OutermostX, 0f, 0f), false);
+            list.levels = new[] { list.levels[0], list.levels[1], level };
+            bootstrap.LoadLevel(2);
+            yield return new WaitForSeconds(2f);
+
+            Assert.IsFalse(spawner.Spawned[0].IsCleared);
+            Assert.Greater(spawner.Spawned[0].Body.position.y, LevelSpawner.DeskTopY);
+        }
+
+        private static LevelDef SingleProp(PropKind kind, Vector3 basePosition, bool hasBackDesk)
+        {
+            var level = ScriptableObject.CreateInstance<LevelDef>();
+            level.id = "R1_L01";  // an id the star table knows, so a win here finds its thresholds
+            level.hasBackDesk = hasBackDesk;
+            level.props = new[] { new PropPlacement { kind = kind, basePosition = basePosition, isTarget = true } };
+            return level;
         }
 
         [UnityTest]

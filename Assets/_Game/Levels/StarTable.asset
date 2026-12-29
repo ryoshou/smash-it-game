@@ -719,7 +719,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L142
-    fingerprint: d38e880ff1df0a74
+    fingerprint: 692b84899620b3f5
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -969,22 +969,22 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R8_L192
-    fingerprint: 4fcd9dfe922269f9
+    fingerprint: 887562c3f4f68615
     thresholds:
-      threeStarShotsLeft: 5
-      twoStarShotsLeft: 2
+      threeStarShotsLeft: 2
+      twoStarShotsLeft: 1
   - id: R8_L193
     fingerprint: 19a5b54c53673684
     thresholds:
       threeStarShotsLeft: 3
       twoStarShotsLeft: 1
   - id: R8_L194
-    fingerprint: b301f0f68ce8dc0f
+    fingerprint: ef1a7446f5875d56
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R8_L195
-    fingerprint: 5db1c28d936dbf19
+    fingerprint: 9064c3fde2cf82f4
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -1004,7 +1004,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R8_L199
-    fingerprint: 715667c638aa7e67
+    fingerprint: 67060beacd87a3e6
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -1209,7 +1209,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R10_L240
-    fingerprint: 2b10b165720c688a
+    fingerprint: fdf71d014eacfd1f
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -1249,9 +1249,9 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R10_L248
-    fingerprint: 5404d498d54d5a9f
+    fingerprint: d1d6fdb1060baa25
     thresholds:
-      threeStarShotsLeft: 3
+      threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R10_L249
     fingerprint: 4cea80f17538980d

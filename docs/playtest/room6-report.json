@@ -146,10 +146,10 @@
         },
         {
             "id": "R6_L142",
-            "fingerprint": "d38e880ff1df0a74",
+            "fingerprint": "692b84899620b3f5",
             "attempts": 30,
-            "wins": 28,
-            "clearRate": 0.9333333373069763,
+            "wins": 24,
+            "clearRate": 0.800000011920929,
             "medianShotsOnWin": 4.0,
             "band": "normal"
         },

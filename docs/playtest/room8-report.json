@@ -146,10 +146,10 @@
         },
         {
             "id": "R8_L192",
-            "fingerprint": "4fcd9dfe922269f9",
+            "fingerprint": "887562c3f4f68615",
             "attempts": 30,
-            "wins": 24,
-            "clearRate": 0.800000011920929,
+            "wins": 26,
+            "clearRate": 0.8666666746139526,
             "medianShotsOnWin": 5.0,
             "band": "normal"
         },
@@ -164,20 +164,20 @@
         },
         {
             "id": "R8_L194",
-            "fingerprint": "b301f0f68ce8dc0f",
+            "fingerprint": "ef1a7446f5875d56",
             "attempts": 30,
-            "wins": 12,
-            "clearRate": 0.4000000059604645,
-            "medianShotsOnWin": 5.0,
+            "wins": 27,
+            "clearRate": 0.8999999761581421,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {
             "id": "R8_L195",
-            "fingerprint": "5db1c28d936dbf19",
+            "fingerprint": "9064c3fde2cf82f4",
             "attempts": 30,
-            "wins": 10,
-            "clearRate": 0.3333333432674408,
-            "medianShotsOnWin": 6.5,
+            "wins": 6,
+            "clearRate": 0.20000000298023224,
+            "medianShotsOnWin": 5.0,
             "band": "hard"
         },
         {
@@ -209,11 +209,11 @@
         },
         {
             "id": "R8_L199",
-            "fingerprint": "715667c638aa7e67",
+            "fingerprint": "67060beacd87a3e6",
             "attempts": 30,
-            "wins": 25,
-            "clearRate": 0.8333333134651184,
-            "medianShotsOnWin": 8.0,
+            "wins": 12,
+            "clearRate": 0.4000000059604645,
+            "medianShotsOnWin": 7.0,
             "band": "normal"
         },
         {

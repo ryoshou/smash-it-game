@@ -20,12 +20,12 @@
 | R8_L189 | normal | 10 | 0.57 | 8 | yes |
 | R8_L190 | hard | 10 | 0.27 | 9.5 | yes |
 | R8_L191 | normal | 7 | 0.57 | 7 | yes |
-| R8_L192 | normal | 10 | 0.80 | 5 | yes |
+| R8_L192 | normal | 5 | 0.87 | 5 | yes |
 | R8_L193 | normal | 10 | 0.40 | 7 | yes |
-| R8_L194 | normal | 7 | 0.40 | 5 | yes |
-| R8_L195 | hard | 7 | 0.33 | 6.5 | yes |
+| R8_L194 | normal | 5 | 0.90 | 4 | yes |
+| R8_L195 | hard | 6 | 0.20 | 5 | yes |
 | R8_L196 | normal | 7 | 0.83 | 7 | yes |
 | R8_L197 | normal | 10 | 0.87 | 8 | yes |
 | R8_L198 | normal | 5 | 0.70 | 5 | yes |
-| R8_L199 | normal | 10 | 0.83 | 8 | yes |
+| R8_L199 | normal | 8 | 0.40 | 7 | yes |
 | R8_L200 | hard | 10 | 0.30 | 8 | yes |

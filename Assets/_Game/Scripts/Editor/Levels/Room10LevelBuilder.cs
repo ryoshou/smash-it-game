@@ -38,7 +38,7 @@ namespace Game.Editor
                 Write("R10_L237", room, 6, N, Room10Layouts.TinTowers()),
                 Write("R10_L238", room, 14, F, Room10Layouts.TeaParty()),
                 Write("R10_L239", room, 9, N, Room10Layouts.RollsOnTheBackDesk(), backDesk: true),
-                Write("R10_L240", room, 6, H, Room10Layouts.TinPyramid()),
+                Write("R10_L240", room, 5, H, Room10Layouts.TinPyramid()),
                 Write("R10_L241", room, 7, N, Room10Layouts.FlourSacks()),
                 Write("R10_L242", room, 7, N, Room10Layouts.SacksOnGuard()),
                 Write("R10_L243", room, 9, N, Room10Layouts.SacksBesideTheBackDesk(), backDesk: true),
@@ -46,7 +46,7 @@ namespace Game.Editor
                 Write("R10_L245", room, 5, H, Room10Layouts.WeddingCake()),
                 Write("R10_L246", room, 14, F, Room10Layouts.BakeSale()),
                 Write("R10_L247", room, 9, N, Room10Layouts.CupcakesOnTheBackDesk(), backDesk: true),
-                Write("R10_L248", room, 8, N, Room10Layouts.EggsAndBowls()),
+                Write("R10_L248", room, 6, N, Room10Layouts.EggsAndBowls()),
                 Write("R10_L249", room, 8, N, Room10Layouts.EverythingInTheCase()),
                 Write("R10_L250", room, 10, H, Room10Layouts.BakeryFinale(), backDesk: true),
             };

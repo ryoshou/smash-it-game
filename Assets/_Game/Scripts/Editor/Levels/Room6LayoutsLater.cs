@@ -46,12 +46,14 @@ namespace Game.Editor
             Pins(0f, -0.16f)
                 .Concat(MuffinPies(1, -0.66f, -0.38f).Take(2)).Concat(MuffinPies(1, 0.66f, -0.38f).Take(2)).ToArray();
 
-        /// <summary>Wine and bread: a row of bottles at the back, wine glasses before them, loaves laid crosswise in front.</summary>
+        /// <summary>Wine and bread: a row of bottles at the back, wine glasses before them with a cheese stack at each side, loaves laid
+        /// crosswise in front.</summary>
         public static PropPlacement[] WineAndBread() =>
             Row(PropKind.WineBottle, 0.52f, -0.66f, -0.22f, 0.22f, 0.66f)
-                .Concat(Row(PropKind.WineGlass, -0.05f, -0.5f, 0f, 0.5f))
+                .Concat(Row(PropKind.WineGlass, -0.05f, -0.47f, 0f, 0.47f))
                 .Concat(new[] { -0.5f, 0.5f }.Select(x => Treat(PropKind.Bread, x, -0.55f, 0f, 0, 90f)))
-                .Append(Treat(PropKind.Muffin, 0f, -0.55f)).ToArray();
+                .Append(Treat(PropKind.Muffin, 0f, -0.55f))
+                .Concat(new[] { -0.82f, 0.82f }.SelectMany(x => Enumerable.Range(0, 3).Select(i => Treat(PropKind.Cheese, x, -0.05f, i * Cheese)))).ToArray();
 
         /// <summary>Feast: wine and cheese. Bottles at the back, cheese stacks at the sides (apples on two), wine glasses,
         /// waffles with muffins and a muffin pie tower in front.</summary>
