@@ -17,7 +17,7 @@
 | R7_L161 | normal | 6 | 0.63 | 5 | yes |
 | R7_L162 | normal | 8 | 0.63 | 6 | yes |
 | R7_L163 | normal | 10 | 0.47 | 9 | yes |
-| R7_L164 | normal | 5 | 0.67 | 4 | yes |
+| R7_L164 | normal | 5 | 0.47 | 5 | yes |
 | R7_L165 | hard | 6 | 0.17 | 6 | yes |
 | R7_L166 | normal | 6 | 0.63 | 5 | yes |
 | R7_L167 | normal | 5 | 0.40 | 5 | yes |

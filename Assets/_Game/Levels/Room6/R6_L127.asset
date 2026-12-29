@@ -20,97 +20,97 @@ MonoBehaviour:
   backDeskSize: {x: 1.2, y: 0.5}
   props:
   - kind: 32
-    basePosition: {x: -0.6, y: 0, z: -0.3}
+    basePosition: {x: -0.64, y: 0, z: -0.3}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 32
-    basePosition: {x: -0.6, y: 0.19, z: -0.3}
+    basePosition: {x: -0.64, y: 0.19, z: -0.3}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 39
-    basePosition: {x: -0.76, y: 0.38, z: -0.4}
+    basePosition: {x: -0.79999995, y: 0.38, z: -0.4}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.44000003, y: 0.38, z: -0.4}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 1
-    desk: 0
-  - kind: 29
-    basePosition: {x: -0.6, y: 0.38, z: -0.13000001}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 32
-    basePosition: {x: 0.6, y: 0, z: -0.3}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 32
-    basePosition: {x: 0.6, y: 0.19, z: -0.3}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 1
-    desk: 0
-  - kind: 39
-    basePosition: {x: 0.44000003, y: 0.38, z: -0.4}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 39
-    basePosition: {x: 0.76, y: 0.38, z: -0.4}
+    basePosition: {x: -0.48, y: 0.38, z: -0.4}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 29
-    basePosition: {x: 0.6, y: 0.38, z: -0.13000001}
+    basePosition: {x: -0.64, y: 0.38, z: -0.13000001}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 32
-    basePosition: {x: 0, y: 0, z: 0.38}
+    basePosition: {x: 0.64, y: 0, z: -0.3}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 32
-    basePosition: {x: 0, y: 0.19, z: 0.38}
+    basePosition: {x: 0.64, y: 0.19, z: -0.3}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
-  - kind: 32
-    basePosition: {x: 0, y: 0.38, z: 0.38}
+  - kind: 39
+    basePosition: {x: 0.48, y: 0.38, z: -0.4}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.16, y: 0.57, z: 0.28}
-    yawDegrees: 0
-    isTarget: 1
-    variant: 0
-    desk: 0
-  - kind: 39
-    basePosition: {x: 0.16, y: 0.57, z: 0.28}
+    basePosition: {x: 0.79999995, y: 0.38, z: -0.4}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 29
-    basePosition: {x: 0, y: 0.57, z: 0.55}
+    basePosition: {x: 0.64, y: 0.38, z: -0.13000001}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 32
+    basePosition: {x: 0, y: 0, z: 0.4}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 32
+    basePosition: {x: 0, y: 0.19, z: 0.4}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 1
+    desk: 0
+  - kind: 32
+    basePosition: {x: 0, y: 0.38, z: 0.4}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 39
+    basePosition: {x: -0.16, y: 0.57, z: 0.3}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 0
+    desk: 0
+  - kind: 39
+    basePosition: {x: 0.16, y: 0.57, z: 0.3}
+    yawDegrees: 0
+    isTarget: 1
+    variant: 1
+    desk: 0
+  - kind: 29
+    basePosition: {x: 0, y: 0.57, z: 0.57}
     yawDegrees: 0
     isTarget: 1
     variant: 0
@@ -140,13 +140,13 @@ MonoBehaviour:
     variant: 1
     desk: 0
   - kind: 39
-    basePosition: {x: -0.15, y: 0, z: -0.62}
+    basePosition: {x: -0.14, y: 0, z: -0.62}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.15, y: 0, z: -0.62}
+    basePosition: {x: 0.14, y: 0, z: -0.62}
     yawDegrees: 0
     isTarget: 1
     variant: 1
@@ -158,13 +158,13 @@ MonoBehaviour:
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.48, y: 0, z: 0.55}
+    basePosition: {x: -0.5, y: 0, z: 0.55}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.48, y: 0, z: 0.55}
+    basePosition: {x: 0.5, y: 0, z: 0.55}
     yawDegrees: 0
     isTarget: 1
     variant: 1
