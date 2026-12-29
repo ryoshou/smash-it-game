@@ -19,6 +19,8 @@ namespace Game.Tests
 
         [TestCase(4)]
         [TestCase(5)]
+        [TestCase(6)]
+        [TestCase(7)]
         public void Room_SpawnsNoPropInsideAnother(int room)
         {
             string path = GameLevelListBuilder.RoomListPath(room);

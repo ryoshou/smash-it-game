@@ -119,11 +119,11 @@
         },
         {
             "id": "R7_L164",
-            "fingerprint": "99462ad5318fe354",
+            "fingerprint": "f05110cb3017ffca",
             "attempts": 30,
-            "wins": 20,
-            "clearRate": 0.6666666865348816,
-            "medianShotsOnWin": 4.0,
+            "wins": 14,
+            "clearRate": 0.46666666865348816,
+            "medianShotsOnWin": 5.0,
             "band": "normal"
         },
         {

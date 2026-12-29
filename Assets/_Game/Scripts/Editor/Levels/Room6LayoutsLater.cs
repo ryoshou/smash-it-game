@@ -10,13 +10,14 @@ namespace Game.Editor
     /// </summary>
     internal static partial class Room6Layouts
     {
+        private const float PinRow = 0.35f; // with the 0.44 pitch, bottles (0.41 across) stand just clear of each other
 
         /// <summary>Six bottles as bowling pins: one in front, then two, then three, tip towards the player.</summary>
         internal static System.Collections.Generic.IEnumerable<PropPlacement> Pins(float x, float z, float pitch = 0.44f)
         {
             yield return Treat(PropKind.WineBottle, x, z);
-            for (int i = 0; i < 2; i++) yield return Treat(PropKind.WineBottle, x + (i - 0.5f) * pitch, z + 0.34f);
-            for (int i = 0; i < 3; i++) yield return Treat(PropKind.WineBottle, x + (i - 1f) * pitch, z + 0.68f);
+            for (int i = 0; i < 2; i++) yield return Treat(PropKind.WineBottle, x + (i - 0.5f) * pitch, z + PinRow);
+            for (int i = 0; i < 3; i++) yield return Treat(PropKind.WineBottle, x + (i - 1f) * pitch, z + 2f * PinRow);
         }
 
         /// <summary>Feast: the garden party. Pie towers with muffins, croissants and cupcakes round them, apples down the front.</summary>
@@ -38,11 +39,11 @@ namespace Game.Editor
             Row(PropKind.Thermos, -0.15f, -0.68f, 0f, 0.68f)
                 .Concat(MuffinPies(2, -0.42f, 0.45f)).Concat(MuffinPies(2, 0.42f, 0.45f))
                 .Concat(Row(PropKind.Muffin, -0.55f, -0.85f, 0.85f))
-                .Concat(Row(PropKind.Cupcake, 0.62f, -0.85f, 0.85f)).Append(Treat(PropKind.Muffin, 0f, -0.6f)).ToArray();
+                .Concat(Row(PropKind.Cupcake, 0.62f, -0.87f, 0.87f)).Append(Treat(PropKind.Muffin, 0f, -0.6f)).ToArray();
 
         /// <summary>New: the wine bottle. Bottles set up like bowling pins; pies of muffins at the sides.</summary>
         public static PropPlacement[] BottleBowling() =>
-            Pins(0f, -0.15f)
+            Pins(0f, -0.16f)
                 .Concat(MuffinPies(1, -0.66f, -0.38f).Take(2)).Concat(MuffinPies(1, 0.66f, -0.38f).Take(2)).ToArray();
 
         /// <summary>Wine and bread: a row of bottles at the back, wine glasses before them, loaves laid crosswise in front.</summary>
@@ -70,11 +71,12 @@ namespace Game.Editor
                 .Concat(MuffinPies(1, 0f, 0.2f))
                 .Concat(Row(PropKind.Muffin, -0.4f, -0.3f, 0.3f)).ToArray();
 
-        /// <summary>Hard: a line of bottles shields a waffle tower and two muffin pies at the back.</summary>
+        /// <summary>Hard: a zigzag of bottles shields a waffle and two muffin pies at the back; a muffin in each front corner.</summary>
         public static PropPlacement[] BottleWall() =>
-            Row(PropKind.WineBottle, -0.2f, -0.8f, -0.4f, 0f, 0.4f, 0.8f)
-                .Concat(Waffles(2, 0f, 0.5f)).Append(Treat(PropKind.Muffin, 0f, 0.5f, 2f * WaffleStack))
-                .Concat(MuffinPies(2, -0.6f, 0.38f)).Concat(MuffinPies(2, 0.6f, 0.38f)).ToArray();
+            Row(PropKind.WineBottle, -0.2f, -0.72f, 0f, 0.72f).Concat(Row(PropKind.WineBottle, -0.42f, -0.36f, 0.36f)) // zigzag: clear of each other and of the desk's sides
+                .Concat(Waffles(1, 0f, 0.5f))
+                .Concat(MuffinPies(2, -0.6f, 0.38f)).Concat(MuffinPies(2, 0.6f, 0.38f))
+                .Concat(Row(PropKind.Muffin, -0.58f, -0.82f, 0.82f)).ToArray();
 
         /// <summary>New: the picnic basket. Two baskets as platforms, a pie of muffins on each; waffles in front.</summary>
         public static PropPlacement[] PicnicBaskets() =>
@@ -92,25 +94,26 @@ namespace Game.Editor
 
         /// <summary>Feast: the grand picnic. Two baskets topped with muffin pies, waffles, croissants and cupcakes.</summary>
         public static PropPlacement[] GrandPicnic() =>
-            new[] { -0.52f, 0.52f }.SelectMany(x => new[] { Treat(PropKind.PicnicBasket, x, 0.38f), Treat(PropKind.Pie, x, 0.38f, PicnicBasket) }
+            new[] { -0.545f, 0.545f }.SelectMany(x => new[] { Treat(PropKind.PicnicBasket, x, 0.38f), Treat(PropKind.Pie, x, 0.38f, PicnicBasket) }
                     .Concat(On(PropKind.Muffin, x, 0.38f, PicnicBasket + Pie, ThreeOnPie)))
-                .Concat(new[] { -0.72f, -0.24f, 0.24f, 0.72f }.SelectMany(x => Waffles(1, x, -0.25f).Append(Treat(PropKind.Muffin, x, -0.25f, WaffleStack))))
+                .Concat(new[] { -0.6f, -0.2f, 0.2f, 0.6f }.SelectMany(x => Waffles(1, x, -0.25f).Append(Treat(PropKind.Muffin, x, -0.25f, WaffleStack))))
                 .Concat(Row(PropKind.Croissant, -0.6f, -0.75f, -0.25f, 0.25f, 0.75f))
-                .Concat(Row(PropKind.Cupcake, 0.05f, -0.84f, 0f, 0.84f)).ToArray();
+                .Append(Treat(PropKind.Cupcake, 0f, 0.05f)).Concat(Row(PropKind.Cupcake, -0.25f, -0.9f, 0.9f)).ToArray();
 
         /// <summary>Everything in the garden: a bottle triangle, a basket, a pie bridge and waffles.</summary>
         public static PropPlacement[] EverythingGarden() =>
-            Pins(-0.5f, 0.0f, 0.3f).Take(3)
-                .Concat(new[] { Treat(PropKind.PicnicBasket, 0.5f, 0.4f), Treat(PropKind.Muffin, 0.5f, 0.4f, PicnicBasket) })
+            Pins(-0.58f, 0f).Take(3)
+                .Concat(new[] { Treat(PropKind.PicnicBasket, 0.52f, 0.4f), Treat(PropKind.Muffin, 0.52f, 0.4f, PicnicBasket) })
                 .Concat(PieBridge(0f, -0.35f, PropKind.Muffin, 2))
                 .Concat(Waffles(2, 0.78f, -0.3f))
-                .Concat(Row(PropKind.Cupcake, 0.62f, -0.15f, 0.15f)).ToArray();
+                .Append(Treat(PropKind.Cupcake, -0.04f, 0.35f)).Append(Treat(PropKind.Cupcake, -0.04f, 0.62f, 0f, 1))
+                .Append(Treat(PropKind.Cupcake, 0.46f, -0.55f, 0f, 2)).ToArray();
 
         /// <summary>Hard, the room finale on two desks: muffins and waffles across the back desk, bottle pins at the main
         /// desk's sides, a muffin pie tower in the middle.</summary>
         public static PropPlacement[] GardenFinale() =>
             new[] { -0.4f, 0f, 0.4f }.SelectMany(x => new[] { Treat(PropKind.WaffleStack, x, 0f), Treat(PropKind.Muffin, x, 0f, WaffleStack) }).Select(OnBack)
-                .Concat(new[] { -0.8f, 0.8f }.SelectMany(x => new[] { Treat(PropKind.WineBottle, x, 0.5f), Treat(PropKind.WineBottle, x, 0.1f) }))
+                .Concat(new[] { -0.8f, 0.8f }.SelectMany(x => new[] { Treat(PropKind.WineBottle, x, 0.52f), Treat(PropKind.WineBottle, x, 0.1f) }))
                 .Concat(MuffinPies(2, 0f, -0.2f)).ToArray();
     }
 }

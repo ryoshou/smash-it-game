@@ -19,7 +19,7 @@ namespace Game.Editor
         /// <summary>Two S-curves of dominoes, a pawn waiting at each end.</summary>
         public static PropPlacement[] DominoCurves() =>
             SCurve(-0.5f, 0.22f, 7).Concat(SCurve(0.5f, -0.22f, 7))
-                .Concat(Row(PropKind.Pawn, 0.68f, -0.5f, 0.5f)).Concat(Row(PropKind.Pawn, 0f, -0.88f, 0.88f)).ToArray();
+                .Concat(Row(PropKind.Pawn, 0.65f, -0.36f, 0.36f)).Concat(Row(PropKind.Pawn, 0f, -0.88f, 0.88f)).ToArray();
 
         /// <summary>Hard: a line of pawns guards three dice towers.</summary>
         public static PropPlacement[] PawnGuard() =>

@@ -644,22 +644,22 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L127
-    fingerprint: 6031f7763295790b
+    fingerprint: 56ccaeca8efee2ea
     thresholds:
       threeStarShotsLeft: 7
       twoStarShotsLeft: 3
   - id: R6_L128
-    fingerprint: 1300a2b3e705cda5
+    fingerprint: be8833755c5f5c85
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L129
-    fingerprint: e01538e68a7bd12b
+    fingerprint: 122dc22a0fff0afb
     thresholds:
-      threeStarShotsLeft: 3
-      twoStarShotsLeft: 1
+      threeStarShotsLeft: 5
+      twoStarShotsLeft: 2
   - id: R6_L130
-    fingerprint: f4de74d48065e441
+    fingerprint: 3ce04d6d5e222dd9
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -674,9 +674,9 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L133
-    fingerprint: 56d2e8a8e34d9edf
+    fingerprint: 53f00cbd4d5e2a39
     thresholds:
-      threeStarShotsLeft: 7
+      threeStarShotsLeft: 6
       twoStarShotsLeft: 3
   - id: R6_L134
     fingerprint: fd10df2a57ae9715
@@ -694,7 +694,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L137
-    fingerprint: 22cdc93aaaab8430
+    fingerprint: 3aa90edef0f87c4a
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -709,12 +709,12 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L140
-    fingerprint: fd28c82871264118
+    fingerprint: 8941f9ad64abf740
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L141
-    fingerprint: 6f798354d7e9ef7c
+    fingerprint: 35e16f94d7f16bc0
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -734,7 +734,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L145
-    fingerprint: b8d9c096190fca83
+    fingerprint: 72ed4f8a3ff00734
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -749,17 +749,17 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L148
-    fingerprint: 39134304cd319769
+    fingerprint: 3a6f235880c91753
     thresholds:
       threeStarShotsLeft: 8
       twoStarShotsLeft: 4
   - id: R6_L149
-    fingerprint: 59e3047162c632b4
+    fingerprint: 553402e80eec65f4
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R6_L150
-    fingerprint: 3357bc230cef0453
+    fingerprint: 7611f5db990b22b7
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
@@ -829,7 +829,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R7_L164
-    fingerprint: 99462ad5318fe354
+    fingerprint: f05110cb3017ffca
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1

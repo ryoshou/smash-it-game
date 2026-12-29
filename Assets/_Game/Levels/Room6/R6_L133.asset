@@ -20,175 +20,175 @@ MonoBehaviour:
   backDeskSize: {x: 1.2, y: 0.5}
   props:
   - kind: 34
-    basePosition: {x: -0.72, y: 0, z: -0.3}
+    basePosition: {x: -0.72, y: 0, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 34
-    basePosition: {x: -0.72, y: 0.258, z: -0.3}
+    basePosition: {x: -0.72, y: 0.258, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.72, y: 0.516, z: -0.3}
+    basePosition: {x: -0.72, y: 0.516, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 34
-    basePosition: {x: -0.24, y: 0, z: -0.3}
+    basePosition: {x: -0.24, y: 0, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 34
-    basePosition: {x: -0.24, y: 0.258, z: -0.3}
+    basePosition: {x: -0.24, y: 0.258, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.24, y: 0.516, z: -0.3}
+    basePosition: {x: -0.24, y: 0.516, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 34
-    basePosition: {x: 0.24, y: 0, z: -0.3}
+    basePosition: {x: 0.24, y: 0, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 34
-    basePosition: {x: 0.24, y: 0.258, z: -0.3}
+    basePosition: {x: 0.24, y: 0.258, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.24, y: 0.516, z: -0.3}
+    basePosition: {x: 0.24, y: 0.516, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 34
-    basePosition: {x: 0.72, y: 0, z: -0.3}
+    basePosition: {x: 0.72, y: 0, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 34
-    basePosition: {x: 0.72, y: 0.258, z: -0.3}
+    basePosition: {x: 0.72, y: 0.258, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.72, y: 0.516, z: -0.3}
+    basePosition: {x: 0.72, y: 0.516, z: -0.37}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 32
-    basePosition: {x: -0.55, y: 0, z: 0.4}
+    basePosition: {x: -0.55, y: 0, z: 0.405}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.71000004, y: 0.19, z: 0.3}
+    basePosition: {x: -0.71000004, y: 0.19, z: 0.305}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: -0.39000002, y: 0.19, z: 0.3}
+    basePosition: {x: -0.39000002, y: 0.19, z: 0.305}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 29
-    basePosition: {x: -0.55, y: 0.19, z: 0.57}
+    basePosition: {x: -0.55, y: 0.19, z: 0.575}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 32
-    basePosition: {x: 0.55, y: 0, z: 0.4}
+    basePosition: {x: 0.55, y: 0, z: 0.405}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.39000002, y: 0.19, z: 0.3}
+    basePosition: {x: 0.39000002, y: 0.19, z: 0.305}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 39
-    basePosition: {x: 0.71000004, y: 0.19, z: 0.3}
+    basePosition: {x: 0.71000004, y: 0.19, z: 0.305}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 29
-    basePosition: {x: 0.55, y: 0.19, z: 0.57}
+    basePosition: {x: 0.55, y: 0.19, z: 0.575}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 30
-    basePosition: {x: -0.75, y: 0, z: 0.05}
+    basePosition: {x: -0.75, y: 0, z: -0.055}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 30
-    basePosition: {x: -0.25, y: 0, z: 0.05}
+    basePosition: {x: -0.25, y: 0, z: -0.055}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 30
-    basePosition: {x: 0.25, y: 0, z: 0.05}
+    basePosition: {x: 0.25, y: 0, z: -0.055}
     yawDegrees: 0
     isTarget: 1
     variant: 2
     desk: 0
   - kind: 30
-    basePosition: {x: 0.75, y: 0, z: 0.05}
+    basePosition: {x: 0.75, y: 0, z: -0.055}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 29
-    basePosition: {x: -0.12, y: 0, z: 0.62}
+    basePosition: {x: -0.1, y: 0, z: 0.62}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 29
-    basePosition: {x: 0.12, y: 0, z: 0.62}
+    basePosition: {x: 0.1, y: 0, z: 0.62}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 29
-    basePosition: {x: -0.48, y: 0, z: -0.62}
+    basePosition: {x: -0.48, y: 0, z: -0.66}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 29
-    basePosition: {x: 0, y: 0, z: -0.62}
+    basePosition: {x: 0, y: 0, z: -0.66}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 29
-    basePosition: {x: 0.48, y: 0, z: -0.62}
+    basePosition: {x: 0.48, y: 0, z: -0.66}
     yawDegrees: 0
     isTarget: 1
     variant: 2
