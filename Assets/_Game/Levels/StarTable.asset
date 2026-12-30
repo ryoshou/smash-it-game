@@ -774,7 +774,7 @@ MonoBehaviour:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1
   - id: R7_L153
-    fingerprint: 0a1255d9d08cffa5
+    fingerprint: 1c93808525f6d64a
     thresholds:
       threeStarShotsLeft: 2
       twoStarShotsLeft: 1

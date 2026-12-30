@@ -20,11 +20,11 @@
         },
         {
             "id": "R7_L153",
-            "fingerprint": "0a1255d9d08cffa5",
+            "fingerprint": "1c93808525f6d64a",
             "attempts": 30,
             "wins": 26,
             "clearRate": 0.8666666746139526,
-            "medianShotsOnWin": 4.5,
+            "medianShotsOnWin": 4.0,
             "band": "normal"
         },
         {

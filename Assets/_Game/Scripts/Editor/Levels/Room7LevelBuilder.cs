@@ -25,7 +25,7 @@ namespace Game.Editor
             {
                 Write("R7_L151", room, 5, N, Room7Layouts.DicePyramids()),
                 Write("R7_L152", room, 8, N, Room7Layouts.DiceTowers()),
-                Write("R7_L153", room, 6, N, Room7Layouts.DominoLanes()),
+                Write("R7_L153", room, 5, N, Room7Layouts.DominoLanes()),
                 Write("R7_L154", room, 9, N, Room7Layouts.DiceOnTheBackDesk(), backDesk: true),
                 Write("R7_L155", room, 5, H, Room7Layouts.DominoWallTowers()),
                 Write("R7_L156", room, 6, N, Room7Layouts.MeepleRanks()),
