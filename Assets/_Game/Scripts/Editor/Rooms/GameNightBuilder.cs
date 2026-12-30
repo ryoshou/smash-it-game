@@ -29,6 +29,10 @@ namespace Game.Editor
         private const float ChairScale = 0.75f;
         private const float RugScale = 0.8f;
         private const float FlagScale = 0.3f;
+        private const float FlagDx = 0.145f;
+        private const float FlagDz = -0.4f;
+        private const float FacingTheRoom = 180f; // KayKit furniture is modelled facing the back wall
+        private const float CouchX = 0.05f;       // its right arm stays clear of the lamp's foot
         private const float CabinetZ = 2.4f;
         private const float LampZ = 2.9f;
         private const float ChairZ = 1.7f;
@@ -41,12 +45,14 @@ namespace Game.Editor
             RoomKit.PlaceDesk(root, "Generated/GameNightDesk.fbx", TinyTreats);
 
             RoomKit.PlaceRug(root, Furniture + "rug_oval_A.fbx", KayKit, new Vector3(0f, 0.002f, 0.3f), RugScale);
-            // The couch against the back wall under the window; a cabinet side-on at the left with a flag on it.
-            RoomKit.Solid(RoomKit.FlushBackWall(RoomKit.Place(root, Furniture + "couch_pillows.fbx", KayKit, Vector3.zero, 0f, CouchScale), 0.35f));
+            // The couch with its back to the wall, facing the table; a cabinet side-on at the left with a flag on it.
+            RoomKit.Solid(RoomKit.FlushBackWall(
+                RoomKit.Place(root, Furniture + "couch_pillows.fbx", KayKit, Vector3.zero, FacingTheRoom, CouchScale), CouchX));
             var cabinet = RoomKit.Solid(RoomKit.FlushSideWall(
                 RoomKit.Place(root, Furniture + "cabinet_medium_decorated.fbx", KayKit, Vector3.zero, 90f, CabinetScale), -1f, CabinetZ));
-            // One flag: the cabinet's top has a frame, a book and a potted cactus, and only this spot is clear and flat.
-            RoomKit.OnTopOf(root, cabinet, Pieces + "flag_A_red.fbx", BoardGame, 0f, -0.2f, 90f, FlagScale);
+            // One flag, its cloth square to the player: the cabinet's top has a frame, a book and a potted cactus, and only
+            // this corner in front of the frame has room for the flag's whole foot.
+            RoomKit.OnTopOf(root, cabinet, Pieces + "flag_A_red.fbx", BoardGame, FlagDx, FlagDz, 180f, FlagScale);
             // A standing lamp in the back-right corner, a chair turned to the table on the right.
             RoomKit.Solid(RoomKit.FlushSideWall(RoomKit.Place(root, Furniture + "lamp_standing.fbx", KayKit, Vector3.zero, 0f, LampScale), 1f, LampZ));
             RoomKit.Solid(RoomKit.FlushSideWall(RoomKit.Place(root, Furniture + "chair_A_wood.fbx", KayKit, Vector3.zero, -90f, ChairScale), 1f, ChairZ));
