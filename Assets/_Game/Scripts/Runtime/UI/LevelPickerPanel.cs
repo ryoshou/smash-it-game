@@ -67,6 +67,9 @@ namespace Game.UI
 
         public void Hide() => gameObject.SetActive(false);
 
+        /// <summary>The phone's Back: the same as tapping Back.</summary>
+        public void GoBack() => backButton.onClick.Invoke();
+
         private void ShowCell(int i, PickerCell cell, Action<PickerCell> onPick)
         {
             numbers[i].text = cell.Number.ToString();
