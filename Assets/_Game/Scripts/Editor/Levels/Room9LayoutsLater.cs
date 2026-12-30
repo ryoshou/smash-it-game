@@ -50,7 +50,7 @@ namespace Game.Editor
         /// <summary>Hard: the big order, two towers of pots topped with soup, a spice pyramid between, menus in front.</summary>
         public static PropPlacement[] BigOrder() =>
             new[] { -0.62f, 0.62f }.SelectMany(x => Stack(PropKind.StockPot, StockPot, 2, x, 0.3f).Append(P(PropKind.SoupBowl, x, 0.3f, 2 * StockPot)))
-                .Concat(Pyramid(PropKind.SpiceJar, SpiceJar, JarPitch, 2, 0f, -0.1f))
+                .Concat(Pyramid(PropKind.SpiceJar, SpiceJar, JarPitch, 2, 0f, -0.11f))
                 .Concat(Row(PropKind.MenuCard, -0.5f, -0.6f, -0.2f, 0.2f, 0.6f)).Concat(Row(PropKind.Mustard, -0.5f, -0.9f, 0.9f)).ToArray();
 
         /// <summary>The milkshake bar: paper cups along the back, mugs in the middle, mustard and a soup bowl in front.</summary>
@@ -84,8 +84,8 @@ namespace Game.Editor
         public static PropPlacement[] DinerFinale() =>
             new[]
                 {
-                    P(PropKind.Mustard, -0.45f, -0.1f), P(PropKind.SpiceJar, -0.15f, -0.1f), P(PropKind.SpiceJar, 0.15f, -0.1f, 0f, 1),
-                    P(PropKind.Mustard, 0.45f, -0.1f), P(PropKind.MenuCard, -0.3f, 0.14f), P(PropKind.MenuCard, 0.3f, 0.14f),
+                    P(PropKind.Mustard, -0.45f, -0.1f), P(PropKind.SpiceJar, -0.155f, -0.1f), P(PropKind.SpiceJar, 0.155f, -0.1f, 0f, 1),
+                    P(PropKind.Mustard, 0.45f, -0.1f), P(PropKind.MenuCard, -0.3f, 0.15f), P(PropKind.MenuCard, 0.3f, 0.15f),
                 }.Select(OnBack)
                 .Concat(new[] { -0.7f, 0.7f }.SelectMany(x => new[] { P(PropKind.StockPot, x, 0.3f), P(PropKind.SoupBowl, x, 0.3f, StockPot) }))
                 .Concat(Row(PropKind.SpiceJar, -0.3f, -0.25f, 0.25f))

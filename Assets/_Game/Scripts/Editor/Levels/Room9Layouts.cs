@@ -35,7 +35,7 @@ namespace Game.Editor
 
         /// <summary>Spice jars along the back desk; ketchup at the main desk's sides, mugs and cans between.</summary>
         public static PropPlacement[] SpicesOnTheBackDesk() =>
-            Row(PropKind.SpiceJar, 0f, -0.45f, -0.15f, 0.15f, 0.45f).Select(OnBack)
+            Row(PropKind.SpiceJar, 0f, -0.465f, -0.155f, 0.155f, 0.465f).Select(OnBack)
                 .Concat(Row(PropKind.KetchupBottle, 0.3f, -0.8f, 0.8f))
                 .Concat(Row(PropKind.Mug, -0.2f, -0.3f, 0.3f))
                 .Concat(Row(PropKind.DrinkCan, -0.35f, -0.8f, 0.8f)).ToArray();

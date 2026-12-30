@@ -17,7 +17,6 @@ namespace Game.Tests
         private static readonly string[] WaitingForANewLayout =
         {
             "R2_L31", "R2_L41",
-            "R8_L176", "R8_L178", "R8_L180", "R8_L186", "R8_L190", "R8_L192", "R8_L200",
             "R12_L285", "R12_L299",
         };
 
