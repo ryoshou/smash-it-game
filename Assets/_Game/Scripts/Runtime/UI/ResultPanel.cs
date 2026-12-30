@@ -103,6 +103,9 @@ namespace Game.UI
 
         public void Hide() => gameObject.SetActive(false);
 
+        /// <summary>The phone's Back: the same as tapping Home.</summary>
+        public void GoBack() => homeButton.onClick.Invoke();
+
         /// <summary>The "watch an ad to double these stars" button on a win. One tap at a time: it stays busy until the
         /// offer is shown again or hidden.</summary>
         public void ShowDoubleOffer(int added, Action onWatch)

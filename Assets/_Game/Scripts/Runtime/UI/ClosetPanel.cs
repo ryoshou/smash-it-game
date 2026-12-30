@@ -115,6 +115,9 @@ namespace Game.UI
 
         public void Hide() => gameObject.SetActive(false);
 
+        /// <summary>The phone's Back: Cancel while the buy question is up, otherwise Close.</summary>
+        public void GoBack() => (confirmRoot.activeSelf ? confirmNo : closeButton).onClick.Invoke();
+
         /// <summary>Shows the save again (after a buy, a wear or taking the hat off): the worn items are on show and the
         /// panel takes taps again.</summary>
         public void Refresh(SaveData data)

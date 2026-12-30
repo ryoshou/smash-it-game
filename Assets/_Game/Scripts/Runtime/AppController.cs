@@ -56,6 +56,7 @@ namespace Game
         private readonly PickerReplay replay = new PickerReplay();
         private bool unlockAllSets;
         private AppFlow flow;
+        private BackNavigation back;
         private AdPacing pacing;
         private float splashEndsAt;
         private Func<float> clock = () => Time.unscaledTime;
@@ -64,6 +65,10 @@ namespace Game
         private float winPanelAt;
 
         public AppScreen Screen => flow.Screen;
+
+        /// <summary>Android's Back: one step back from what is on top. An ad or the permission dialog owns its own Back.</summary>
+        public BackAction GoBack() =>
+            IsAdShowing || reminders.IsPermissionPending ? BackAction.None : back.GoBack();
 
         /// <summary>Tests drive ad pacing time; the session (and the last-ad time) restarts at clock().</summary>
         public void SetClockForTest(Func<float> testClock)
@@ -160,6 +165,7 @@ namespace Game
             flow = new AppFlow(!profile.Data.firstRunDone);
             pacing = new AdPacing(config, clock());
             flow.Changed += OnScreenChanged;
+            back = new BackNavigation(flow, roomMap, levelPicker, pause, closetPanel, resultPanel);
 
             hud.Bind(strings, () => flow.Pause());
             resultPanel.Bind(strings, config.starFillSeconds);
@@ -244,6 +250,7 @@ namespace Game
                 if (bootstrap.Events != null) bootstrap.Events.Fired -= OnFired;
             }
             if (ads != null) ads.ConsentResolved -= OnConsentResolved;
+            back?.Dispose();
             Time.timeScale = 1f;
         }
 
@@ -279,6 +286,7 @@ namespace Game
         private void Update()
         {
             reminders.Tick();
+            if (back.WasPressed) GoBack();
             if (flow.Screen == AppScreen.Splash && Time.unscaledTime >= splashEndsAt) flow.SplashDone();
             // Held while paused; real time, so a test clock can't stall it.
             if (isWinPanelDue && flow.Screen == AppScreen.Playing && Time.unscaledTime >= winPanelAt) ShowWin();

@@ -103,6 +103,9 @@ namespace Game.UI
 
         public void Hide() => gameObject.SetActive(false);
 
+        /// <summary>The phone's Back: the same as tapping Resume (Close, in settings).</summary>
+        public void GoBack() => resumeButton.onClick.Invoke();
+
         private static void Listen(Button button, Action onClick)
         {
             button.onClick.RemoveAllListeners();

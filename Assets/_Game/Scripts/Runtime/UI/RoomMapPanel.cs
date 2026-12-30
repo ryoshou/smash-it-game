@@ -71,6 +71,9 @@ namespace Game.UI
 
         public void Hide() => gameObject.SetActive(false);
 
+        /// <summary>The phone's Back: the same as tapping Back.</summary>
+        public void GoBack() => backButton.onClick.Invoke();
+
         /// <summary>Scrolls the list so card `index` sits in the middle of the viewport, clamped to the list's ends.</summary>
         private void ScrollToCard(int index)
         {
