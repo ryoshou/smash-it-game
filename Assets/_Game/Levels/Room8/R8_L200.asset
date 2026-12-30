@@ -56,25 +56,25 @@ MonoBehaviour:
     variant: 0
     desk: 1
   - kind: 45
-    basePosition: {x: -0.64, y: 0, z: 0}
+    basePosition: {x: -0.66, y: 0, z: 0}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 45
-    basePosition: {x: 0.64, y: 0, z: 0}
+    basePosition: {x: 0.66, y: 0, z: 0}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 47
-    basePosition: {x: -0.24, y: 0, z: 0.35}
+    basePosition: {x: -0.23, y: 0, z: 0.35}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 47
-    basePosition: {x: 0.24, y: 0, z: 0.35}
+    basePosition: {x: 0.23, y: 0, z: 0.35}
     yawDegrees: 0
     isTarget: 1
     variant: 1

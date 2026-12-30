@@ -25,19 +25,19 @@ namespace Game.Editor
 
         /// <summary>Hard: a front line of jack-o'-lanterns on books shields a skull on a book plinth and two candle trios.</summary>
         public static PropPlacement[] JackFortress() =>
-            CrownedJack(-0.66f, -0.25f).Concat(CrownedJack(0f, -0.25f, 1)).Concat(CrownedJack(0.66f, -0.25f))
+            CrownedJack(-JackPitch, -0.17f).Concat(CrownedJack(0f, -0.17f, 1)).Concat(CrownedJack(JackPitch, -0.17f)) // any nearer and the screen edge cuts the outer two
                 .Concat(OnBooks(PropKind.Skull, 2, 0f, 0.5f)) // one footprint: a pyramid's front skull overlapped the jacks
-                .Concat(Row(PropKind.CandleTrio, 0.55f, -0.75f, 0.75f)).Concat(Row(PropKind.Candle, 0.2f, -0.88f, 0.88f)).ToArray();
+                .Concat(Row(PropKind.CandleTrio, 0.55f, -0.75f, 0.75f)).Concat(Row(PropKind.Candle, 0.24f, -0.88f, 0.88f)).ToArray();
 
         /// <summary>New: the lantern. Four lanterns along the back, a pumpkin pyramid and candles in front.</summary>
         public static PropPlacement[] Lanterns() =>
             Row(PropKind.Lantern, 0.45f, -0.75f, -0.25f, 0.25f, 0.75f)
-                .Concat(Pumpkins(2, 0f, -0.2f)).Concat(Row(PropKind.Candle, -0.25f, -0.75f, -0.5f, 0.5f, 0.75f)).ToArray();
+                .Concat(Pumpkins(2, 0f, -0.28f)).Concat(Row(PropKind.Candle, -0.25f, -0.75f, -0.5f, 0.5f, 0.75f)).ToArray();
 
         /// <summary>Lantern alley: lanterns down both sides, skulls and pumpkins in the middle.</summary>
         public static PropPlacement[] LanternAlley() =>
-            new[] { -0.78f, 0.78f }.SelectMany(x => new[] { Spook(PropKind.Lantern, x, 0.45f), Spook(PropKind.Lantern, x, 0f), Spook(PropKind.Lantern, x, -0.45f) })
-                .Concat(Row(PropKind.Skull, 0.4f, -0.25f, 0.25f)).Append(Spook(PropKind.Pumpkin, 0f, 0f))
+            new[] { -0.78f, 0.78f }.SelectMany(x => new[] { Spook(PropKind.Lantern, x, 0.49f), Spook(PropKind.Lantern, x, 0f), Spook(PropKind.Lantern, x, -0.49f) })
+                .Concat(Row(PropKind.Skull, 0.43f, -0.25f, 0.25f)).Append(Spook(PropKind.Pumpkin, 0f, 0f))
                 .Concat(Row(PropKind.Pumpkin, -0.55f, -0.2f, 0.2f)).ToArray();
 
         /// <summary>Candles on the back desk; lanterns at the main desk's sides, a pumpkin pyramid between.</summary>
@@ -48,9 +48,9 @@ namespace Game.Editor
 
         /// <summary>New: the skull candle. Skull candles along the back, lanterns at the ends, pumpkins in front.</summary>
         public static PropPlacement[] SkullCandles() =>
-            Row(PropKind.SkullCandle, 0.45f, -0.5f, 0f, 0.5f).Concat(Row(PropKind.Lantern, 0.45f, -0.85f, 0.85f))
+            Row(PropKind.SkullCandle, 0.45f, -0.43f, 0f, 0.43f).Concat(Row(PropKind.Lantern, 0.45f, -0.85f, 0.85f))
                 .Concat(Row(PropKind.SkullCandle, 0f, -0.7f, -0.25f, 0.25f, 0.7f))
-                .Concat(Row(PropKind.Pumpkin, -0.4f, -0.6f, 0f, 0.6f)).ToArray();
+                .Concat(Row(PropKind.Pumpkin, -0.42f, -0.6f, 0f, 0.6f)).ToArray();
 
         /// <summary>Hard: the haunted shelf, skull candles on book plinths, a line of lanterns guarding them.</summary>
         public static PropPlacement[] HauntedShelf() =>
@@ -76,7 +76,7 @@ namespace Game.Editor
                 {
                     float angle = i * UnityEngine.Mathf.PI / 4f;
                     var kind = i % 2 == 0 ? PropKind.SkullCandle : PropKind.CandleTrio;
-                    return Spook(kind, 0.62f * UnityEngine.Mathf.Sin(angle), 0.1f + 0.52f * UnityEngine.Mathf.Cos(angle));
+                    return Spook(kind, 0.62f * UnityEngine.Mathf.Sin(angle), 0.1f + 0.535f * UnityEngine.Mathf.Cos(angle));
                 })).ToArray();
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Game.Editor
         public static PropPlacement[] EverythingHaunted() =>
             CrownedJack(0f, 0.45f)
                 .Concat(Row(PropKind.Lantern, 0.45f, -0.75f, 0.75f))
-                .Concat(OnBooks(PropKind.Skull, 1, -0.62f, 0f)).Concat(OnBooks(PropKind.Pumpkin, 1, 0.62f, 0f))
+                .Concat(OnBooks(PropKind.Skull, 1, -0.62f, -0.02f)).Concat(OnBooks(PropKind.Pumpkin, 1, 0.62f, -0.02f))
                 .Concat(Row(PropKind.CandleTrio, -0.5f, -0.78f, 0.78f))
                 .Append(Spook(PropKind.SkullCandle, -0.3f, -0.53f)).Append(Spook(PropKind.Pumpkin, 0.3f, -0.53f)).ToArray();
 
@@ -101,8 +101,8 @@ namespace Game.Editor
                     Spook(PropKind.Keycap1u, -0.4f, -0.13f), Spook(PropKind.Donut, 0f, -0.13f), Spook(PropKind.Candle, 0.4f, -0.13f),
                     Spook(PropKind.Apple, -0.4f, 0.13f), Spook(PropKind.SodaCan, 0f, 0.13f), Spook(PropKind.Muffin, 0.4f, 0.13f),
                 }.Select(OnBack)
-                .Concat(new[] { Spook(PropKind.Pumpkin, -0.64f, 0f), Spook(PropKind.Pumpkin, 0.64f, 0f) })
-                .Concat(Row(PropKind.Skull, 0.35f, -0.24f, 0.24f))
+                .Concat(new[] { Spook(PropKind.Pumpkin, -0.66f, 0f), Spook(PropKind.Pumpkin, 0.66f, 0f) })
+                .Concat(Row(PropKind.Skull, 0.35f, -0.23f, 0.23f))
                 .Concat(new[] { Spook(PropKind.Die, -0.4f, -0.62f), Spook(PropKind.Meeple, 0.4f, -0.62f) }).ToArray();
     }
 }

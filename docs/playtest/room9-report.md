@@ -23,9 +23,9 @@
 | R9_L217 | normal | 5 | 0.83 | 4 | yes |
 | R9_L218 | normal | 9 | 0.90 | 7 | yes |
 | R9_L219 | normal | 6 | 0.80 | 5 | yes |
-| R9_L220 | hard | 5 | 0.37 | 5 | yes |
+| R9_L220 | hard | 5 | 0.57 | 5 | yes |
 | R9_L221 | normal | 5 | 0.87 | 5 | yes |
 | R9_L222 | normal | 6 | 0.60 | 5 | yes |
 | R9_L223 | normal | 6 | 0.70 | 5 | yes |
 | R9_L224 | normal | 5 | 0.77 | 4 | yes |
-| R9_L225 | hard | 8 | 0.43 | 8 | yes |
+| R9_L225 | hard | 8 | 0.50 | 7 | yes |

@@ -20,19 +20,19 @@ MonoBehaviour:
   backDeskSize: {x: 1.2, y: 0.5}
   props:
   - kind: 47
-    basePosition: {x: -0.47, y: 0, z: 0.06999999}
+    basePosition: {x: -0.47, y: 0, z: 0.03999999}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 47
-    basePosition: {x: 0, y: 0, z: 0.06999999}
+    basePosition: {x: 0, y: 0, z: 0.03999999}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 47
-    basePosition: {x: 0.47, y: 0, z: 0.06999999}
+    basePosition: {x: 0.47, y: 0, z: 0.03999999}
     yawDegrees: 0
     isTarget: 1
     variant: 0
@@ -56,25 +56,25 @@ MonoBehaviour:
     variant: 0
     desk: 0
   - kind: 45
-    basePosition: {x: -0.63, y: 0, z: -0.25}
+    basePosition: {x: -0.615, y: 0, z: -0.39}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 45
-    basePosition: {x: -0.21, y: 0, z: -0.25}
+    basePosition: {x: -0.205, y: 0, z: -0.39}
     yawDegrees: 0
     isTarget: 1
     variant: 1
     desk: 0
   - kind: 45
-    basePosition: {x: 0.21, y: 0, z: -0.25}
+    basePosition: {x: 0.205, y: 0, z: -0.39}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 45
-    basePosition: {x: 0.63, y: 0, z: -0.25}
+    basePosition: {x: 0.615, y: 0, z: -0.39}
     yawDegrees: 0
     isTarget: 1
     variant: 1
@@ -92,13 +92,13 @@ MonoBehaviour:
     variant: 1
     desk: 0
   - kind: 12
-    basePosition: {x: -0.85, y: 0, z: -0.6}
+    basePosition: {x: -0.9, y: 0, z: -0.6}
     yawDegrees: 0
     isTarget: 1
     variant: 0
     desk: 0
   - kind: 12
-    basePosition: {x: 0.85, y: 0, z: -0.6}
+    basePosition: {x: 0.9, y: 0, z: -0.6}
     yawDegrees: 0
     isTarget: 1
     variant: 1
